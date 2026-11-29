@@ -58,9 +58,12 @@ class SyncKeys {
 
   // ── عناصر بمعرّف ثابت ──────────────────────────────────────────────
   /// قوائم JSON بلا معرّف حاليًا ⇒ يُضاف `id` مرة واحدة عند أول قراءة.
+  static const String customAzkar = 'customAzkar';
+  static const String customHabits = 'customHabits';
+
   static const List<String> jsonListItems = <String>[
-    'customAzkar',
-    'customHabits',
+    customAzkar,
+    customHabits,
   ];
 
   /// خرائط JSON مفتاحها هو المعرّف أصلًا.
