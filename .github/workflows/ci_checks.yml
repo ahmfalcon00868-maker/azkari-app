@@ -57,15 +57,6 @@ jobs:
           fi
           echo "::notice::tests ${LINE:-unknown}"
 
-      # مؤقت: طباعة تفاصيل الاختبارات الفاشلة كتنبيهات (سجلات التشغيل غير متاحة).
-      - name: Failing test details (diagnostics)
-        if: always()
-        run: |
-          if [ -f test_out.log ]; then
-            awk '/\[E\]/{c=14} c-->0' test_out.log \
-              | head -n 60 | cut -c1-350 | while IFS= read -r l; do echo "::error::diag $l"; done
-          fi
-
       # اسم الأرتيفاكت يحمل أعداد التحليل ليقرأها المطوّر من صفحة التشغيل مباشرة.
       - name: Decide analysis artifact name
         if: always()

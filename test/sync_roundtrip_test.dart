@@ -182,7 +182,8 @@ void main() {
       expect(prefs.getString('userName'), 'أحمد');
       expect(prefs.getBool('is_azkari_pro'), isTrue);
       expect(prefs.getString('azkari_last_payment_ref'), isNull);
-      expect(result.skippedForbidden, 2);
+      // المحظور هنا: is_azkari_pro + azkari_last_payment_ref + userName.
+      expect(result.skippedForbidden, 3);
       expect(result.appliedKeys, 1);
     });
 
