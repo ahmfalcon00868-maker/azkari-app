@@ -39,11 +39,18 @@ jobs:
             echo "::notice::pubspec.lock unchanged"
             exit 0
           fi
+          git diff --stat -- pubspec.lock | tail -2 | sed 's/^/lock-diff: /' | while IFS= read -r l; do echo "::notice::$l"; done
           git config user.name "azkari-ci"
           git config user.email "actions@users.noreply.github.com"
           git add pubspec.lock
-          git commit -m "chore(deps): sync pubspec.lock with CI-resolved versions"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          if ! git commit -m "chore(deps): sync pubspec.lock with CI-resolved versions" 2>&1 | tee commit.log; then
+            tail -n 5 commit.log | sed 's/^/commit-fail: /' | while IFS= read -r l; do echo "::error::$l"; done
+            exit 1
+          fi
+          if ! git push origin "HEAD:${GITHUB_REF_NAME}" 2>&1 | tee push.log; then
+            tail -n 6 push.log | sed 's/^/push-fail: /' | while IFS= read -r l; do echo "::error::$l"; done
+            exit 1
+          fi
           echo "::notice::pubspec.lock committed"
 
       - name: Release guard (freeze must stay on)
