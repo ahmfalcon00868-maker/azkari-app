@@ -132,6 +132,61 @@ void main() {
     });
   });
 
+  group('ضمان الهوية بعد الجهوزية (S3)', () {
+    test('نجاح التهيئة ⇒ يُنادى ضامن الهوية مرة واحدة', () async {
+      int identityCalls = 0;
+      final bootstrap = SupabaseBootstrap(
+        initializer: () async {},
+        identityStarter: () async => identityCalls++,
+      );
+
+      await bootstrap.start();
+      // الضامن يُطلق في الخلفية بلا انتظار.
+      await Future<void>.delayed(Duration.zero);
+
+      expect(bootstrap.status, SupabaseBootstrapStatus.ready);
+      expect(identityCalls, 1);
+      expect(bootstrap.isReady, isTrue);
+    });
+
+    test('فشل التهيئة ⇒ لا تُحاوَل المصادقة إطلاقًا', () async {
+      bool started = false;
+      final bootstrap = SupabaseBootstrap(
+        initializer: () async => throw const SocketException('offline'),
+        identityStarter: () async => started = true,
+      );
+
+      await bootstrap.start();
+      await Future<void>.delayed(Duration.zero);
+
+      expect(bootstrap.status, SupabaseBootstrapStatus.failed);
+      expect(started, isFalse, reason: 'بلا عميل لا مصادقة');
+    });
+
+    test('انفجار الضامن لا يغيّر حالة الجهوزية ولا يرمي', () async {
+      final bootstrap = SupabaseBootstrap(
+        initializer: () async {},
+        identityStarter: () async => throw StateError('auth boom'),
+      );
+
+      await expectLater(bootstrap.start(), completes);
+      await Future<void>.delayed(Duration.zero);
+
+      expect(bootstrap.status, SupabaseBootstrapStatus.ready);
+    });
+
+    test('بلا ضامن هوية (اختبارات S1) ⇒ لا شيء يُنفَّذ', () async {
+      int calls = 0;
+      final bootstrap = SupabaseBootstrap(initializer: () async => calls++);
+
+      await bootstrap.start();
+      await Future<void>.delayed(Duration.zero);
+
+      expect(calls, 1);
+      expect(bootstrap.isReady, isTrue);
+    });
+  });
+
   group('إقلاع بلا إنترنت', () {
     test('كل الحالات غير الجاهزة تبقى آمنة للاستخدام', () async {
       for (final initializer in <SupabaseInitializer>[

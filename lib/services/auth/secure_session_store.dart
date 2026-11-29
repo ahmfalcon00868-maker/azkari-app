@@ -11,6 +11,22 @@ abstract class SecureKeyValueStore {
   Future<String?> read(String key);
   Future<void> delete(String key);
   Future<bool> containsKey(String key);
+
+  /// فحص ذاتي: هل التخزين يكتب ويقرأ فعلًا؟
+  ///
+  /// يُستخدم قبل أول تسجيل مجهول: لو كان التخزين معطّلًا لصار لكل تشغيل هوية
+  /// جديدة، وهو ما نرفضه. الفحص يكتب مفتاحًا مؤقتًا ثم يحذفه.
+  Future<bool> probe() async {
+    const String probeKey = 'azkari_secure_probe_v1';
+    try {
+      await write(probeKey, 'ok');
+      final String? value = await read(probeKey);
+      await delete(probeKey);
+      return value == 'ok';
+    } catch (_) {
+      return false;
+    }
+  }
 }
 
 /// التنفيذ الحقيقي: Keychain على iOS، وRSA-OAEP + AES-GCM على أندروید
@@ -53,6 +69,13 @@ class SecureSessionStore extends LocalStorage {
 
   /// مفتاح ثابت ومستقل عن أسماء الحزم الداخلية لـSupabase.
   static const String kSessionKey = 'azkari_supabase_session_v1';
+
+  /// النسخة المستخدمة في التطبيق: تُمرَّر إلى `Supabase.initialize` وإلى طبقة
+  /// المصادقة معًا، حتى تفحص وتقرأ **نفس** المخزن الذي يكتب فيه العميل.
+  static final SecureSessionStore shared = SecureSessionStore();
+
+  /// فحص صحة التخزين الآمن (كتابة/قراءة/حذف) قبل إنشاء أي هوية.
+  Future<bool> probe() => _store.probe();
 
   final SecureKeyValueStore _store;
   final String storageKey;

@@ -4,8 +4,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'auth/auth_session_manager.dart';
 import 'auth/secure_session_store.dart';
+import 'auth/supabase_auth_port.dart';
 import 'cloud_sync_service.dart';
+import 'startup_diagnostics.dart';
 
 /// حالة تهيئة عميل Supabase.
 ///
@@ -44,13 +47,21 @@ class SupabaseBootstrap {
     SupabaseInitializer? initializer,
     this.timeout = const Duration(seconds: 8),
     this.onStatusChanged,
+    this.identityStarter,
+    this.identityTimeout = const Duration(seconds: 12),
   }) : _initializer = initializer ?? _defaultInitializer;
 
-  /// النسخة المستخدمة في التطبيق.
-  static final SupabaseBootstrap instance = SupabaseBootstrap();
+  /// النسخة المستخدمة في التطبيق — مع ضمان الهوية (S3).
+  static final SupabaseBootstrap instance =
+      SupabaseBootstrap(identityStarter: _defaultIdentityStarter);
 
   final SupabaseInitializer _initializer;
   final Duration timeout;
+
+  /// يُنفَّذ **بعد** `ready` وفي الخلفية تمامًا (لا يحجب الإقلاع ولا يغيّر الحالة).
+  /// `null` ⇒ لا مصادقة (وهذا ما تستخدمه الاختبارات).
+  final Future<void> Function()? identityStarter;
+  final Duration identityTimeout;
 
   /// مراقب اختياري (اختبارات/تشخيص) — لا يُستخدم في الواجهة الآن.
   final void Function(SupabaseBootstrapStatus status)? onStatusChanged;
@@ -98,6 +109,7 @@ class SupabaseBootstrap {
     try {
       await _initializer().timeout(timeout);
       _set(SupabaseBootstrapStatus.ready);
+      _startIdentity();
     } on TimeoutException {
       // التهيئة قد تكتمل لاحقًا في الخلفية؛ نحن لا ننتظرها ولا نفشل التطبيق.
       _set(SupabaseBootstrapStatus.timedOut);
@@ -107,6 +119,31 @@ class SupabaseBootstrap {
         debugPrint('[supabase] init failed: $error\n$stack');
       }
     }
+  }
+
+  /// مصادقة صامتة بعد الجهوزية: لا انتظار، ولا واجهة، ولا أي أثر على الحالة.
+  void _startIdentity() {
+    final Future<void> Function()? starter = identityStarter;
+    if (starter == null) return;
+    unawaited(() async {
+      try {
+        await starter().timeout(identityTimeout);
+      } catch (error) {
+        // فشل المصادقة لا يُسقط شيئًا: التطبيق يعمل محليًا.
+        StartupDiagnostics.instance.phase('auth:starter-failed');
+        if (kDebugMode) debugPrint('[auth] identity starter failed: $error');
+      }
+    }());
+  }
+
+  /// الضامن الافتراضي للهوية (S3): تسجيل/استعادة/تجديد، بلا أي مزامنة.
+  static Future<void> _defaultIdentityStarter() async {
+    final AuthIdentityResult result =
+        await SupabaseAuthPort.manager.ensureIdentity();
+    final String label = result.failure == null
+        ? 'auth:${result.status.name}'
+        : 'auth:${result.status.name}/${result.failure!.name}';
+    StartupDiagnostics.instance.phase(label);
   }
 
   void _set(SupabaseBootstrapStatus value) {
@@ -126,7 +163,7 @@ class SupabaseBootstrap {
       publishableKey: CloudSyncService.kSupabaseAnonKey,
       authOptions: FlutterAuthClientOptions(
         // إلزامي: تخزين آمن للجلسة (access + refresh) بدل SharedPreferences.
-        localStorage: SecureSessionStore(),
+        localStorage: SecureSessionStore.shared,
         // الجلسة تُحفظ لتُستعاد بعد إعادة تشغيل التطبيق (S2 فصاعدًا).
         persistSession: true,
         autoRefreshToken: true,
