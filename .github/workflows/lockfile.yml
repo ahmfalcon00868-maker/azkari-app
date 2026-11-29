@@ -1,0 +1,53 @@
+name: Lockfile sync
+
+# يولّد pubspec.lock بإصدارات Flutter المستقرة نفسها التي تستخدمها بقية
+# التشغيلات، ويثبّتها في الفرع. يعمل فقط عند الطلب يدويًا.
+#
+# لماذا موجود؟ بيئة التنفيذ المحلية بلا Flutter وبلا وصول إلى pub.dev، ولا يمكن
+# تنزيل الأرتيفاكت، فالتشغيل على CI هو الطريق الوحيد لإنتاج قفل صحيح وموثّق.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lock:
+    name: Generate & commit pubspec.lock
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+
+      - name: Setup Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Resolve dependencies
+        run: |
+          flutter --version
+          flutter pub get
+
+      - name: Report key versions
+        run: |
+          for p in supabase_flutter supabase_common gotrue postgrest realtime_client storage_client functions_client app_links flutter_secure_storage package_info_plus; do
+            v=$(grep -A7 "^  $p:$" pubspec.lock | grep -m1 '^    version:' | awk '{print $2}' | tr -d '"')
+            echo "::notice::lock $p = ${v:-absent}"
+          done
+
+      - name: Commit lockfile if changed
+        run: |
+          if git diff --quiet -- pubspec.lock; then
+            echo "::notice::pubspec.lock unchanged after resolve"
+            exit 0
+          fi
+          git config user.name "azkari-ci"
+          git config user.email "actions@users.noreply.github.com"
+          git add pubspec.lock
+          git commit -m "chore(deps): sync pubspec.lock with CI-resolved versions"
+          git push origin "HEAD:${{ github.ref_name }}"
+          echo "::notice::pubspec.lock committed and pushed"
