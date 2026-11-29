@@ -32,9 +32,37 @@ class _MemoryStore implements SecureKeyValueStore {
     if (throwOnContains) throw StateError('contains failed');
     return values.containsKey(key);
   }
+
+  /// S3: فحص صحة التخزين — يُستخدم قبل أول تسجيل مجهول.
+  @override
+  Future<bool> probe() async {
+    if (throwOnWrite || throwOnRead || throwOnDelete) return false;
+    return true;
+  }
 }
 
 void main() {
+  group('فحص صحة التخزين الآمن (probe)', () {
+    test('صحة التخزين تُكتشف من دون آثار جانبية', () async {
+      final memory = _MemoryStore();
+      final store = SecureSessionStore(store: memory);
+
+      expect(await store.probe(), isTrue);
+      expect(memory.values, isEmpty, reason: 'المفتاح المؤقت يُحذف');
+    });
+
+    test('تعطّل الكتابة أو القراءة ⇒ false', () async {
+      final writeBroken = _MemoryStore()..throwOnWrite = true;
+      expect(await SecureSessionStore(store: writeBroken).probe(), isFalse);
+
+      final readBroken = _MemoryStore()..throwOnRead = true;
+      expect(await SecureSessionStore(store: readBroken).probe(), isFalse);
+
+      final deleteBroken = _MemoryStore()..throwOnDelete = true;
+      expect(await SecureSessionStore(store: deleteBroken).probe(), isFalse);
+    });
+  });
+
   group('SecureSessionStore', () {
     test('لا جلسة عند البداية', () async {
       final store = SecureSessionStore(store: _MemoryStore());

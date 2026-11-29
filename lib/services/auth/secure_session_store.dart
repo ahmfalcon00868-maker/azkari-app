@@ -31,7 +31,7 @@ abstract class SecureKeyValueStore {
 
 /// التنفيذ الحقيقي: Keychain على iOS، وRSA-OAEP + AES-GCM على أندروید
 /// (الافتراضي في `flutter_secure_storage` ≥ 10)، ولا يحتاج أي صلاحية إضافية.
-class PlatformSecureKeyValueStore implements SecureKeyValueStore {
+class PlatformSecureKeyValueStore extends SecureKeyValueStore {
   PlatformSecureKeyValueStore({FlutterSecureStorage? storage})
       : _storage = storage ?? const FlutterSecureStorage();
 
