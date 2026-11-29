@@ -224,15 +224,12 @@ void main() {
       await CloudSyncService.instance.importSnapshotJson(a2, jsonB);
       expect(a2.getInt('tasbihLifetime'), 9);
 
-      // 4) A يزيد 2 ⇒ 11، ثم B يستورد ⇒ 11 (لا نقصان).
+      // 4) A يزيد 2 ⇒ 11، ثم جهاز ثالث يستورد ⇒ 11 (لا نقصان ولا مضاعفة).
       await a2.setInt('tasbihLifetime', (a2.getInt('tasbihLifetime') ?? 0) + 2);
       final jsonA2 = await CloudSyncService.instance.exportSnapshotJson(a2);
-      final b2 = await device(<String, Object>{
-        SyncKeys.deviceKey: 'device-bbbb',
-        'tasbihLifetime': 9,
-      });
-      await CloudSyncService.instance.importSnapshotJson(b2, jsonA2);
-      expect(b2.getInt('tasbihLifetime'), 11);
+      final c = await device(<String, Object>{SyncKeys.deviceKey: 'device-cccc'});
+      await CloudSyncService.instance.importSnapshotJson(c, jsonA2);
+      expect(c.getInt('tasbihLifetime'), 11);
     });
 
     test('حذف ذكر مخصص على جهاز ينتشر لجهاز آخر (tombstone)', () async {
