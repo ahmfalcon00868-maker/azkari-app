@@ -93,10 +93,13 @@ class DeviceCounter {
   /// - محلي أكبر ⇒ زيادة على هذا الجهاز فقط.
   /// - محلي أصغر (تراجع/إلغاء) ⇒ نقصان من مساهمة **هذا الجهاز** فقط،
   ///   ولا تُمسّ مساهمات الأجهزة الأخرى أبدًا.
-  DeviceCounter reconcile(String device, int local, {int at = 0}) {
+  DeviceCounter reconcile(String device, int local,
+      {int at = 0, bool allowDecrease = true}) {
     final int total = this.total;
     if (local > total) return bump(device, local - total);
     if (local < total) {
+      // عدّاد تراكمي: النقصان كتابة قديمة من الذاكرة ⇒ يُتجاهل (لا يُفقد شيء).
+      if (!allowDecrease) return this;
       final CounterEntry mine = entryFor(device);
       final int reduce = (total - local).clamp(0, mine.n).toInt();
       if (reduce == 0) return this;

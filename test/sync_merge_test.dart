@@ -102,6 +102,14 @@ void main() {
       expect(renamed.reconcile('A:user-1', 6).total, 6);
     });
 
+    test('العدّاد التراكمي لا ينقص أبدًا (كتابة قديمة من الذاكرة)', () {
+      final cloud = DeviceCounter.empty.bump('A', 5);
+      final stale = cloud.reconcile('A', 3, at: 900, allowDecrease: false);
+
+      expect(stale.total, 5, reason: 'لا نقصان ولا تصحيح لعدّاد تراكمي');
+      expect(stale.entryFor('A').corr, 0);
+    });
+
     test('الترميز/فك الترميز يحفظ مساهمة كل جهاز', () {
       final cloud = DeviceCounter.empty.bump('A', 5).merge(
             DeviceCounter.empty.bump('B', 3),

@@ -181,8 +181,12 @@ class SyncStore {
     for (final String key in SyncKeys.counters) {
       final int? local = prefs.getInt(key);
       if (local == null) continue;
-      doc.counters[key] =
-          doc.counter(key).reconcile(device, local, at: ts);
+      doc.counters[key] = doc.counter(key).reconcile(
+            device,
+            local,
+            at: ts,
+            allowDecrease: SyncKeys.editableCounters.contains(key),
+          );
     }
 
     // ── القيم المفردة.

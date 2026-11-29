@@ -431,6 +431,27 @@ void main() {
     });
   });
 
+  group('العدّادات التراكمية لا تتراجع', () {
+    test('حفظ قديم من الذاكرة لا ينقص tasbihLifetime', () async {
+      final prefs = await device(<String, Object>{
+        SyncKeys.deviceKey: 'device-aaaa',
+        'tasbihLifetime': 5,
+      });
+      await SyncStore.capture(prefs, now: 1000);
+
+      // نسخة قديمة من الذاكرة كتبت 3 (كتابة متأخرة) ⇒ لا تُعامل كتصحيح.
+      await prefs.setInt('tasbihLifetime', 3);
+      final after = await SyncStore.capture(prefs, now: 2000);
+      expect(after.counter('tasbihLifetime').total, 5);
+      expect(after.counter('tasbihLifetime').entryFor('device-aaaa').corr, 0);
+
+      // الزيادة الحقيقية التالية تُحسب مرة واحدة.
+      await prefs.setInt('tasbihLifetime', 6);
+      final bumped = await SyncStore.capture(prefs, now: 3000);
+      expect(bumped.counter('tasbihLifetime').total, 6);
+    });
+  });
+
   group('معرّف الجهاز', () {
     test('تغيير المعرّف لا يحتسب المساهمة مرتين', () async {
       final prefs = await device(<String, Object>{

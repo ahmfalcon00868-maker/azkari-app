@@ -35,6 +35,17 @@ class SyncKeys {
     qadaDaysDone,
   ];
 
+  /// عدّادات تراكمية لا تنقص أبدًا في التطبيق (`+= 1` فقط، وأحيانًا `max`
+  /// من الودجت). أي نقصان محلي هنا = كتابة قديمة من الذاكرة، وليس تصحيحًا،
+  /// لذلك يُتجاهل ولا يُسجَّل كتصحيح.
+  static const List<String> monotonicCounters = <String>[
+    tasbihLifetime,
+    totalAzkarCompleted,
+  ];
+
+  /// عدّادات يملك المستخدم تعديلها يدويًا (تصحيح نزولي مشروع).
+  static const List<String> editableCounters = <String>[qadaDaysDone];
+
   // ── قيم مفردة (الأحدث يفوز) ─────────────────────────────────────────
   static const List<String> intValues = <String>[
     'qada_days_total',
