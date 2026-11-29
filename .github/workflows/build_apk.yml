@@ -106,6 +106,16 @@ jobs:
           m = re.sub(r"\s*android:usesCleartextTraffic=\"[^\"]*\"", "", m)
           # نُثبّت المنع صراحةً في تطبيقنا: مكتبات قد تُعلن السماح فترثه النسخة النهائية.
           m = m.replace("<application", "<application\n        android:usesCleartextTraffic=\"false\"", 1)
+          # S3: منع النسخ الاحتياطي كليًا (جلسة مشفّرة + راية PRO + معرّف جهاز + مستند مزامنة).
+          # allowBackup=false يحجب النسخ السحابي، والقاعدتان تمنعان النقل بين الأجهزة
+          # (device-transfer) على Android 12+ وتمنعان أي مجال من التسريب.
+          backup_attrs = (
+              "\n        android:allowBackup=\"false\""
+              "\n        android:fullBackupContent=\"@xml/backup_rules\""
+              "\n        android:dataExtractionRules=\"@xml/data_extraction_rules\""
+          )
+          if "android:allowBackup" not in m:
+              m = m.replace("<application", "<application" + backup_attrs, 1)
           if "xmlns:tools" not in m:
               m = m.replace("<manifest ", "<manifest xmlns:tools=\"http://schemas.android.com/tools\" ", 1)
           # لا يوجد أي تكامل إعلاني في التطبيق: نزيل صلاحيات الهوية الإعلانية
@@ -367,8 +377,85 @@ jobs:
             echo "::error::ayah widget receiver missing from the shipped manifest"
             fail=1
           fi
+          # ── S3: إثبات أن النسخ الاحتياطي ممنوع — من APK النهائي لا من المصدر ──
+          AB_LINE=$(grep -m1 'android:allowBackup' manifest.txt || true)
+          FBC_LINE=$(grep -m1 'android:fullBackupContent' manifest.txt || true)
+          DER_LINE=$(grep -m1 'android:dataExtractionRules' manifest.txt || true)
+          echo "--- backup attributes in shipped manifest ---"
+          echo "${AB_LINE:-allowBackup: MISSING}"
+          echo "${FBC_LINE:-fullBackupContent: MISSING}"
+          echo "${DER_LINE:-dataExtractionRules: MISSING}"
+          echo "::notice::shipped manifest allowBackup => ${AB_LINE:-MISSING}"
+          echo "::notice::shipped manifest fullBackupContent => ${FBC_LINE:-MISSING}"
+          echo "::notice::shipped manifest dataExtractionRules => ${DER_LINE:-MISSING}"
+
+          if [ -z "$AB_LINE" ] || ! printf '%s' "$AB_LINE" | grep -q '0x0'; then
+            echo "::error::allowBackup is not false in the shipped manifest"
+            fail=1
+          fi
+          if [ -z "$FBC_LINE" ] || ! printf '%s' "$FBC_LINE" | grep -q '0x7f'; then
+            echo "::error::fullBackupContent is missing/dangling in the shipped manifest"
+            fail=1
+          fi
+          if [ -z "$DER_LINE" ] || ! printf '%s' "$DER_LINE" | grep -q '0x7f'; then
+            echo "::error::dataExtractionRules is missing/dangling in the shipped manifest"
+            fail=1
+          fi
+
+          # الموارد نفسها داخل الـAPK: العثور على المسار المُحزَّم لكل قاعدة ثم فكّها.
+          "$AAPT" dump resources "$APK" > resources.txt
+          cb_id=$(printf '%s' "${FBC_LINE:-}" | grep -oE '0x7f[0-9a-f]+' | head -1)
+          dt_id=$(printf '%s' "${DER_LINE:-}" | grep -oE '0x7f[0-9a-f]+' | head -1)
+          cb_path=""; dt_path=""
+          if [ -n "$cb_id" ]; then cb_path=$(grep -A3 -F "resource $cb_id" resources.txt | grep -oE 'res/[^ ]+\.xml' | head -1); fi
+          if [ -n "$dt_id" ]; then dt_path=$(grep -A3 -F "resource $dt_id" resources.txt | grep -oE 'res/[^ ]+\.xml' | head -1); fi
+          echo "packaged backup rules: ${cb_path:-MISSING} · packaged transfer rules: ${dt_path:-MISSING}"
+          echo "::notice::packaged rules paths => ${cb_path:-MISSING} | ${dt_path:-MISSING}"
+          rm -f backup_rules_dump.txt data_extraction_dump.txt
+          if [ -n "$cb_path" ]; then "$AAPT" dump xmltree --file "$cb_path" "$APK" > backup_rules_dump.txt; fi
+          if [ -n "$dt_path" ]; then "$AAPT" dump xmltree --file "$dt_path" "$APK" > data_extraction_dump.txt; fi
+
+          if [ ! -s backup_rules_dump.txt ] || [ ! -s data_extraction_dump.txt ]; then
+            echo "::error::cannot decode the backup rules from the shipped APK"
+            fail=1
+          else
+            echo "--- backup_rules (from APK) ---"; cat backup_rules_dump.txt
+            echo "--- data_extraction_rules (from APK) ---"; cat data_extraction_dump.txt
+            if ! grep -q 'E: full-backup-content' backup_rules_dump.txt; then
+              echo "::error::full-backup-content root element missing in the shipped APK"
+              fail=1
+            fi
+            for dom in sharedpref database file root external device_sharedpref; do
+              if ! grep -q "=\"$dom\"" backup_rules_dump.txt; then
+                echo "::error::backup_rules does not exclude domain $dom in the shipped APK"
+                fail=1
+              fi
+              if ! grep -q "=\"$dom\"" data_extraction_dump.txt; then
+                echo "::error::data_extraction_rules does not exclude domain $dom in the shipped APK"
+                fail=1
+              fi
+            done
+            if ! grep -q 'E: cloud-backup' data_extraction_dump.txt; then
+              echo "::error::cloud-backup block missing in the shipped APK"
+              fail=1
+            fi
+            if ! grep -q 'E: device-transfer' data_extraction_dump.txt; then
+              echo "::error::device-transfer block missing in the shipped APK"
+              fail=1
+            fi
+            cb_ex=$(awk '/E: cloud-backup/{f=1} /E: device-transfer/{f=0} f && /E: exclude/{c++} END{print c+0}' data_extraction_dump.txt)
+            dt_ex=$(awk '/E: device-transfer/{f=1} f && /E: exclude/{c++} END{print c+0}' data_extraction_dump.txt)
+            echo "excludes => cloud-backup: $cb_ex · device-transfer: $dt_ex"
+            echo "::notice::excluded domains => cloud-backup: $cb_ex · device-transfer: $dt_ex"
+            if [ "${cb_ex:-0}" -lt 5 ] || [ "${dt_ex:-0}" -lt 5 ]; then
+              echo "::error::device-transfer/cloud-backup do not exclude every domain in the shipped APK"
+              fail=1
+            fi
+          fi
+
           if [ "$fail" -ne 0 ]; then exit 1; fi
           echo "APK manifest hardened ✔"
+          echo "backup disabled in shipped APK ✔"
 
       - name: Record manifest provenance for advertising permissions
         if: always()
