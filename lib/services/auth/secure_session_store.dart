@@ -17,7 +17,7 @@ abstract class SecureKeyValueStore {
 /// (الافتراضي في `flutter_secure_storage` ≥ 10)، ولا يحتاج أي صلاحية إضافية.
 class PlatformSecureKeyValueStore implements SecureKeyValueStore {
   PlatformSecureKeyValueStore({FlutterSecureStorage? storage})
-      : _storage = storage ?? const FlutterSecureStorage();
+      : _storage = storage ?? FlutterSecureStorage();
 
   final FlutterSecureStorage _storage;
 
