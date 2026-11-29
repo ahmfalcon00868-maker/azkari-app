@@ -70,35 +70,34 @@ void main() {
 
     test('تصدير واستيراد النسخة الاحتياطية يعمل ذهابًا وإيابًا', () async {
       SharedPreferences.setMockInitialValues({
-        'totalTasbihCount': 33,
+        'tasbihLifetime': 33,
         'is_azkari_pro': true,
         'bookmarkedSurahs': <String>['2', '18'],
-        'ignoredKey': 'should-not-be-exported',
+        'ignoredKey': 'still-a-local-preference',
       });
       final source = await SharedPreferences.getInstance();
-      final json = CloudSyncService.instance.exportSnapshotJson(source);
+      final json = await CloudSyncService.instance.exportSnapshotJson(source);
 
-      expect(json, contains('azkari_sync_v1'));
-      expect(json, isNot(contains('ignoredKey')));
+      expect(json, contains('azkari_sync_v2'));
+      expect(json, isNot(contains('is_azkari_pro')));
 
       SharedPreferences.setMockInitialValues({});
       final target = await SharedPreferences.getInstance();
-      expect(
-        await CloudSyncService.instance.importSnapshotJson(target, json),
-        isTrue,
-      );
-      expect(target.getInt('totalTasbihCount'), 33);
-      expect(target.getBool('is_azkari_pro'), isTrue);
+      final result =
+          await CloudSyncService.instance.importSnapshotJson(target, json);
+      expect(result.ok, isTrue, reason: result.message);
+      expect(target.getInt('tasbihLifetime'), 33);
       expect(target.getStringList('bookmarkedSurahs'), <String>['2', '18']);
+      // مفاتيح الدفع/PRO لا تنتقل بين الأجهزة أبدًا.
+      expect(target.getBool('is_azkari_pro'), isNull);
     });
 
     test('رفض JSON غير صالح', () async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
-      expect(
-        await CloudSyncService.instance.importSnapshotJson(prefs, 'not-json'),
-        isFalse,
-      );
+      final result =
+          await CloudSyncService.instance.importSnapshotJson(prefs, 'not-json');
+      expect(result.ok, isFalse);
     });
   });
 

@@ -4635,7 +4635,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                               leading: const Icon(Icons.copy_all_rounded, color: Colors.amber),
                               title: Text(s.tr('نسخ ملف النسخة الاحتياطية (JSON)', 'Copy Backup JSON', 'Yedek JSON Kopyala')),
                               onTap: () async {
-                                final jsonStr = CloudSyncService.instance.exportSnapshotJson(s.widget.prefs);
+                                final jsonStr = await CloudSyncService.instance.exportSnapshotJson(s.widget.prefs);
                                 await Clipboard.setData(ClipboardData(text: jsonStr));
                                 if (cCtx.mounted) Navigator.pop(cCtx);
                                 if (mounted) {
@@ -4667,11 +4667,17 @@ class _MainShellScreenState extends State<MainShellScreen> {
                                       TextButton(onPressed: () => Navigator.pop(pCtx), child: Text(s.tr('إلغاء', 'Cancel'))),
                                       FilledButton(
                                         onPressed: () async {
-                                          final ok = await CloudSyncService.instance.importSnapshotJson(s.widget.prefs, pasteCtrl.text);
+                                          final result = await CloudSyncService.instance.importSnapshotJson(s.widget.prefs, pasteCtrl.text);
                                           if (pCtx.mounted) Navigator.pop(pCtx);
                                           if (mounted) {
                                             ScaffoldMessenger.of(context).showSnackBar(
-                                              SnackBar(content: Text(ok ? s.tr('تمت الاستعادة بنجاح', 'Restored!') : s.tr('صيغة JSON غير صالحة', 'Invalid JSON'))),
+                                              SnackBar(content: Text(
+                                                result.ok
+                                                    ? s.tr('تمت الاستعادة بنجاح', 'Restored!')
+                                                    : (result.message.isEmpty
+                                                        ? s.tr('صيغة JSON غير صالحة', 'Invalid JSON')
+                                                        : result.message),
+                                              )),
                                             );
                                           }
                                         },

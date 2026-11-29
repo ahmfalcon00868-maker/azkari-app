@@ -2,6 +2,9 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'sync/sync_doc.dart';
+import 'sync/sync_keys.dart';
+
 /// Free Cloud Sync & Local JSON Backup Service for Azkari.
 ///
 /// [kSupabaseProjectUrl] must be the **project base URL only**
@@ -90,70 +93,148 @@ class CloudSyncService {
     }
   }
 
-  static const List<String> _syncKeys = [
-    'totalTasbihCount',
-    'streakCount',
-    'streakFreezeCount',
-    'activityDays',
-    'firstInstallDate',
-    'favoriteAzkarIds',
-    'customAzkar',
-    'bookmarkedSurahs',
-    'lastQuranSurah',
-    'lastQuranAyah',
-    'is_azkari_pro',
-    'pro_support_total_egp',
-  ];
+  /// مفتاح الصيغة الجديدة (schema 2) — انظر `SyncDoc`.
+  static const String kSnapshotSchemaV2 = 'azkari_sync_v2';
+  static const String kSnapshotSchemaV1 = 'azkari_sync_v1';
 
-  Map<String, dynamic> exportSnapshot(SharedPreferences prefs) {
-    final map = <String, dynamic>{
-      'schema': 'azkari_sync_v1',
-      'exported_at': DateTime.now().toIso8601String(),
-      'data': <String, dynamic>{},
+  /// يبني مستند v2 من الحالة المحلية (عدّادات + عناصر + قيم).
+  ///
+  /// يستخدم القائمة البيضاء الفعلية في [SyncKeys] وحدها، ولا يمسّ الدفع/PRO
+  /// ولا تفضيلات الجهاز.
+  Future<Map<String, dynamic>> exportSnapshot(SharedPreferences prefs) async {
+    final SyncDoc doc = await SyncStore.capture(prefs);
+    return <String, dynamic>{
+      'schema': kSnapshotSchemaV2,
+      'doc': doc.toJson(),
+      // نسخة كاملة لبقية التفضيلات المحلية (بلا مفاتيح محظورة) حتى يبقى
+      // زر «نسخ ملف النسخة الاحتياطية» يغطي ما كان يغطيه سابقًا.
+      'prefs': _localPrefsSnapshot(prefs),
     };
-    final data = map['data'] as Map<String, dynamic>;
-    for (final k in _syncKeys) {
-      if (prefs.containsKey(k)) {
-        data[k] = prefs.get(k);
+  }
+
+  /// كل التفضيلات المحلية من نوع بسيط، عدا المفاتيح المحظورة.
+  Map<String, dynamic> _localPrefsSnapshot(SharedPreferences prefs) {
+    final out = <String, dynamic>{};
+    for (final key in prefs.getKeys()) {
+      if (SyncKeys.isForbidden(key)) continue;
+      if (key == SyncKeys.metaKey || key == SyncStore.pushedHashKey) continue;
+      final value = prefs.get(key);
+      if (value is int || value is bool || value is double || value is String) {
+        out[key] = value;
+      } else if (value is List) {
+        out[key] = value.map((e) => e.toString()).toList();
       }
     }
-    return map;
+    return out;
   }
 
-  String exportSnapshotJson(SharedPreferences prefs) {
-    return const JsonEncoder.withIndent('  ').convert(exportSnapshot(prefs));
+  Future<String> exportSnapshotJson(SharedPreferences prefs) async {
+    final Map<String, dynamic> snapshot = await exportSnapshot(prefs);
+    return const JsonEncoder.withIndent('  ').convert(snapshot);
   }
 
-  Future<bool> importSnapshotJson(
+  /// يستورد نسخة JSON. يدعم صيغتين:
+  ///
+  /// - **v2** (الجديدة): دمج كامل بقواعد `SyncDoc` (لا يفقد شيئًا، ولا يطغى
+  ///   الأقدم على الأحدث).
+  /// - **v1** (نسخ قديمة/يدوية): تملأ فقط المفاتيح **غير الموجودة** محليًا،
+  ///   ولا تستبدل أي قيمة موجودة — حماية للبيانات الأحدث على الجهاز.
+  Future<ImportResult> importSnapshotJson(
       SharedPreferences prefs, String rawJson) async {
+    Object? decoded;
     try {
-      final decoded = jsonDecode(rawJson);
-      if (decoded is! Map<String, dynamic>) return false;
-      final data = (decoded['data'] is Map<String, dynamic>)
-          ? decoded['data'] as Map<String, dynamic>
-          : decoded;
-      for (final entry in data.entries) {
-        if (!_syncKeys.contains(entry.key)) continue;
-        final val = entry.value;
-        if (val is int) {
-          await prefs.setInt(entry.key, val);
-        } else if (val is bool) {
-          await prefs.setBool(entry.key, val);
-        } else if (val is double) {
-          await prefs.setDouble(entry.key, val);
-        } else if (val is String) {
-          await prefs.setString(entry.key, val);
-        } else if (val is List) {
-          await prefs.setStringList(
-              entry.key, val.map((e) => e.toString()).toList());
-        }
-      }
-      await prefs.setString(
-          'last_cloud_sync_at', DateTime.now().toIso8601String());
-      return true;
+      decoded = jsonDecode(rawJson);
     } catch (_) {
-      return false;
+      return ImportResult.failed('ملف غير صالح (JSON)');
     }
+    if (decoded is! Map<String, dynamic>) {
+      return ImportResult.failed('بنية غير معروفة');
+    }
+
+    // v2 — الصيغة الجديدة.
+    final Object? schemaTag = decoded['schema'];
+    final Object? docJson = decoded['doc'];
+    if (docJson is Map<String, dynamic> ||
+        (schemaTag is int && schemaTag == SyncDoc.schema) ||
+        decoded.containsKey('counters')) {
+      final Map<String, dynamic> payload =
+          docJson is Map<String, dynamic> ? docJson : decoded;
+      try {
+        final SyncDoc remote = SyncDoc.fromJson(payload);
+        final SyncDoc merged = await SyncStore.acceptRemote(prefs, remote);
+        // بقية التفضيلات: تُملأ المفاتيح الناقصة فقط (لا نستبدل الأحدث).
+        final Object? rest = decoded['prefs'];
+        if (rest is Map) {
+          await _fillMissing(prefs, rest.cast<String, dynamic>());
+        }
+        return ImportResult(
+          ok: true,
+          schema: kSnapshotSchemaV2,
+          counters: merged.counters.length,
+          items: merged.items.length,
+          values: merged.values.length,
+        );
+      } catch (error) {
+        return ImportResult.failed('تعذّر دمج المستند: $error');
+      }
+    }
+
+    // v1 — نسخة قديمة: `{"data": {...}}` أو خريطة مسطّحة.
+    final Object? data = decoded['data'];
+    final Map<String, dynamic> flat = <String, dynamic>{};
+    if (data is Map) {
+      data.forEach((key, value) => flat[key.toString()] = value);
+    } else {
+      decoded.forEach((key, value) {
+        if (key == 'schema' || key == 'exported_at' || key == 'data') return;
+        flat[key] = value;
+      });
+    }
+
+    final counts = await _fillMissing(prefs, flat);
+    return ImportResult(
+      ok: true,
+      schema: kSnapshotSchemaV1,
+      appliedKeys: counts.$1,
+      skippedExisting: counts.$2,
+      skippedForbidden: counts.$3,
+    );
+  }
+
+  /// يملأ من [values] المفاتيح **غير الموجودة** فقط (محليًا)، ويتجاهل المحظورة.
+  Future<(int, int, int)> _fillMissing(
+      SharedPreferences prefs, Map<String, dynamic> values) async {
+    int applied = 0;
+    int skippedExisting = 0;
+    int skippedForbidden = 0;
+    for (final entry in values.entries) {
+      final String key = entry.key;
+      if (SyncKeys.isForbidden(key)) {
+        skippedForbidden++;
+        continue;
+      }
+      if (prefs.containsKey(key)) {
+        // لا نستبدل قيمة موجودة (قد تكون أحدث من النسخة القديمة).
+        skippedExisting++;
+        continue;
+      }
+      final Object? value = entry.value;
+      if (value is int) {
+        await prefs.setInt(key, value);
+      } else if (value is bool) {
+        await prefs.setBool(key, value);
+      } else if (value is double) {
+        await prefs.setDouble(key, value);
+      } else if (value is String) {
+        await prefs.setString(key, value);
+      } else if (value is List) {
+        await prefs.setStringList(key, value.map((e) => e.toString()).toList());
+      } else {
+        continue;
+      }
+      applied++;
+    }
+    return (applied, skippedExisting, skippedForbidden);
   }
 
   Future<(bool, String)> pushToCloud(
@@ -169,7 +250,7 @@ class CloudSyncService {
     try {
       final payload = {
         'user_id': accountId,
-        'payload': exportSnapshot(prefs),
+        'payload': await exportSnapshot(prefs),
         'updated_at': DateTime.now().toIso8601String(),
       };
       final res = await http
@@ -210,9 +291,9 @@ class CloudSyncService {
       if (res.statusCode == 200) {
         final list = jsonDecode(res.body);
         if (list is List && list.isNotEmpty && list.first['payload'] != null) {
-          final ok = await importSnapshotJson(
+          final result = await importSnapshotJson(
               prefs, jsonEncode(list.first['payload']));
-          return (ok, ok ? 'Restored from cloud' : 'Invalid cloud payload');
+          return (result.ok, result.ok ? 'Restored from cloud' : result.message);
         }
         return (false, 'No cloud backup found for this account');
       }
@@ -221,4 +302,34 @@ class CloudSyncService {
       return (false, e.toString());
     }
   }
+}
+/// نتيجة استيراد نسخة JSON.
+class ImportResult {
+  ImportResult({
+    this.ok = false,
+    this.schema = '',
+    this.message = '',
+    this.counters = 0,
+    this.items = 0,
+    this.values = 0,
+    this.appliedKeys = 0,
+    this.skippedExisting = 0,
+    this.skippedForbidden = 0,
+  });
+
+  ImportResult.failed(String message) : this(message: message);
+
+  final bool ok;
+  final String schema;
+  final String message;
+
+  /// إحصاءات صيغة v2.
+  final int counters;
+  final int items;
+  final int values;
+
+  /// إحصاءات صيغة v1.
+  final int appliedKeys;
+  final int skippedExisting;
+  final int skippedForbidden;
 }
