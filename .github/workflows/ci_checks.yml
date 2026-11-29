@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write   # مؤقت: لتثبيت pubspec.lock من حل CI
+  contents: read
 
 jobs:
   analyze-and-test:
@@ -31,27 +31,6 @@ jobs:
             tail -n 8 pub_get.log | sed 's/^/pub-get-fail: /' | while IFS= read -r l; do echo "::error::$l"; done
             exit 1
           fi
-
-      # مؤقت (يُزال مباشرة بعد التثبيت): حلّ CI هو مصدر الحقيقة لإصدارات الحزم.
-      - name: Commit lockfile if changed
-        run: |
-          if git diff --quiet -- pubspec.lock; then
-            echo "::notice::pubspec.lock unchanged"
-            exit 0
-          fi
-          git diff --stat -- pubspec.lock | tail -2 | sed 's/^/lock-diff: /' | while IFS= read -r l; do echo "::notice::$l"; done
-          git config user.name "azkari-ci"
-          git config user.email "actions@users.noreply.github.com"
-          git add pubspec.lock
-          if ! git commit -m "chore(deps): sync pubspec.lock with CI-resolved versions" 2>&1 | tee commit.log; then
-            tail -n 5 commit.log | sed 's/^/commit-fail: /' | while IFS= read -r l; do echo "::error::$l"; done
-            exit 1
-          fi
-          if ! git push origin "HEAD:${GITHUB_REF_NAME}" 2>&1 | tee push.log; then
-            tail -n 6 push.log | sed 's/^/push-fail: /' | while IFS= read -r l; do echo "::error::$l"; done
-            exit 1
-          fi
-          echo "::notice::pubspec.lock committed"
 
       - name: Release guard (freeze must stay on)
         run: python3 tool/release_guard.py
