@@ -389,7 +389,9 @@ jobs:
           echo "::notice::shipped manifest fullBackupContent => ${FBC_LINE:-MISSING}"
           echo "::notice::shipped manifest dataExtractionRules => ${DER_LINE:-MISSING}"
 
-          if [ -z "$AB_LINE" ] || ! printf '%s' "$AB_LINE" | grep -q '0x0'; then
+          # ملاحظة: aapt يطبع قيمة السمة في نهاية السطر (false/true أو 0x0/0x1)،
+          # ولا يجوز الفحص بـ"احتواء 0x0" لأنه يطابق رقم السمة نفسه (0x01010280).
+          if [ -z "$AB_LINE" ] || ! printf '%s' "$AB_LINE" | grep -qE '=(false|0x0)$'; then
             echo "::error::allowBackup is not false in the shipped manifest"
             fail=1
           fi
@@ -443,6 +445,19 @@ jobs:
               echo "::error::device-transfer block missing in the shipped APK"
               fail=1
             fi
+            if grep -q 'E: include' backup_rules_dump.txt data_extraction_dump.txt; then
+              echo "::error::backup rules contain an <include> entry in the shipped APK"
+              fail=1
+            fi
+            br_domains=$(grep -oE '="[a-z_]+"' backup_rules_dump.txt | tr -d '"=' | sort -u | paste -sd, -)
+            cb_domains=$(awk '/E: cloud-backup/{f=1} /E: device-transfer/{f=0} f' data_extraction_dump.txt | grep -oE '="[a-z_]+"' | tr -d '"=' | sort -u | paste -sd, -)
+            dt_domains=$(awk '/E: device-transfer/{f=1} f' data_extraction_dump.txt | grep -oE '="[a-z_]+"' | tr -d '"=' | sort -u | paste -sd, -)
+            echo "domains => backup_rules: $br_domains"
+            echo "domains => cloud-backup: $cb_domains"
+            echo "domains => device-transfer: $dt_domains"
+            echo "::notice::backup_rules excluded domains => ${br_domains:-NONE}"
+            echo "::notice::cloud-backup excluded domains => ${cb_domains:-NONE}"
+            echo "::notice::device-transfer excluded domains => ${dt_domains:-NONE}"
             cb_ex=$(awk '/E: cloud-backup/{f=1} /E: device-transfer/{f=0} f && /E: exclude/{c++} END{print c+0}' data_extraction_dump.txt)
             dt_ex=$(awk '/E: device-transfer/{f=1} f && /E: exclude/{c++} END{print c+0}' data_extraction_dump.txt)
             echo "excludes => cloud-backup: $cb_ex · device-transfer: $dt_ex"
