@@ -1,7 +1,28 @@
 # تصميم طبقة المزامنة والمصادقة — وثيقة قرار (بلا تنفيذ)
 
 **التاريخ:** 2026-11-29 · **الفرع:** `arena/61463075-azkari-app` · **الإصدار الحالي:** `1.1.0+2`
-**الحالة:** تصميم فقط — **لا تعديل على كود Flutter، ولا على الدفع/PRO، ولا على Edge Functions، ولا على سياسات Supabase.**
+**الحالة:** تصميم معتمد جزئيًا — **S1 قيد التنفيذ فقط**. لا مزامنة فعلية، ولا إنشاء جلسات،
+ولا تعديل على الدفع/PRO، ولا على Edge Functions، ولا على سياسات Supabase.
+
+---
+
+## قرارات المستخدم المعتمدة (2026-11-29)
+
+| # | القرار |
+| --- | --- |
+| 1 | `customHabits` **تُزامَن** بالدمج على **معرّف ثابت لكل عادة**. |
+| 2 | `qada_*` **تُزامَن** بحماية العدادات من فقدان الزيادات أو احتسابها مرتين. |
+| 3 | `sabhaSkin` و`qiblaCityIdx` **تُستثنيان** (تفضيلات جهازية). |
+| 4 | كل مفاتيح PRO والدفع **مستبعدة نهائيًا** (`is_azkari_pro`, `pro_support_total_egp`, `pro_*`, `azkari_last_payment_ref`). |
+| 5 | `fbUserId` و`azkari_device_uid` **مستبعدان**. |
+| 6 | **لا LWW بسيط** للعدادات/التسبيح/القضاء ⇒ **سجل عمليات (Event/Op log) بمعرّفات فريدة** يضمن عدم الضياع وعدم الاحتساب المزدوج. |
+| 7 | `supabase_flutter` + `flutter_secure_storage` معتمدان. |
+| 8 | الرموز كلها (خصوصًا Refresh Token) في Secure Storage؛ منع تزامن التجديد. |
+| 9 | عند فشل التجديد: **لا هوية جديدة تلقائيًا**، ولا فقدان Outbox/البيانات، والمزامنة تبقى متوقفة حتى إعادة المصادقة. |
+| 10 | الترقية: **Google أولًا** لاحقًا (ربط بالحساب المجهول نفسه مع حفاظ UUID)، والبريد مؤجل حتى SMTP. لا تنفيذ قبل تجهيز Manual Linking + Google Provider + OAuth + اختبار الحفاظ على الهوية. |
+| 11 | **S1 فقط معتمد الآن:** إضافة الحزمتين، Secure Storage، تهيئة Supabase غير حاجبة، اختبار Offline Startup. **بلا جلسات وبلا مزامنة.** |
+
+> القرارات 1–5 تُلغي ما ورد في §2.4/§2.3 الأصلي أدناه حيث تتعارض؛ الأقسام حُدِّثت لتطابقها.
 
 ---
 
@@ -165,18 +186,51 @@ lib/services/sync/
 التدفق: `UI event → local_state.markDirty(key) → outbox.enqueue(op) → sync_engine.schedule()`
 ثم `push`: `postgrest.upsert(snapshotV2)` → `pull`: `select(payload,updated_at)` → `conflict.merge` → `local_state.apply`.
 
-## 2.2 نموذج البيانات (v2)
+## 2.2 نموذج البيانات (v2) — بعد تغيير استراتيجية الدمج
 
 ```jsonc
-// الحالة المحلية: prefs['azkari_sync_v2'] (JSON)
+// الحالة المحلية: prefs['azkari_sync_v2'] (JSON) — والسحابة تحمل نفس البنية بلا "dirty"
 { "schema": 2, "device": "a1b2…", "rev": 42,
-  "keys": { "totalTasbihCount": {"v": 1234, "ts": 1764500000000, "d": "a1b2…"} },
-  "dirty": ["totalTasbihCount"],
-  "tombs": { "customHaz": {"ts": 1764500000000, "d": "a1b2…"} } }
+  "dirty": ["counters.totalTasbihCount", "items.customHabits"],
 
-// السحابة: azkari_sync.payload
-{ "schema": 2, "updated_at": "…", "keys": { "…": {"v":…,"ts":…,"d":…} }, "tombs": {…} }
+  // 1) مجموعات (CRDT: اتحاد، لا حذف إلا بـtombstone)
+  "sets": { "activityDays": ["2026-11-01", "…"],
+            "favoriteAzkarIds": ["zikr_12"],
+            "bookmarkedSurahs": [2, 18] },
+
+  // 2) عدادات (G-Counter لكل جهاز + op إعادة تعيين)
+  "counters": {
+    "totalTasbihCount": { "devices": { "d1": {"n": 120, "seq": 120, "last": 1764500000000} },
+                          "reset": null },
+    "qada_days_done":   { "devices": { "d2": {"n": 7,   "seq": 7,   "last": 1764500000000} },
+                          "reset": {"ts": 0, "d": ""} } },
+
+  // 3) عناصر بمعرّف ثابت (عادة/ذكر مخصص): دمج على مستوى العنصر
+  "items": {
+    "customHabits":   { "h_9f3c": {"v": {"title": "…", "target": 3}, "ts": 1764500000000, "d": "d1", "del": false} },
+    "customAzkar":    { "z_1a77": {"v": {"text": "…", "count": 33},       "ts": 1764499000000, "d": "d2", "del": false} } },
+
+  // 4) قيم مفردة: LWW لكل مفتاح (وهي الحالة الوحيدة التي يبقى فيها LWW)
+  "scalars": { "lastQuranSurah": {"v": 18, "ts": 1764500000000, "d": "d1"},
+               "quranReciterId": {"v": 3,  "ts": 1764490000000, "d": "d2"},
+               "quranFontScale": {"v": 1.15, "ts": 1764480000000, "d": "d1"},
+               "firstInstallDate": {"v": "2026-01-04", "min": true} } }
 ```
+
+### لماذا هذا النموذج؟
+
+| نوع البيانات | الاستراتيجية | الضمان |
+| --- | --- | --- |
+| **عدادات (تسبيح، قضاء، سلسلة)** | **G-Counter موزّع**: كل جهاز يزيد `n` و`seq` محليًا فقط؛ الدمج = `max` لكل جهاز؛ الإجمالي = `Σ n` | **لا فقدان زيادة** (كل زيادة محلية تُحفظ) و**لا احتساب مزدوج** (لا يُجمع إلا `max` مرة واحدة). تبديل ترتيب الرسائل لا يغيّر الناتج (تبادلي/تجميعي) |
+| **إعادة تعيين عداد** | op صريحة `reset:{ts,d}`؛ تُطبَّق فقط إذا كانت أحدث من `reset` السابق، وتُسقط مساهمات الأجهزة التي `last < reset.ts` | "تصفير" لا يعود للظهور من جهاز آخر متأخر |
+| **`activityDays`, `favoriteAzkarIds`, `bookmarkedSurahs`** | **مجموعة متزايدة (union)**، والحذف عبر tombstone بزمن | لا ضياع عنصر من جهاز آخر |
+| **`customHabits`, `customAzkar`** | **عناصر بمعرّف ثابت + LWW لكل عنصر** (`ts`, `d`, `del`) | تعديل عادة على جهازين ⇒ يفوز الأحدث **لهذا العنصر فقط**، والبقية لا تتأثر |
+| **`qada_days_total`** | قيمة مفردة LWW (المستخدم يصحّحها صعودًا/هبوطًا) | لا "max" أعمى يمنع التصحيح |
+| **`firstInstallDate`** | `min` — لا يتغيّر للأمام أبدًا | ثابت عبر الأجهزة |
+| **إعدادات القراءة (`lastQuran*`, reciter, font, tajweed, volume)** | LWW لكل مفتاح مع `ts` | لا تراجع لاختيار أقدم |
+
+**معرّفات العمليات:** كل زيادة تحمل `(device, seq)` متزايدًا؛ جهاز يستعيد نسخة قديمة لا يمكنه
+"إرجاع" العدّاد لأن `max` لا ينقص. ولو أُعيد إرسال نفس الدفعة عشر مرات فالنتيجة نفسها (idempotent).
 
 **التوافق الرجعي:** عند قراءة `schema:"azkari_sync_v1"` (النسخ الحالية) تُحوَّل مفاتيحه إلى v2 مع
 `ts = 0` ⇒ **لا يمكن أن تطغى نسخة قديمة v1 على محلي أحدث**، وتُقبل فقط لملء مفاتيح ناقصة محليًا.
@@ -192,24 +246,29 @@ lib/services/sync/
 | 5 | طابور عند الانقطاع | `Outbox` يُكتب **قبل** الشبكة ويُمسح بعد ACK فقط؛ كل عملية لها `op_id` و`attempts` وتُدمج لو تكرّرت نفس المفاتيح |
 | 6 | إعادة محاولة + Backoff | 2s → 4s → 8s → 16s → 32s → 60s (سقف 5 دقائق) + jitter ±20%، يبدأ من جديد عند تغيّر حالة الشبكة أو عند فتح التطبيق؛ أقصى 5 محاولات تلقائية ثم "يدوي" |
 | 7 | 401 دون فقدان | تسلسل: `401` → تجديد صامت → إعادة المحاولة مرّة → إن فشل التجديد: `status = needsUpgrade`، **لا حذف محلي، لا استبدال هوية صامت**، ومطالبة صريحة في الواجهة |
-| 8 | لا استبدال الأحدث بالأقدم | الدمج **على مستوى المفتاح**: يُطبَّق `remote` فقط إذا `remote.ts > local.ts`؛ وعند التعادل يفوز `d` الأكبر نصيًا (حتمي) |
-| 9 | تعارض أجهزة متعددة | نفس قاعدة (8) لكل مفتاح؛ الحذف يُسجَّل `tombstone` بـ`ts`، ويُحذف محليًا فقط إذا كان `tomb.ts > local.ts` (لا حذف أعمى) |
+| 8 | لا استبدال الأحدث بالأقدم | حسب النوع (§2.2): عدادات = G-Counter (لا يتراجع أبدًا)، مجموعات = اتحاد، عناصر = LWW لكل عنصر، مفردات = LWW لكل مفتاح مع `ts`/`d` |
+| 9 | تعارض أجهزة متعددة | **لا LWW على الكيانات الكلية**: العدادات عبر `max` لكل جهاز، والعادات/الأذكار المخصصة عنصرًا بعنصر بمعرّفها الثابت، والحذف tombstone بزمن (لا حذف أعمى) |
 | 10 | منع التكرار/الفقدان | (أ) قفل `_inFlight` واحد لكل اتجاه، (ب) الرفع upsert كامل الحالة ⇒ idempotent بطبيعته، (ج) لا مسح للـOutbox قبل ACK، (د) `rev` محلي يمنع دفع نسخة أقدم من نسخة دُفعت للتو |
 | 11 | مزامنة المحدد فقط | قائمة بيضاء صريحة في `sync_keys.dart` + **اختبار وحدة يفشل إن أُضيف أي مفتاح `pro_*`/`azkari_last_payment_ref`/`fbUserId`/`azkari_device_uid`** + سقف 64KB للحقل (customAzkar) وإلا يُستثنى مع تسجيل |
 | 12 | Offline-First كامل | كل القراءات من `prefs`؛ المزامنة اختيارية تمامًا وتعمل بلا شبكة (تفشل بصمت وتُعيد المحاولة). **اختبار: التطبيق يعمل بلا `initialize()` أصلًا** |
 
-## 2.4 القائمة البيضاء المقترحة (تحتاج موافقتك)
+## 2.4 القائمة البيضاء — **معتمدة** (قرار المستخدم)
 
-**تُزامَن (إعدادات وتقدّم شخصي، غير أمنية):**
-`totalTasbihCount`, `streakCount`, `streakFreezeCount`, `activityDays`, `firstInstallDate`,
-`favoriteAzkarIds`, `customAzkar`, `bookmarkedSurahs`, `lastQuranSurah`, `lastQuranAyah`,
-`customHabits`, `qada_days_total`, `qada_days_done`, `quranReciterId`, `quranFontFamily`,
-`quranFontScale`, `quranTajweedColors`, `qiblaCityIdx`, `sabhaSkin`, `volumeButtonsEnabled`.
+**تُزامَن:**
 
-**تُستثنى نهائيًا (أمن/دفع/جهاز):**
+| المجموعة | المفاتيح | استراتيجية الدمج |
+| --- | --- | --- |
+| عدادات | `totalTasbihCount`, `qada_days_done` | G-Counter + `reset` |
+| عدادات مشتقة | `streakCount`, `streakFreezeCount` | تُحسب محليًا من اليوميات؛ `streakFreezeCount` كـG-Counter |
+| مجموعات | `activityDays`, `favoriteAzkarIds`, `bookmarkedSurahs` | اتحاد + tombstone |
+| عناصر | `customAzkar`, **`customHabits`** | معرّف ثابت لكل عنصر + LWW للعنصر |
+| مفردات | `qada_days_total`, `lastQuranSurah`, `lastQuranAyah`, `quranReciterId`, `quranFontFamily`, `quranFontScale`, `quranTajweedColors`, `volumeButtonsEnabled`, `firstInstallDate` | LWW (و`min` للأخير) |
+
+**تُستثنى نهائيًا (أمن/دفع/جهاز) — معتمدة:**
 `is_azkari_pro`, `pro_support_total_egp`, `pro_fatiha_trial_used`, `pro_contributor_badge`,
-`pro_linked_devices_count`, `azkari_last_payment_ref`, `fbUserId`, `azkari_device_uid`,
-`userName`, `lastStartupAudioDate`, `widget_*`, `task*` (مؤقتة يومية), ومفاتيح الجولات `seen*Tour`.
+`pro_linked_devices_count`, `azkari_last_payment_ref`, **`fbUserId`**, **`azkari_device_uid`**,
+**`sabhaSkin`**, **`qiblaCityIdx`**, `userName`, `lastStartupAudioDate`, `widget_*`, `task*`,
+`seen*Tour`, `loyalty_*`, `friday_*`.
 
 > سبب الاستثناء الأمني: `is_azkari_pro` داخل `_syncKeys` اليوم ⇒ رفع/استعادة نسخة سحابية
 > **يمنح PRO مجانًا**. أي مزامنة تتضمنه تعني تجاوزًا كاملًا لنظام الدفع المجمّد.
@@ -249,7 +308,12 @@ lib/services/sync/
 `auth.users.id` كما هو، و`is_anonymous` تصبح `false`. أي أن صف `azkari_sync` والمفاتيح المحلية
 تظل مربوطة بلا أي نسخ أو دمج. **هذا مُثبت في سلوك GoTrue وموثق في المراجع.**
 
-## 3.2 المساران
+## 3.2 المساران — **الترتيب المعتمد: Google أولًا، والبريد مؤجل**
+
+- **Google** يُعتمد كأول مسار (لا يحتاج SMTP).
+- **البريد مؤجل** حتى تجهيز SMTP مخصّص.
+- لا تنفيذ للترقية قبل: تفعيل **Manual Linking** + **Google Provider** + **Redirect URLs**
+  + Deep Link في التطبيق + **اختبار الحفاظ على الهوية** (نفس `id` قبل/بعد، ونفس صفوف `azkari_sync`).
 
 ### أ) بالبريد — `updateUser(email: …, password: …)`
 - يعمل **بلا** تفعيل Manual Linking (ليس رابط هوية خارجية).
@@ -304,12 +368,12 @@ lib/services/sync/
 
 | المرحلة | المحتوى | ملفات | اختبارات البوابة | المخاطر |
 | --- | --- | --- | --- | --- |
-| **S1** | إضافة الحزم + `SecureSessionStore` + `Supabase.initialize` بعد أول إطار (بلا أي استخدام بعد) + قياس حجم APK وزمن الإقلاع | `pubspec.yaml`, `main.dart`, `auth/secure_session_store.dart` | analyze 0، 101+ اختبارًا تمرّ، APK يبني، زمن الإقلاع لا يزيد >150ms، الحجم +≤3MB | تهيئة تُبطئ الإقلاع |
-| **S2** | `sync_keys` + `local_state` (v2 + ختم زمني) + تصدير/مشاركة JSON + استبعاد مفاتيح الدفع | `sync/sync_keys.dart`, `sync/local_state.dart`, `cloud_sync_service.dart` | اختبار: لا مفتاح `pro_*` مُزامن؛ v1-vs-v2 لا يطغى؛ استيراد لا يفقد مفتاحًا | مساس بالمسار الحالي |
-| **S3** | `session_manager` + `ensureSession` + تجديد بقفل + `needsUpgrade` (بلا مزامنة شبكية بعد) | `auth/session_manager.dart` | اختبار وحدة: تجديد متوازٍ ⇒ طلب واحد؛ 401 ⇒ حالة صحيحة؛ بلا شبكة ⇒ لا انهيار | تجديد متزامن |
-| **S4** | `engine` + `outbox` + Backoff + دفع/سحب v2 + دمج على مستوى المفتاح | `sync/sync_engine.dart`, `outbox.dart`, `conflict.dart`, `sync_status.dart` | اختبارات: انقطاع/عودة، إغلاق مفاجئ، جهازان يتعارضان، 403 بلا حلقة إعادة | **أعلى مرحلة خطرًا** — بوابة مراجعة دقيقة |
-| **S5** | واجهة الحالة + "مزامنة الآن" + بطاقة "اربط حسابك" (Google) + Deep Link | `more_screen.dart`/قسم المزامنة، `AndroidManifest.xml` | اختبار يدوي على محاكي: الترقية تحفظ `id`؛ فشل الربط لا يفقد شيئًا | Deep Links |
-| **S6** | تحسينات: تنظيف tombstones، سقف حجم، مقاييس تشخيص محلية | `sync/*` | لا تسرّب حساسة؛ بلا رفع بيانات إضافية | — |
+| **S1** ✅ *معتمدة الآن* | إضافة `supabase_flutter` + `flutter_secure_storage` · `SecureSessionStore` (LocalStorage آمن، قابل للاختبار) · تهيئة Supabase **غير حاجبة** بعد أول إطار (مهلة + فشل صامت + `detectSessionInUri:false`) · **بلا إنشاء جلسات وبلا مزامنة** · اختبارات Offline Startup | `pubspec.yaml`, `lib/main.dart`, `lib/services/auth/secure_session_store.dart`, `lib/services/supabase_bootstrap.dart`, `test/*` | analyze 0 أخطاء، كل الاختبارات تمرّ (101 + الجديدة)، APK يبني، الإقلاع لا يعتمد على الشبكة | تهيئة تُبطئ الإقلاع (تُقاس) |
+| **S2** (بانتظار موافقة صريحة) | `sync_keys` + `local_state` (v2 + ختم زمني) + تصدير/مشاركة JSON + استبعاد مفاتيح الدفع | `sync/sync_keys.dart`, `sync/local_state.dart`, `cloud_sync_service.dart` | اختبار: لا مفتاح `pro_*` مُزامن؛ v1-vs-v2 لا يطغى؛ استيراد لا يفقد مفتاحًا | مساس بالمسار الحالي |
+| **S3** (بانتظار موافقة) | `session_manager` + `ensureSession` + تجديد بقفل + `needsUpgrade` (بلا مزامنة شبكية بعد) | `auth/session_manager.dart` | اختبار وحدة: تجديد متوازٍ ⇒ طلب واحد؛ 401 ⇒ حالة صحيحة؛ بلا شبكة ⇒ لا انهيار | تجديد متزامن |
+| **S4** (بانتظار موافقة) | `engine` + `outbox` + Backoff + دفع/سحب v2 + دمج على مستوى المفتاح | `sync/sync_engine.dart`, `outbox.dart`, `conflict.dart`, `sync_status.dart` | اختبارات: انقطاع/عودة، إغلاق مفاجئ، جهازان يتعارضان، 403 بلا حلقة إعادة | **أعلى مرحلة خطرًا** — بوابة مراجعة دقيقة |
+| **S5** (بانتظار موافقة) | واجهة الحالة + "مزامنة الآن" + بطاقة "اربط حسابك" (Google) + Deep Link | `more_screen.dart`/قسم المزامنة، `AndroidManifest.xml` | اختبار يدوي على محاكي: الترقية تحفظ `id`؛ فشل الربط لا يفقد شيئًا | Deep Links |
+| **S6** (بانتظار موافقة) | تحسينات: تنظيف tombstones، سقف حجم، مقاييس تشخيص محلية | `sync/*` | لا تسرّب حساسة؛ بلا رفع بيانات إضافية | — |
 
 **ممنوع في كل المراحل:** لمس `sha7nawy_payment_screen.dart`، `verify-bybit`، سياسات Supabase،
 `version`/`kUpdatesEnabled`، أو حذف/استبدال أي بيانات محلية قائمة.

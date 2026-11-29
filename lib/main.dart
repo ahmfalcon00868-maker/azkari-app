@@ -37,6 +37,7 @@ import 'screens/sha7nawy_payment_screen.dart';
 import 'widgets/google_play_icon.dart';
 import 'widgets/startup_failure_screen.dart';
 import 'services/startup_diagnostics.dart';
+import 'services/supabase_bootstrap.dart';
 
 /// صفحة التطبيق الرسمية للتحميل والمشاركة (متجر APKPure).
 ///
@@ -643,7 +644,16 @@ void _startApplication(SharedPreferences prefs) {
 }
 
 /// تهيئة الخدمات الاختيارية: لا شيء منها يستطيع منع الواجهة من الظهور.
+///
+/// S1 من طبقة المزامنة: تهيئة عميل Supabase هنا فقط (بعد أول إطار).
+/// لا تنشئ جلسة، ولا تُزامن، ولا تعتمد على الشبكة ولا تمنع الإقلاع.
 Future<void> _initOptionalServices() async {
+  await guardedStartup(
+    'supabase-client',
+    () => SupabaseBootstrap.instance.start(),
+    timeout: const Duration(seconds: 10),
+  );
+
   await guardedStartup(
     'notifications',
     () => NotificationService.instance.init(),
