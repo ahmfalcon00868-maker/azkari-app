@@ -24,14 +24,17 @@ class SyncDoc {
 
   factory SyncDoc.empty(String device) => SyncDoc(device: device);
 
+  /// يفكّ أي مستند قادم، **ويسقط كل مفتاح خارج القائمة البيضاء**
+  /// ([SyncKeys.synced]) — فلا يمكن لمستند مُلفّق أن يُدخل `is_azkari_pro`
+  /// أو أي مفتاح غير مسموح إلى الذاكرة أو إلى نسخة لاحقة.
   factory SyncDoc.fromJson(Map<String, dynamic> json, {String? device}) {
     final counters = <String, DeviceCounter>{};
     final rawCounters = json['counters'];
     if (rawCounters is Map) {
       rawCounters.forEach((key, value) {
-        if (value is Map) {
-          counters[key.toString()] =
-              DeviceCounter.fromJson(value.cast<String, dynamic>());
+        final name = key.toString();
+        if (value is Map && SyncKeys.isSynced(name)) {
+          counters[name] = DeviceCounter.fromJson(value.cast<String, dynamic>());
         }
       });
     }
@@ -39,9 +42,9 @@ class SyncDoc {
     final rawItems = json['items'];
     if (rawItems is Map) {
       rawItems.forEach((key, value) {
-        if (value is Map) {
-          items[key.toString()] =
-              ItemMap.fromJson(value.cast<String, dynamic>());
+        final name = key.toString();
+        if (value is Map && SyncKeys.isSynced(name)) {
+          items[name] = ItemMap.fromJson(value.cast<String, dynamic>());
         }
       });
     }
@@ -49,9 +52,9 @@ class SyncDoc {
     final rawValues = json['values'];
     if (rawValues is Map) {
       rawValues.forEach((key, value) {
-        if (value is Map) {
-          values[key.toString()] =
-              SyncValue.fromJson(value.cast<String, dynamic>());
+        final name = key.toString();
+        if (value is Map && SyncKeys.isSynced(name)) {
+          values[name] = SyncValue.fromJson(value.cast<String, dynamic>());
         }
       });
     }
@@ -178,7 +181,8 @@ class SyncStore {
     for (final String key in SyncKeys.counters) {
       final int? local = prefs.getInt(key);
       if (local == null) continue;
-      doc.counters[key] = doc.counter(key).reconcile(device, local);
+      doc.counters[key] =
+          doc.counter(key).reconcile(device, local, at: ts);
     }
 
     // ── القيم المفردة.
@@ -296,32 +300,65 @@ class SyncStore {
   }
 
   /// يطبّق مستندًا (مدموجًا) على الحالة المحلية. لا يحذف أي مفتاح محلي آخر.
-  static Future<void> apply(SharedPreferences prefs, SyncDoc doc) async {
+  ///
+  /// إذا مُرِّر [expected] (المستند الملتقَط *قبل* الدمج) فكل مفتاح تغيّر محليًا
+  /// بعد الالتقاط **لا يُكتب فوقه**؛ أي تعديل حصل أثناء تطبيق بيانات بعيدة يبقى
+  /// في `SharedPreferences` ويُلتقط في المرة التالية (لا يضيع ولا يُعدّ مرفوعًا).
+  static Future<void> apply(
+    SharedPreferences prefs,
+    SyncDoc doc, {
+    SyncDoc? expected,
+  }) async {
+    bool untouched(Object? current, Object? before) =>
+        expected == null || current == before;
+
     for (final String key in SyncKeys.counters) {
       final DeviceCounter? counter = doc.counters[key];
-      if (counter != null) await prefs.setInt(key, counter.total);
+      if (counter == null) continue;
+      if (expected != null) {
+        // null = المفتاح لم يكن موجودًا عند الالتقاط (جهاز جديد) ⇒ يُكتب.
+        final int? before =
+            expected.counters.containsKey(key) ? expected.counter(key).total : null;
+        if (prefs.getInt(key) != before) continue;
+      }
+      await prefs.setInt(key, counter.total);
     }
     for (final String key in SyncKeys.intValues) {
       final Object? v = doc.values[key]?.v;
-      if (v is int) await prefs.setInt(key, v);
+      if (v is int && untouched(prefs.getInt(key), expected?.values[key]?.v)) {
+        await prefs.setInt(key, v);
+      }
     }
     for (final String key in SyncKeys.stringValues) {
       final Object? v = doc.values[key]?.v;
-      if (v is String) await prefs.setString(key, v);
+      if (v is String &&
+          untouched(prefs.getString(key), expected?.values[key]?.v)) {
+        await prefs.setString(key, v);
+      }
     }
     for (final String key in SyncKeys.boolValues) {
       final Object? v = doc.values[key]?.v;
-      if (v is bool) await prefs.setBool(key, v);
+      if (v is bool && untouched(prefs.getBool(key), expected?.values[key]?.v)) {
+        await prefs.setBool(key, v);
+      }
     }
     for (final String key in SyncKeys.minValues) {
       final Object? v = doc.values[key]?.v;
-      if (v is String) await prefs.setString(key, v);
+      if (v is String &&
+          untouched(prefs.getString(key), expected?.values[key]?.v)) {
+        await prefs.setString(key, v);
+      }
     }
 
     // قوائم JSON.
     for (final String key in SyncKeys.jsonListItems) {
       final ItemMap? map = doc.items[key];
       if (map == null || map.items.isEmpty) continue;
+      if (expected != null &&
+          !_sameIds(await ensureIds(prefs, key),
+              expected.itemMap(key).visible.keys)) {
+        continue;
+      }
       if (key == SyncKeys.customHabits) {
         await _applyHabits(prefs, map);
       } else {
@@ -333,7 +370,11 @@ class SyncStore {
     }
 
     final ItemMap? overrides = doc.items[SyncKeys.editedAzkarOverrides];
-    if (overrides != null && overrides.items.isNotEmpty) {
+    if (overrides != null &&
+        overrides.items.isNotEmpty &&
+        (expected == null ||
+            _sameIdsFromJson(prefs.getString(SyncKeys.editedAzkarOverrides),
+                expected.itemMap(SyncKeys.editedAzkarOverrides).visible.keys))) {
       await prefs.setString(
         SyncKeys.editedAzkarOverrides,
         jsonEncode(<String, Object?>{
@@ -345,11 +386,20 @@ class SyncStore {
     for (final String key in SyncKeys.setKeys) {
       final ItemMap? map = doc.items[key];
       if (map == null || map.items.isEmpty) continue;
+      final current = (prefs.getStringList(key) ?? const <String>[]).toSet();
+      if (expected != null &&
+          !_sameSet(current, expected.itemMap(key).visible.keys)) {
+        continue;
+      }
       await prefs.setStringList(key, _sortedStrings(map.visible.keys));
     }
 
     final ItemMap? favorites = doc.items[SyncKeys.favoritesItemKey];
-    if (favorites != null && favorites.items.isNotEmpty) {
+    if (favorites != null &&
+        favorites.items.isNotEmpty &&
+        (expected == null ||
+            _sameSet(_favoriteIds(prefs),
+                expected.itemMap(SyncKeys.favoritesItemKey).visible.keys))) {
       await _applyFavorites(prefs, favorites);
     }
   }
@@ -366,8 +416,8 @@ class SyncStore {
     final SyncDoc merged = local.merge(remote)..device = local.device;
     merged.updated = now ?? DateTime.now().millisecondsSinceEpoch;
     await saveMeta(prefs, merged);
-    await apply(prefs, merged);
-    if (markAsPushed) await prefs.setString(pushedHashKey, merged.hash());
+    await apply(prefs, merged, expected: local);
+    if (markAsPushed) await markPushed(prefs, merged);
     return merged;
   }
 
@@ -378,10 +428,13 @@ class SyncStore {
     return pushed == null || pushed != doc.hash();
   }
 
-  /// يُسجّل أن الحالة الحالية وصلت للسحابة (يُستدعى بعد رفع ناجح فقط).
-  static Future<void> markPushed(SharedPreferences prefs) async {
-    final SyncDoc doc = await capture(prefs);
-    await prefs.setString(pushedHashKey, doc.hash());
+  /// يُسجّل أن [uploaded] (المستند الذي رُفع فعلًا) وصل للسحابة.
+  ///
+  /// **لا نعيد الالتقاط هنا**: لو حدث تعديل محلي بعد الرفع وقبل هذه اللحظة
+  /// فبصمته تختلف عن البصمة المرفوعة، فيبقى الحساب «معلّقًا» ولا يُفقد التعديل.
+  static Future<void> markPushed(
+      SharedPreferences prefs, SyncDoc uploaded) async {
+    await prefs.setString(pushedHashKey, uploaded.hash());
   }
 
   // ── أدوات داخلية ──────────────────────────────────────────────────
@@ -511,6 +564,42 @@ class SyncStore {
     } catch (_) {
       return null;
     }
+  }
+
+  static bool _sameIds(
+      List<Map<String, dynamic>> current, Iterable<String> before) {
+    final now = current.map((e) => e['id'].toString()).toSet();
+    return _sameSet(now, before);
+  }
+
+  static bool _sameIdsFromJson(String? raw, Iterable<String> before) {
+    if (raw == null || raw.isEmpty) return before.isEmpty;
+    final decoded = _tryDecode(raw);
+    if (decoded is! Map) return false;
+    return _sameSet(decoded.keys.map((k) => k.toString()).toSet(), before);
+  }
+
+  static bool _sameSet(Set<String> current, Iterable<String> before) {
+    final expected = before.toSet();
+    if (expected.length != current.length) return false;
+    for (final id in expected) {
+      if (!current.contains(id)) return false;
+    }
+    return true;
+  }
+
+  static Set<String> _favoriteIds(SharedPreferences prefs) {
+    final raw = prefs.getString(SyncKeys.azkarState);
+    if (raw == null || raw.isEmpty) return <String>{};
+    final decoded = _tryDecode(raw);
+    if (decoded is! List) return <String>{};
+    final ids = <String>{};
+    for (final element in decoded) {
+      if (element is Map && element['favorite'] == true && element['id'] != null) {
+        ids.add(element['id'].toString());
+      }
+    }
+    return ids;
   }
 
   static List<String> _sortedStrings(Iterable<String> ids) {

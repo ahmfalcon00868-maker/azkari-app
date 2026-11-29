@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:azkari/services/cloud_sync_service.dart';
 import 'package:azkari/services/sync/sync_doc.dart';
 import 'package:azkari/services/sync/sync_keys.dart';
+import 'package:azkari/services/sync/sync_model.dart';
 
 /// ينشئ «جهازًا» جديدًا بتخزين محلي مستقل بمعرّف ثابت.
 ///
@@ -360,16 +361,163 @@ void main() {
       });
 
       expect(await SyncStore.isPending(prefs), isTrue, reason: 'لم يُرفع بعد');
-      await SyncStore.markPushed(prefs);
+
+      final uploaded = await SyncStore.capture(prefs, now: 1000);
+      await SyncStore.markPushed(prefs, uploaded);
       expect(prefs.getString(SyncStore.pushedHashKey), isNotNull);
       expect(await SyncStore.isPending(prefs), isFalse);
 
       await prefs.setInt('tasbihLifetime', 2);
       expect(await SyncStore.isPending(prefs), isTrue, reason: 'تغيير جديد');
-      expect(prefs.getInt('tasbihLifetime'), 2);
 
-      await SyncStore.markPushed(prefs);
+      // الأهم: تعليم نسخة **أقدم** بالنجاح لا يجعل الحساب «مرفوعًا».
+      await SyncStore.markPushed(prefs, uploaded);
+      expect(await SyncStore.isPending(prefs), isTrue,
+          reason: 'لا يُعلَّم نجاح لنسخة أقدم من آخر تعديل');
+
+      final newer = await SyncStore.capture(prefs, now: 2000);
+      await SyncStore.markPushed(prefs, newer);
       expect(await SyncStore.isPending(prefs), isFalse);
+    });
+  });
+
+  group('تعديل محلي أثناء تطبيق بيانات بعيدة', () {
+    test('لا يُدهَس ولا يُعدّ مرفوعًا', () async {
+      final local = await device(<String, Object>{
+        SyncKeys.deviceKey: 'device-aaaa',
+        'tasbihLifetime': 5,
+      });
+      final before = await SyncStore.capture(local, now: 1000);
+
+      final remote = SyncDoc(
+        device: 'device-bbbb',
+        updated: 1500,
+        counters: <String, DeviceCounter>{
+          'tasbihLifetime': DeviceCounter.empty.bump('device-bbbb', 3),
+        },
+      );
+      final merged = before.merge(remote);
+      expect(merged.counter('tasbihLifetime').total, 8);
+
+      // المستخدم يضغط تسبيحًا بعد الالتقاط وقبل التطبيق.
+      await local.setInt('tasbihLifetime', 6);
+
+      await SyncStore.apply(local, merged, expected: before);
+      expect(local.getInt('tasbihLifetime'), 6,
+          reason: 'التعديل الجاري لا يُدهَس بقيمة محسوبة قبله');
+
+      // الالتقاط التالي يُنسِب الزيادة مرة واحدة فقط: 6 + 3 = 9.
+      final after = await SyncStore.capture(local, now: 2000);
+      expect(after.merge(remote).counter('tasbihLifetime').total, 9);
+    });
+  });
+
+  group('تصحيح العدّاد نزولًا (qada)', () {
+    test('التصحيح يفوز على النسخة الأعلى القادمة من السحابة', () async {
+      final a = await device(<String, Object>{
+        SyncKeys.deviceKey: 'device-aaaa',
+        'qada_days_done': 5,
+      });
+      final stale = await SyncStore.capture(a, now: 1000);
+
+      // المستخدم يصحّح الرقم نزولًا (عبر `_set(done: …)` في الشاشة).
+      await a.setInt('qada_days_done', 2);
+      final corrected = await SyncStore.capture(a, now: 2000);
+
+      expect(corrected.counter('qada_days_done').total, 2);
+      expect(stale.merge(corrected).counter('qada_days_done').total, 2);
+      expect(corrected.merge(stale).counter('qada_days_done').total, 2,
+          reason: 'التصحيح الأحدث يفوز بغضّ النظر عن ترتيب الدمج');
+    });
+  });
+
+  group('معرّف الجهاز', () {
+    test('تغيير المعرّف لا يحتسب المساهمة مرتين', () async {
+      final prefs = await device(<String, Object>{
+        SyncKeys.deviceKey: 'device-aaaa',
+        'tasbihLifetime': 5,
+      });
+      final first = await SyncStore.capture(prefs, now: 1000);
+      expect(first.counter('tasbihLifetime').total, 5);
+
+      // كأن المعرّف رُبط لاحقًا بهوية المستخدم بصيغة أخرى (meta ما زال موجودًا).
+      await prefs.setString(SyncKeys.deviceKey, 'device-aaaa-user-0001');
+      final renamed = await SyncStore.capture(prefs, now: 2000);
+      expect(renamed.counter('tasbihLifetime').total, 5,
+          reason: 'لا مضاعفة عند تغيير المعرّف مع بقاء المستند');
+      expect(renamed.counter('tasbihLifetime').entryFor('device-aaaa').n, 5);
+
+      // زيادة واحدة بعد ذلك تُحسب مرة واحدة.
+      await prefs.setInt('tasbihLifetime', 6);
+      final bumped = await SyncStore.capture(prefs, now: 3000);
+      expect(bumped.counter('tasbihLifetime').total, 6);
+    });
+  });
+
+  group('حماية المفاتيح المحظورة من أي مسار', () {
+    test('مستند مُلفّق لا يُدخل PRO ولا يلوّث التصدير', () async {
+      final crafted = jsonEncode(<String, Object?>{
+        'schema': 'azkari_sync_v2',
+        'doc': <String, Object?>{
+          'schema': 2,
+          'device': 'evil',
+          'updated': 9,
+          'counters': <String, Object?>{
+            'tasbihLifetime': <String, Object?>{
+              'evil': <String, Object?>{'n': 7, 's': 7},
+            },
+            'is_azkari_pro': <String, Object?>{
+              'evil': <String, Object?>{'n': 1, 's': 1},
+            },
+          },
+          'items': <String, Object?>{
+            'is_azkari_pro': <String, Object?>{
+              'x': <String, Object?>{'v': true, 't': 1, 'd': 'e'},
+            },
+            'pro_secret': <String, Object?>{
+              'x': <String, Object?>{'v': 'y', 't': 1, 'd': 'e'},
+            },
+          },
+          'values': <String, Object?>{
+            'is_azkari_pro': <String, Object?>{'v': true, 't': 9, 'd': 'e'},
+            'pro_support_total_egp': <String, Object?>{'v': 999, 't': 9, 'd': 'e'},
+          },
+        },
+      });
+
+      final target = await device(<String, Object>{});
+      final result =
+          await CloudSyncService.instance.importSnapshotJson(target, crafted);
+
+      expect(result.ok, isTrue, reason: result.message);
+      expect(target.getInt('tasbihLifetime'), 7, reason: 'المسموح يُطبَّق');
+      expect(target.getBool('is_azkari_pro'), isNull);
+      expect(target.getInt('pro_support_total_egp'), isNull);
+
+      final back = await CloudSyncService.instance.exportSnapshotJson(target);
+      expect(back.contains('is_azkari_pro'), isFalse);
+      expect(back.contains('pro_secret'), isFalse);
+      expect(back.contains('pro_support_total_egp'), isFalse);
+    });
+
+    test('نسخة v1 مُلفّقة لا تُعلّم الحساب «مرفوعًا»', () async {
+      final prefs = await device(<String, Object>{'tasbihLifetime': 1});
+      final legacy = jsonEncode(<String, Object?>{
+        'schema': 'azkari_sync_v1',
+        'data': <String, Object?>{
+          'azkari_sync_v2_pushed_hash': 'deadbeefdeadbeef',
+          'tasbihLifetime': 2,
+        },
+      });
+
+      final result =
+          await CloudSyncService.instance.importSnapshotJson(prefs, legacy);
+
+      expect(result.ok, isTrue, reason: result.message);
+      expect(prefs.getString(SyncStore.pushedHashKey), isNull);
+      expect(await SyncStore.isPending(prefs), isTrue);
+      expect(prefs.getInt('tasbihLifetime'), 1,
+          reason: 'لا تُستبدل قيمة موجودة');
     });
   });
 }

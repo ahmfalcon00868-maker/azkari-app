@@ -97,6 +97,7 @@ class SyncKeys {
     'pro_contributor_badge',
     'pro_linked_devices_count',
     'azkari_last_payment_ref',
+    'azkari_sync_v2_pushed_hash',
     'fbUserId',
     'azkari_device_uid',
     'sabhaSkin',
@@ -122,4 +123,20 @@ class SyncKeys {
     }
     return false;
   }
+
+  /// كل المفاتيح المسموح بوجودها في مستند المزامنة (وأي مفتاح خارجها يُسقَط
+  /// عند فك ترميز أي مستند قادم، حتى لو كان مُلفّقًا).
+  static final Set<String> synced = <String>{
+    ...counters,
+    ...intValues,
+    ...stringValues,
+    ...boolValues,
+    ...minValues,
+    ...jsonListItems,
+    editedAzkarOverrides,
+    ...setKeys,
+    favoritesItemKey,
+  };
+
+  static bool isSynced(String key) => synced.contains(key);
 }

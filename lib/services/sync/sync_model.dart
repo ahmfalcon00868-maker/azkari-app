@@ -9,24 +9,43 @@ import 'dart:convert';
 ///
 /// لا يوجد شيء غير ذلك: لا CRDT عام، ولا ترقيم إصدارات متجهة، ولا مكتبات.
 
-/// عدّاد جهاز واحد: `n` الإجمالي التراكمي لذلك الجهاز، و`seq` آخر تسلسل استُخدم.
+/// عدّاد جهاز واحد: `n` التراكمي لذلك الجهاز، `seq` آخر تسلسل، و`corr` زمن آخر
+/// **تصحيح يدوي** (نقصان) إن حدث.
+///
+/// وجود `corr` يحلّ الحالة التي يصحّح فيها المستخدم العدّاد نزولًا: التصحيح
+/// الأحدث يفوز على قيمة أعلى قادمة من السحابة، لكنه **لا يمسّ** مساهمات
+/// الأجهزة الأخرى (لذلك يبقى الإجمالي مجموعًا صحيحًا).
 class CounterEntry {
-  const CounterEntry({required this.n, required this.seq});
+  const CounterEntry({required this.n, required this.seq, this.corr = 0});
 
   static const CounterEntry zero = CounterEntry(n: 0, seq: 0);
 
   final int n;
   final int seq;
+  final int corr;
 
   CounterEntry plus(int delta) =>
-      CounterEntry(n: n + delta, seq: seq + delta);
+      CounterEntry(n: n + delta, seq: seq + delta, corr: corr);
+
+  CounterEntry corrected(int value, int at) =>
+      CounterEntry(n: value < 0 ? 0 : value, seq: seq + 1, corr: at);
+
+  /// الأحدث يفوز: التصحيح الأحدث أولًا، ثم الرقم الأكبر، ثم التسلسل.
+  bool isNewerThan(CounterEntry other) {
+    if (corr != other.corr) return corr > other.corr;
+    if (n != other.n) return n > other.n;
+    return seq > other.seq;
+  }
 
   @override
   bool operator ==(Object other) =>
-      other is CounterEntry && other.n == n && other.seq == seq;
+      other is CounterEntry &&
+      other.n == n &&
+      other.seq == seq &&
+      other.corr == corr;
 
   @override
-  int get hashCode => Object.hash(n, seq);
+  int get hashCode => Object.hash(n, seq, corr);
 }
 
 /// عدّاد موزّع: مساهمة كل جهاز محفوظة منفصلة.
@@ -37,11 +56,13 @@ class DeviceCounter {
   factory DeviceCounter.fromJson(Map<String, dynamic> json) {
     final devices = <String, CounterEntry>{};
     for (final entry in json.entries) {
+      if (entry.key.isEmpty) continue;
       final raw = entry.value;
       if (raw is Map<String, dynamic>) {
         devices[entry.key] = CounterEntry(
           n: (raw['n'] as num?)?.toInt() ?? 0,
           seq: (raw['s'] as num?)?.toInt() ?? 0,
+          corr: (raw['c'] as num?)?.toInt() ?? 0,
         );
       }
     }
@@ -72,16 +93,17 @@ class DeviceCounter {
   /// - محلي أكبر ⇒ زيادة على هذا الجهاز فقط.
   /// - محلي أصغر (تراجع/إلغاء) ⇒ نقصان من مساهمة **هذا الجهاز** فقط،
   ///   ولا تُمسّ مساهمات الأجهزة الأخرى أبدًا.
-  DeviceCounter reconcile(String device, int local) {
+  DeviceCounter reconcile(String device, int local, {int at = 0}) {
     final int total = this.total;
     if (local > total) return bump(device, local - total);
     if (local < total) {
       final CounterEntry mine = entryFor(device);
       final int reduce = (total - local).clamp(0, mine.n).toInt();
       if (reduce == 0) return this;
+      // نقصان = تصحيح مستخدم ⇒ يُسجّل بزمنه ليفوز على النسخ الأعلى القادمة.
       return DeviceCounter(<String, CounterEntry>{
         ...devices,
-        device: CounterEntry(n: mine.n - reduce, seq: mine.seq + reduce),
+        device: mine.corrected(mine.n - reduce, at),
       });
     }
     return this;
@@ -100,18 +122,18 @@ class DeviceCounter {
     final merged = <String, CounterEntry>{...devices};
     other.devices.forEach((device, entry) {
       final mine = merged[device];
-      if (mine == null ||
-          entry.n > mine.n ||
-          (entry.n == mine.n && entry.seq > mine.seq)) {
-        merged[device] = entry;
-      }
+      if (mine == null || entry.isNewerThan(mine)) merged[device] = entry;
     });
     return DeviceCounter(merged);
   }
 
   Map<String, dynamic> toJson() => <String, dynamic>{
         for (final entry in devices.entries)
-          entry.key: <String, dynamic>{'n': entry.value.n, 's': entry.value.seq},
+          entry.key: <String, dynamic>{
+            'n': entry.value.n,
+            's': entry.value.seq,
+            if (entry.value.corr != 0) 'c': entry.value.corr,
+          },
       };
 
   @override

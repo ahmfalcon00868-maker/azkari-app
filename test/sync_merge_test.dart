@@ -67,6 +67,41 @@ void main() {
       expect(reset.bump('A', 2).total, 2);
     });
 
+    test('التصحيح النزولي يفوز على قيمة أعلى، ولا يمسّ الأجهزة الأخرى', () {
+      final a5 = DeviceCounter.empty.bump('A', 5);
+      final b3 = DeviceCounter.empty.bump('B', 3);
+      final cloud = a5.merge(b3); // 8
+
+      final corrected = a5.reconcile('A', 2, at: 500); // المستخدم صحّح: 5 ⇒ 2
+      expect(corrected.total, 2);
+
+      expect(cloud.merge(corrected).total, 5, reason: '2 + 3');
+      expect(corrected.merge(cloud).total, 5);
+      expect(cloud.merge(corrected).entryFor('B').n, 3);
+      expect(cloud.merge(corrected).entryFor('A').n, 2);
+    });
+
+    test('بعد التصحيح تبقى الزيادة اللاحقة محسوبة مرة واحدة', () {
+      final corrected = DeviceCounter.empty
+          .bump('A', 5)
+          .reconcile('A', 2, at: 500)
+          .bump('A', 1);
+
+      expect(corrected.total, 3);
+      expect(corrected.entryFor('A').corr, 500);
+    });
+
+    test('تغيير معرّف الجهاز لا يضاعف الإجمالي', () {
+      final meta = DeviceCounter.empty.bump('A', 5); // 5 محفوظة باسم A
+
+      // المعرّف تغيّر (ربط لاحق بهوية المستخدم) والمستند ما زال موجودًا.
+      final renamed = meta.reconcile('A:user-1', 5);
+      expect(renamed.total, 5, reason: 'لا مضاعفة');
+      expect(renamed.entryFor('A').n, 5, reason: 'المساهمة القديمة تبقى');
+      expect(renamed.entryFor('A:user-1').n, 0);
+      expect(renamed.reconcile('A:user-1', 6).total, 6);
+    });
+
     test('الترميز/فك الترميز يحفظ مساهمة كل جهاز', () {
       final cloud = DeviceCounter.empty.bump('A', 5).merge(
             DeviceCounter.empty.bump('B', 3),
