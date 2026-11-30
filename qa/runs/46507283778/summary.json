@@ -1,0 +1,304 @@
+{
+  "scenario": "onboarding3",
+  "api": "34",
+  "serial": "emulator-5554",
+  "apk_sha256": "993f04025a67597870d68ac6e0054371a870c427d6bb6fadc23b08a7586714bc",
+  "started_at": "2026-11-30T20:34:39Z",
+  "finished_at": "2026-11-30T20:36:06Z",
+  "steps_total": 29,
+  "steps_failed": 0,
+  "passed": true,
+  "failures": [],
+  "steps": [
+    {
+      "i": 1,
+      "action": "launch",
+      "name": "launch",
+      "ok": true,
+      "detail": "launched com.flc.azkari/com.ryanheise.audioservice.AudioServiceActivity (Starting: Intent { cmp=com.flc.azkari/com.ryanheise.audioservice.AudioServiceAct)",
+      "ms": 2614,
+      "artifacts": []
+    },
+    {
+      "i": 2,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 8000ms",
+      "ms": 8000,
+      "artifacts": []
+    },
+    {
+      "i": 3,
+      "action": "dump",
+      "name": "01_welcome",
+      "ok": true,
+      "detail": "ui/01_welcome.xml (18 nodes)",
+      "ms": 2488,
+      "artifacts": [
+        "shots/03_01_welcome.png"
+      ]
+    },
+    {
+      "i": 4,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "tap 'متابعة' @ (540,1790)",
+      "ms": 2089,
+      "artifacts": [],
+      "optional": true
+    },
+    {
+      "i": 5,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 3000ms",
+      "ms": 3000,
+      "artifacts": []
+    },
+    {
+      "i": 6,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "tap 'مركز الإشعارات' @ (540,495)",
+      "ms": 2024,
+      "artifacts": [],
+      "optional": true
+    },
+    {
+      "i": 7,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 2500ms",
+      "ms": 2500,
+      "artifacts": []
+    },
+    {
+      "i": 8,
+      "action": "dump",
+      "name": "02_dialog",
+      "ok": true,
+      "detail": "ui/02_dialog.xml (20 nodes)",
+      "ms": 1993,
+      "artifacts": [
+        "shots/08_02_dialog.png"
+      ]
+    },
+    {
+      "i": 9,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "tap 'متوازن' @ (540,1504)",
+      "ms": 2015,
+      "artifacts": [],
+      "optional": true
+    },
+    {
+      "i": 10,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 3000ms",
+      "ms": 3000,
+      "artifacts": []
+    },
+    {
+      "i": 11,
+      "action": "dump",
+      "name": "03_after_choice",
+      "ok": true,
+      "detail": "ui/03_after_choice.xml (15 nodes)",
+      "ms": 2012,
+      "artifacts": [
+        "shots/11_03_after_choice.png"
+      ]
+    },
+    {
+      "i": 12,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "tap 'متابعة' @ (540,1599)",
+      "ms": 2093,
+      "artifacts": [],
+      "optional": true
+    },
+    {
+      "i": 13,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "(optional) LookupError: لا عنصر يحتوي 'ابدأ' (text/desc)",
+      "ms": 17093,
+      "artifacts": [
+        "logcat/fail_13_tap_text.txt",
+        "shots/13_tap_text_FAIL.png"
+      ],
+      "optional": true
+    },
+    {
+      "i": 14,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "tap 'تم' @ (262,1503)",
+      "ms": 2076,
+      "artifacts": [],
+      "optional": true
+    },
+    {
+      "i": 15,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 3000ms",
+      "ms": 3000,
+      "artifacts": []
+    },
+    {
+      "i": 16,
+      "action": "dump",
+      "name": "04_main",
+      "ok": true,
+      "detail": "ui/04_main.xml (44 nodes)",
+      "ms": 1994,
+      "artifacts": [
+        "shots/16_04_main.png"
+      ]
+    },
+    {
+      "i": 17,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "tap 'الأذكار' @ (540,2215)",
+      "ms": 2004,
+      "artifacts": [],
+      "optional": true
+    },
+    {
+      "i": 18,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 2500ms",
+      "ms": 2500,
+      "artifacts": []
+    },
+    {
+      "i": 19,
+      "action": "dump",
+      "name": "05_azkar",
+      "ok": true,
+      "detail": "ui/05_azkar.xml (44 nodes)",
+      "ms": 2008,
+      "artifacts": [
+        "shots/19_05_azkar.png"
+      ]
+    },
+    {
+      "i": 20,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "tap 'السبحة' @ (346,2215)",
+      "ms": 2017,
+      "artifacts": [],
+      "optional": true
+    },
+    {
+      "i": 21,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 2500ms",
+      "ms": 2500,
+      "artifacts": []
+    },
+    {
+      "i": 22,
+      "action": "dump",
+      "name": "06_tasbih",
+      "ok": true,
+      "detail": "ui/06_tasbih.xml (44 nodes)",
+      "ms": 1993,
+      "artifacts": [
+        "shots/22_06_tasbih.png"
+      ]
+    },
+    {
+      "i": 23,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "tap 'القرآن' @ (734,2215)",
+      "ms": 2089,
+      "artifacts": [],
+      "optional": true
+    },
+    {
+      "i": 24,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 2500ms",
+      "ms": 2500,
+      "artifacts": []
+    },
+    {
+      "i": 25,
+      "action": "dump",
+      "name": "07_quran",
+      "ok": true,
+      "detail": "ui/07_quran.xml (44 nodes)",
+      "ms": 2002,
+      "artifacts": [
+        "shots/25_07_quran.png"
+      ]
+    },
+    {
+      "i": 26,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "tap 'المزيد' @ (152,2215)",
+      "ms": 2020,
+      "artifacts": [],
+      "optional": true
+    },
+    {
+      "i": 27,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 2500ms",
+      "ms": 2500,
+      "artifacts": []
+    },
+    {
+      "i": 28,
+      "action": "dump",
+      "name": "08_more",
+      "ok": true,
+      "detail": "ui/08_more.xml (44 nodes)",
+      "ms": 2022,
+      "artifacts": [
+        "shots/28_08_more.png"
+      ]
+    },
+    {
+      "i": 29,
+      "action": "logcat_mark",
+      "name": "full_nav",
+      "ok": true,
+      "detail": "logcat/full_nav.txt",
+      "ms": 138,
+      "artifacts": []
+    }
+  ]
+}
