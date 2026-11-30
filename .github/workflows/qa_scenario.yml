@@ -159,6 +159,18 @@ jobs:
           adb -s "$SERIAL" shell wm density 320 || true
           sleep 2
 
+          if [ "${NETWORK:-off}" = "off" ]; then
+            echo "::notice::network isolation: OFF (لا بيانات على Supabase)"
+            adb -s "$SERIAL" root >/dev/null 2>&1 || true
+            sleep 3
+            adb -s "$SERIAL" wait-for-device || true
+            adb -s "$SERIAL" shell ip link set eth0 down 2>/dev/null || true
+            adb -s "$SERIAL" shell ip link set wlan0 down 2>/dev/null || true
+            adb -s "$SERIAL" shell settings put global airplane_mode_on 1 2>/dev/null || true
+          else
+            echo "::notice::network isolation: ON (الشبكة متاحة داخل المحاكي)"
+          fi
+
           OUT="qa/runs/${GITHUB_RUN_ID}"
           mkdir -p "$OUT"
           cp emulator.log "$OUT/emulator.log"

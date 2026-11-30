@@ -11,12 +11,15 @@ import json
 import sys
 
 
-def emit(scenario: str, api: str, source_run: str, evidence: bool, request_id: str) -> None:
+def emit(scenario: str, api: str, source_run: str, evidence: bool, request_id: str,
+         network: str = "off") -> None:
     print(f"SCENARIO={scenario or 'smoke'}")
     print(f"API={api or '34'}")
     print(f"SOURCE_RUN={source_run or ''}")
     print(f"COMMIT_EVIDENCE={'true' if evidence else 'false'}")
     print(f"REQUEST_ID={request_id or 'manual'}")
+    # off = عزل الشبكة قبل التثبيت (لا تُنشأ هويات/بيانات على Supabase الحقيقي)
+    print(f"NETWORK={network or 'off'}")
 
 
 def main(argv: list[str]) -> int:
@@ -29,6 +32,7 @@ def main(argv: list[str]) -> int:
             str(data.get("source_run") or ""),
             bool(data.get("commit_evidence", True)),
             str(data.get("request_id") or "push"),
+            str(data.get("network") or "off"),
         )
         return 0
 
