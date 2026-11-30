@@ -140,8 +140,8 @@ class Runner:
             os.makedirs(path, exist_ok=True)
         self.results: list[dict] = []
         self.logcat_lines: list[str] = []
-        self.last_signature: str | None = None
-        self.last_strings: list[str] = []
+        self.last_signature: str | None = None   # خط الأساس لمقارنة الانتقال
+        self.last_strings: list[str] = []        # آخر نصوص مرئية (للأدلة)
         self.vars_file = os.path.join(out, "vars.json")
         self.vars: dict[str, str] = {}
         if os.path.exists(self.vars_file):
@@ -435,12 +435,17 @@ class Runner:
                 handle.write(raw)
             shot = os.path.join(self.shots, f"{_safe(name)}.png")
             self.dev.screenshot(shot)
-            self.last_signature, self.last_strings = signature, strings
+            # snapshot للأدلة فقط؛ خط الأساس يُضبط بـ`mark` صراحةً.
+            self.last_strings = strings
             return f"{signature} ({len(nodes)} nodes) -> {os.path.basename(shot)}"
+        if action == "mark":
+            nodes, signature, strings = self._now()
+            self.last_signature, self.last_strings = signature, strings
+            return f"baseline={signature} ({len(nodes)} nodes)"
         if action == "assert_changed":
             nodes, signature, strings = self._now()
             if self.last_signature is None:
-                raise RuntimeError("assert_changed بلا شاشة سابقة (استخدم snapshot أولًا)")
+                raise RuntimeError("assert_changed بلا خط أساس (استخدم mark قبل الضغط)")
             if signature == self.last_signature:
                 raise AssertionError(
                     f"الشاشة لم تتغيّر (نفس التوقيع {signature}) — الضغط لم يُنتج انتقالًا"
@@ -454,7 +459,7 @@ class Runner:
                 raise ValueError("assert_screen يحتاج any=[...]")
             nodes, signature, strings = self._now()
             matched = [w for w in wanted if any(w in s for s in strings)]
-            self.last_signature, self.last_strings = signature, strings
+            self.last_strings = strings
             if not matched:
                 raise AssertionError(
                     "لا علامة مميزة للشاشة. المطلوب أحد: "
@@ -463,10 +468,16 @@ class Runner:
                     + " / ".join(strings[:8])
                 )
             return f"marker={matched[0]} ({len(nodes)} nodes, sig={signature})"
+        if action == "probe":
+            wanted = [str(w) for w in (step.get("any") or [])]
+            _, _, strings = self._now()
+            self.last_strings = strings
+            found = [w for w in wanted if any(w in s for s in strings)]
+            return "probe " + ("found: " + ", ".join(found) if found else "none of: " + ", ".join(wanted))
         if action == "assert_not_text":
             value = step["text"].strip().lower()
             _, signature, strings = self._now()
-            self.last_signature, self.last_strings = signature, strings
+            self.last_strings = strings
             if any(value in s.lower() for s in strings):
                 raise AssertionError(f"'{step['text']}' ما زال ظاهرًا")
             return f"absent '{step['text']}' ✓"
