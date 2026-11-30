@@ -12,7 +12,7 @@ import sys
 
 
 def emit(scenario: str, api: str, source_run: str, evidence: bool, request_id: str,
-         network: str = "off") -> None:
+         network: str = "off", screen: str = "small") -> None:
     print(f"SCENARIO={scenario or 'smoke'}")
     print(f"API={api or '34'}")
     print(f"SOURCE_RUN={source_run or ''}")
@@ -20,6 +20,8 @@ def emit(scenario: str, api: str, source_run: str, evidence: bool, request_id: s
     print(f"REQUEST_ID={request_id or 'manual'}")
     # off = عزل الشبكة قبل التثبيت (لا تُنشأ هويات/بيانات على Supabase الحقيقي)
     print(f"NETWORK={network or 'off'}")
+    # small = 720x1600/320dp (دليل أخف) · native = دقة الجهاز كما هي
+    print(f"SCREEN={screen or 'small'}")
 
 
 def main(argv: list[str]) -> int:
@@ -33,6 +35,7 @@ def main(argv: list[str]) -> int:
             bool(data.get("commit_evidence", True)),
             str(data.get("request_id") or "push"),
             str(data.get("network") or "off"),
+            str(data.get("screen") or "small"),
         )
         return 0
 
