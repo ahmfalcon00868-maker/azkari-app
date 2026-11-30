@@ -68,7 +68,8 @@ class SyncEngine {
     required this.remote,
     required this.resolveUid,
     this.maxRounds = 3,
-  });
+    bool Function()? enabled,
+  }) : _enabled = enabled ?? (() => SyncFlags.enabled);
 
   final SharedPreferences prefs;
   final SyncRemote remote;
@@ -77,6 +78,11 @@ class SyncEngine {
   final Future<String?> Function() resolveUid;
 
   final int maxRounds;
+
+  /// حاجز التعطيل: يُفحص **داخل المحرك** لا في المُشغِّلات فقط، فلا يمكن
+  /// لأي استدعاء مباشر (أو مسار مستقبلي) أن يتصل بالشبكة والمفتاح مغلق.
+  /// الاختبارات تمرّر `() => true` صراحةً.
+  final bool Function() _enabled;
 
   int _inFlight = 0;
 
@@ -92,6 +98,10 @@ class SyncEngine {
   }
 
   Future<SyncOutcome> _run() async {
+    if (!_enabled()) {
+      // لا جلسة تُطلب، ولا سحب ولا دفع: خروج قبل أي لمسة شبكة أو بيانات.
+      return const SyncOutcome(SyncOutcomeKind.needsAuth, detail: 'disabled');
+    }
     String? uid;
     try {
       uid = await resolveUid();

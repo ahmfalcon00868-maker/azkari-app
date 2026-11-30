@@ -48,6 +48,8 @@ SyncEngine engineFor(
       remote: remote,
       resolveUid: () async => uid,
       maxRounds: maxRounds,
+      // الاختبارات تشغّل المحرك صراحةً؛ الحاجز الحقيقي يُختبر مستقلًا.
+      enabled: () => true,
     );
 
 /// نتيجة تشغيل جهاز: حالته الجديدة + نتيجة الدورة.

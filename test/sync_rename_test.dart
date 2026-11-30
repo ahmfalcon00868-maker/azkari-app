@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -91,6 +93,97 @@ void main() {
 
       expect(prefs.getInt(SyncKeys.tasbihLifetime), 9,
           reason: 'تعديل المستخدم لم يُكتب فوقه');
+    });
+  });
+
+  group('توصيل loadMeta/capture بإعادة التسمية', () {
+    String metaWith(String device, Map<String, Object?> counters) =>
+        jsonEncode(<String, Object?>{
+          'schema': 2,
+          'device': device,
+          'updated': 5,
+          'counters': counters,
+          'items': <String, Object?>{
+            'bookmarkedSurahs': <String, Object?>{
+              '2': <String, Object?>{'v': true, 't': 5, 'd': device},
+            },
+          },
+          'values': <String, Object?>{
+            'tasbihPhrase': <String, Object?>{
+              'v': 'سبحان الله',
+              't': 5,
+              'd': device,
+            },
+          },
+        });
+
+    test('T32: مستند قديم ⇒ loadMeta يحفظ الجهاز وcapture يعيد التسمية ودورة كاملة',
+        () async {
+      final SharedPreferences prefs = await device(<String, Object>{
+        SyncKeys.deviceKey: 'dev-new',
+        SyncKeys.tasbihLifetime: 6,
+        SyncKeys.metaKey: metaWith('dev-old', <String, Object?>{
+          'tasbihLifetime': <String, Object?>{
+            'dev-old': <String, Object?>{'n': 6, 's': 6},
+          },
+        }),
+      });
+
+      // (1) الهوية القديمة محفوظة، لا يطمسها deviceKey الحالي.
+      expect(SyncStore.loadMeta(prefs).device, 'dev-old');
+
+      // (2) capture يعيد التسمية بحفظ القيمة قبل استبدال الهوية.
+      final SyncDoc doc = await SyncStore.capture(prefs);
+      expect(doc.device, 'dev-new');
+      expect(doc.counter(SyncKeys.tasbihLifetime).devices['dev-old'], isNull);
+      expect(doc.counter(SyncKeys.tasbihLifetime).devices['dev-new']!.n, 6);
+      expect(doc.counter(SyncKeys.tasbihLifetime).devices['dev-new']!.seq, 6);
+      expect(doc.items['bookmarkedSurahs']!.items['2']!.d, 'dev-new');
+      expect(doc.values['tasbihPhrase']!.d, 'dev-new');
+      expect(doc.values['tasbihPhrase']!.v, 'سبحان الله');
+
+      // (3) دورة مزامنة كاملة والخادم يحمل مساهمة الجهاز القديم أيضًا.
+      final FakeSyncServer server = FakeSyncServer();
+      final SyncDoc seeded = SyncDoc(device: 'dev-old');
+      seeded.counters[SyncKeys.tasbihLifetime] = DeviceCounter(
+        <String, CounterEntry>{
+          'dev-old': const CounterEntry(n: 4, seq: 4),
+        },
+      );
+      server.seedDoc(seeded);
+
+      final DeviceState state = <String, Object?>{
+        for (final String key in prefs.getKeys()) key: prefs.get(key),
+      };
+      final SyncRun run = await syncState(state, server);
+
+      final SyncDoc row = server.doc();
+      expect(run.outcome.ok, isTrue);
+      expect(row.counter(SyncKeys.tasbihLifetime).devices['dev-old']!.n, 4,
+          reason: 'مساهمة الجهاز القديم لم تُدمج ولا تُمحَ');
+      expect(row.counter(SyncKeys.tasbihLifetime).devices['dev-new']!.n, 6);
+      expect(row.counter(SyncKeys.tasbihLifetime).total, 10);
+    });
+
+    test('T33: تصادم داخل capture ⇒ لاحقة فريدة بلا دمج', () async {
+      final SharedPreferences prefs = await device(<String, Object>{
+        SyncKeys.deviceKey: 'dev-new',
+        SyncKeys.tasbihLifetime: 14,
+        SyncKeys.metaKey: metaWith('dev-old', <String, Object?>{
+          'tasbihLifetime': <String, Object?>{
+            'dev-old': <String, Object?>{'n': 5, 's': 5},
+            'dev-new': <String, Object?>{'n': 9, 's': 9},
+          },
+        }),
+      });
+
+      final SyncDoc doc = await SyncStore.capture(prefs);
+      final DeviceCounter counter = doc.counter(SyncKeys.tasbihLifetime);
+
+      expect(counter.devices['dev-new']!.n, 9, reason: 'المساهمة القائمة سليمة');
+      expect(counter.devices['dev-new#2']!.n, 5, reason: 'المنقولة بقيمتها');
+      expect(counter.devices['dev-old'], isNull);
+      expect(counter.total, 14, reason: 'لا جمع');
     });
   });
 }

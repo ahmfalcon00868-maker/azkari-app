@@ -38,9 +38,8 @@ import 'widgets/google_play_icon.dart';
 import 'widgets/startup_failure_screen.dart';
 import 'services/startup_diagnostics.dart';
 import 'services/supabase_bootstrap.dart';
-import 'services/auth/auth_session_manager.dart';
-import 'services/auth/supabase_auth_port.dart';
 import 'services/sync/sync_engine.dart';
+import 'services/sync/sync_identity.dart';
 import 'services/sync/sync_remote.dart';
 import 'services/sync/sync_triggers.dart';
 
@@ -676,12 +675,9 @@ Future<void> _initOptionalServices() async {
         SyncEngine(
           prefs: prefs,
           remote: SupabaseSyncRemote(),
-          resolveUid: () async {
-            final AuthIdentityResult result =
-                await SupabaseAuthPort.manager.ensureIdentity();
-            if (result.status == AuthIdentityStatus.localOnly) return null;
-            return result.userId;
-          },
+          // بوابة S4: ensureIdentity + توكن جلسة فعلي + تطابق
+          // currentUser.id مع هوية S3. تُعيد null ⇒ needsAuth بلا شبكة.
+          resolveUid: SyncIdentityGate.supabase().resolveUid,
         ),
       );
       SyncTriggers.instance.start();

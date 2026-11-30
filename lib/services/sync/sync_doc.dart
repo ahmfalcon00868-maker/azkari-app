@@ -122,6 +122,62 @@ class SyncDoc {
         },
       };
 
+  /// إعادة تسمية مساهمة جهاز **مع الحفاظ على قيمتها** — بلا جمع وبلا دمج.
+  ///
+  /// يُعيد المفتاح الهدف المستخدم (`to`، أو `to#2`… عند التصادم)، أو `null`
+  /// إن لم يكن هناك ما يُنقل. العملية عاطلة عند التكرار.
+  String? renameContribution(String from, String to) {
+    if (from.isEmpty || to.isEmpty || from == to) return null;
+
+    final bool hasFrom = counters.values.any((c) => c.devices.containsKey(from)) ||
+        items.values.any((m) => m.items.values.any((i) => i.d == from)) ||
+        values.values.any((v) => v.d == from) ||
+        device == from;
+    if (!hasFrom) return null;
+
+    String target = to;
+    int suffix = 2;
+    while (_isDeviceOccupied(target)) {
+      target = '$to#$suffix';
+      suffix++;
+    }
+
+    counters.forEach((String key, DeviceCounter counter) {
+      final CounterEntry? entry = counter.devices.remove(from);
+      if (entry != null) counter.devices[target] = entry;
+    });
+
+    // جمع ثم كتابة (بلا تعديل أثناء المرور).
+    items.forEach((String key, ItemMap map) {
+      final List<String> ids = <String>[
+        for (final MapEntry<String, SyncItem> entry in map.items.entries)
+          if (entry.value.d == from) entry.key,
+      ];
+      for (final String id in ids) {
+        final SyncItem item = map.items[id]!;
+        map.items[id] =
+            SyncItem(v: item.v, t: item.t, d: target, del: item.del);
+      }
+    });
+
+    final List<String> valueKeys = <String>[
+      for (final MapEntry<String, SyncValue> entry in values.entries)
+        if (entry.value.d == from) entry.key,
+    ];
+    for (final String key in valueKeys) {
+      final SyncValue value = values[key]!;
+      values[key] = SyncValue(v: value.v, t: value.t, d: target, min: value.min);
+    }
+
+    if (device == from) device = target;
+    return target;
+  }
+
+  bool _isDeviceOccupied(String key) =>
+      counters.values.any((c) => c.devices.containsKey(key)) ||
+      items.values.any((m) => m.items.values.any((i) => i.d == key)) ||
+      values.values.any((v) => v.d == key);
+
   /// بصمة المحتوى (بلا `updated`/`device`) لتحديد «هل هناك تغيير لم يُرفع؟».
   String hash() => stableHash(
         canonicalJson(<String, dynamic>{
@@ -157,7 +213,9 @@ class SyncStore {
     try {
       final decoded = jsonDecode(raw);
       if (decoded is Map<String, dynamic>) {
-        return SyncDoc.fromJson(decoded, device: prefs.getString(SyncKeys.deviceKey));
+        // نحتفظ بـ`device` المخزَّن في المستند (قد يكون معرّفًا قديمًا) حتى
+        // يقارنه [capture] بالمعرّف الحالي ويعيد تسمية المساهمة قبل استبداله.
+        return SyncDoc.fromJson(decoded);
       }
     } catch (_) {
       // مستند تالف لا يُسقط شيئًا: نبدأ من مستند فارغ، والبيانات الحقيقية
@@ -174,7 +232,15 @@ class SyncStore {
   static Future<SyncDoc> capture(SharedPreferences prefs, {int? now}) async {
     final int ts = now ?? DateTime.now().millisecondsSinceEpoch;
     final String device = deviceId(prefs);
-    final SyncDoc doc = loadMeta(prefs)..device = device;
+    final SyncDoc doc = loadMeta(prefs);
+
+    // (S4) استُعيد مستند قديم أو تغيّر معرّف الجهاز: نعيد تسمية المساهمة
+    // القديمة إلى المعرّف الحالي **بحفظ قيمتها** ({n,s,c} لا تُجمع ولا تُدمج).
+    final String storedDevice = doc.device;
+    if (storedDevice.isNotEmpty && storedDevice != device) {
+      doc.renameContribution(storedDevice, device);
+    }
+    doc.device = device;
     doc.updated = ts;
 
     // ── العدادات: الفرق بين الرقم المحلي وإجمالي المستند يُنسَب لهذا الجهاز.
@@ -358,10 +424,14 @@ class SyncStore {
     for (final String key in SyncKeys.jsonListItems) {
       final ItemMap? map = doc.items[key];
       if (map == null || map.items.isEmpty) continue;
-      if (expected != null &&
-          !_sameIds(await ensureIds(prefs, key),
-              expected.itemMap(key).visible.keys)) {
-        continue;
+      if (expected != null) {
+        // حرس المحتوى (لا المعرّفات فقط): أي تعديل على عنصر موجود بنفس `id`
+        // أثناء الدورة يمنع الكتابة فوقه، ويبقى محليًا ويُلتقط لاحقًا.
+        final Map<String, String> local =
+            _localListContent(await ensureIds(prefs, key), key);
+        final Map<String, String> snapshot =
+            _itemContent(expected.itemMap(key));
+        if (!_sameContent(local, snapshot)) continue;
       }
       if (key == SyncKeys.customHabits) {
         await _applyHabits(prefs, map);
@@ -377,8 +447,9 @@ class SyncStore {
     if (overrides != null &&
         overrides.items.isNotEmpty &&
         (expected == null ||
-            _sameIdsFromJson(prefs.getString(SyncKeys.editedAzkarOverrides),
-                expected.itemMap(SyncKeys.editedAzkarOverrides).visible.keys))) {
+            _sameMapContent(
+                prefs.getString(SyncKeys.editedAzkarOverrides),
+                expected.itemMap(SyncKeys.editedAzkarOverrides)))) {
       await prefs.setString(
         SyncKeys.editedAzkarOverrides,
         jsonEncode(<String, Object?>{
@@ -570,17 +641,47 @@ class SyncStore {
     }
   }
 
-  static bool _sameIds(
-      List<Map<String, dynamic>> current, Iterable<String> before) {
-    final now = current.map((e) => e['id'].toString()).toSet();
-    return _sameSet(now, before);
+  /// محتوى القائمة المحلية المُزامَن: `{id: canonical(value)}` مع إسقاط
+  /// الحقول المحلية عمدًا (مثل `habitDone` في العادات).
+  static Map<String, String> _localListContent(
+      List<Map<String, dynamic>> list, String key) {
+    final Map<String, String> out = <String, String>{};
+    for (final Map<String, dynamic> element in list) {
+      final String id = element['id'].toString();
+      final Object? value = key == SyncKeys.customHabits
+          ? _withoutHabitDone(element)
+          : element;
+      out[id] = canonicalJson(value);
+    }
+    return out;
   }
 
-  static bool _sameIdsFromJson(String? raw, Iterable<String> before) {
-    if (raw == null || raw.isEmpty) return before.isEmpty;
-    final decoded = _tryDecode(raw);
-    if (decoded is! Map) return false;
-    return _sameSet(decoded.keys.map((k) => k.toString()).toSet(), before);
+  /// محتوى لقطة الالتقاط لنفس المفتاح.
+  static Map<String, String> _itemContent(ItemMap map) => <String, String>{
+        for (final MapEntry<String, SyncItem> entry in map.visible.entries)
+          entry.key: canonicalJson(entry.value.v),
+      };
+
+  /// محتوى خريطة JSON محلية (مثل `editedAzkarOverrides`) مقابل اللقطة.
+  static bool _sameMapContent(String? raw, ItemMap snapshot) {
+    final Map<String, String> local = <String, String>{};
+    if (raw != null && raw.isNotEmpty) {
+      final Object? decoded = _tryDecode(raw);
+      if (decoded is! Map) return false;
+      decoded.forEach((Object? id, Object? value) {
+        local[id.toString()] = canonicalJson(value);
+      });
+    }
+    return _sameContent(local, _itemContent(snapshot));
+  }
+
+  static bool _sameContent(
+      Map<String, String> a, Map<String, String> b) {
+    if (a.length != b.length) return false;
+    for (final MapEntry<String, String> entry in a.entries) {
+      if (b[entry.key] != entry.value) return false;
+    }
+    return true;
   }
 
   static bool _sameSet(Set<String> current, Iterable<String> before) {
