@@ -1,0 +1,430 @@
+11-30 21:25:02.421  6173  6173 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+11-30 21:25:02.421  6173  6173 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+11-30 21:25:02.614     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+11-30 21:25:02.433   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+11-30 21:25:02.433  6173  6174 I Gralloc4: mapper 4.x is not supported
+11-30 21:25:02.612  6175  6175 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+11-30 21:25:02.614  6175  6175 I AndroidRuntime: Using default boot image
+11-30 21:25:02.614  6175  6175 I AndroidRuntime: Leaving lock profiling enabled
+11-30 21:25:02.615  6175  6175 I app_process: Core platform API reporting enabled, enforcing=false
+11-30 21:25:02.615  6175  6175 I app_process: Using CollectorTypeCC GC.
+11-30 21:25:02.651  6175  6175 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+11-30 21:25:02.657  6175  6175 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+11-30 21:25:02.657  6175  6175 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+11-30 21:25:02.660  6175  6175 W app_process: Unexpected CPU variant for x86: x86_64.
+11-30 21:25:02.660  6175  6175 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+11-30 21:25:02.661  6175  6175 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+11-30 21:25:02.661  6175  6175 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+11-30 21:25:02.669  6175  6175 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-30 21:25:02.671  6175  6175 D UiAutomationConnection: Created on user UserHandle{0}
+11-30 21:25:02.671  6175  6175 I UiAutomation: Initialized for user 0 on display 0
+11-30 21:25:02.671  6175  6175 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+11-30 21:25:02.671   523   590 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+11-30 21:25:02.671   523   590 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+11-30 21:25:02.672   523   590 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 21:25:02.673  1589  1650 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 21:25:02.673  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:02.673  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:02.673  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:02.673  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:02.673   523   590 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 21:25:02.673  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:02.673  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:02.673  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:02.673  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:02.673  6175  6189 V UiAutomation: Init UiAutomation@bfb290a[id=68, displayId=0, flags=0]
+11-30 21:25:02.673  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 21:25:02.673  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 21:25:02.674  1589  2400 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 21:25:02.674   523   523 D BatterySaverPolicy: accessibility changed to true, updating policy.
+11-30 21:25:02.674  1749  2198 I A       : NGA disabled due to not being eligible.
+11-30 21:25:02.675   822   822 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 21:25:02.676  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:02.676  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:02.676  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:02.677  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:02.678  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:02.678  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:02.678  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:02.678  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:02.678  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 21:25:02.678  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 21:25:02.678   822   822 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 21:25:02.709  4081  4130 D EGL_emulation: app_time_stats: avg=1947.55ms min=1947.55ms max=1947.55ms count=1
+11-30 21:25:02.741  4081  4141 D EGL_emulation: app_time_stats: avg=1998.02ms min=1998.02ms max=1998.02ms count=1
+11-30 21:25:03.696  6175  6175 W AccessibilityNodeInfoDumper: Fetch time: 1ms
+11-30 21:25:03.697   523   878 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 21:25:03.697   523   878 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+11-30 21:25:03.697  1589  2400 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 21:25:03.697  6175  6175 D AndroidRuntime: Shutting down VM
+11-30 21:25:03.698  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:03.698  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:03.698  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:03.698  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:03.698  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:03.699  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:03.699  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:03.699  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:03.699  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 21:25:03.699   822   822 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 21:25:03.699  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 21:25:03.701   523   523 D BatterySaverPolicy: accessibility changed to false, updating policy.
+11-30 21:25:03.702  1749  2200 I A       : NGA disabled due to not being eligible.
+11-30 21:25:03.751  4081  4130 D EGL_emulation: app_time_stats: avg=1041.71ms min=1041.71ms max=1041.71ms count=1
+11-30 21:25:03.776  4081  4141 D EGL_emulation: app_time_stats: avg=517.72ms min=48.32ms max=987.13ms count=2
+11-30 21:25:04.901   822   822 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+11-30 21:25:05.373  6196  6196 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+11-30 21:25:05.375  6196  6196 I AndroidRuntime: Using default boot image
+11-30 21:25:05.375  6196  6196 I AndroidRuntime: Leaving lock profiling enabled
+11-30 21:25:05.377  6196  6196 I app_process: Core platform API reporting enabled, enforcing=false
+11-30 21:25:05.377  6196  6196 I app_process: Using CollectorTypeCC GC.
+11-30 21:25:05.411  6196  6196 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+11-30 21:25:05.417  6196  6196 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+11-30 21:25:05.417  6196  6196 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+11-30 21:25:05.420  6196  6196 W app_process: Unexpected CPU variant for x86: x86_64.
+11-30 21:25:05.420  6196  6196 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+11-30 21:25:05.421  6196  6196 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+11-30 21:25:05.422  6196  6196 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+11-30 21:25:05.430  6196  6196 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-30 21:25:05.431  6196  6196 D UiAutomationConnection: Created on user UserHandle{0}
+11-30 21:25:05.432  6196  6196 I UiAutomation: Initialized for user 0 on display 0
+11-30 21:25:05.432  6196  6196 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+11-30 21:25:05.432   523  2555 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+11-30 21:25:05.432   523  2555 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+11-30 21:25:05.433   523  2555 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 21:25:05.434  1589  2400 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 21:25:05.434  6196  6210 V UiAutomation: Init UiAutomation@15cd4b0[id=69, displayId=0, flags=0]
+11-30 21:25:05.434  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:05.434  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:05.434  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:05.434  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:05.434   523  2555 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 21:25:05.434  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:05.434  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:05.434  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:05.434  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:05.435  1749  2198 I A       : NGA disabled due to not being eligible.
+11-30 21:25:05.435   523   523 D BatterySaverPolicy: accessibility changed to true, updating policy.
+11-30 21:25:05.437  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 21:25:05.437  1589  3577 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 21:25:05.437  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 21:25:05.437  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:05.437  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:05.437  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:05.437  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:05.438  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:05.438  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:05.438  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:05.438  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:05.438  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 21:25:05.438  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 21:25:05.440   822   822 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 21:25:05.440   822   822 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 21:25:05.479  4081  4130 D EGL_emulation: app_time_stats: avg=1728.46ms min=1728.46ms max=1728.46ms count=1
+11-30 21:25:05.514  4081  4141 D EGL_emulation: app_time_stats: avg=1737.75ms min=1737.75ms max=1737.75ms count=1
+11-30 21:25:06.092   338  6212 I resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10131 0}
+11-30 21:25:06.092  1394  3525 W enyb    : [{0}] Failed to resolve name. status={1}
+11-30 21:25:06.482  6196  6196 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+11-30 21:25:06.483  1589  3577 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 21:25:06.483  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:06.483  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:06.483  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:06.484  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:06.484  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:06.484  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:06.484  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:06.484  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:06.484  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 21:25:06.485  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 21:25:06.485   822   822 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 21:25:06.485   523   590 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 21:25:06.485   523   590 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+11-30 21:25:06.486  6196  6196 D AndroidRuntime: Shutting down VM
+11-30 21:25:06.493  1749  2200 I A       : NGA disabled due to not being eligible.
+11-30 21:25:06.497   523   523 D BatterySaverPolicy: accessibility changed to false, updating policy.
+11-30 21:25:06.516  4081  4130 D EGL_emulation: app_time_stats: avg=1034.31ms min=1034.31ms max=1034.31ms count=1
+11-30 21:25:06.526  4081  4141 D EGL_emulation: app_time_stats: avg=1011.45ms min=1011.45ms max=1011.45ms count=1
+11-30 21:25:08.162  6216  6216 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+11-30 21:25:08.164  6216  6216 I AndroidRuntime: Using default boot image
+11-30 21:25:08.164  6216  6216 I AndroidRuntime: Leaving lock profiling enabled
+11-30 21:25:08.165  6216  6216 I app_process: Core platform API reporting enabled, enforcing=false
+11-30 21:25:08.165  6216  6216 I app_process: Using CollectorTypeCC GC.
+11-30 21:25:08.199  6216  6216 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+11-30 21:25:08.204  6216  6216 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+11-30 21:25:08.204  6216  6216 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+11-30 21:25:08.208  6216  6216 W app_process: Unexpected CPU variant for x86: x86_64.
+11-30 21:25:08.208  6216  6216 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+11-30 21:25:08.208  6216  6216 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+11-30 21:25:08.209  6216  6216 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+11-30 21:25:08.217  6216  6216 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-30 21:25:08.218  6216  6216 D UiAutomationConnection: Created on user UserHandle{0}
+11-30 21:25:08.218  6216  6216 I UiAutomation: Initialized for user 0 on display 0
+11-30 21:25:08.218  6216  6216 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+11-30 21:25:08.219   523   590 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+11-30 21:25:08.219   523   590 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+11-30 21:25:08.222   523   590 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 21:25:08.222  6216  6230 V UiAutomation: Init UiAutomation@944a3eb[id=70, displayId=0, flags=0]
+11-30 21:25:08.222  1589  3577 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 21:25:08.223  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:08.223  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:08.223  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:08.223  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:08.223   523   523 D BatterySaverPolicy: accessibility changed to true, updating policy.
+11-30 21:25:08.223  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:08.223  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:08.223  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:08.223  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:08.223  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 21:25:08.224  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 21:25:08.224  1749  2198 I A       : NGA disabled due to not being eligible.
+11-30 21:25:08.224  1589  4589 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 21:25:08.224  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:08.224  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:08.224  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:08.224  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:08.225   523   590 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 21:25:08.225  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:08.225  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:08.225  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:08.225  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:08.225  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 21:25:08.225  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 21:25:08.227   822   822 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 21:25:08.227   822   822 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 21:25:08.248  4081  4130 D EGL_emulation: app_time_stats: avg=1731.26ms min=1731.26ms max=1731.26ms count=1
+11-30 21:25:08.290  4081  4141 D EGL_emulation: app_time_stats: avg=881.93ms min=52.10ms max=1711.76ms count=2
+11-30 21:25:09.247  6216  6216 W AccessibilityNodeInfoDumper: Fetch time: 1ms
+11-30 21:25:09.248   523  2209 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 21:25:09.248   523  2209 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+11-30 21:25:09.248  1589  3577 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 21:25:09.249  6216  6216 D AndroidRuntime: Shutting down VM
+11-30 21:25:09.249  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:09.249  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:09.249  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:09.249  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:09.251  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:09.252  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:09.252  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:09.252  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:09.254  1749  2190 I A       : NGA disabled due to not being eligible.
+11-30 21:25:09.255   523   523 D BatterySaverPolicy: accessibility changed to false, updating policy.
+11-30 21:25:09.255  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 21:25:09.255   822   822 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 21:25:09.256  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 21:25:09.298  4081  4130 D EGL_emulation: app_time_stats: avg=1049.98ms min=1049.98ms max=1049.98ms count=1
+11-30 21:25:09.343  4081  4141 D EGL_emulation: app_time_stats: avg=526.42ms min=74.05ms max=978.78ms count=2
+11-30 21:25:10.921  6234  6234 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+11-30 21:25:10.924  6234  6234 I AndroidRuntime: Using default boot image
+11-30 21:25:10.924  6234  6234 I AndroidRuntime: Leaving lock profiling enabled
+11-30 21:25:10.925  6234  6234 I app_process: Core platform API reporting enabled, enforcing=false
+11-30 21:25:10.925  6234  6234 I app_process: Using CollectorTypeCC GC.
+11-30 21:25:10.960  6234  6234 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+11-30 21:25:10.965  6234  6234 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+11-30 21:25:10.966  6234  6234 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+11-30 21:25:10.969  6234  6234 W app_process: Unexpected CPU variant for x86: x86_64.
+11-30 21:25:10.969  6234  6234 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+11-30 21:25:10.970  6234  6234 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+11-30 21:25:10.970  6234  6234 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+11-30 21:25:10.979  6234  6234 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-30 21:25:10.981  6234  6234 D UiAutomationConnection: Created on user UserHandle{0}
+11-30 21:25:10.981  6234  6234 I UiAutomation: Initialized for user 0 on display 0
+11-30 21:25:10.981  6234  6234 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+11-30 21:25:10.982   523  1627 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+11-30 21:25:10.982   523  1627 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+11-30 21:25:10.983   523  1627 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 21:25:10.984   523   523 D BatterySaverPolicy: accessibility changed to true, updating policy.
+11-30 21:25:10.988  1589  3577 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 21:25:10.988  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:10.988  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:10.988  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:10.988  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:10.989  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:10.989  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:10.989  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:10.989  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:10.989  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 21:25:10.989   822   822 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 21:25:10.989  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 21:25:10.990  1749  2198 I A       : NGA disabled due to not being eligible.
+11-30 21:25:10.996  6234  6248 V UiAutomation: Init UiAutomation@fe90eb2[id=71, displayId=0, flags=0]
+11-30 21:25:11.000   523  3147 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 21:25:11.001  1589  3577 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 21:25:11.002  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:11.002  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:11.002  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:11.002  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:11.002  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:11.002  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:11.002  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:11.002  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:11.002  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 21:25:11.002  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 21:25:11.007   822   822 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 21:25:11.056  4081  4141 D EGL_emulation: app_time_stats: avg=1712.62ms min=1712.62ms max=1712.62ms count=1
+11-30 21:25:11.059  4081  4130 D EGL_emulation: app_time_stats: avg=1761.10ms min=1761.10ms max=1761.10ms count=1
+11-30 21:25:12.027  6234  6234 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+11-30 21:25:12.028   523   878 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 21:25:12.028   523   878 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+11-30 21:25:12.028  1589  3577 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 21:25:12.028  6234  6234 D AndroidRuntime: Shutting down VM
+11-30 21:25:12.029  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:12.029  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:12.029  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:12.029  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:12.029  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:12.029  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:12.029  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:12.029  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:12.029  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 21:25:12.029   822   822 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 21:25:12.029  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 21:25:12.030   523   523 D BatterySaverPolicy: accessibility changed to false, updating policy.
+11-30 21:25:12.030  1749  2190 I A       : NGA disabled due to not being eligible.
+11-30 21:25:12.070  4081  4141 D EGL_emulation: app_time_stats: avg=1014.14ms min=1014.14ms max=1014.14ms count=1
+11-30 21:25:12.089  4081  4130 D EGL_emulation: app_time_stats: avg=1029.26ms min=1029.26ms max=1029.26ms count=1
+11-30 21:25:13.382   523   550 D OomAdjuster: Not killing cached processes
+11-30 21:25:13.384  1394  5290 E WakeLock: GCM_HB_ALARM release without a matched acquire!
+11-30 21:25:13.384  1394  5290 W WakeLock: GCM_HB_ALARM counter does not exist
+11-30 21:25:13.385  1394  5290 E WakeLock: GCM_HB_ALARM release without a matched acquire!
+11-30 21:25:13.385  1394  5290 W WakeLock: GCM_HB_ALARM counter does not exist
+11-30 21:25:13.386  1394  5290 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_CONN_ALARM type: 2 triggerAtMillis: 459709]
+11-30 21:25:13.703  6253  6253 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+11-30 21:25:13.705  6253  6253 I AndroidRuntime: Using default boot image
+11-30 21:25:13.705  6253  6253 I AndroidRuntime: Leaving lock profiling enabled
+11-30 21:25:13.706  6253  6253 I app_process: Core platform API reporting enabled, enforcing=false
+11-30 21:25:13.706  6253  6253 I app_process: Using CollectorTypeCC GC.
+11-30 21:25:13.741  6253  6253 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+11-30 21:25:13.747  6253  6253 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+11-30 21:25:13.747  6253  6253 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+11-30 21:25:13.750  6253  6253 W app_process: Unexpected CPU variant for x86: x86_64.
+11-30 21:25:13.750  6253  6253 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+11-30 21:25:13.751  6253  6253 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+11-30 21:25:13.751  6253  6253 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+11-30 21:25:13.759  6253  6253 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-30 21:25:13.760  6253  6253 D UiAutomationConnection: Created on user UserHandle{0}
+11-30 21:25:13.761  6253  6253 I UiAutomation: Initialized for user 0 on display 0
+11-30 21:25:13.761  6253  6253 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+11-30 21:25:13.761   523   878 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+11-30 21:25:13.761   523   878 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+11-30 21:25:13.762   523   878 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 21:25:13.763  1589  4589 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 21:25:13.763   523   523 D BatterySaverPolicy: accessibility changed to true, updating policy.
+11-30 21:25:13.763  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:13.763  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:13.763  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:13.763  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:13.763  1749  2198 I A       : NGA disabled due to not being eligible.
+11-30 21:25:13.763  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:13.763  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:13.763  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:13.763  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:13.763  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 21:25:13.763  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 21:25:13.764  6253  6267 V UiAutomation: Init UiAutomation@671a7f8[id=72, displayId=0, flags=0]
+11-30 21:25:13.768   822   822 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 21:25:13.787  4081  4130 D EGL_emulation: app_time_stats: avg=1697.91ms min=1697.91ms max=1697.91ms count=1
+11-30 21:25:13.788   523   878 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 21:25:13.792  1589  4589 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 21:25:13.795  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:13.795  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:13.795  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:13.795  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:13.795  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:13.795  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:13.795  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:13.795  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:13.795  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 21:25:13.796   822   822 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 21:25:13.796  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 21:25:13.838  4081  4141 D EGL_emulation: app_time_stats: avg=1767.97ms min=1767.97ms max=1767.97ms count=1
+11-30 21:25:14.776  6253  6253 W AccessibilityNodeInfoDumper: Fetch time: 1ms
+11-30 21:25:14.777   523  3147 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 21:25:14.777   523  3147 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+11-30 21:25:14.777  6253  6253 D AndroidRuntime: Shutting down VM
+11-30 21:25:14.777  1589  4589 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 21:25:14.778  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:14.778  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:14.778  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:14.778  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:14.778  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:14.778  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:14.778  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:14.778  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:14.778  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 21:25:14.778   822   822 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 21:25:14.779  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 21:25:14.779   523   523 D BatterySaverPolicy: accessibility changed to false, updating policy.
+11-30 21:25:14.779  1749  2190 I A       : NGA disabled due to not being eligible.
+11-30 21:25:14.809  4081  4130 D EGL_emulation: app_time_stats: avg=1022.18ms min=1022.18ms max=1022.18ms count=1
+11-30 21:25:14.900   822   822 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+11-30 21:25:15.911     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+11-30 21:25:16.453  6274  6274 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+11-30 21:25:16.456  6274  6274 I AndroidRuntime: Using default boot image
+11-30 21:25:16.456  6274  6274 I AndroidRuntime: Leaving lock profiling enabled
+11-30 21:25:16.457  6274  6274 I app_process: Core platform API reporting enabled, enforcing=false
+11-30 21:25:16.457  6274  6274 I app_process: Using CollectorTypeCC GC.
+11-30 21:25:16.492  6274  6274 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+11-30 21:25:16.498  6274  6274 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+11-30 21:25:16.498  6274  6274 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+11-30 21:25:16.501  6274  6274 W app_process: Unexpected CPU variant for x86: x86_64.
+11-30 21:25:16.501  6274  6274 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+11-30 21:25:16.502  6274  6274 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+11-30 21:25:16.502  6274  6274 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+11-30 21:25:16.510  6274  6274 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-30 21:25:16.512  6274  6274 D UiAutomationConnection: Created on user UserHandle{0}
+11-30 21:25:16.512  6274  6274 I UiAutomation: Initialized for user 0 on display 0
+11-30 21:25:16.512  6274  6274 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+11-30 21:25:16.513   523   878 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+11-30 21:25:16.513   523   878 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+11-30 21:25:16.514   523   878 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 21:25:16.514  1589  3577 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 21:25:16.514   523   523 D BatterySaverPolicy: accessibility changed to true, updating policy.
+11-30 21:25:16.514  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:16.514  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:16.514  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:16.514  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:16.515  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:16.515  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:16.515  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:16.515  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:16.515  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 21:25:16.515  1749  2198 I A       : NGA disabled due to not being eligible.
+11-30 21:25:16.515  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 21:25:16.519   822   822 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 21:25:16.520  6274  6288 V UiAutomation: Init UiAutomation@e597733[id=73, displayId=0, flags=0]
+11-30 21:25:16.526  1589  3577 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 21:25:16.526  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:16.526  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:16.526  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:16.526  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:16.526  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:16.526  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:16.526  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:16.526  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:16.527  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 21:25:16.527   822   822 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 21:25:16.527  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 21:25:16.527   523   878 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 21:25:16.544  4081  4130 D EGL_emulation: app_time_stats: avg=1734.79ms min=1734.79ms max=1734.79ms count=1
+11-30 21:25:16.594  4081  4141 D EGL_emulation: app_time_stats: avg=1378.00ms min=997.35ms max=1758.65ms count=2
+11-30 21:25:17.545  6274  6274 W AccessibilityNodeInfoDumper: Fetch time: 1ms
+11-30 21:25:17.546   523  2207 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 21:25:17.546   523  2207 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+11-30 21:25:17.546  1589  4589 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 21:25:17.547   523   523 D BatterySaverPolicy: accessibility changed to false, updating policy.
+11-30 21:25:17.547  6274  6274 D AndroidRuntime: Shutting down VM
+11-30 21:25:17.547  1749  2190 I A       : NGA disabled due to not being eligible.
+11-30 21:25:17.548  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:17.548  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:17.548  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:17.548  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:17.548  1589  1852 I AiAiEcho: Predicting[0]: 
+11-30 21:25:17.548  1589  1852 I AiAiEcho: EchoTargets: 
+11-30 21:25:17.548  1589  1852 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:25:17.548  1589  1852 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:25:17.549  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 21:25:17.549  1589  1852 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 21:25:17.550   822   822 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 21:25:17.618  4081  4130 D EGL_emulation: app_time_stats: avg=1073.52ms min=1073.52ms max=1073.52ms count=1
+11-30 21:25:17.618  4081  4141 D EGL_emulation: app_time_stats: avg=1023.63ms min=1023.63ms max=1023.63ms count=1
+11-30 21:25:19.376     0     0 I logd    : logdr: UID=0 GID=0 PID=6295 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
