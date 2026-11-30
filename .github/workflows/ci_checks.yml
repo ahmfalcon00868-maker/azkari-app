@@ -57,6 +57,14 @@ jobs:
           fi
           echo "::notice::tests ${LINE:-unknown}"
 
+      # أسماء الاختبارات الفاشلة كتنبيهات مقروءة (السجلات غير متاحة للمراجعة).
+      - name: Surface failing tests
+        if: always()
+        run: |
+          if [ ! -f test_out.log ]; then exit 0; fi
+          grep -a '\[E\]' test_out.log | sed 's/^[[:space:]]*//' | head -12 \
+            | while IFS= read -r line; do echo "::error::test-fail: ${line:0:220}"; done
+
       # اسم الأرتيفاكت يحمل أعداد التحليل ليقرأها المطوّر من صفحة التشغيل مباشرة.
       - name: Decide analysis artifact name
         if: always()
