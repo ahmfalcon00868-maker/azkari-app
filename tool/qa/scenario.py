@@ -272,8 +272,11 @@ class Runner:
                 time.sleep(0.8)
             raise TimeoutError(f"'{text}' لم يظهر خلال {timeout}s")
         if action in ("tap_text", "tap_desc"):
-            key = "text" if action == "tap_text" else "desc"
-            value = step.get(key) or step["text"]
+            value = step.get("desc") if action == "tap_desc" else step.get("text")
+            value = value or step.get("text") or ""
+            # Flutter يضع النص الملائم في content-desc أحيانًا وفي text أحيانًا أخرى،
+            # فنبحث في الحقلين معًا (والملف resource-id كملاذ).
+            fields = ("desc", "text") if action == "tap_desc" else ("text", "desc")
             node = None
             deadline = time.time() + float(step.get("timeout") or 15)
             while time.time() < deadline and node is None:
@@ -282,7 +285,8 @@ class Runner:
                 hits = [
                     n
                     for n in nodes
-                    if target in n[key].lower()
+                    if any(target in n[f].lower() for f in fields)
+                    or (n["id"] and target in n["id"].lower())
                 ]
                 hits.sort(key=lambda n: (not n["clickable"], n["area"]))
                 index = int(step.get("index") or 0)
@@ -290,7 +294,7 @@ class Runner:
                 if node is None:
                     time.sleep(0.8)
             if node is None:
-                raise LookupError(f"لا عنصر يحتوي '{value}' ({key})")
+                raise LookupError(f"لا عنصر يحتوي '{value}' ({'/'.join(fields)})")
             return self._tap(node, value)
         if action == "tap_xy":
             dev.shell("input", "tap", str(int(step["x"])), str(int(step["y"])))
