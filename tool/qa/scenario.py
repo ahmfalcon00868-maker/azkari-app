@@ -217,13 +217,43 @@ class Runner:
         dev = self.dev
         if action == "launch":
             pkg = step.get("package") or self.scenario.get("package") or "com.flc.azkari"
-            act = step.get("activity") or self.scenario.get("activity") or ".MainActivity"
-            component = f"{pkg}/{act}" if act.startswith(".") or "." not in act else act
-            res = dev.shell("am", "start", "-W", "-n", component)
+            act = step.get("activity") or self.scenario.get("activity")
+            tried: list[str] = []
+
+            def _start(component: str) -> str | None:
+                res = dev.shell("am", "start", "-W", "-n", component)
+                out = (res.stdout + res.stderr).decode("utf-8", "replace")
+                tried.append(component)
+                if "Error" in out or "Exception" in out or "does not exist" in out:
+                    return None
+                return f"launched {component} ({out.strip().splitlines()[0][:80]})"
+
+            if act:
+                component = f"{pkg}/{act}" if act.startswith(".") or "." not in act else act
+                done = _start(component)
+                if done:
+                    return done
+
+            # لا نفترض اسم الـActivity: نسأل الحزمة عن مكوّن المشغّل الفعلي.
+            resolved = dev.shell(
+                "cmd", "package", "resolve-activity", "--brief",
+                "-c", "android.intent.category.LAUNCHER", pkg,
+            ).stdout.decode("utf-8", "replace")
+            for line in reversed([l.strip() for l in resolved.splitlines() if l.strip()]):
+                if "/" in line and not line.startswith("priority"):
+                    done = _start(line)
+                    if done:
+                        return done
+                    break
+
+            # الملاذ الأخير: نية المشغّل عبر monkey (لا تحتاج اسم المكوّن).
+            res = dev.shell("monkey", "-p", pkg, "-c", "android.intent.category.LAUNCHER", "1")
             out = (res.stdout + res.stderr).decode("utf-8", "replace")
-            if "Error" in out or "Exception" in out:
-                raise RuntimeError(out.strip()[:300])
-            return f"launched {component}"
+            if "No activities found" in out or "monkey aborted" in out:
+                raise RuntimeError(
+                    "تعذّر بدء التطبيق. tried=" + ", ".join(tried) + " | " + out.strip()[:200]
+                )
+            return f"launched {pkg} via monkey"
         if action == "force_stop":
             pkg = step.get("package") or self.scenario.get("package") or "com.flc.azkari"
             dev.shell("am", "force-stop", pkg)

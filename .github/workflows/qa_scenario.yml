@@ -154,6 +154,10 @@ jobs:
           [ "$booted" = "1" ] || { echo "::error::boot timeout"; tail -40 emulator.log; exit 1; }
           adb -s "$SERIAL" shell input keyevent KEYCODE_WAKEUP || true
           adb -s "$SERIAL" shell wm dismiss-keyguard || true
+          # شاشة أصغر = دليل أخف في المستودع (ونفس التخطيط النسبي).
+          adb -s "$SERIAL" shell wm size 720x1600 || true
+          adb -s "$SERIAL" shell wm density 320 || true
+          sleep 2
 
           OUT="qa/runs/${GITHUB_RUN_ID}"
           mkdir -p "$OUT"
