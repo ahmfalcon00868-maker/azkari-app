@@ -140,7 +140,47 @@ class Runner:
             os.makedirs(path, exist_ok=True)
         self.results: list[dict] = []
         self.logcat_lines: list[str] = []
+        self.last_signature: str | None = None
+        self.last_strings: list[str] = []
+        self.vars_file = os.path.join(out, "vars.json")
+        self.vars: dict[str, str] = {}
+        if os.path.exists(self.vars_file):
+            try:
+                with open(self.vars_file, encoding="utf-8") as handle:
+                    self.vars = json.load(handle)
+            except Exception:  # noqa: BLE001
+                self.vars = {}
+        self._save_vars()
         self._dump_logcat()
+
+    # ── أدوات تحليل الشاشة ────────────────────────────────────────────────
+    @staticmethod
+    def _strings(nodes: list[dict]) -> list[str]:
+        out: list[str] = []
+        for node in nodes:
+            for key in ("text", "desc"):
+                value = (node.get(key) or "").strip()
+                if value:
+                    out.append(value)
+        return out
+
+    @classmethod
+    def _signature(cls, nodes: list[dict]) -> str:
+        joined = "\n".join(sorted(cls._strings(nodes)))
+        return hashlib.sha1(joined.encode("utf-8")).hexdigest()[:16]
+
+    def _now(self) -> tuple[list[dict], str, list[str]]:
+        nodes, raw = self.dev.dump_ui()
+        return nodes, self._signature(nodes), self._strings(nodes)
+
+    def _save_vars(self) -> None:
+        with open(self.vars_file, "w", encoding="utf-8") as handle:
+            json.dump(self.vars, handle, ensure_ascii=False, indent=2)
+
+    @staticmethod
+    def _normalise_digits(value: str) -> str:
+        table = {ord("٠") + i: str(i) for i in range(10)}
+        return value.translate(table)
 
     # ── logcat ─────────────────────────────────────────────────────────────
     def _read_logcat(self) -> list[str]:
@@ -183,10 +223,13 @@ class Runner:
             "action": action,
             "name": name,
             "ok": ok,
+            "status": "PASS" if ok else "FAIL",
             "detail": detail,
             "ms": int((time.time() - started) * 1000),
             "artifacts": [],
         }
+        if ok and self.last_strings:
+            record["visible"] = self.last_strings[:14]
 
         if ok and step.get("shot"):
             shot = os.path.join(self.shots, f"{i:02d}_{_safe(name)}.png")
@@ -209,6 +252,7 @@ class Runner:
             record["optional"] = True
             if not ok:
                 record["ok"] = True
+                record["status"] = "PASS"
                 record["detail"] = f"(optional) {detail}"
         self.results.append(record)
         return record
@@ -382,18 +426,120 @@ class Runner:
         if action == "logcat_mark":
             name = step.get("name") or f"mark_{len(self.results)}"
             return self.logcat_mark(name)
+        if action in ("snapshot", "screen"):
+            nodes, raw = self.dev.dump_ui()
+            signature, strings = self._signature(nodes), self._strings(nodes)
+            name = step.get("name") or f"screen_{len(self.results)}"
+            xml = os.path.join(self.uis, f"{_safe(name)}.xml")
+            with open(xml, "w", encoding="utf-8") as handle:
+                handle.write(raw)
+            shot = os.path.join(self.shots, f"{_safe(name)}.png")
+            self.dev.screenshot(shot)
+            self.last_signature, self.last_strings = signature, strings
+            return f"{signature} ({len(nodes)} nodes) -> {os.path.basename(shot)}"
+        if action == "assert_changed":
+            nodes, signature, strings = self._now()
+            if self.last_signature is None:
+                raise RuntimeError("assert_changed بلا شاشة سابقة (استخدم snapshot أولًا)")
+            if signature == self.last_signature:
+                raise AssertionError(
+                    f"الشاشة لم تتغيّر (نفس التوقيع {signature}) — الضغط لم يُنتج انتقالًا"
+                )
+            previous = self.last_signature
+            self.last_signature, self.last_strings = signature, strings
+            return f"changed {previous} -> {signature} ({len(nodes)} nodes)"
+        if action == "assert_screen":
+            wanted = [str(w) for w in (step.get("any") or [])]
+            if not wanted:
+                raise ValueError("assert_screen يحتاج any=[...]")
+            nodes, signature, strings = self._now()
+            matched = [w for w in wanted if any(w in s for s in strings)]
+            self.last_signature, self.last_strings = signature, strings
+            if not matched:
+                raise AssertionError(
+                    "لا علامة مميزة للشاشة. المطلوب أحد: "
+                    + ", ".join(wanted)
+                    + " | الظاهر: "
+                    + " / ".join(strings[:8])
+                )
+            return f"marker={matched[0]} ({len(nodes)} nodes, sig={signature})"
+        if action == "assert_not_text":
+            value = step["text"].strip().lower()
+            _, signature, strings = self._now()
+            self.last_signature, self.last_strings = signature, strings
+            if any(value in s.lower() for s in strings):
+                raise AssertionError(f"'{step['text']}' ما زال ظاهرًا")
+            return f"absent '{step['text']}' ✓"
+        if action in ("capture_text", "assert_var"):
+            var = step["var"]
+            contains = step.get("contains") or ""
+            regex = step.get("regex") or r"([0-9\u0660-\u0669]+)"
+            _, _, strings = self._now()
+            candidates = [x for x in strings if contains in x]
+            found = None
+            for text in candidates:
+                match = re.search(regex, self._normalise_digits(text))
+                if match:
+                    found = match.group(1)
+                    break
+            if action == "capture_text":
+                if found is None:
+                    raise AssertionError(
+                        f"لم أستخرج قيمة لـ'{var}' (contains='{contains}') من: "
+                        + " / ".join(strings[:8])
+                    )
+                self.vars[var] = found
+                self._save_vars()
+                return f"{var}={found}"
+            expected = self.vars.get(var)
+            if expected is None:
+                raise AssertionError(f"لا قيمة محفوظة لـ'{var}' (capture_text أولًا)")
+            if found != expected:
+                raise AssertionError(f"{var}: قبل={expected} بعد={found} (لم تُحفظ)")
+            return f"{var}={found} محفوظة ✓"
+        if action == "assert_no_crash":
+            crash = self.dev.exec_out("logcat", "-d", "-b", "crash", "-v", "threadtime")
+            text = crash.decode("utf-8", "replace")
+            if "FATAL EXCEPTION" in text:
+                first = next(
+                    (l for l in text.splitlines() if "FATAL EXCEPTION" in l), ""
+                )
+                raise AssertionError(f"crash في السجل: {first[:160]}")
+            return "no crash ✓"
         raise ValueError(f"خطوة غير معروفة: '{action}'")
 
     # ── التشغيل ────────────────────────────────────────────────────────────
     def run(self) -> int:
         steps = self.scenario.get("steps") or []
+        blocked_reason: str | None = None
         for i, step in enumerate(steps, start=1):
+            if blocked_reason is not None:
+                # خطوة لم تُنفَّذ لأن شرطًا سابقًا فشل ⇒ BLOCKED لا FAIL.
+                name = step.get("name") or step.get("action") or "step"
+                self.results.append(
+                    {
+                        "i": i,
+                        "action": step.get("action") or "",
+                        "name": name,
+                        "ok": False,
+                        "status": "BLOCKED",
+                        "detail": f"محجوبة بسبب: {blocked_reason}",
+                        "ms": 0,
+                        "artifacts": [],
+                    }
+                )
+                continue
             record = self.run_step(i, step)
-            flag = "OK  " if record["ok"] else "FAIL"
+            flag = {"PASS": "OK  ", "FAIL": "FAIL"}.get(record["status"], "?   ")
             print(f"[qa] {flag} {i:02d} {record['action']:<14} {record['detail'][:160]}")
-            if not record["ok"] and not self.scenario.get("continue_on_error"):
-                print("[qa] توقّف عند أول فشل (continue_on_error=false)")
-                break
+            if not record["ok"]:
+                if step.get("gate"):
+                    blocked_reason = f"بوّابة فاشلة: الخطوة {i} ({record['action']})"
+                    record["gate"] = True
+                    print(f"[qa] البوّابة فشلت ⇒ ما بعدها BLOCKED: {blocked_reason}")
+                elif not self.scenario.get("continue_on_error"):
+                    blocked_reason = f"توقف عند الخطوة {i}"
+                    print("[qa] توقّف عند أول فشل (continue_on_error=false)")
 
         crash = self.dev.exec_out("logcat", "-d", "-b", "crash", "-v", "threadtime")
         with open(os.path.join(self.logs, "crash_buffer.txt"), "wb") as handle:
@@ -403,7 +549,8 @@ class Runner:
             os.path.join(self.logs, "final.txt"), os.path.join(self.logs, "full.txt")
         )
 
-        failures = [r for r in self.results if not r["ok"]]
+        failures = [r for r in self.results if r["status"] == "FAIL"]
+        blocked = [r for r in self.results if r["status"] == "BLOCKED"]
         summary = {
             "scenario": self.scenario.get("name") or "unnamed",
             "api": self.api,
@@ -412,8 +559,10 @@ class Runner:
             "started_at": self.scenario.get("_started_at"),
             "finished_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "steps_total": len(self.results),
+            "steps_passed": len([r for r in self.results if r["status"] == "PASS"]),
             "steps_failed": len(failures),
-            "passed": not failures,
+            "steps_blocked": len(blocked),
+            "passed": not failures and not blocked,
             "failures": [
                 {"i": r["i"], "action": r["action"], "detail": r["detail"]}
                 for r in failures
@@ -423,8 +572,11 @@ class Runner:
         with open(os.path.join(self.out, "summary.json"), "w", encoding="utf-8") as handle:
             json.dump(summary, handle, ensure_ascii=False, indent=2)
 
-        print(f"[qa] steps={len(self.results)} failed={len(failures)}")
-        return 0 if not failures else 1
+        print(
+            f"[qa] steps={len(self.results)} passed={len([r for r in self.results if r['status'] == 'PASS'])} "
+            f"failed={len(failures)} blocked={len(blocked)}"
+        )
+        return 0 if not failures and not blocked else 1
 
 
 # ─────────────────────────────── أدوات ──────────────────────────────────────

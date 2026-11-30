@@ -32,21 +32,32 @@ def main(argv: list[str]) -> int:
         data = json.load(handle)
 
     lines.append(
-        f"**result: {'PASS' if data['passed'] else 'FAIL'}** — "
-        f"steps {data['steps_total']} / failed {data['steps_failed']}"
+        f"**result: {'PASS' if data['passed'] else ('BLOCKED' if data.get('steps_failed', 0) == 0 else 'FAIL')}** — "
+        f"steps {data['steps_total']} · pass {data.get('steps_passed', '?')} · "
+        f"fail {data['steps_failed']} · blocked {data.get('steps_blocked', 0)}"
     )
-    lines += ["", "| # | action | ok | detail | artifacts |", "|---|--------|----|--------|-----------|"]
+    lines += [
+        "",
+        "| # | action | status | detail | evidence |",
+        "|---|--------|--------|--------|----------|",
+    ]
     for step in data["steps"]:
-        detail = (step["detail"] or "").replace("|", "/")[:120]
-        arts = ", ".join(step.get("artifacts") or [])[:160]
+        detail = (step["detail"] or "").replace("|", "/")[:160]
+        arts = ", ".join(step.get("artifacts") or [])[:200]
         lines.append(
-            f"| {step['i']} | {step['action']} | {'OK' if step['ok'] else 'FAIL'} "
+            f"| {step['i']} | {step['action']} | **{step.get('status', 'PASS' if step['ok'] else 'FAIL')}** "
             f"| {detail} | {arts} |"
         )
-    if data["failures"]:
-        lines += ["", "## Failures"]
-        for failure in data["failures"]:
+    failures = [s for s in data["steps"] if s.get("status") == "FAIL"]
+    blocked = [s for s in data["steps"] if s.get("status") == "BLOCKED"]
+    if failures:
+        lines += ["", "## FAIL"]
+        for failure in failures:
             lines.append(f"- **{failure['i']} {failure['action']}**: {failure['detail']}")
+    if blocked:
+        lines += ["", "## BLOCKED"]
+        for item in blocked:
+            lines.append(f"- **{item['i']} {item['action']}**: {item['detail']}")
 
     text = "\n".join(lines) + "\n"
     print(text)
