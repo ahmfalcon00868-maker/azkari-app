@@ -1,0 +1,337 @@
+{
+  "scenario": "onboarding2",
+  "api": "34",
+  "serial": "emulator-5554",
+  "apk_sha256": "993f04025a67597870d68ac6e0054371a870c427d6bb6fadc23b08a7586714bc",
+  "started_at": "2026-11-30T20:28:33Z",
+  "finished_at": "2026-11-30T20:32:02Z",
+  "steps_total": 30,
+  "steps_failed": 0,
+  "passed": true,
+  "failures": [],
+  "steps": [
+    {
+      "i": 1,
+      "action": "launch",
+      "name": "launch",
+      "ok": true,
+      "detail": "launched com.flc.azkari/com.ryanheise.audioservice.AudioServiceActivity (Starting: Intent { cmp=com.flc.azkari/com.ryanheise.audioservice.AudioServiceAct)",
+      "ms": 2798,
+      "artifacts": []
+    },
+    {
+      "i": 2,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 7000ms",
+      "ms": 7000,
+      "artifacts": []
+    },
+    {
+      "i": 3,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "tap 'متابعة' @ (540,1790)",
+      "ms": 2681,
+      "artifacts": [],
+      "optional": true
+    },
+    {
+      "i": 4,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 2500ms",
+      "ms": 2500,
+      "artifacts": []
+    },
+    {
+      "i": 5,
+      "action": "dump",
+      "name": "01_reminder_style",
+      "ok": true,
+      "detail": "ui/01_reminder_style.xml (14 nodes)",
+      "ms": 2294,
+      "artifacts": [
+        "shots/05_01_reminder_style.png"
+      ]
+    },
+    {
+      "i": 6,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "tap 'مركز الإشعارات' @ (540,495)",
+      "ms": 2072,
+      "artifacts": []
+    },
+    {
+      "i": 7,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 2500ms",
+      "ms": 2500,
+      "artifacts": []
+    },
+    {
+      "i": 8,
+      "action": "dump",
+      "name": "02_frequency_dialog",
+      "ok": true,
+      "detail": "ui/02_frequency_dialog.xml (20 nodes)",
+      "ms": 2113,
+      "artifacts": [
+        "shots/08_02_frequency_dialog.png"
+      ]
+    },
+    {
+      "i": 9,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "(optional) LookupError: لا عنصر يحتوي 'حفظ' (text/desc)",
+      "ms": 17597,
+      "artifacts": [
+        "logcat/fail_09_tap_text.txt",
+        "shots/09_tap_text_FAIL.png"
+      ],
+      "optional": true
+    },
+    {
+      "i": 10,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "(optional) LookupError: لا عنصر يحتوي 'تم' (text/desc)",
+      "ms": 17015,
+      "artifacts": [
+        "logcat/fail_10_tap_text.txt",
+        "shots/10_tap_text_FAIL.png"
+      ],
+      "optional": true
+    },
+    {
+      "i": 11,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "(optional) LookupError: لا عنصر يحتوي 'متابعة' (text/desc)",
+      "ms": 16623,
+      "artifacts": [
+        "logcat/fail_11_tap_text.txt",
+        "shots/11_tap_text_FAIL.png"
+      ],
+      "optional": true
+    },
+    {
+      "i": 12,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "(optional) LookupError: لا عنصر يحتوي 'موافق' (text/desc)",
+      "ms": 16690,
+      "artifacts": [
+        "logcat/fail_12_tap_text.txt",
+        "shots/12_tap_text_FAIL.png"
+      ],
+      "optional": true
+    },
+    {
+      "i": 13,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 2500ms",
+      "ms": 2500,
+      "artifacts": []
+    },
+    {
+      "i": 14,
+      "action": "dump",
+      "name": "03_after_dialog",
+      "ok": true,
+      "detail": "ui/03_after_dialog.xml (20 nodes)",
+      "ms": 1999,
+      "artifacts": [
+        "shots/14_03_after_dialog.png"
+      ]
+    },
+    {
+      "i": 15,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "(optional) LookupError: لا عنصر يحتوي 'الرئيسية' (text/desc)",
+      "ms": 16650,
+      "artifacts": [
+        "logcat/fail_15_tap_text.txt",
+        "shots/15_tap_text_FAIL.png"
+      ],
+      "optional": true
+    },
+    {
+      "i": 16,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 2500ms",
+      "ms": 2500,
+      "artifacts": []
+    },
+    {
+      "i": 17,
+      "action": "dump",
+      "name": "04_home",
+      "ok": true,
+      "detail": "ui/04_home.xml (20 nodes)",
+      "ms": 1958,
+      "artifacts": [
+        "shots/17_04_home.png"
+      ]
+    },
+    {
+      "i": 18,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "(optional) LookupError: لا عنصر يحتوي 'الأذكار' (text/desc)",
+      "ms": 16665,
+      "artifacts": [
+        "logcat/fail_18_tap_text.txt",
+        "shots/18_tap_text_FAIL.png"
+      ],
+      "optional": true
+    },
+    {
+      "i": 19,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 2500ms",
+      "ms": 2500,
+      "artifacts": []
+    },
+    {
+      "i": 20,
+      "action": "dump",
+      "name": "05_azkar",
+      "ok": true,
+      "detail": "ui/05_azkar.xml (20 nodes)",
+      "ms": 1963,
+      "artifacts": [
+        "shots/20_05_azkar.png"
+      ]
+    },
+    {
+      "i": 21,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "(optional) LookupError: لا عنصر يحتوي 'السبحة' (text/desc)",
+      "ms": 16711,
+      "artifacts": [
+        "logcat/fail_21_tap_text.txt",
+        "shots/21_tap_text_FAIL.png"
+      ],
+      "optional": true
+    },
+    {
+      "i": 22,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 2500ms",
+      "ms": 2500,
+      "artifacts": []
+    },
+    {
+      "i": 23,
+      "action": "dump",
+      "name": "06_tasbih",
+      "ok": true,
+      "detail": "ui/06_tasbih.xml (20 nodes)",
+      "ms": 1992,
+      "artifacts": [
+        "shots/23_06_tasbih.png"
+      ]
+    },
+    {
+      "i": 24,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "(optional) LookupError: لا عنصر يحتوي 'القرآن' (text/desc)",
+      "ms": 16613,
+      "artifacts": [
+        "logcat/fail_24_tap_text.txt",
+        "shots/24_tap_text_FAIL.png"
+      ],
+      "optional": true
+    },
+    {
+      "i": 25,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 2500ms",
+      "ms": 2500,
+      "artifacts": []
+    },
+    {
+      "i": 26,
+      "action": "dump",
+      "name": "07_quran",
+      "ok": true,
+      "detail": "ui/07_quran.xml (20 nodes)",
+      "ms": 1958,
+      "artifacts": [
+        "shots/26_07_quran.png"
+      ]
+    },
+    {
+      "i": 27,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "(optional) LookupError: لا عنصر يحتوي 'المزيد' (text/desc)",
+      "ms": 16692,
+      "artifacts": [
+        "logcat/fail_27_tap_text.txt",
+        "shots/27_tap_text_FAIL.png"
+      ],
+      "optional": true
+    },
+    {
+      "i": 28,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 2500ms",
+      "ms": 2500,
+      "artifacts": []
+    },
+    {
+      "i": 29,
+      "action": "dump",
+      "name": "08_more",
+      "ok": true,
+      "detail": "ui/08_more.xml (20 nodes)",
+      "ms": 1943,
+      "artifacts": [
+        "shots/29_08_more.png"
+      ]
+    },
+    {
+      "i": 30,
+      "action": "logcat_mark",
+      "name": "navigation",
+      "ok": true,
+      "detail": "logcat/navigation.txt",
+      "ms": 221,
+      "artifacts": []
+    }
+  ]
+}
