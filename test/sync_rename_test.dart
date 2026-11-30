@@ -26,50 +26,50 @@ SyncDoc _docWith({required String device, required int n}) {
 void main() {
   group('إعادة تسمية مساهمة الجهاز', () {
     test('T18: القيمة تُنقل كما هي بلا زيادة ولا نقصان', () {
-      final SyncDoc doc = _docWith(device: 'dev-old', n: 7);
+      final SyncDoc doc = _docWith(device: 'dev-aaaa', n: 7);
       final int totalBefore = doc.counter(SyncKeys.tasbihLifetime).total;
 
-      final String? target = SyncRename.rename(doc, 'dev-old', 'dev-new');
+      final String? target = SyncRename.rename(doc, 'dev-aaaa', 'dev-bbbb');
 
-      expect(target, 'dev-new');
-      expect(doc.device, 'dev-new');
+      expect(target, 'dev-bbbb');
+      expect(doc.device, 'dev-bbbb');
       final CounterEntry moved =
-          doc.counter(SyncKeys.tasbihLifetime).devices['dev-new']!;
+          doc.counter(SyncKeys.tasbihLifetime).devices['dev-bbbb']!;
       expect(moved.n, 7);
       expect(moved.seq, 7);
       expect(doc.counter(SyncKeys.tasbihLifetime).total, totalBefore);
-      expect(doc.counter(SyncKeys.tasbihLifetime).devices.containsKey('dev-old'),
+      expect(doc.counter(SyncKeys.tasbihLifetime).devices.containsKey('dev-aaaa'),
           isFalse);
-      expect(doc.items['bookmarkedSurahs']!.items['2']!.d, 'dev-new');
-      expect(doc.values['tasbihPhrase']!.d, 'dev-new');
+      expect(doc.items['bookmarkedSurahs']!.items['2']!.d, 'dev-bbbb');
+      expect(doc.values['tasbihPhrase']!.d, 'dev-bbbb');
       expect(doc.values['tasbihPhrase']!.v, 'سبحان الله');
     });
 
     test('T19: تصادم الاسم ⇒ مفتاح جديد بلاحقة، بلا دمج المساهمتين', () {
-      final SyncDoc doc = _docWith(device: 'dev-old', n: 5);
+      final SyncDoc doc = _docWith(device: 'dev-aaaa', n: 5);
       doc.counters[SyncKeys.tasbihLifetime] =
           doc.counter(SyncKeys.tasbihLifetime).merge(
                 DeviceCounter(<String, CounterEntry>{
-                  'dev-new': const CounterEntry(n: 9, seq: 9),
+                  'dev-bbbb': const CounterEntry(n: 9, seq: 9),
                 }),
               );
 
-      final String? target = SyncRename.rename(doc, 'dev-old', 'dev-new');
+      final String? target = SyncRename.rename(doc, 'dev-aaaa', 'dev-bbbb');
 
-      expect(target, 'dev-new#2');
+      expect(target, 'dev-bbbb#2');
       final DeviceCounter counter = doc.counter(SyncKeys.tasbihLifetime);
-      expect(counter.devices['dev-new']!.n, 9, reason: 'المساهمة القائمة لم تُمسّ');
-      expect(counter.devices['dev-new#2']!.n, 5, reason: 'المنقولة بقيمتها');
+      expect(counter.devices['dev-bbbb']!.n, 9, reason: 'المساهمة القائمة لم تُمسّ');
+      expect(counter.devices['dev-bbbb#2']!.n, 5, reason: 'المنقولة بقيمتها');
       expect(counter.total, 14, reason: 'لا جمع في مفتاح واحد');
       expect(counter.devices.length, 2);
     });
 
     test('T20: عاطلة — تشغيلها ثانيًا لا يغيّر شيئًا', () {
-      final SyncDoc doc = _docWith(device: 'dev-old', n: 3);
-      SyncRename.rename(doc, 'dev-old', 'dev-new');
+      final SyncDoc doc = _docWith(device: 'dev-aaaa', n: 3);
+      SyncRename.rename(doc, 'dev-aaaa', 'dev-bbbb');
       final String afterFirst = SyncPending.contentKey(doc);
 
-      final String? second = SyncRename.rename(doc, 'dev-old', 'dev-new');
+      final String? second = SyncRename.rename(doc, 'dev-aaaa', 'dev-bbbb');
 
       expect(second, isNull);
       expect(SyncPending.contentKey(doc), afterFirst);
@@ -120,34 +120,34 @@ void main() {
     test('T32: مستند قديم ⇒ loadMeta يحفظ الجهاز وcapture يعيد التسمية ودورة كاملة',
         () async {
       final SharedPreferences prefs = await device(<String, Object>{
-        SyncKeys.deviceKey: 'dev-new',
+        SyncKeys.deviceKey: 'dev-bbbb',
         SyncKeys.tasbihLifetime: 6,
-        SyncKeys.metaKey: metaWith('dev-old', <String, Object?>{
+        SyncKeys.metaKey: metaWith('dev-aaaa', <String, Object?>{
           'tasbihLifetime': <String, Object?>{
-            'dev-old': <String, Object?>{'n': 6, 's': 6},
+            'dev-aaaa': <String, Object?>{'n': 6, 's': 6},
           },
         }),
       });
 
       // (1) الهوية القديمة محفوظة، لا يطمسها deviceKey الحالي.
-      expect(SyncStore.loadMeta(prefs).device, 'dev-old');
+      expect(SyncStore.loadMeta(prefs).device, 'dev-aaaa');
 
       // (2) capture يعيد التسمية بحفظ القيمة قبل استبدال الهوية.
       final SyncDoc doc = await SyncStore.capture(prefs);
-      expect(doc.device, 'dev-new');
-      expect(doc.counter(SyncKeys.tasbihLifetime).devices['dev-old'], isNull);
-      expect(doc.counter(SyncKeys.tasbihLifetime).devices['dev-new']!.n, 6);
-      expect(doc.counter(SyncKeys.tasbihLifetime).devices['dev-new']!.seq, 6);
-      expect(doc.items['bookmarkedSurahs']!.items['2']!.d, 'dev-new');
-      expect(doc.values['tasbihPhrase']!.d, 'dev-new');
+      expect(doc.device, 'dev-bbbb');
+      expect(doc.counter(SyncKeys.tasbihLifetime).devices['dev-aaaa'], isNull);
+      expect(doc.counter(SyncKeys.tasbihLifetime).devices['dev-bbbb']!.n, 6);
+      expect(doc.counter(SyncKeys.tasbihLifetime).devices['dev-bbbb']!.seq, 6);
+      expect(doc.items['bookmarkedSurahs']!.items['2']!.d, 'dev-bbbb');
+      expect(doc.values['tasbihPhrase']!.d, 'dev-bbbb');
       expect(doc.values['tasbihPhrase']!.v, 'سبحان الله');
 
       // (3) دورة مزامنة كاملة والخادم يحمل مساهمة الجهاز القديم أيضًا.
       final FakeSyncServer server = FakeSyncServer();
-      final SyncDoc seeded = SyncDoc(device: 'dev-old');
+      final SyncDoc seeded = SyncDoc(device: 'dev-aaaa');
       seeded.counters[SyncKeys.tasbihLifetime] = DeviceCounter(
         <String, CounterEntry>{
-          'dev-old': const CounterEntry(n: 4, seq: 4),
+          'dev-aaaa': const CounterEntry(n: 4, seq: 4),
         },
       );
       server.seedDoc(seeded);
@@ -159,20 +159,20 @@ void main() {
 
       final SyncDoc row = server.doc();
       expect(run.outcome.ok, isTrue);
-      expect(row.counter(SyncKeys.tasbihLifetime).devices['dev-old']!.n, 4,
+      expect(row.counter(SyncKeys.tasbihLifetime).devices['dev-aaaa']!.n, 4,
           reason: 'مساهمة الجهاز القديم لم تُدمج ولا تُمحَ');
-      expect(row.counter(SyncKeys.tasbihLifetime).devices['dev-new']!.n, 6);
+      expect(row.counter(SyncKeys.tasbihLifetime).devices['dev-bbbb']!.n, 6);
       expect(row.counter(SyncKeys.tasbihLifetime).total, 10);
     });
 
     test('T33: تصادم داخل capture ⇒ لاحقة فريدة بلا دمج', () async {
       final SharedPreferences prefs = await device(<String, Object>{
-        SyncKeys.deviceKey: 'dev-new',
+        SyncKeys.deviceKey: 'dev-bbbb',
         SyncKeys.tasbihLifetime: 14,
-        SyncKeys.metaKey: metaWith('dev-old', <String, Object?>{
+        SyncKeys.metaKey: metaWith('dev-aaaa', <String, Object?>{
           'tasbihLifetime': <String, Object?>{
-            'dev-old': <String, Object?>{'n': 5, 's': 5},
-            'dev-new': <String, Object?>{'n': 9, 's': 9},
+            'dev-aaaa': <String, Object?>{'n': 5, 's': 5},
+            'dev-bbbb': <String, Object?>{'n': 9, 's': 9},
           },
         }),
       });
@@ -180,9 +180,9 @@ void main() {
       final SyncDoc doc = await SyncStore.capture(prefs);
       final DeviceCounter counter = doc.counter(SyncKeys.tasbihLifetime);
 
-      expect(counter.devices['dev-new']!.n, 9, reason: 'المساهمة القائمة سليمة');
-      expect(counter.devices['dev-new#2']!.n, 5, reason: 'المنقولة بقيمتها');
-      expect(counter.devices['dev-old'], isNull);
+      expect(counter.devices['dev-bbbb']!.n, 9, reason: 'المساهمة القائمة سليمة');
+      expect(counter.devices['dev-bbbb#2']!.n, 5, reason: 'المنقولة بقيمتها');
+      expect(counter.devices['dev-aaaa'], isNull);
       expect(counter.total, 14, reason: 'لا جمع');
     });
   });

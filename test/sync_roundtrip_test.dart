@@ -466,7 +466,11 @@ void main() {
       final renamed = await SyncStore.capture(prefs, now: 2000);
       expect(renamed.counter('tasbihLifetime').total, 5,
           reason: 'لا مضاعفة عند تغيير المعرّف مع بقاء المستند');
-      expect(renamed.counter('tasbihLifetime').entryFor('device-aaaa').n, 5);
+      // (S4) المساهمة انتقلت إلى المعرّف الجديد **بقيمتها** بلا مضاعفة،
+      // ولم يبقَ للمعرّف القديم أثر (لا دمج ولا نسخة مكرّرة).
+      expect(renamed.counter('tasbihLifetime').devices['device-aaaa'], isNull);
+      expect(
+          renamed.counter('tasbihLifetime').entryFor('device-aaaa-user-0001').n, 5);
 
       // زيادة واحدة بعد ذلك تُحسب مرة واحدة.
       await prefs.setInt('tasbihLifetime', 6);
