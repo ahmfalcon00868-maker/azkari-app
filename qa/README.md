@@ -25,10 +25,22 @@
 
 ```json
 // qa/trigger/request.json
-{ "request_id": "r2-<anything-new>", "scenario": "smoke",
+{ "request_id": "r10-<anything-new>", "scenario": "smoke",
   "api_level": 34, "source_run": "<build_apk run id أو \"\" لآخر ناجح>",
-  "commit_evidence": true }
+  "network": "off", "screen": "native", "commit_evidence": true }
 ```
+
+| المفتاح | القيم | المعنى |
+|---|---|---|
+| `request_id` | أي نص جديد | تغييره وحده يكفي لبدء تشغيل |
+| `scenario` | اسم ملف في `qa/scenarios` | السيناريو المُنفَّذ |
+| `source_run` | معرّف `build_apk` أو `""` | الـAPK الذي يُثبَّت |
+| `network` | `off` (افتراضي) / `on` | `off` = عزل شبكة **متحقَّق** (ping) وإلا يتوقف التشغيل — يحمي Supabase من هويات اختبار |
+| `screen` | `small` (720×1600) / `native` | دقة المحاكي (الدليل أخفّ في `small`) |
+| `commit_evidence` | `true`/`false` | إيداع الدليل في `qa/runs/<run_id>/` |
+
+**النتائج الفعلية والملاحظات:** `qa/findings.md` (مثال: مكوّن الإقلاع ليس `.MainActivity`، وجولة
+الشرح تحجب التنقل حتى «تخطي»، ومع انقطاع الشبكة يبقى `auth:localOnly` بلا هوية جديدة).
 
 ```bash
 git add qa/trigger/request.json && git commit -m "qa: request <id>" && git push
