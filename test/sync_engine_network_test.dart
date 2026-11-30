@@ -110,7 +110,7 @@ void main() {
       };
       a = (await syncState(a, server)).state;
 
-      final String? hashBefore = a[SyncStore.pushedHashKey];
+      final Object? hashBefore = a[SyncStore.pushedHashKey];
       expect(hashBefore, isNotNull, reason: 'رفع سابق ناجح');
 
       // السحب الأول ينجح، والثاني (قراءة التحقق) يفشل.
@@ -120,7 +120,7 @@ void main() {
       });
 
       expect(interrupted.outcome.kind, SyncOutcomeKind.offline);
-      expect(interrupted.state[SyncStore.pushedHashKey], hashBefore,
+      expect(interrupted.state[SyncStore.pushedHashKey], equals(hashBefore),
           reason: 'لا تتقدّم بصمة الرفع بلا تأكيد');
       expect(server.doc().counter(SyncKeys.tasbihLifetime).total, 7,
           reason: 'الكتابة نجحت فعلًا، والنقص محلي فقط');

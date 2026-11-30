@@ -247,7 +247,7 @@ void main() {
         SyncKeys.tasbihLifetime: 1,
       };
       a = (await syncState(a, server)).state;
-      final String? hashBefore = a[SyncStore.pushedHashKey];
+      final Object? hashBefore = a[SyncStore.pushedHashKey];
       expect(hashBefore, isNotNull);
 
       server.failPushTimes = 99;
@@ -258,7 +258,7 @@ void main() {
 
       expect(run.outcome.kind, SyncOutcomeKind.conflict);
       expect(run.outcome.ok, isFalse);
-      expect(run.state[SyncStore.pushedHashKey], hashBefore,
+      expect(run.state[SyncStore.pushedHashKey], equals(hashBefore),
           reason: 'لا تتقدّم بصمة الرفع بلا تأكيد');
     });
 
@@ -269,7 +269,7 @@ void main() {
         SyncKeys.tasbihLifetime: 1,
       };
       a = (await syncState(a, server)).state;
-      final String? hashBefore = a[SyncStore.pushedHashKey];
+      final Object? hashBefore = a[SyncStore.pushedHashKey];
       expect(hashBefore, isNotNull);
 
       server.dropContributionOnWrite = true;
@@ -279,7 +279,7 @@ void main() {
 
       expect(run.outcome.ok, isFalse);
       expect(run.outcome.rounds, 3);
-      expect(run.state[SyncStore.pushedHashKey], hashBefore);
+      expect(run.state[SyncStore.pushedHashKey], equals(hashBefore));
       expect(run.state[SyncKeys.tasbihLifetime], 8,
           reason: 'البيانات المحلية سليمة');
     });
