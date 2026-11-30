@@ -247,6 +247,8 @@ void main() {
         SyncKeys.tasbihLifetime: 1,
       };
       a = (await syncState(a, server)).state;
+      final String? hashBefore = a[SyncStore.pushedHashKey];
+      expect(hashBefore, isNotNull);
 
       server.failPushTimes = 99;
       server.failPushStatus = PushStatus.conflict;
@@ -256,8 +258,8 @@ void main() {
 
       expect(run.outcome.kind, SyncOutcomeKind.conflict);
       expect(run.outcome.ok, isFalse);
-      expect(run.state[SyncStore.pushedHashKey], isNull,
-          reason: 'لا بصمة رفع لكتابة لم تُؤكَّد');
+      expect(run.state[SyncStore.pushedHashKey], hashBefore,
+          reason: 'لا تتقدّم بصمة الرفع بلا تأكيد');
     });
 
     test('R4: «معلّق» لا يُمسح قبل مطابقة المرفوع', () async {
@@ -267,6 +269,8 @@ void main() {
         SyncKeys.tasbihLifetime: 1,
       };
       a = (await syncState(a, server)).state;
+      final String? hashBefore = a[SyncStore.pushedHashKey];
+      expect(hashBefore, isNotNull);
 
       server.dropContributionOnWrite = true;
       final SyncRun run = await syncState(a, server, prepare: (p) async {
@@ -275,7 +279,7 @@ void main() {
 
       expect(run.outcome.ok, isFalse);
       expect(run.outcome.rounds, 3);
-      expect(run.state[SyncStore.pushedHashKey], isNull);
+      expect(run.state[SyncStore.pushedHashKey], hashBefore);
       expect(run.state[SyncKeys.tasbihLifetime], 8,
           reason: 'البيانات المحلية سليمة');
     });
