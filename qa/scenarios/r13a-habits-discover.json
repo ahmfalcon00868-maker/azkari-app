@@ -1,0 +1,181 @@
+{
+  "name": "r13a-habits-discover",
+  "package": "com.flc.azkari",
+  "continue_on_error": true,
+  "note": "جولة4 استكشاف: قراءة shared_prefs قبل/بعد محاولة إنجاز عادة (أذكار الصباح)، مع صور صفوف المهام وشاشة الإنجازات.",
+  "steps": [
+    {
+      "action": "launch"
+    },
+    {
+      "action": "sleep",
+      "ms": 9000
+    },
+    {
+      "action": "tap_text",
+      "text": "متابعة",
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 3000
+    },
+    {
+      "action": "tap_text",
+      "text": "مركز الإشعارات",
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "tap_text",
+      "text": "متوازن",
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "tap_text",
+      "text": "متابعة",
+      "optional": true
+    },
+    {
+      "action": "tap_text",
+      "text": "تم",
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 4000
+    },
+    {
+      "action": "dismiss_tips"
+    },
+    {
+      "action": "sleep",
+      "ms": 1500
+    },
+    {
+      "action": "snapshot",
+      "name": "01_home_tiles"
+    },
+    {
+      "action": "assert_screen",
+      "any": [
+        "المهام اليومية",
+        "أذكار الصباح"
+      ],
+      "gate": true
+    },
+    {
+      "action": "dump_prefs",
+      "name": "baseline"
+    },
+    {
+      "action": "logcat_mark",
+      "name": "baseline"
+    },
+    {
+      "action": "tap_text",
+      "text": "أذكار الصباح",
+      "gate": true
+    },
+    {
+      "action": "sleep",
+      "ms": 3000
+    },
+    {
+      "action": "dismiss_tips"
+    },
+    {
+      "action": "sleep",
+      "ms": 1200
+    },
+    {
+      "action": "snapshot",
+      "name": "02_morning_reader"
+    },
+    {
+      "action": "probe",
+      "any": [
+        "إنهاء",
+        "تم",
+        "أكملت",
+        "مكتمل",
+        "100%"
+      ]
+    },
+    {
+      "action": "tap_unlabeled_clickable",
+      "index": 0,
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 1200
+    },
+    {
+      "action": "snapshot",
+      "name": "03_after_one_tap"
+    },
+    {
+      "action": "back"
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "snapshot",
+      "name": "04_home_after_visit"
+    },
+    {
+      "action": "dump_prefs",
+      "name": "after_visit"
+    },
+    {
+      "action": "logcat_mark",
+      "name": "after_visit"
+    },
+    {
+      "action": "tap_text",
+      "text": "الإنجازات",
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "snapshot",
+      "name": "05_achievements"
+    },
+    {
+      "action": "probe",
+      "any": [
+        "المواظبة",
+        "سلسلة",
+        "إنجاز"
+      ]
+    },
+    {
+      "action": "back"
+    },
+    {
+      "action": "sleep",
+      "ms": 1500
+    },
+    {
+      "action": "assert_no_crash",
+      "gate": true
+    },
+    {
+      "action": "logcat_mark",
+      "name": "final"
+    }
+  ]
+}
