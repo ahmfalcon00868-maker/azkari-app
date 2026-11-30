@@ -1,0 +1,284 @@
+{
+  "name": "r11b-persistence",
+  "package": "com.flc.azkari",
+  "continue_on_error": true,
+  "note": "الجولة الثانية (نهائي): إغلاق تلميحات كل شاشة أولًا، عدّ سبحة فعلي مع إثبات التغيّر، ثم force-stop وإعادة تشغيل والتحقق من بقاء القيمة؛ واستكشاف المفضلة. بلا pm clear بين الخطوات.",
+  "steps": [
+    {
+      "action": "launch"
+    },
+    {
+      "action": "sleep",
+      "ms": 9000
+    },
+    {
+      "action": "tap_text",
+      "text": "متابعة",
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 3000
+    },
+    {
+      "action": "tap_text",
+      "text": "مركز الإشعارات",
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "tap_text",
+      "text": "متوازن",
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "tap_text",
+      "text": "متابعة",
+      "optional": true
+    },
+    {
+      "action": "tap_text",
+      "text": "تم",
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 4000
+    },
+    {
+      "action": "dismiss_tips"
+    },
+    {
+      "action": "sleep",
+      "ms": 1200
+    },
+    {
+      "action": "snapshot",
+      "name": "01_home_clean"
+    },
+    {
+      "action": "assert_screen",
+      "any": [
+        "المهام اليومية",
+        "الإنجازات"
+      ],
+      "gate": true
+    },
+    {
+      "action": "logcat_mark",
+      "name": "home_clean"
+    },
+    {
+      "action": "tap_text",
+      "text": "السبحة",
+      "gate": true
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "dismiss_tips"
+    },
+    {
+      "action": "sleep",
+      "ms": 1500
+    },
+    {
+      "action": "snapshot",
+      "name": "02_tasbih_ready"
+    },
+    {
+      "action": "assert_screen",
+      "any": [
+        "السبحة الإلكترونية"
+      ],
+      "gate": true
+    },
+    {
+      "action": "capture_text",
+      "var": "tasbih_before",
+      "contains": "الإجمالي",
+      "regex": "الإجمالي:\\s*([0-9]+)"
+    },
+    {
+      "action": "tap_regex",
+      "pattern": "^[0-9]+\\s*/\\s*33"
+    },
+    {
+      "action": "sleep",
+      "ms": 900
+    },
+    {
+      "action": "tap_regex",
+      "pattern": "^[0-9]+\\s*/\\s*33"
+    },
+    {
+      "action": "sleep",
+      "ms": 900
+    },
+    {
+      "action": "tap_regex",
+      "pattern": "^[0-9]+\\s*/\\s*33"
+    },
+    {
+      "action": "sleep",
+      "ms": 1200
+    },
+    {
+      "action": "snapshot",
+      "name": "03_tasbih_after_taps"
+    },
+    {
+      "action": "capture_text",
+      "var": "tasbih_after",
+      "contains": "الإجمالي",
+      "regex": "الإجمالي:\\s*([0-9]+)"
+    },
+    {
+      "action": "assert_var_differs",
+      "var": "tasbih_before",
+      "contains": "الإجمالي",
+      "regex": "الإجمالي:\\s*([0-9]+)",
+      "gate": true
+    },
+    {
+      "action": "logcat_mark",
+      "name": "tasbih_taps"
+    },
+    {
+      "action": "force_stop"
+    },
+    {
+      "action": "sleep",
+      "ms": 1500
+    },
+    {
+      "action": "launch",
+      "gate": true
+    },
+    {
+      "action": "sleep",
+      "ms": 9000
+    },
+    {
+      "action": "assert_running",
+      "gate": true
+    },
+    {
+      "action": "dismiss_tips"
+    },
+    {
+      "action": "sleep",
+      "ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "name": "04_home_after_restart"
+    },
+    {
+      "action": "assert_screen",
+      "any": [
+        "المهام اليومية",
+        "الإنجازات"
+      ],
+      "gate": true
+    },
+    {
+      "action": "tap_text",
+      "text": "السبحة",
+      "gate": true
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "dismiss_tips"
+    },
+    {
+      "action": "sleep",
+      "ms": 1200
+    },
+    {
+      "action": "snapshot",
+      "name": "05_tasbih_after_restart"
+    },
+    {
+      "action": "capture_text",
+      "var": "tasbih_restart",
+      "contains": "الإجمالي",
+      "regex": "الإجمالي:\\s*([0-9]+)"
+    },
+    {
+      "action": "assert_var",
+      "var": "tasbih_after",
+      "contains": "الإجمالي",
+      "regex": "الإجمالي:\\s*([0-9]+)",
+      "gate": true
+    },
+    {
+      "action": "logcat_mark",
+      "name": "after_restart"
+    },
+    {
+      "action": "tap_text",
+      "text": "المزيد",
+      "gate": true
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "dismiss_tips"
+    },
+    {
+      "action": "sleep",
+      "ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "name": "06_more"
+    },
+    {
+      "action": "assert_screen",
+      "any": [
+        "العبادات اليومية",
+        "الأذكار والأدعية",
+        "الأدوات والإعدادات"
+      ]
+    },
+    {
+      "action": "tap_text",
+      "text": "المفضلة",
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "snapshot",
+      "name": "07_favorites"
+    },
+    {
+      "action": "assert_running"
+    },
+    {
+      "action": "assert_no_crash",
+      "gate": true
+    },
+    {
+      "action": "logcat_mark",
+      "name": "final"
+    }
+  ]
+}

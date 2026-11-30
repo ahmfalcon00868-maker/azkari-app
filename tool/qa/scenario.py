@@ -504,6 +504,54 @@ class Runner:
                     raise AssertionError(f"التطبيق ليس في المقدمة: {focus[:160]}")
                 return f"foreground ✓ ({focus[:100]})"
             return f"focus: {focus[:140]}"
+        if action == "dismiss_tips":
+            labels = [str(x) for x in (step.get("labels") or ["تخطي", "تجاوز", "إغلاق", "تم"])]
+            max_rounds = int(step.get("max") or 4)
+            taps = 0
+            for _ in range(max_rounds):
+                nodes, _ = dev.dump_ui()
+                strings = self._strings(nodes)
+                hit = next(
+                    (l for l in labels if any(l in s for s in strings)), None
+                )
+                if hit is None:
+                    break
+                pattern = re.escape(hit)
+                target = None
+                hits = [
+                    n for n in nodes
+                    if re.search(pattern, n["text"]) or re.search(pattern, n["desc"])
+                ]
+                hits.sort(key=lambda n: (not n["clickable"], n["area"]))
+                if hits:
+                    target = hits[0]
+                if target is None:
+                    break
+                self._tap(target, hit)
+                taps += 1
+                time.sleep(1.0)
+            return f"dismissed {taps} tip(s)" if taps else "no tips"
+        if action == "assert_var_differs":
+            var = step["var"]
+            contains = step.get("contains") or ""
+            regex = step.get("regex") or r"([0-9\u0660-\u0669]+)"
+            _, _, strings = self._now()
+            found = None
+            for text in [x for x in strings if contains in x]:
+                match = re.search(regex, self._normalise_digits(text))
+                if match:
+                    found = match.group(1)
+                    break
+            base = self.vars.get(var)
+            if base is None:
+                raise AssertionError(f"لا قيمة أساس لـ'{var}'")
+            if found is None:
+                raise AssertionError(f"لم أستخرج قيمة حالية لـ'{var}'")
+            if found == base:
+                raise AssertionError(
+                    f"{var}: لم يتغيّر ({base}) — التفاعل لم يُسجَّل، الاختبار اللاحق سيكون أجوف"
+                )
+            return f"{var}: {base} -> {found} (تغيّر فعليًا)"
         if action == "probe":
             wanted = [str(w) for w in (step.get("any") or [])]
             _, _, strings = self._now()
