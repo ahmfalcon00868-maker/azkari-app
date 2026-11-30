@@ -556,6 +556,53 @@ class Runner:
                 )
             node = clickables[index]
             return self._tap(node, f"unlabeled#{index}")
+        if action == "tap_tab":
+            # ضغط تبويب مع تراجع ذكي: إن لم يظهر التبويب (شاشة داخلية/تطبيق في الخلفية)
+            # نضغط رجوعًا ثم نعيد المحاولة، بدل افتراض أن الشاشة الرئيسية ظاهرة.
+            label = str(step["text"])
+            attempts = int(step.get("attempts") or 4)
+            for _ in range(attempts):
+                nodes, _ = dev.dump_ui()
+                hits = [
+                    n for n in nodes
+                    if label.lower() in n["text"].lower()
+                    or label.lower() in n["desc"].lower()
+                ]
+                if hits:
+                    hits.sort(key=lambda n: (not n["clickable"], n["area"]))
+                    return self._tap(hits[0], label)
+                dev.shell("input", "keyevent", "KEYCODE_BACK")
+                time.sleep(1.5)
+            raise LookupError(f"لم أصل إلى تبويب '{label}' بعد {attempts} محاولات")
+        if action == "dump_prefs":
+            pkg = step.get("package") or self.scenario.get("package") or "com.flc.azkari"
+            name = step.get("name") or f"prefs_{len(self.results)}"
+            target = os.path.join(self.out, "prefs")
+            os.makedirs(target, exist_ok=True)
+            listing = dev.shell("ls", f"/data/data/{pkg}/shared_prefs").stdout.decode(
+                "utf-8", "replace"
+            )
+            files = [f for f in listing.split() if f.endswith(".xml")]
+            if not files:
+                raise RuntimeError(
+                    f"لا ملفات shared_prefs قابلة للقراءة (هل adb root ناجح؟): {listing.strip()[:120]}"
+                )
+            saved = []
+            for filename in files:
+                content = dev.exec_out("cat", f"/data/data/{pkg}/shared_prefs/{filename}")
+                path = os.path.join(target, f"{_safe(name)}_{filename}")
+                with open(path, "wb") as handle:
+                    handle.write(content)
+                entries = dict(
+                    re.findall(r'<string name="([^"]+)">([^<]*)</string>', content.decode("utf-8", "replace"))
+                )
+                entries.update(
+                    dict(re.findall(r'<boolean name="([^"]+)" value="([^"]+)"', content.decode("utf-8", "replace")))
+                )
+                self.vars[f"{name}:{filename}"] = json.dumps(entries, ensure_ascii=False)
+                saved.append(f"{filename}({len(entries)} keys)")
+            self._save_vars()
+            return "prefs: " + ", ".join(saved)
         if action == "dismiss_tips":
             labels = [str(x) for x in (step.get("labels") or ["تخطي", "تجاوز", "إغلاق", "تم"])]
             max_rounds = int(step.get("max") or 4)
