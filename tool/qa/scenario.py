@@ -468,6 +468,42 @@ class Runner:
                     + " / ".join(strings[:8])
                 )
             return f"marker={matched[0]} ({len(nodes)} nodes, sig={signature})"
+        if action == "tap_regex":
+            pattern = str(step["pattern"])
+            deadline = time.time() + float(step.get("timeout") or 15)
+            node = None
+            while time.time() < deadline and node is None:
+                nodes, _ = dev.dump_ui()
+                hits = [
+                    n
+                    for n in nodes
+                    if re.search(pattern, self._normalise_digits(n["text"]), re.I)
+                    or re.search(pattern, self._normalise_digits(n["desc"]), re.I)
+                ]
+                hits.sort(key=lambda n: (not n["clickable"], n["area"]))
+                index = int(step.get("index") or 0)
+                node = hits[index] if index < len(hits) else None
+                if node is None:
+                    time.sleep(0.8)
+            if node is None:
+                raise LookupError(f"لا عنصر يطابق النمط '{pattern}'")
+            label = node["desc"] or node["text"] or pattern
+            return self._tap(node, label.replace("\n", " / ")[:40])
+        if action in ("probe_foreground", "assert_foreground"):
+            pkg = step.get("package") or self.scenario.get("package") or "com.flc.azkari"
+            out = dev.shell("dumpsys", "window").stdout.decode("utf-8", "replace")
+            focus = ""
+            for line in out.splitlines():
+                if "mCurrentFocus" in line or "mFocusedApp" in line:
+                    focus = line.strip()
+                    if pkg in focus:
+                        break
+            self.last_strings = [focus]
+            if action == "assert_foreground":
+                if pkg not in focus:
+                    raise AssertionError(f"التطبيق ليس في المقدمة: {focus[:160]}")
+                return f"foreground ✓ ({focus[:100]})"
+            return f"focus: {focus[:140]}"
         if action == "probe":
             wanted = [str(w) for w in (step.get("any") or [])]
             _, _, strings = self._now()
