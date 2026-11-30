@@ -159,7 +159,8 @@ class FakeSyncServer implements SyncRemote {
     if (inject != null && !_injected) {
       _injected = true;
       // كاتب آخر سبقنا: يكتب ويعيد `rev` إلى expectedRev + 1.
-      payload = deepCopy(inject());
+      final Map<String, dynamic>? injected = inject();
+      if (injected != null) payload = deepCopy(injected);
       rev = expectedRev + 1;
       updatedAt = 'rev:${expectedRev + 1}';
     }

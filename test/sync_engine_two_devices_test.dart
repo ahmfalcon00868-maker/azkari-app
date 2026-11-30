@@ -312,7 +312,7 @@ void main() {
         expect(pushed.contains(key), isFalse, reason: 'تسرّب $key للرفع');
         expect(run.state.containsKey(key), isFalse, reason: 'تسرّب $key محليًا');
       }
-      expect(run.state[SyncKeys.tasbihPhrase], 'سبحان الله');
+      expect(run.state['tasbihPhrase'], 'سبحان الله');
     });
   });
 }
