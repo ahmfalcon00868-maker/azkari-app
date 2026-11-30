@@ -528,7 +528,7 @@ class Runner:
                 )
             return f"'{var}' ظاهر ✓ ({stored[:40]}…)"
         if action == "probe_clickables":
-            nodes, _ = self._now()
+            nodes, _, _ = self._now()
             clickables = [
                 n for n in nodes
                 if n["clickable"] and not n["text"] and not n["desc"]
@@ -543,7 +543,7 @@ class Runner:
             )
         if action == "tap_unlabeled_clickable":
             index = int(step.get("index") or 0)
-            nodes, _ = self._now()
+            nodes, _, _ = self._now()
             clickables = [
                 n for n in nodes
                 if n["clickable"] and not n["text"] and not n["desc"]
