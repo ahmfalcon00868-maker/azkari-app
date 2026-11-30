@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'sync/sync_doc.dart';
@@ -237,71 +236,6 @@ class CloudSyncService {
     return (applied, skippedExisting, skippedForbidden);
   }
 
-  Future<(bool, String)> pushToCloud(
-      SharedPreferences prefs, String accountId) async {
-    if (!isCloudConfigured) {
-      await prefs.setString(
-          'last_cloud_sync_at', DateTime.now().toIso8601String());
-      return (
-        false,
-        'Cloud endpoint not configured yet (YOUR_SUPABASE_URL). Use JSON backup or add your Supabase keys.'
-      );
-    }
-    try {
-      final payload = {
-        'user_id': accountId,
-        'payload': await exportSnapshot(prefs),
-        'updated_at': DateTime.now().toIso8601String(),
-      };
-      final res = await http
-          .post(
-            Uri.parse(rest('azkari_sync?on_conflict=user_id')),
-            headers: {
-              ...jsonAuthHeaders,
-              'Prefer': 'resolution=merge-duplicates,return=minimal',
-            },
-            body: jsonEncode(payload),
-          )
-          .timeout(const Duration(seconds: 10));
-      if (res.statusCode >= 200 && res.statusCode < 300) {
-        await prefs.setString(
-            'last_cloud_sync_at', DateTime.now().toIso8601String());
-        return (true, 'Synced successfully');
-      }
-      return (false, describeHttpFailure(res.statusCode));
-    } catch (e) {
-      return (false, e.toString());
-    }
-  }
-
-  Future<(bool, String)> pullFromCloud(
-      SharedPreferences prefs, String accountId) async {
-    if (!isCloudConfigured) {
-      return (
-        false,
-        'Cloud endpoint not configured yet (YOUR_SUPABASE_URL).'
-      );
-    }
-    try {
-      final res = await http.get(
-        Uri.parse(rest(
-            'azkari_sync?user_id=eq.${Uri.encodeComponent(accountId)}&select=payload')),
-        headers: authHeaders,
-      ).timeout(const Duration(seconds: 10));
-      if (res.statusCode == 200) {
-        final list = jsonDecode(res.body);
-        if (list is List && list.isNotEmpty && list.first['payload'] != null) {
-          final result = await importSnapshotJson(
-              prefs, jsonEncode(list.first['payload']));
-          return (result.ok, result.ok ? 'Restored from cloud' : result.message);
-        }
-        return (false, 'No cloud backup found for this account');
-      }
-      return (false, describeHttpFailure(res.statusCode));
-    } catch (e) {
-      return (false, e.toString());
-    }
-  }
 }
 /// نتيجة استيراد نسخة JSON.
 class ImportResult {

@@ -38,6 +38,11 @@ import 'widgets/google_play_icon.dart';
 import 'widgets/startup_failure_screen.dart';
 import 'services/startup_diagnostics.dart';
 import 'services/supabase_bootstrap.dart';
+import 'services/auth/auth_session_manager.dart';
+import 'services/auth/supabase_auth_port.dart';
+import 'services/sync/sync_engine.dart';
+import 'services/sync/sync_remote.dart';
+import 'services/sync/sync_triggers.dart';
 
 /// صفحة التطبيق الرسمية للتحميل والمشاركة (متجر APKPure).
 ///
@@ -658,6 +663,30 @@ Future<void> _initOptionalServices() async {
     'notifications',
     () => NotificationService.instance.init(),
     timeout: const Duration(seconds: 6),
+  );
+
+  // S4: مُشغِّلات المزامنة. لا شيء يعمل ما دام SyncFlags.enabled == false،
+  // وحتى عند التفعيل لا تبدأ إلا بعد جهوزية المصادقة (الجلسة من S3).
+  await guardedStartup(
+    'sync-triggers',
+    () async {
+      if (!SyncFlags.enabled) return;
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      SyncTriggers.instance.attach(
+        SyncEngine(
+          prefs: prefs,
+          remote: SupabaseSyncRemote(),
+          resolveUid: () async {
+            final AuthIdentityResult result =
+                await SupabaseAuthPort.manager.ensureIdentity();
+            if (result.status == AuthIdentityStatus.localOnly) return null;
+            return result.userId;
+          },
+        ),
+      );
+      SyncTriggers.instance.start();
+    },
+    timeout: const Duration(seconds: 5),
   );
 }
 
@@ -4590,9 +4619,6 @@ class _MainShellScreenState extends State<MainShellScreen> {
                 ),
                 trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 15),
                 onTap: () {
-                  final accountId = s.widget.prefs.getString('fbUserId') ??
-                      s.widget.prefs.getString('userName') ??
-'azkari_local_user';
                   showModalBottomSheet(
                     context: context,
                     shape: const RoundedRectangleBorder(
@@ -4609,28 +4635,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                               style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
                             ),
                             const SizedBox(height: 12),
-                            ListTile(
-                              leading: const Icon(Icons.cloud_upload_rounded, color: Color(0xFF0288D1)),
-                              title: Text(s.tr('رفع النسخة للسحابة', 'Push to Cloud', 'Buluta Yükle')),
-                              onTap: () async {
-                                Navigator.pop(cCtx);
-                                final res = await CloudSyncService.instance.pushToCloud(s.widget.prefs, accountId);
-                                if (mounted) {
-                                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res.$2)));
-                                }
-                              },
-                            ),
-                            ListTile(
-                              leading: const Icon(Icons.cloud_download_rounded, color: Color(0xFF0288D1)),
-                              title: Text(s.tr('استعادة من السحابة', 'Restore from Cloud', 'Buluttan Geri Yükle')),
-                              onTap: () async {
-                                Navigator.pop(cCtx);
-                                final res = await CloudSyncService.instance.pullFromCloud(s.widget.prefs, accountId);
-                                if (mounted) {
-                                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res.$2)));
-                                }
-                              },
-                            ),
+                            _SyncStatusTile(tr: s.tr),
                             ListTile(
                               leading: const Icon(Icons.copy_all_rounded, color: Colors.amber),
                               title: Text(s.tr('نسخ ملف النسخة الاحتياطية (JSON)', 'Copy Backup JSON', 'Yedek JSON Kopyala')),
@@ -7500,3 +7505,85 @@ const Map<String, String> kEnToTrUi = {
 'Info': 'Bilgi',
 'Alhamdulillah': 'Elhamdülillah',
 };
+
+/// S4 — سطر حالة المزامنة وزر «مزامنة الآن» داخل لوحة المزامنة الحالية.
+///
+/// يعرض **حالة** فقط (بلا أي بيانات مستخدم)، ولا يعمل إطلاقًا ما دام
+/// [SyncFlags.enabled] مغلقًا.
+class _SyncStatusTile extends StatefulWidget {
+  const _SyncStatusTile({required this.tr});
+
+  final String Function(String, String, [String?]) tr;
+
+  @override
+  State<_SyncStatusTile> createState() => _SyncStatusTileState();
+}
+
+class _SyncStatusTileState extends State<_SyncStatusTile> {
+  bool _busy = false;
+
+  String _statusText() {
+    if (!SyncFlags.enabled) {
+      return widget.tr('المزامنة غير مفعّلة في هذه النسخة (قيد التحقق)',
+          'Sync is not enabled in this build (verification gate)');
+    }
+    final SyncOutcome? last = SyncTriggers.instance.last;
+    if (last == null) return widget.tr('لم تُجرَ مزامنة بعد', 'Not synced yet');
+    switch (last.kind) {
+      case SyncOutcomeKind.upToDate:
+        return widget.tr('كل شيء محدَّث', 'Everything is up to date');
+      case SyncOutcomeKind.pushed:
+        return widget.tr('تمت المزامنة بنجاح', 'Synced successfully');
+      case SyncOutcomeKind.offline:
+        return widget.tr('لا اتصال — ستُعاد المحاولة تلقائيًا',
+            'Offline — will retry automatically');
+      case SyncOutcomeKind.needsAuth:
+        return widget.tr('يلزم تسجيل الجلسة أولًا', 'Session required');
+      case SyncOutcomeKind.forbidden:
+        return widget.tr('رفض الخادم (403)', 'Server refused (403)');
+      case SyncOutcomeKind.tooLarge:
+        return widget.tr('البيانات أكبر من 256 KiB — لم تُرفع',
+            'Data exceeds 256 KiB — not uploaded');
+      case SyncOutcomeKind.conflict:
+        return widget.tr('تعارض متكرر — ستُعاد المحاولة',
+            'Persistent conflict — will retry');
+      case SyncOutcomeKind.error:
+        return widget.tr('خطأ غير متوقع', 'Unexpected error');
+    }
+  }
+
+  Future<void> _run() async {
+    if (_busy || !SyncFlags.enabled) return;
+    setState(() => _busy = true);
+    final SyncOutcome outcome = await SyncTriggers.instance.syncNow(manual: true);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(
+        content: Text(outcome.ok
+            ? widget.tr('تمت المزامنة', 'Synced')
+            : widget.tr('لم تكتمل المزامنة', 'Sync did not complete')),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading: Icon(_busy ? Icons.sync : Icons.cloud_sync_rounded,
+          color: const Color(0xFF0288D1)),
+      title: Text(widget.tr('مزامنة الحساب', 'Account sync')),
+      subtitle: Text(_statusText()),
+      trailing: _busy
+          ? const SizedBox(
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : TextButton(
+              onPressed: _run,
+              child: Text(widget.tr('مزامنة الآن', 'Sync now')),
+            ),
+    );
+  }
+}
