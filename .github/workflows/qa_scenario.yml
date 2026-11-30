@@ -51,28 +51,20 @@ jobs:
           fetch-depth: 0
 
       - name: Resolve request (trigger file or dispatch inputs)
+        env:
+          EVENT: ${{ github.event_name }}
+          IN_SCENARIO: ${{ inputs.scenario }}
+          IN_SOURCE_RUN: ${{ inputs.source_run }}
+          IN_API: ${{ inputs.api_level }}
         run: |
           set -euo pipefail
-          if [ "${{ github.event_name }}" = "push" ]; then
-            python3 - <<'PY' >> "$GITHUB_ENV"
-          import json
-          d = json.load(open('qa/trigger/request.json', encoding='utf-8'))
-          print(f"SCENARIO={d.get('scenario') or 'smoke'}")
-          print(f"API={str(d.get('api_level') or 34)}")
-          print(f"SOURCE_RUN={d.get('source_run') or ''}")
-          print(f"COMMIT_EVIDENCE={'true' if d.get('commit_evidence', True) else 'false'}")
-          print(f"REQUEST_ID={d.get('request_id') or 'push'}")
-          PY
+          if [ "$EVENT" = "push" ]; then
+            python3 tool/qa/request.py qa/trigger/request.json >> "$GITHUB_ENV"
           else
-            {
-              echo "SCENARIO=${{ inputs.scenario }}"
-              echo "API=${{ inputs.api_level }}"
-              echo "SOURCE_RUN=${{ inputs.source_run }}"
-              echo "COMMIT_EVIDENCE=true"
-              echo "REQUEST_ID=dispatch"
-            } >> "$GITHUB_ENV"
+            python3 tool/qa/request.py --scenario "$IN_SCENARIO" --api "$IN_API" \
+              --source-run "$IN_SOURCE_RUN" >> "$GITHUB_ENV"
           fi
-          echo "::notice::request scenario=$SCENARIO api=$API source_run=${SOURCE_RUN:-latest}"
+          echo "::notice::request scenario=$(grep ^SCENARIO= "$GITHUB_ENV" | cut -d= -f2) api=$(grep ^API= "$GITHUB_ENV" | cut -d= -f2)"
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
@@ -182,41 +174,11 @@ jobs:
           set -uo pipefail
           OUT="qa/runs/${GITHUB_RUN_ID}"
           mkdir -p "$OUT"
-          python3 - "$OUT" <<'PY'
-          import json, os, sys
-          out = sys.argv[1]
-          path = os.path.join(out, "summary.json")
-          sol = ["# QA run", "", f"run_id: {os.environ.get('GITHUB_RUN_ID')}",
-                 f"request: {os.environ.get('REQUEST_ID')}",
-                 f"scenario: {os.environ.get('SCENARIO')}",
-                 f"api: {os.environ.get('API')}",
-                 f"source build_apk run: {os.environ.get('SOURCE_RUN')}",
-                 f"apk sha256: {os.environ.get('APK_SHA')}", ""]
-          if os.path.exists(path):
-              d = json.load(open(path, encoding="utf-8"))
-              sol.append(f"**result: {'PASS' if d['passed'] else 'FAIL'}** — "
-                         f"steps {d['steps_total']} / failed {d['steps_failed']}")
-              sol.append("")
-              sol.append("| # | action | ok | detail | artifacts |")
-              sol.append("|---|--------|----|--------|-----------|")
-              for s in d["steps"]:
-                  detail = (s["detail"] or "").replace("|", "/")[:120]
-                  arts = ", ".join(s.get("artifacts") or [])[:140]
-                  sol.append(f"| {s['i']} | {s['action']} | {'OK' if s['ok'] else 'FAIL'} "
-                             f"| {detail} | {arts} |")
-              if d["failures"]:
-                  sol.append("")
-                  sol.append("## Failures")
-                  for f in d["failures"]:
-                      sol.append(f"- **{f['i']} {f['action']}**: {f['detail']}")
-          else:
-              sol.append("no summary.json — التشغيل لم يصل إلى السيناريو (فشل إقلاع/تثبيت).")
-          open(os.path.join(out, "results.md"), "w", encoding="utf-8").write("\n".join(sol) + "\n")
-          PY
+          python3 tool/qa/summarise.py "$OUT" || true
           echo "--- crash buffer ---"
           grep -aE "FATAL EXCEPTION|beginning of crash" -A6 "$OUT/logcat/crash_buffer.txt" 2>/dev/null | head -40 || true
           if grep -qaE "FATAL EXCEPTION" "$OUT/logcat/crash_buffer.txt" 2>/dev/null; then
-            echo "::error::crash captured — see $OUT/logcat/crash_buffer.txt"
+            echo "::error::crash captured - see $OUT/logcat/crash_buffer.txt"
           fi
           ls -R "$OUT" | head -60
 
