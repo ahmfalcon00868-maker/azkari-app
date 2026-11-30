@@ -1,0 +1,29 @@
+11-30 21:18:41.338   516  2351 I ActivityManager: Force stopping com.flc.azkari appid=10192 user=0: from pid 7910
+11-30 21:18:41.550     0     0 I binder  : 516:2351 ioctl 400c620e 7e3e75dc4240 returned -11
+11-30 21:18:41.370   516  2351 E ActivityManager: Unable to freeze binder for 3988: -11
+11-30 21:18:41.371   516   536 D DisplayManagerService: Drop pending events for gone uid 10192
+11-30 21:18:41.371   470  3784 I ResourceManagerMetrics: pushConcurrentUsageReport: No Video Codec Entry for Application[pid(3988): uid(10192)]
+11-30 21:18:41.372   470  3784 I ResourceManagerMetrics: pushConcurrentUsageReport: Concurrent Codec Usage Report for the Process[pid(3988): uid(10192)] is Peak { AudioDec[ SW: 1 ] } Peak Pixels: 0
+11-30 21:18:41.372   516  2351 I ActivityManager: Killing 3988:com.flc.azkari/u0a192 (adj 900): stop com.flc.azkari due to from pid 7910
+11-30 21:18:41.376   516  2351 W ProcessStats: Tracking association SourceState{29782e com.google.android.googlequicksearchbox:search/10131 BTop #6468} whose proc state 2 is better than process ProcessState{646e6de com.google.android.googlequicksearchbox:interactor/10131 pkg=com.google.android.googlequicksearchbox} proc state 4 (86 skipped)
+11-30 21:18:41.566     0     0 I binder  : 516:2351 ioctl 400c620e 7e3e75dc4240 returned -11
+11-30 21:18:41.378  1039  1039 D CarrierSvcBindHelper: onHandleForceStop: [com.flc.azkari]
+11-30 21:18:41.379  1039  1039 D CarrierSvcBindHelper: No carrier app for: 0
+11-30 21:18:41.395   516  2351 V ActivityManager: Got obituary of 3988:com.flc.azkari
+11-30 21:18:41.402   335   335 I Zygote  : Process 3988 exited due to signal 9 (Killed)
+11-30 21:18:41.593     0     0 I binder  : undelivered transaction 437236, process died.
+11-30 21:18:41.594     0     0 I binder  : undelivered transaction 437254, process died.
+11-30 21:18:41.595     0     0 I logd    : logdr: UID=0 GID=0 PID=7915 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+11-30 21:18:41.597     0     0 I binder  : undelivered transaction 437372, process died.
+11-30 21:18:41.598     0     0 I binder  : undelivered transaction 437390, process died.
+11-30 21:18:41.602     0     0 I binder  : undelivered transaction 437496, process died.
+11-30 21:18:41.604     0     0 I binder  : undelivered transaction 437514, process died.
+11-30 21:18:41.605     0     0 I binder  : undelivered transaction 437548, process died.
+11-30 21:18:41.607     0     0 I binder  : undelivered transaction 437705, process died.
+11-30 21:18:41.609     0     0 I binder  : undelivered transaction 437723, process died.
+11-30 21:18:41.611     0     0 I binder  : undelivered transaction 437741, process died.
+11-30 21:18:41.614     0     0 I binder_alloc: 3988: binder_alloc_buf, no vma
+11-30 21:18:41.416   516   538 W ActivityManager: setHasOverlayUi called on unknown pid: 3988
+11-30 21:18:41.416   516  2342 I MediaSessionStack: removeSession | record: com.flc.azkari/media-session (userId=0)
+11-30 21:18:41.418   516   786 E IPCThreadState: Binder transaction failure: 442106/29189/-3
+11-30 21:18:41.418   516   786 V MediaSessionRecord: Removing dead callback in pushSessionDestroyed, this=com.flc.azkari/media-session (userId=0), callback package=com.flc.azkari, exception=android.os.DeadObjectException
