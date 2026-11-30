@@ -1,0 +1,410 @@
+{
+  "scenario": "smoke",
+  "api": "34",
+  "serial": "emulator-5554",
+  "apk_sha256": "993f04025a67597870d68ac6e0054371a870c427d6bb6fadc23b08a7586714bc",
+  "started_at": "2026-11-30T20:19:04Z",
+  "finished_at": "2026-11-30T20:21:51Z",
+  "steps_total": 39,
+  "steps_failed": 0,
+  "passed": true,
+  "failures": [],
+  "steps": [
+    {
+      "i": 1,
+      "action": "launch",
+      "name": "launch",
+      "ok": true,
+      "detail": "launched com.flc.azkari/com.ryanheise.audioservice.AudioServiceActivity (Starting: Intent { cmp=com.flc.azkari/com.ryanheise.audioservice.AudioServiceAct)",
+      "ms": 2108,
+      "artifacts": []
+    },
+    {
+      "i": 2,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 7000ms",
+      "ms": 7000,
+      "artifacts": []
+    },
+    {
+      "i": 3,
+      "action": "assert_running",
+      "name": "assert_running",
+      "ok": true,
+      "detail": "com.flc.azkari pid=3945",
+      "ms": 29,
+      "artifacts": []
+    },
+    {
+      "i": 4,
+      "action": "assert_nodes",
+      "name": "assert_nodes",
+      "ok": true,
+      "detail": "18 nodes ≥ 6",
+      "ms": 2205,
+      "artifacts": []
+    },
+    {
+      "i": 5,
+      "action": "dump",
+      "name": "01_home",
+      "ok": true,
+      "detail": "ui/01_home.xml (18 nodes)",
+      "ms": 2074,
+      "artifacts": [
+        "shots/05_01_home.png"
+      ]
+    },
+    {
+      "i": 6,
+      "action": "logcat_mark",
+      "name": "after_launch",
+      "ok": true,
+      "detail": "logcat/after_launch.txt",
+      "ms": 151,
+      "artifacts": []
+    },
+    {
+      "i": 7,
+      "action": "dump",
+      "name": "00_welcome",
+      "ok": true,
+      "detail": "ui/00_welcome.xml (18 nodes)",
+      "ms": 2269,
+      "artifacts": [
+        "shots/07_00_welcome.png"
+      ]
+    },
+    {
+      "i": 8,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "tap 'متابعة' @ (360,1225)",
+      "ms": 2202,
+      "artifacts": [],
+      "optional": true
+    },
+    {
+      "i": 9,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 3000ms",
+      "ms": 3000,
+      "artifacts": []
+    },
+    {
+      "i": 10,
+      "action": "dump",
+      "name": "00b_after_continue",
+      "ok": true,
+      "detail": "ui/00b_after_continue.xml (14 nodes)",
+      "ms": 2155,
+      "artifacts": [
+        "shots/10_00b_after_continue.png"
+      ]
+    },
+    {
+      "i": 11,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "(optional) LookupError: لا عنصر يحتوي 'متابعة' (text/desc)",
+      "ms": 17322,
+      "artifacts": [
+        "logcat/fail_11_tap_text.txt",
+        "shots/11_tap_text_FAIL.png"
+      ],
+      "optional": true
+    },
+    {
+      "i": 12,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 3000ms",
+      "ms": 3000,
+      "artifacts": []
+    },
+    {
+      "i": 13,
+      "action": "dump",
+      "name": "00c_after_continue2",
+      "ok": true,
+      "detail": "ui/00c_after_continue2.xml (14 nodes)",
+      "ms": 1962,
+      "artifacts": [
+        "shots/13_00c_after_continue2.png"
+      ]
+    },
+    {
+      "i": 14,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "(optional) LookupError: لا عنصر يحتوي 'تخطي' (text/desc)",
+      "ms": 16668,
+      "artifacts": [
+        "logcat/fail_14_tap_text.txt",
+        "shots/14_tap_text_FAIL.png"
+      ],
+      "optional": true
+    },
+    {
+      "i": 15,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "(optional) LookupError: لا عنصر يحتوي 'Skip' (text/desc)",
+      "ms": 16632,
+      "artifacts": [
+        "logcat/fail_15_tap_text.txt",
+        "shots/15_tap_text_FAIL.png"
+      ],
+      "optional": true
+    },
+    {
+      "i": 16,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 1500ms",
+      "ms": 1500,
+      "artifacts": []
+    },
+    {
+      "i": 17,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "(optional) LookupError: لا عنصر يحتوي 'الأذكار' (text/desc)",
+      "ms": 16599,
+      "artifacts": [
+        "logcat/fail_17_tap_text.txt",
+        "shots/17_tap_text_FAIL.png"
+      ],
+      "optional": true
+    },
+    {
+      "i": 18,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 2500ms",
+      "ms": 2500,
+      "artifacts": []
+    },
+    {
+      "i": 19,
+      "action": "dump",
+      "name": "02_azkar",
+      "ok": true,
+      "detail": "ui/02_azkar.xml (14 nodes)",
+      "ms": 2052,
+      "artifacts": [
+        "shots/19_02_azkar.png"
+      ]
+    },
+    {
+      "i": 20,
+      "action": "scroll_down",
+      "name": "scroll_down",
+      "ok": true,
+      "detail": "scroll_down (1080x2400)",
+      "ms": 379,
+      "artifacts": []
+    },
+    {
+      "i": 21,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 1200ms",
+      "ms": 1200,
+      "artifacts": []
+    },
+    {
+      "i": 22,
+      "action": "dump",
+      "name": "03_azkar_scrolled",
+      "ok": true,
+      "detail": "ui/03_azkar_scrolled.xml (14 nodes)",
+      "ms": 1998,
+      "artifacts": [
+        "shots/22_03_azkar_scrolled.png"
+      ]
+    },
+    {
+      "i": 23,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "(optional) LookupError: لا عنصر يحتوي 'السبحة' (text/desc)",
+      "ms": 16684,
+      "artifacts": [
+        "logcat/fail_23_tap_text.txt",
+        "shots/23_tap_text_FAIL.png"
+      ],
+      "optional": true
+    },
+    {
+      "i": 24,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 2500ms",
+      "ms": 2500,
+      "artifacts": []
+    },
+    {
+      "i": 25,
+      "action": "dump",
+      "name": "04_tasbih",
+      "ok": true,
+      "detail": "ui/04_tasbih.xml (14 nodes)",
+      "ms": 1954,
+      "artifacts": [
+        "shots/25_04_tasbih.png"
+      ]
+    },
+    {
+      "i": 26,
+      "action": "tap_text",
+      "name": "tap_text",
+      "ok": true,
+      "detail": "(optional) LookupError: لا عنصر يحتوي 'المزيد' (text/desc)",
+      "ms": 16602,
+      "artifacts": [
+        "logcat/fail_26_tap_text.txt",
+        "shots/26_tap_text_FAIL.png"
+      ],
+      "optional": true
+    },
+    {
+      "i": 27,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 2500ms",
+      "ms": 2500,
+      "artifacts": []
+    },
+    {
+      "i": 28,
+      "action": "dump",
+      "name": "05_more",
+      "ok": true,
+      "detail": "ui/05_more.xml (14 nodes)",
+      "ms": 1971,
+      "artifacts": [
+        "shots/28_05_more.png"
+      ]
+    },
+    {
+      "i": 29,
+      "action": "back",
+      "name": "back",
+      "ok": true,
+      "detail": "back",
+      "ms": 32,
+      "artifacts": []
+    },
+    {
+      "i": 30,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 1500ms",
+      "ms": 1500,
+      "artifacts": []
+    },
+    {
+      "i": 31,
+      "action": "dump",
+      "name": "06_after_back",
+      "ok": true,
+      "detail": "ui/06_after_back.xml (31 nodes)",
+      "ms": 1964,
+      "artifacts": [
+        "shots/31_06_after_back.png"
+      ]
+    },
+    {
+      "i": 32,
+      "action": "force_stop",
+      "name": "force_stop",
+      "ok": true,
+      "detail": "stopped com.flc.azkari",
+      "ms": 23,
+      "artifacts": []
+    },
+    {
+      "i": 33,
+      "action": "logcat_mark",
+      "name": "after_force_stop",
+      "ok": true,
+      "detail": "logcat/after_force_stop.txt",
+      "ms": 209,
+      "artifacts": []
+    },
+    {
+      "i": 34,
+      "action": "launch",
+      "name": "launch",
+      "ok": true,
+      "detail": "launched com.flc.azkari/com.ryanheise.audioservice.AudioServiceActivity (Starting: Intent { cmp=com.flc.azkari/com.ryanheise.audioservice.AudioServiceAct)",
+      "ms": 1108,
+      "artifacts": []
+    },
+    {
+      "i": 35,
+      "action": "sleep",
+      "name": "sleep",
+      "ok": true,
+      "detail": "slept 7000ms",
+      "ms": 7000,
+      "artifacts": []
+    },
+    {
+      "i": 36,
+      "action": "assert_running",
+      "name": "assert_running",
+      "ok": true,
+      "detail": "com.flc.azkari pid=7274",
+      "ms": 12,
+      "artifacts": []
+    },
+    {
+      "i": 37,
+      "action": "assert_nodes",
+      "name": "assert_nodes",
+      "ok": true,
+      "detail": "18 nodes ≥ 6",
+      "ms": 1967,
+      "artifacts": []
+    },
+    {
+      "i": 38,
+      "action": "dump",
+      "name": "07_relaunch",
+      "ok": true,
+      "detail": "ui/07_relaunch.xml (18 nodes)",
+      "ms": 1957,
+      "artifacts": [
+        "shots/38_07_relaunch.png"
+      ]
+    },
+    {
+      "i": 39,
+      "action": "logcat_mark",
+      "name": "final",
+      "ok": true,
+      "detail": "logcat/final.txt",
+      "ms": 211,
+      "artifacts": []
+    }
+  ]
+}
