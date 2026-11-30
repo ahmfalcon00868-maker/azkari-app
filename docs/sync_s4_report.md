@@ -76,7 +76,56 @@ ALTER TABLE public.azkari_sync
 
 RLS · السياسات · الصلاحيات · Edge Functions · PRO · الدفع · بقية الجداول · `pubspec` · الإصدار · `main` (لا دمج) · لا نشر ولا تفعيل.
 
-## 8) المطلوب منك الآن
+## 8) الدورة الثانية — إغلاق بوّابة المراجعة الأربعة (commit `56250db` + `fa0feb8`)
 
-1. مراجعة هذا التقرير ونتائج `+206`.
-2. موافقة صريحة على **التفعيل** (`SyncFlags.enabled = true` في commit مستقل)، أو طلب أي تعديل قبلها.
+مراجعتك لـ`c8cdcf8` طلبت أربعة إصلاحات إلزامية قبل أي تفعيل. كلها مغلقة الآن:
+
+**(1) حرس المحتوى في `apply(expected:)` — لا معرّفات فقط.**
+- `_sameIds`/`_sameIdsFromJson` أُزيلتا واستُبدلتا بـ`_localListContent`/`_itemContent`/`_sameMapContent`/`_sameContent`.
+- المقارنة الآن على **المحتوى القانوني الكامل** (`canonicalJson`) للقطة `expected`، مع استثناء صريح للحقول المحلية فقط: `habitDone` في `customHabits` (يُخزَّن في المستند بدون `done` أصلًا).
+- أي انحراف محتوى (ولو بقي `id`) ⇒ لا تُكتب النسخة المدمجة فوق ذلك المفتاح.
+- اختبارات: **T29** (`customAzkar`)، **T30** (‏`customHabits`: تغيير `done` وحده لا يمنع التطبيق لأنه محلي، وتغيير الاسم يمنع)، **T31** (`editedAzkarOverrides`). وكل اختبار يثبت المرحلتين: التعديل يبقى محليًا **ويُرفع في الدورة التالية** (يُفحص `payload` على الخادم الوهمي).
+
+**(2) توصيل `SyncRename` بمسار التنفيذ.**
+- `SyncStore.loadMeta` لم يعد يطمس `device` المخزَّن (`SyncDoc.fromJson(decoded)` كما هو).
+- `SyncDoc.renameContribution(from, to)` جديدة: تنقل `CounterEntry` **كما هي** `{n,s,c}` (لا `max` ولا مجموع)، وتعيد تسمية `d` في العناصر والقيم بلا مسّ `v/t/del`، وبـ`#2`/`#3` عند تصادم الاسم (فريد عبر العدادات والعناصر والقيم).
+- `SyncStore.capture` يقرأ `storedDevice = doc.device` ويعيد التسمية **قبل** استبدال الهوية بالمعرّف الحالي.
+- `SyncRename.rename` أصبحت **مفوِّضة** إلى نفس الطريقة (بلا منطق مكرّر؛ كسر الحلقة تم بتضمين المنطق في `SyncDoc`).
+- اختبارات: **T32** (مستند قديم ⇒ `loadMeta` يحفظ `dev-aaaa`، و`capture` ينقل المساهمة إلى `dev-bbbb` بحفظ `{n,s,c}` و`d`، ثم دورة كاملة والخادم يحمل مساهمة الجهاز القديم ⇒ مساهمتان مستقلتان 4+6=10 بلا دمج)، **T33** (تصادم داخل `capture`: `dev-aaaa` → `dev-bbbb#2` بقيمته 5 والمساهمة القائمة 9 سليمة، المجموع 14 بلا جمع).
+
+**(3) بوابة الهوية في `main.dart` — `lib/services/sync/sync_identity.dart`.**
+- الشروط الخمسة كلها مطلوبة: `ensureIdentity()` ناجحة (ليست `localOnly`) · `result.userId` موجود · `currentSession.accessToken` غير فارغ · `currentUser.id` موجود · `currentUser.id == result.userId`.
+- الناتج هو `currentUser.id` **حصرًا**؛ أي إخفاق ⇒ `null` ⇒ `needsAuth` بلا أي شبكة. لا مسار anon ولا `jsonAuthHeaders`.
+- اختبارات: **T26** (كل حالة إخفاق على حدة ⇒ `null`)، **T26ب** (`restored`/`refreshed`/`created` مع اكتمال الشروط ⇒ `uid-1`)، **T26ج** (استثناء في `ensureIdentity` ⇒ `needsAuth` و`pullCalls == 0`).
+
+**(4) حاجز تعطيل داخل المحرك نفسه.**
+- `SyncEngine` صار يقبل `enabled` (افتراضيًا `() => SyncFlags.enabled`) ويخرج من أول `_run` بـ`needsAuth/detail: 'disabled'` **قبل** أي طلب هوية أو شبكة — فالحاجز لا يعتمد على `SyncTriggers`.
+- اختبارات: **T27** (الاستدعاء المباشر للمحرك بلا تجاوز ⇒ `resolveUid` لم تُنادَ، `pullCalls == 0`، `insert+update == 0`)، **T27ب** (‏`SyncTriggers.syncNow(manual: true)` ⇒ `disabled`)، **T28** (مع تجاوز صريح للاختبار فقط: الدورة تعمل ⇒ إثبات أن الحاجز هو الفارق لا عطل في المسار).
+
+**تعديل اختبار قديم (بشفافية):** في `test/sync_roundtrip_test.dart` كان اختبار «تغيير المعرّف لا يحتسب المساهمة مرتين» يُثبِّت السلوك السابق (بقاء المفتاح القديم `device-aaaa` بعد تغيير المعرّف) — وهو ما طلبت إصلاحه. حُدِّث ليُثبت الدلالة المطلوبة: المفتاح القديم **يزول**، والمعرّف الجديد يحمل نفس القيمة 5، والمجموع يبقى 5 (لا مضاعفة). لم يُحذف أي تحقّق ولم يُخفَّف.
+
+### النتائج (مدقّقة)
+
+| البند | النتيجة |
+|---|---|
+| CI `46429552680` (‏`fa0feb8`) | **success** — `tests +217: All tests passed` |
+| analyze | `analyze-errors=0-warnings=0-infos=184` |
+| Freeze guard | ✓ (لا تحديث موجّه للمستخدم) |
+| اختبارات هذه الدورة | **+11** (206 → 217): T26/T26ب/T26ج · T27/T27ب/T28 · T29/T30/T31 · T32/T33 |
+| APK `46431282362` (‏`fa0feb8`) | **success** |
+| صنف الـAPK | `Azkari-1.1.0-2-sha256-993f0402…-cert-6656d653…-tests-217-apk-bytes-66217255` |
+| manifest النهائي | `allowBackup=false` · `cloud-backup 9/9` · `device-transfer 9/9` |
+| Kotlin/Robolectric | 18 run / 0 failed · 13 run / 0 failed |
+
+⚠️ ملاحظة تشغيلية: `gh workflow run build_apk.yml` بلا `--ref` خرج على `main` (‏`de5fd51`، ‏v1.0.0) وأعطى صنفًا قديمًا؛ أُعيد التشغيل بـ`--ref arena/61463075-azkari-app` فكان الصنف أعلاه هو المعتمد. الرقم `de5fd51` مذكور هنا فقط كتنبيه، ولم يُبنَ منه أي شيء يُحتسب.
+
+### ما لم يُغيَّر في هذه الدورة
+
+`SyncFlags.enabled` **ما زال `false`** · لا migration إضافية (الـmigration الوحيدة `phase1_sync_rev_column` كما اعتُمدت) · لا تغيير في RLS/السياسات/الصلاحيات/Edge Functions · لا PRO/دفع · لا دمج إلى `main` · لا نشر ولا تفعيل · `pubspec`/الإصدار كما هما (`1.1.0+2`).
+
+## 9) المطلوب منك الآن
+
+1. مراجعة `56250db` + `fa0feb8` وهذا القسم، ونتائج `+217`.
+2. بعد ذلك فقط: موافقة صريحة على **التفعيل** (`SyncFlags.enabled = true` في commit مستقل)، أو طلب أي تعديل قبله.
+
+**الوضع الحالي: متوقّف تمامًا بانتظار قرارك — لا تفعيل ولا دمج ولا نشر.**
