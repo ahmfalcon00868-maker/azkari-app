@@ -1,0 +1,47 @@
+{
+  "name": "smoke",
+  "package": "com.flc.azkari",
+  "activity": ".MainActivity",
+  "continue_on_error": false,
+  "steps": [
+    { "action": "launch" },
+    { "action": "sleep", "ms": 7000 },
+    { "action": "assert_running" },
+    { "action": "assert_nodes", "min": 6 },
+    { "action": "dump", "name": "01_home", "shot": true },
+    { "action": "logcat_mark", "name": "after_launch" },
+
+    { "action": "tap_text", "text": "تخطي", "optional": true },
+    { "action": "tap_text", "text": "Skip", "optional": true },
+    { "action": "sleep", "ms": 1500 },
+
+    { "action": "tap_text", "text": "الأذكار", "optional": true },
+    { "action": "sleep", "ms": 2500 },
+    { "action": "dump", "name": "02_azkar", "shot": true },
+
+    { "action": "scroll_down" },
+    { "action": "sleep", "ms": 1200 },
+    { "action": "dump", "name": "03_azkar_scrolled", "shot": true },
+
+    { "action": "tap_text", "text": "السبحة", "optional": true },
+    { "action": "sleep", "ms": 2500 },
+    { "action": "dump", "name": "04_tasbih", "shot": true },
+
+    { "action": "tap_text", "text": "المزيد", "optional": true },
+    { "action": "sleep", "ms": 2500 },
+    { "action": "dump", "name": "05_more", "shot": true },
+
+    { "action": "back" },
+    { "action": "sleep", "ms": 1500 },
+    { "action": "dump", "name": "06_after_back", "shot": true },
+
+    { "action": "force_stop" },
+    { "action": "logcat_mark", "name": "after_force_stop" },
+    { "action": "launch" },
+    { "action": "sleep", "ms": 7000 },
+    { "action": "assert_running" },
+    { "action": "assert_nodes", "min": 6 },
+    { "action": "dump", "name": "07_relaunch", "shot": true },
+    { "action": "logcat_mark", "name": "final" }
+  ]
+}

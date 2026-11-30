@@ -4,6 +4,9 @@ name: Code checks
 # منفصلة عن بناء الـ APK. لا تنشر أي إصدار.
 on:
   push:
+    # دليل QA (صور/logcat) يُودَع تلقائيًا في qa/runs — لا يستدعي فحوصات الكود.
+    paths-ignore:
+      - 'qa/runs/**'
   pull_request:
   workflow_dispatch:
 
