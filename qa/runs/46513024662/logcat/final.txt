@@ -1,0 +1,7 @@
+11-30 21:10:01.877  7459  7459 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+11-30 21:10:01.877  7459  7459 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+11-30 21:10:02.139     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+11-30 21:10:01.890   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+11-30 21:10:01.890  7459  7460 I Gralloc4: mapper 4.x is not supported
+11-30 21:10:02.735     0     0 I logd    : logdr: UID=0 GID=0 PID=7463 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+11-30 21:10:02.746     0     0 I logd    : logdr: UID=0 GID=0 PID=7467 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
