@@ -1,0 +1,1322 @@
+11-30 20:06:24.712     0     0 I servicemanager: Unregistering artd
+11-30 20:06:24.712     0     0 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+11-30 20:06:24.522  2337  2402 I AidlLazyServiceRegistrar: Unregistered all clients and exiting
+11-30 20:06:24.716     0     0 I init    : Service 'artd' (pid 2337) exited with status 0 oneshot service took 5.801000 seconds in background
+11-30 20:06:24.717     0     0 I init    : Sending signal 9 to service 'artd' (pid 2337) process group...
+11-30 20:06:24.719     0     0 I libprocessgroup: Successfully killed process cgroup uid 1082 pid 2337 in 0ms
+11-30 20:06:24.543  1009  1009 D AvrcpBrowsablePlayerConnector: Received a message: msg.what=2
+11-30 20:06:24.543  1009  1009 V AvrcpBrowsablePlayerConnector: Timed out waiting for players
+11-30 20:06:24.543  1009  1009 I AvrcpBrowsablePlayerConnector: Successfully connected to 0 browsable players.
+11-30 20:06:24.543  1009  1009 I MediaPlayerList: init: Browsable Player list size is 0
+11-30 20:06:24.544  1009  1009 I MediaPlayerList: Set active player to first default
+11-30 20:06:24.545  1009  1009 D MediaPlayerList: setActivePlayer(): setting player to com.google.android.googlequicksearchbox
+11-30 20:06:24.545   522  2097 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.google.android.bluetooth targetPackage:com.google.android.googlequicksearchbox reason:MediaSessionRecord:android.support.v4.media.session.command.GET_EXTRA_BINDER [WIU] [FGS]
+11-30 20:06:24.550  1785  2290 W A       : GetSuggestions failed
+11-30 20:06:24.550  1785  2290 W A       : com.google.common.util.concurrent.dv: Timed out (timeout delayed by 12 ms after scheduled time): h@bb1793e[status=PENDING, setFuture=[h@175b39f[status=PENDING, setFuture=[h@7d21cec[status=PENDING, info=[inputFuture=[h@3ce68b5[status=PENDING, info=[inputFuture=[kotlinx.coroutines.d.b@3c7eb4a[status=PENDING, delegate=[SettableFuture@b0beabb[status=PENDING]]]], function=[propagating=[com.google.android.apps.search.googleapp.search.suggest.sources.a.aj@d3a1bd8]]]]], function=[propagating=[com.google.android.apps.search.googleapp.search.suggest.sources.a.be@749db31]]]]]]]]
+11-30 20:06:24.551  1009  1009 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+11-30 20:06:24.552  1071  2384 E OneSearchSuggestProvider: Unable to get suggestions from AGA
+11-30 20:06:24.552  1071  2384 E OneSearchSuggestProvider: io.grpc.StatusRuntimeException: UNKNOWN
+11-30 20:06:24.552  1071  2384 E OneSearchSuggestProvider: 	at S2.d.a(Unknown Source:68)
+11-30 20:06:24.552  1071  2384 E OneSearchSuggestProvider: 	at io.grpc.internal.p.b(Unknown Source:32)
+11-30 20:06:24.552  1071  2384 E OneSearchSuggestProvider: 	at io.grpc.internal.p.a(Unknown Source:14)
+11-30 20:06:24.552  1071  2384 E OneSearchSuggestProvider: 	at io.grpc.internal.C.run(Unknown Source:6)
+11-30 20:06:24.552  1071  2384 E OneSearchSuggestProvider: 	at io.grpc.internal.y2.run(Unknown Source:18)
+11-30 20:06:24.552  1071  2384 E OneSearchSuggestProvider: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-30 20:06:24.552  1071  2384 E OneSearchSuggestProvider: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-30 20:06:24.552  1071  2384 E OneSearchSuggestProvider: 	at java.lang.Thread.run(Thread.java:1012)
+11-30 20:06:24.552  1009  1009 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=38916, actions=2409991, custom actions=[Action:mName='Rewind 10 seconds, mIcon=2131234345, mExtras=null, Action:mName='Fast forward 30 second, mIcon=2131234125, mExtras=null, Action:mName='Skip to next episode, mIcon=2131234405, mExtras=null], active item id=-1, error=null}
+11-30 20:06:24.552  1009  1009 D AvrcpTargetJni: sendMediaUpdateNative
+11-30 20:06:24.552  1009  1009 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=1 :  play_state=1 :  queue=1
+11-30 20:06:24.553  1071  1071 D SearchTargetUtil:  query= size=0
+11-30 20:06:24.556  2879  2969 I DialerSystemCallLogDataSource: com.android.dialer.calllog.datasources.systemcalllog.SystemCallLogDataSource.handleInsertsAndUpdatesInternal:417 no results for CALL_IN_DIRECT_BOOT_MODE
+11-30 20:06:24.586  1432  1467 I PeopleGalProvider: Method 1 completed.
+11-30 20:06:24.586   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 20:06:24.586   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 20:06:24.588   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 20:06:24.590   826   998 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+11-30 20:06:24.591   826   998 I Role    : com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+11-30 20:06:24.591   826   998 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+11-30 20:06:24.592   522  2098 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10142; state: DISABLED
+11-30 20:06:24.592  1432  1467 I PeopleGalProvider: Method 1 finished successfully.
+11-30 20:06:24.601  2879  2944 I DialerSystemCallLogDataSource: com.android.dialer.calllog.datasources.systemcalllog.SystemCallLogDataSource.handleInsertsAndUpdatesInternal:417 no results for REGULAR_CALL
+11-30 20:06:24.603   826   998 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+11-30 20:06:24.605   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 20:06:24.605   825   825 W BcSmartspaceView: Current card is not present in the Adapter; cannot log.
+11-30 20:06:24.610  3082  3082 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+11-30 20:06:24.610  3082  3082 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+11-30 20:06:24.616  2879  2940 I DialerSystemCallLogDataSource: com.android.dialer.calllog.datasources.systemcalllog.SystemCallLogDataSource.lambda$handleDeletes$6:687 found 0 call log entries to remove
+11-30 20:06:24.616  2879  2970 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.lambda$rebuild$3:173 filling PhoneLookupDataSource
+11-30 20:06:24.618  2879  2940 I DialerDialerBlockedNumberPhoneLookupContributor: com.android.dialer.phonelookup.blockednumber.DialerBlockedNumberPhoneLookupContributor.getMostRecentInfo:99 getMostRecentInfo
+11-30 20:06:24.618  2879  2940 I DialerSystemBlockedNumberPhoneLookupContributor: com.android.dialer.phonelookup.blockednumber.SystemBlockedNumberPhoneLookupContributor.getMostRecentInfo:104 getMostRecentInfo
+11-30 20:06:24.620  2879  2988 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.lambda$rebuild$3:173 filling VoicemailDataSource
+11-30 20:06:24.621  2879  2970 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.lambda$rebuild$3:173 filling SpamCallDataSource
+11-30 20:06:24.621  2879  2970 I DialerSpamCallDataSource: com.android.dialer.calllog.datasources.spamcall.SpamCallDataSource.fill:81 fill
+11-30 20:06:24.621  2879  2970 I DialerSpamCallDataSource: com.android.dialer.calllog.datasources.spamcall.SpamCallDataSource.handleInserts:87 handleInserts
+11-30 20:06:24.621  2879  2970 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.lambda$rebuild$3:173 filling daj
+11-30 20:06:24.622  2879  2970 I DialerCallingNetworksStorage: com.android.dialer.callingnetworks.impl.CallingNetworksStorage.deleteAllMatching:301 Nothing to delete
+11-30 20:06:24.636   522   531 I system_server: Background concurrent copying GC freed 604948(21MB) AllocSpace objects, 83(2396KB) LOS objects, 49% free, 22MB/44MB, paused 43us,48us total 1.380s
+11-30 20:06:24.642   334   364 I netd    : tetherGetStats() -> {[]} <0.28ms>
+11-30 20:06:24.647  2932  2932 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10148; state: ENABLED
+11-30 20:06:24.647  2932  2932 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10148; state: DISABLED
+11-30 20:06:24.650  2994  2994 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10133; state: ENABLED
+11-30 20:06:24.650  2994  2994 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10133; state: ENABLED
+11-30 20:06:24.651   522  2414 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10133; state: ENABLED
+11-30 20:06:24.652  2994  2994 W ziparchive: Unable to open '/data/app/~~yN0iOsKoLBXqgoABEvtJnA==/com.google.android.trichromelibrary_567263637-5fiQyalT4Z2ta6SpP2wPeQ==/TrichromeLibrary.dm': No such file or directory
+11-30 20:06:24.652  2994  2994 W ziparchive: Unable to open '/data/app/~~yN0iOsKoLBXqgoABEvtJnA==/com.google.android.trichromelibrary_567263637-5fiQyalT4Z2ta6SpP2wPeQ==/TrichromeLibrary.dm': No such file or directory
+11-30 20:06:24.653  2994  2994 W webview_service: Entry not found
+11-30 20:06:24.653  2994  2994 D nativeloader: Configuring clns-6 for other apk /data/app/~~yN0iOsKoLBXqgoABEvtJnA==/com.google.android.trichromelibrary_567263637-5fiQyalT4Z2ta6SpP2wPeQ==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~oonbHsDOsQkk-ZeLZyfyZA==/com.google.android.webview-LksjDc6aknwO1Jiv-I8JrA==/lib/x86_64:/data/app/~~oonbHsDOsQkk-ZeLZyfyZA==/com.google.android.webview-LksjDc6aknwO1Jiv-I8JrA==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~yN0iOsKoLBXqgoABEvtJnA==/com.google.android.trichromelibrary_567263637-5fiQyalT4Z2ta6SpP2wPeQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+11-30 20:06:24.656  2994  2994 D nativeloader: Configuring clns-7 for other apk /data/app/~~oonbHsDOsQkk-ZeLZyfyZA==/com.google.android.webview-LksjDc6aknwO1Jiv-I8JrA==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~oonbHsDOsQkk-ZeLZyfyZA==/com.google.android.webview-LksjDc6aknwO1Jiv-I8JrA==/lib/x86_64:/data/app/~~oonbHsDOsQkk-ZeLZyfyZA==/com.google.android.webview-LksjDc6aknwO1Jiv-I8JrA==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~yN0iOsKoLBXqgoABEvtJnA==/com.google.android.trichromelibrary_567263637-5fiQyalT4Z2ta6SpP2wPeQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+11-30 20:06:24.658  1398  1398 I rcs     : [RcsBindingManager] No valid settings for binding.
+11-30 20:06:24.657  2928  2928 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10131; state: ENABLED
+11-30 20:06:24.662  1071  1123 D SearchTargetUtil:  query= size=1
+11-30 20:06:24.662  1071  1123 D SearchTargetUtil: layoutType=icon_row resultType=4096 packageName= extras=Bundle{icon_container_enabled=true,zero_state_all_apps_web_suggest_count=3,rank=1.0,key_ipc_start=40794,hide_subtitle=true,zero_state_qsb_web_suggest_count=10,}ParentID: null targetID: SESSION_INFO:0::zero_state_flags
+11-30 20:06:24.663  2994  2994 V GraphicsEnvironment: Currently set values for:
+11-30 20:06:24.663  2994  2994 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-30 20:06:24.663  2994  2994 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-30 20:06:24.663  2994  2994 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.webview: false
+11-30 20:06:24.663  2994  2994 V GraphicsEnvironment: com.google.android.webview is not listed in per-application setting
+11-30 20:06:24.663  2994  2994 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-30 20:06:24.664  2994  2994 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+11-30 20:06:24.664  2994  2994 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_service
+11-30 20:06:24.678  1785  2258 I cr_LibraryLoader: Successfully loaded native library
+11-30 20:06:24.679  2928  2928 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10131; state: DISABLED
+11-30 20:06:24.682  2879  2970 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.lambda$rebuild$3:173 filling CallRecordingDataSource
+11-30 20:06:24.682  2879  2970 I DialerCallRecordingDataSource: com.android.dialer.callrecording.impl.calllog.CallRecordingDataSource.fill:97 enter
+11-30 20:06:24.682  2879  2970 I DialerCallRecordingDataSource: com.android.dialer.callrecording.impl.calllog.CallRecordingDataSource.handleInsertsAndUpdatesFromAnnotatedCallLog:112 enter
+11-30 20:06:24.683  2879  2970 I DialerCallRecordingDataSourceStatusService: com.android.dialer.callrecording.impl.calllog.CallRecordingDataSourceStatusService.lambda$getTimestampOfLastSyncedCallRecordingInfoMillis$5:100 lastSyncedCallRecordingInfoTimestamp 0
+11-30 20:06:24.683  2879  2940 I DialerCallRecordingDataSource: com.android.dialer.callrecording.impl.calllog.CallRecordingDataSource.lambda$getAnnotatedCallLogIdsToCallRecordingInfoMap$13:350 lastSyncedCallRecordingInfoTimestamp 0
+11-30 20:06:24.685  1785  2258 I cr_CachingUmaRecorder: Flushed 8 samples from 8 histograms.
+11-30 20:06:24.687   522   758 W BestClock: java.time.DateTimeException: Missing network time fix
+11-30 20:06:24.688  1638  2007 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=fe9df358-e1c9-40b5-aab8-f3a9df90513d, tags={ com.google.android.apps.miphone.aiai.chronicle.integration.BlobStoreMaintenanceWorker, BlobStoreMaintenanceWorker } ]
+11-30 20:06:24.692  2879  2988 I DialerCallRecordingDataSource: com.android.dialer.callrecording.impl.calllog.CallRecordingDataSource.handleDeletesFromAnnotatedCallLog:152 enter
+11-30 20:06:24.692  2879  2988 I DialerCallRecordingInfoStorageAsyncSqlite: com.android.dialer.callrecording.impl.storage.CallRecordingInfoStorageAsyncSqlite.deleteCallLogInitiated:477 enter
+11-30 20:06:24.692  2879  2988 I DialerCallRecordingDataSource: com.android.dialer.callrecording.impl.calllog.CallRecordingDataSource.addDeleteUpdatesFromCallRecordingInitiatedDeletes:196 enter
+11-30 20:06:24.692  2879  2988 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.lambda$rebuild$3:173 filling VerifiedCallDataSource
+11-30 20:06:24.693  1638  1953 I AiAiEcho: Predicting[0]: 
+11-30 20:06:24.693  1638  1953 I AiAiEcho: EchoTargets: 
+11-30 20:06:24.693  1638  1953 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 20:06:24.693  1638  1953 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 20:06:24.693  1638  1953 I AiAiEcho: Predicting[0]: 
+11-30 20:06:24.693  1638  1953 I AiAiEcho: EchoTargets: 
+11-30 20:06:24.693  1638  1953 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 20:06:24.693  1638  1953 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 20:06:24.696   522  1726 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10133. pid: 2994
+11-30 20:06:24.696  1638  1953 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 20:06:24.711   522   590 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10131; state: ENABLED
+11-30 20:06:24.712  2879  2988 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.lambda$rebuild$4:186 applying mutations
+11-30 20:06:24.712  2879  2988 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.lambda$rebuild$5:200 coalescing call history
+11-30 20:06:24.713  2879  2988 I DialerCallHistoryCoalescer: com.android.dialer.calllog.coalescer.CallHistoryCoalescer.coalesce:109 coalesce
+11-30 20:06:24.713  2879  2988 I DialerCallHistoryCoalescer: com.android.dialer.calllog.coalescer.CallHistoryCoalescer.coalesceWithSelection:166 coalesceWithSelection
+11-30 20:06:24.713  2879  2988 I DialerCallHistoryCoalescer: com.android.dialer.calllog.coalescer.CallHistoryCoalescer.coalesceWithSelection:166 coalesceWithSelection
+11-30 20:06:24.713  2879  2988 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.lambda$rebuild$6:209 coalescing conversation history
+11-30 20:06:24.713  2879  2988 I DialerConversationHistoryCoalescer: com.android.dialer.calllog.coalescer.ConversationHistoryCoalescer.coalesce:100 coalesce
+11-30 20:06:24.713  2879  2988 I DialerCallRecordingDataSource: com.android.dialer.callrecording.impl.calllog.CallRecordingDataSource.onSuccessfulFill:236 enter
+11-30 20:06:24.713  2879  2969 I DialerConversationHistoryCoalescer: com.android.dialer.calllog.coalescer.ConversationHistoryCoalescer.coalesceInternal:125 coalesceInternal
+11-30 20:06:24.714  2879  2944 I DialerCallHistoryCoalescer: com.android.dialer.calllog.coalescer.CallHistoryCoalescer.coalesceInternal:203 coalesceInternal
+11-30 20:06:24.714  2879  2940 I DialerCallHistoryCoalescer: com.android.dialer.calllog.coalescer.CallHistoryCoalescer.coalesceInternal:203 coalesceInternal
+11-30 20:06:24.716  2879  2988 I DialerCoalescedRowsDao: com.android.dialer.calllog.coalescer.CoalescedRowsDao.saveToFileForAllCalls:101 saveToFileForAllCalls
+11-30 20:06:24.716  2879  2988 I DialerCoalescedRowsDao: com.android.dialer.calllog.coalescer.CoalescedRowsDao.saveToFileForAllCallsInConversationHistory:142 saveToFileForAllCallsInConversationHistory
+11-30 20:06:24.716  2879  2988 I DialerCoalescedRowsDao: com.android.dialer.calllog.coalescer.CoalescedRowsDao.saveToFileForMissedCalls:121 saveToFileForMissedCalls
+11-30 20:06:24.716  2879  2940 I DialerCoalescedRowsDao: com.android.dialer.calllog.coalescer.CoalescedRowsDao.save:162 start writing coalesced_rows_for_all_calls
+11-30 20:06:24.717  2879  2940 I DialerCoalescedRowsDao: com.android.dialer.calllog.coalescer.CoalescedRowsDao.save:167 finished writing coalesced_rows_for_all_calls
+11-30 20:06:24.717  2879  2970 I DialerCoalescedRowsUpdatedNotifier: com.android.dialer.calllog.coalescer.CoalescedRowsUpdatedNotifier.notifyForCallLogAllCalls:57 notifyForCallLogAllCalls
+11-30 20:06:24.717  2879  2969 I DialerCoalescedRowsDao: com.android.dialer.calllog.coalescer.CoalescedRowsDao.save:162 start writing coalesced_rows_for_conversation_history_all_calls
+11-30 20:06:24.717  2879  2944 I DialerCallerIdFeedbackPhoneLookupContributor: com.android.dialer.calleridfeedback.impl.phonelookup.CallerIdFeedbackPhoneLookupContributor.onSuccessfulBulkUpdate:133 Writing timestampOfLastCallerIdFeedbackLookup : 1796069184619
+11-30 20:06:24.718  2879  2969 I DialerCoalescedRowsDao: com.android.dialer.calllog.coalescer.CoalescedRowsDao.save:167 finished writing coalesced_rows_for_conversation_history_all_calls
+11-30 20:06:24.718  2879  2940 I DialerCoalescedRowsDao: com.android.dialer.calllog.coalescer.CoalescedRowsDao.save:162 start writing coalesced_rows_for_missed_calls
+11-30 20:06:24.718  2879  2940 I DialerCoalescedRowsDao: com.android.dialer.calllog.coalescer.CoalescedRowsDao.save:167 finished writing coalesced_rows_for_missed_calls
+11-30 20:06:24.718  2879  2988 I DialerCoalescedRowsUpdatedNotifier: com.android.dialer.calllog.coalescer.CoalescedRowsUpdatedNotifier.notifyForConversationHistory:79 notifyForConversationHistory
+11-30 20:06:24.718  2879  2988 I DialerCoalescedRowsUpdatedNotifier: com.android.dialer.calllog.coalescer.CoalescedRowsUpdatedNotifier.notifyForCallLogMissedCalls:68 notifyForCallLogMissedCalls
+11-30 20:06:24.719  2879  2988 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.lambda$rebuild$7:219 coalesced row updated
+11-30 20:06:24.719  2879  2940 I DialerSystemCallLogUpdater: com.android.dialer.calllog.refresh.impl.SystemCallLogUpdater.lambda$update$0:105 not updating system call log for initial build
+11-30 20:06:24.725  2879  2988 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: ANNOTATED_CALL_LOG_FORCE_REFRESH_NO_CHANGES_NEEDED
+11-30 20:06:24.726   400   629 W ServiceManagerCppClient: Permission failure: android.permission.CAPTURE_BLACKOUT_CONTENT from uid=2000 pid=3082
+11-30 20:06:24.727   400   629 D PermissionCache: checking android.permission.CAPTURE_BLACKOUT_CONTENT for uid=2000 => denied (76280 us)
+11-30 20:06:24.727   522   540 W Looper  : Slow dispatch took 434ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@d3d9232 m=0
+11-30 20:06:24.734  1432  1460 W gle.android.gms: Suspending all threads took: 6.743ms
+11-30 20:06:24.738  2928  2928 D nativeloader: Configuring clns-6 for other apk /system/framework/org.apache.http.legacy.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+11-30 20:06:24.739   522   540 W Looper  : Slow delivery took 432ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@d3d9232 m=0
+11-30 20:06:24.741   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+11-30 20:06:24.741  3082  3084 I Gralloc4: mapper 4.x is not supported
+11-30 20:06:24.930     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+11-30 20:06:24.744   522   601 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10156; state: ENABLED
+11-30 20:06:24.744  2928  2928 D nativeloader: Configuring clns-7 for other apk /system/framework/com.android.media.remotedisplay.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+11-30 20:06:24.746  2928  2928 D nativeloader: Configuring clns-8 for other apk /system/framework/com.android.location.provider.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+11-30 20:06:24.746  2928  2928 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+11-30 20:06:24.746  2928  2928 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+11-30 20:06:24.755  1432  1460 I gle.android.gms: Background concurrent copying GC freed 80722(4141KB) AllocSpace objects, 23(1212KB) LOS objects, 49% free, 4419KB/8839KB, paused 69us,6.795ms total 1.361s
+11-30 20:06:24.778   522   749 W BestClock: java.time.DateTimeException: Missing network time fix
+11-30 20:06:24.786   522   749 W BestClock: java.time.DateTimeException: Missing network time fix
+11-30 20:06:24.787   522   749 W BestClock: java.time.DateTimeException: Missing network time fix
+11-30 20:06:24.787   522  2846 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10148; state: ENABLED
+11-30 20:06:24.789  1638  1962 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=c252ce3c-7688-4124-bded-1dcd425bb567, tags={ com.google.android.apps.miphone.aiai.chronicle.impl.packagemonitor.PackageMonitoringWorker, PackageMonitoringWorker } ]
+11-30 20:06:24.789  1638  1962 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=2be7c7e8-e141-4772-9a57-1ea3c857320f, tags={ com.google.android.apps.miphone.aiai.chronicle.data.storage.simplestorage.impl.SimpleStorageMaintenanceWorker } ]
+11-30 20:06:24.790  2932  2932 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+11-30 20:06:24.790  2932  2932 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+11-30 20:06:24.792   522   532 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.wm.ActivityRecord$$ExternalSyntheticLambda0
+11-30 20:06:24.792   522   532 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+11-30 20:06:24.793   522   540 W Looper  : Drained
+11-30 20:06:24.798   522  2111 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10132 pid=0
+11-30 20:06:24.798   522  2111 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10132 => denied (55 us)
+11-30 20:06:24.798   522  2111 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10132 pid=0
+11-30 20:06:24.798   522  2111 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10132 => denied (11 us)
+11-30 20:06:24.798   522  2111 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10132 pid=0
+11-30 20:06:24.798   522  2111 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10132 => denied (10 us)
+11-30 20:06:24.799   522  2111 D CoreBackPreview: Window{f750e4b u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a31a7f6, mPriority=0, mIsAnimationCallback=false}
+11-30 20:06:24.802  2932  2932 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+11-30 20:06:24.804  2932  2932 D nativeloader: Configuring product-clns-6 for unbundled product apk /product/app/GoogleTTS/GoogleTTS.apk. target_sdk_version=33, uses_libraries=, library_path=/product/app/GoogleTTS/lib/x86_64:/product/app/GoogleTTS/GoogleTTS.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.tts:/product/lib64:/system/product/lib64
+11-30 20:06:24.807  2932  2932 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+11-30 20:06:24.809   522  1389 W JobScheduler: Job didn't exist in JobStore: 9849ea9 #u0a124/9 com.google.android.as/androidx.work.impl.background.systemjob.SystemJobService
+11-30 20:06:24.810  1398  2134 W .gms.persistent: Long monitor contention with owner highpool[7] (2485) at awlp awqh.v()(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0) waiters=0 in void avkb.t(dhau) for 1.786s
+11-30 20:06:24.811   522   532 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.am.ActivityManagerService$14
+11-30 20:06:24.812   522   532 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+11-30 20:06:24.827  1751  2738 I DynamiteModule: Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:231004600
+11-30 20:06:24.828  1751  2738 I DynamiteModule: Selected remote version of com.google.android.gms.ads.dynamite, version >= 231004600
+11-30 20:06:24.839  1751  2738 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000000/AdsDynamite.dm': No such file or directory
+11-30 20:06:24.839  1751  2738 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000000/AdsDynamite.dm': No such file or directory
+11-30 20:06:24.842  2932  2932 V GraphicsEnvironment: Currently set values for:
+11-30 20:06:24.842  2932  2932 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-30 20:06:24.842  2932  2932 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-30 20:06:24.843  2932  2932 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.tts: false
+11-30 20:06:24.843  2932  2932 V GraphicsEnvironment: com.google.android.tts is not listed in per-application setting
+11-30 20:06:24.843  2932  2932 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-30 20:06:24.845  2932  2932 I MultiDex: VM with version 2.1.0 has multidex support
+11-30 20:06:24.845  2932  2932 I MultiDex: Installing application
+11-30 20:06:24.845  2932  2932 I MultiDex: VM has multidex support, MultiDex support library is disabled.
+11-30 20:06:24.845  2932  2932 I MultiDex: Installing application
+11-30 20:06:24.845  2932  2932 I MultiDex: VM has multidex support, MultiDex support library is disabled.
+11-30 20:06:24.864  2932  2932 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 10148; state: DISABLED
+11-30 20:06:24.872  1751  2738 D DynamitePackage: Instantiated singleton DynamitePackage.
+11-30 20:06:24.872  1751  2738 D DynamitePackage: Instantiating com.google.android.gms.ads.adshield.ChimeraAdShieldCreatorImpl
+11-30 20:06:24.880  1751  3108 W ContextImpl: Failed to ensure /data/user/0/com.google.android.gms/shared_prefs: mkdir failed: EACCES (Permission denied)
+11-30 20:06:24.882  1751  2738 W ziparchive: Unable to open '/data/user/0/com.google.android.apps.youtube.music/cache/1675452915457.dm': No such file or directory
+11-30 20:06:24.885  2932  2932 I faa     : SslGuard completed installation.
+11-30 20:06:24.889  2932  2932 I GoogleTTSApplication: Beginning load of tts_android...
+11-30 20:06:24.892   522  2097 D ConnectivityService: requestNetwork for uid/pid:10156/1751 activeRequest: null callbackRequest: 73 [NetworkRequest [ REQUEST id=74, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: Usage reporting check failed [CONTEXT service_id=299 ]
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: java.util.concurrent.ExecutionException: java.util.concurrent.TimeoutException
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at dlnv.s(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at dlnv.get(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at dlrv.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at dlqm.r(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at aupz.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at aupw.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at dlqe.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at dlph.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at dlqs.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at dlpk.execute(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at dlpi.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at dlpj.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at dlod.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at dlob.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at dlpk.execute(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at dlnv.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at dlnv.l(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at dlnv.p(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at cocr.gr(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at cfrq.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at acdl.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at aofa.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at dlpk.execute(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at aofb.execute(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at cfrr.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at cfsg.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at cfsi.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at cfsr.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at android.os.Handler.handleCallback(Handler.java:958)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at avye.ll(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at avye.dispatchMessage(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at android.os.Looper.loopOnce(Looper.java:205)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at android.os.Looper.loop(Looper.java:294)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: Caused by: java.util.concurrent.TimeoutException
+11-30 20:06:24.909  1398  1398 E GmsCoreLogger: 	... 11 more
+11-30 20:06:24.923   522  1726 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10131; state: ENABLED
+11-30 20:06:24.939  2932  2932 I GoogleTTSApplication: tts_android (null) was loaded normally!
+11-30 20:06:24.947  1398  2432 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.gms.fonts, using defaults.
+11-30 20:06:24.953  1398  2789 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_CONN_ALARM type: 2 triggerAtMillis: 51091]
+11-30 20:06:24.958  1398  1398 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE pkg=com.google.android.gms }
+11-30 20:06:24.958  1398  1398 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE pkg=com.google.android.gms }
+11-30 20:06:24.966  1432  2467 W ProviderHelper: Unknown dynamite feature providerinstaller.dynamite
+11-30 20:06:24.966  1432  2467 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+11-30 20:06:24.966  1432  2467 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+11-30 20:06:24.983  1531  1961 I ContactDirectoryManager: deleted 0 stale rows which don't have any relevant directory
+11-30 20:06:24.984  1531  1961 I ContactDirectoryManager: Discovered 1 contact directories in 7535ms
+11-30 20:06:24.992  2932  3142 W gle.android.tts: Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (max-target-o, reflection, denied)
+11-30 20:06:24.992  1638  1953 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 20:06:24.992  1638  1953 I AiAiEcho: Predicting[0]: 
+11-30 20:06:24.992  1638  1953 I AiAiEcho: EchoTargets: 
+11-30 20:06:24.992  1638  1953 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 20:06:24.993  1638  1953 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 20:06:24.995  2932  3142 W gle.android.tts: Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+11-30 20:06:24.995  2932  3142 W gle.android.tts: Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+11-30 20:06:24.996  1638  1953 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 20:06:24.997   982  1006 D UpstreamNetworkMonitor: New default Internet network: 100
+11-30 20:06:25.001   522  2095 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+11-30 20:06:25.001   522  2095 D PackageManager: Clear ephemeral installer activity
+11-30 20:06:25.002   522   749 W BestClock: java.time.DateTimeException: Missing network time fix
+11-30 20:06:25.006  1009  1009 D BluetoothPbapService:  onChange on contact uri 
+11-30 20:06:25.006  1531  1961 I ContactsProvider: Upgrading aggregation algorithm
+11-30 20:06:25.008  2932  2932 I Analytics: Running on TYPE_PHONE
+11-30 20:06:25.036  1785  2907 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+11-30 20:06:25.037  1785  2907 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+11-30 20:06:25.039  1785  2907 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+11-30 20:06:25.039   522   783 D NetworkTimeUpdateService: New default network 100; checking time.
+11-30 20:06:25.129  1531  1981 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10086; state: ENABLED
+11-30 20:06:25.134   522  2111 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10148; state: DISABLED
+11-30 20:06:25.135  1785  2907 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+11-30 20:06:25.139  1531  1961 I ContactAggregator: Marked all visible contacts for aggregation: 0 raw contacts, 0 ms
+11-30 20:06:25.139  1531  1961 I ContactsProvider: Aggregation algorithm upgraded for 0 raw contacts in 132ms
+11-30 20:06:25.144   522  2097 D ConditionProviders: Disabling component com.google.android.apps.wellbeing/.dnd.impl.DndConditionProviderService
+11-30 20:06:25.144  2879  2971 D MDDTikTokTaskScheduler: Scheduling periodic tasks for MDD lib MDD.CHARGING.PERIODIC.TASK 21600
+11-30 20:06:25.152  2879  2944 D MDDTikTokTaskScheduler: Successfully updated periodic tasks for MDD lib MDD.CHARGING.PERIODIC.TASK 21600
+11-30 20:06:25.167   334  3157 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1000 1}
+11-30 20:06:25.181  2879  2969 D MDDTikTokTaskScheduler: Successfully scheduled periodic tasks for MDD lib MDD.CHARGING.PERIODIC.TASK period 21600 UUID 448832d2-356b-473b-980e-32e778dd068f
+11-30 20:06:25.182  2932  2932 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.tts#com.google.android.tts, using defaults.
+11-30 20:06:25.203   522  2098 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10148. pid: 2932
+11-30 20:06:25.227   334  3162 I resolv  : res_nmkquery: (QUERY, IN, A)
+11-30 20:06:25.239  1531  1961 I ContactsFTS: Rebuild contact search index in 36ms, 0 contacts
+11-30 20:06:25.239   334  3162 I resolv  : res_nsend: used send_dg 98 terrno: 0
+11-30 20:06:25.239   334  3162 I resolv  : doQuery: rcode=0, ancount=4, return value=98
+11-30 20:06:25.243   334  3161 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+11-30 20:06:25.260   334  3161 I resolv  : res_nsend: used send_dg 146 terrno: 0
+11-30 20:06:25.260   334  3161 I resolv  : doQuery: rcode=0, ancount=4, return value=146
+11-30 20:06:25.261   522   783 D TrafficStats: tagSocket(431) with statsTag=0xffffff41, statsUid=-1
+11-30 20:06:25.270   522   783 D SntpClient: round trip: 5ms, clock offset: 195ms
+11-30 20:06:25.288  1432  1992 W SQLiteLog: (28) double-quoted string literal: "1795896385287"
+11-30 20:06:25.288  1432  1992 W SQLiteLog: (28) double-quoted string literal: "1"
+11-30 20:06:25.296  1398  1481 E bwfc    : Phenotype API error. Event # edax@2594d13c, EventCode: 5 [CONTEXT service_id=51 ]
+11-30 20:06:25.296  1398  1481 E bwfc    : bwdx: 29503
+11-30 20:06:25.296  1398  1481 E bwfc    : 	at bwft.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+11-30 20:06:25.296  1398  1481 E bwfc    : 	at bwfg.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+11-30 20:06:25.296  1398  1481 E bwfc    : 	at bwff.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 20:06:25.296  1398  1481 E bwfc    : 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+11-30 20:06:25.296  1398  1481 E bwfc    : 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 20:06:25.296  1398  1481 E bwfc    : 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 20:06:25.296  1398  1481 E bwfc    : 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+11-30 20:06:25.296  1398  1481 E bwfc    : 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 20:06:25.296  1398  1481 E bwfc    : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+11-30 20:06:25.296  1398  1481 E bwfc    : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+11-30 20:06:25.296  1398  1481 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-30 20:06:25.296  1398  1481 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-30 20:06:25.296  1398  1481 E bwfc    : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 20:06:25.296  1398  1481 E bwfc    : 	at java.lang.Thread.run(Thread.java:1012)
+11-30 20:06:25.297  1398  1481 W AsyncOperation: operation=CommitToConfigurationOperationCall, opStatusCode=29503 [CONTEXT service_id=51 ]
+11-30 20:06:25.297  1398  1481 W AsyncOperation: OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+11-30 20:06:25.297  1398  1481 W AsyncOperation: 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+11-30 20:06:25.297  1398  1481 W AsyncOperation: 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 20:06:25.297  1398  1481 W AsyncOperation: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 20:06:25.297  1398  1481 W AsyncOperation: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+11-30 20:06:25.297  1398  1481 W AsyncOperation: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 20:06:25.297  1398  1481 W AsyncOperation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+11-30 20:06:25.297  1398  1481 W AsyncOperation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+11-30 20:06:25.297  1398  1481 W AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-30 20:06:25.297  1398  1481 W AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-30 20:06:25.297  1398  1481 W AsyncOperation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 20:06:25.297  1398  1481 W AsyncOperation: 	at java.lang.Thread.run(Thread.java:1012)
+11-30 20:06:25.298  1785  2403 W MDD     : MobileDataDownloadBuilder: Failed to commitToFlagSnapshot: com.google.android.gms.common.api.n: 29503: 
+11-30 20:06:25.303  1398  2432 I FontLog : No directory on disk newer than version 0 [CONTEXT service_id=132 ]
+11-30 20:06:25.315  1033  1033 D TelephonyProvider: subIdString = 1 subId = 1
+11-30 20:06:25.315  1033  1033 D TelephonyProvider: setPreferredApnId: apn_id1:-1
+11-30 20:06:25.315  1033  1033 D TelephonyProvider: setPreferredApnId: explicit_set_called1:true
+11-30 20:06:25.315  1033  1033 D TelephonyProvider: deletePreferredApn: for subId 1
+11-30 20:06:25.326  2879  2971 D MDDTikTokTaskScheduler: Scheduling periodic tasks for MDD lib MDD.MAINTENANCE.PERIODIC.GCM.TASK 86400
+11-30 20:06:25.332  2879  2969 D MDDTikTokTaskScheduler: Successfully updated periodic tasks for MDD lib MDD.MAINTENANCE.PERIODIC.GCM.TASK 86400
+11-30 20:06:25.334  2879  2944 D MDDTikTokTaskScheduler: Successfully scheduled periodic tasks for MDD lib MDD.MAINTENANCE.PERIODIC.GCM.TASK period 86400 UUID 14567b64-962b-4ad6-a3ac-7e8094f4f572
+11-30 20:06:25.359  1785  1785 I BgTaskExecutorImpl: Starting EXCLUSIVE background task PREDICTIVE_CARD_PREFERENCES_SYNC.
+11-30 20:06:25.366  1785  2474 I GsaConfigFlagsSyncer: Flags not sync'ed yet, syncing.
+11-30 20:06:25.368  1398  1474 W bwft    : Succeeded but not registered: com.google.android.apps.gsa.pcp.device#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:25.374  1785  1785 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_LOCATION_REPORTING_STATE.
+11-30 20:06:25.390  1398  1439 W Nearby  : Failed to open content://com.android.contacts/profile because the Cursor was empty [CONTEXT service_id=49 ]
+11-30 20:06:25.390  2932  2932 I GoogleTtsServicePeer: Creating Google TTS service, version googletts.google-speech-apk_20230123.02_p3.506463867
+11-30 20:06:25.395   522   758 D ConnectivityService: Sending CONNECTED broadcast for type 1 [100 WIFI] isDefaultNetwork=true
+11-30 20:06:25.395  1398  2589 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+11-30 20:06:25.397  1785  2403 I OpenGLRenderer: Davey! duration=2329ms; Flags=1, FrameTimelineVsyncId=3748, IntendedVsync=39165175748, Vsync=40115175710, InputEventId=0, HandleInputStart=40132098468, AnimationStart=40132099169, PerformTraversalsStart=40132099280, DrawStart=41356400197, FrameDeadline=39181842414, FrameInterval=40131816909, FrameStartTime=16666666, SyncQueued=41356589879, SyncStart=41357429869, IssueDrawCommandsStart=41365105027, SwapBuffers=41370926057, FrameCompleted=41495454878, DequeueBufferDuration=2453, QueueBufferDuration=1438690, GpuCompleted=41495402360, SwapBuffersCompleted=41495454878, DisplayPresentTime=0, CommandSubmissionCompleted=41370926057, 
+11-30 20:06:25.399  1785  1785 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPDATE_HOTWORD_MODELS.
+11-30 20:06:25.412   522  1939 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10148; state: DISABLED
+11-30 20:06:25.422  1785  1785 I BgTaskExecutorImpl: Starting EXCLUSIVE background task REFRESH_SEARCH_COOKIES.
+11-30 20:06:25.432   522   758 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1626 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:3278 android.net.connectivity.com.android.server.ConnectivityService.sendGeneralBroadcast:3248 android.net.connectivity.com.android.server.ConnectivityService.sendConnectedBroadcast:3221 android.net.connectivity.com.android.server.ConnectivityService.sendLegacyNetworkBroadcast:10126 
+11-30 20:06:25.439  2932  2932 I VoiceDataDownloader: voicesToFetch en-us
+11-30 20:06:25.441   522   758 D ConnectivityService: NetReassign [51 : null → 100, 53 : null → 100, 27 : null → 100, 22 : null → 100, 64 : null → 100, 19 : null → 100, 7 : null → 100, 42 : null → 100, 49 : null → 100, 57 : null → 100, 47 : null → 100, 40 : null → 100, 44 : null → 100, 37 : null → 100, 68 : null → 100, 17 : null → 100, 60 : null → 100, 31 : null → 100, 33 : null → 100, 55 : null → 100, 24 : null → 100, 35 : null → 100, 15 : null → 100, 62 : null → 100, 1 : null → 100] [c 0] [a 1144] [i 0]
+11-30 20:06:25.443   825   878 W Looper  : Slow dispatch took 1107ms SysUiBg h=android.os.Handler c=android.telephony.TelephonyCallback$IPhoneStateListenerStub$$ExternalSyntheticLambda13@ff9a62 m=0
+11-30 20:06:25.443  1398  1411 W .gms.persistent: Long monitor contention with owner binder:1398_8 (2432) at hfq hfr.a()(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3) waiters=0 in hfq hfr.a() for 286ms
+11-30 20:06:25.444  1398  1411 I FontLog : Received query Google Sans, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+11-30 20:06:25.444  2932  2932 I VoiceDataDownloader: fetchVoiceInternal en-us
+11-30 20:06:25.444  1398  1411 I FontLog : Query [Google Sans] resolved to {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+11-30 20:06:25.445  2932  2932 I GoogleTTSServiceImpl: currentLocale = en-US
+11-30 20:06:25.450  2879  2971 D MDDTikTokTaskScheduler: Scheduling periodic tasks for MDD lib MDD.CELLULAR.CHARGING.PERIODIC.TASK 21600
+11-30 20:06:25.454  1398  2432 I FontLog : Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+11-30 20:06:25.454  1398  2432 I FontLog : Query [Noto Color Emoji Compat] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+11-30 20:06:25.456   334   364 I netd    : networkAddRouteParcel(100, RouteInfoParcel{destination: fec0::/64, ifName: wlan0, nextHop: , mtu: 0}) <0.13ms>
+11-30 20:06:25.457   334   364 E netd    : Error adding route ::/0 -> fe80::2 wlan0 to table 1016: File exists
+11-30 20:06:25.457   334   364 I netd    : networkAddRouteParcel(100, RouteInfoParcel{destination: ::/0, ifName: wlan0, nextHop: fe80::2, mtu: 0}) <0.09ms>
+11-30 20:06:25.457  2932  3165 W gle.android.tts: Long monitor contention with owner Blocking Thread #1 (3160) at java.util.Map dyc.a(android.content.Context)(PG:14) waiters=0 in java.util.Map dyc.a(android.content.Context) for 252ms
+11-30 20:06:25.458  2932  3164 W gle.android.tts: Long monitor contention with owner Blocking Thread #1 (3160) at java.util.Map dyc.a(android.content.Context)(PG:14) waiters=1 in java.util.Map dyc.a(android.content.Context) for 251ms
+11-30 20:06:25.459  1785  1785 I BgTaskExecutorImpl: Starting EXCLUSIVE background task REFRESH_NOW_CONFIGURATION.
+11-30 20:06:25.461  2932  3182 I VoiceDataDownloader: Not already initialized. Initializing Superpacks.
+11-30 20:06:25.462   522   758 D ConnectivityService: [101 CELLULAR] EVENT_NETWORK_INFO_CHANGED, going from CONNECTING to CONNECTING
+11-30 20:06:25.463   522   751 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=70, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+11-30 20:06:25.463   522   751 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=70, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+11-30 20:06:25.463   522   751 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=70, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+11-30 20:06:25.464   522   751 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=70, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+11-30 20:06:25.464   522   758 D ConnectivityService: NetReassign [70 : null → 100] [c 0] [a 0] [i 1]
+11-30 20:06:25.464   522   751 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=72, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+11-30 20:06:25.464   522   751 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=72, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+11-30 20:06:25.464   522   751 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=72, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+11-30 20:06:25.464   522   751 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=72, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+11-30 20:06:25.464   522   758 D ConnectivityService: NetReassign [72 : null → 100] [c 0] [a 0] [i 0]
+11-30 20:06:25.472   825   878 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+11-30 20:06:25.481   522  2095 W system_server: Long monitor contention with owner android.bg (549) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:600) waiters=4 in boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long) for 178ms
+11-30 20:06:25.482   522   539 W Looper  : Slow dispatch took 211ms android.fg h=android.os.Handler c=com.android.server.timedetector.TimeDetectorInternalImpl$$ExternalSyntheticLambda1@17d6abd m=0
+11-30 20:06:25.487   522   539 W Looper  : Slow delivery took 200ms android.fg h=android.os.Handler c=com.android.server.net.NetworkManagementService$NetdUnsolicitedEventListener$$ExternalSyntheticLambda1@e6f2dfe m=0
+11-30 20:06:25.489   522   522 W system_server: Long monitor contention with owner android.bg (549) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:600) waiters=0 in android.os.Message android.os.MessageQueue.next() for 291ms
+11-30 20:06:25.489   522   522 W Looper  : Slow delivery took 295ms main h=android.service.notification.NotificationListenerService$MyHandler c=null m=7
+11-30 20:06:25.489   522  1605 W system_server: Long monitor contention with owner android.bg (549) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:600) waiters=1 in boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long) for 286ms
+11-30 20:06:25.490   522   522 D TextToSpeechManagerPerUserService: Connected successfully to TTS engine: com.google.android.tts
+11-30 20:06:25.490   522   522 W Looper  : Drained
+11-30 20:06:25.490  1638  1710 I TextToSpeech: Connected to TTS engine
+11-30 20:06:25.491   982  2925 D NetworkMonitor/101: checkAndRenewResourceConfig: update captive portal https urls to [https://www.google.com/generate_204]
+11-30 20:06:25.495   982  2925 D NetworkMonitor/101: checkAndRenewResourceConfig: update captive portal http urls to [http://connectivitycheck.gstatic.com/generate_204]
+11-30 20:06:25.497  2932  3182 I VoiceDataDownloader: Superpack object built.
+11-30 20:06:25.497   982  2925 D NetworkMonitor/101: checkAndRenewResourceConfig: update captive portal fallback urls to[http://www.google.com/gen_204, http://play.googleapis.com/generate_204]
+11-30 20:06:25.497   982  2925 D NetworkMonitor: Starting on network 101 with capport HTTPS URL [https://www.google.com/generate_204] and HTTP URL [http://connectivitycheck.gstatic.com/generate_204]
+11-30 20:06:25.499  1009  3156 D BluetoothPbapUtils: primaryVersionCounter = 0, secondaryVersionCounter=0
+11-30 20:06:25.501  1526  1563 W WellbeingSettingsProvid: <DWB> Call failed: get_actions
+11-30 20:06:25.501  1526  1563 W WellbeingSettingsProvid: java.util.concurrent.TimeoutException: Waited 5000 milliseconds (plus 125989 nanoseconds delay) for lki@6b63391[status=PENDING, info=[inputFuture=[lkh@27052f6[status=PENDING, setFuture=[ljp@35e76f7[status=PENDING, info=[inputFuture=[lki@1821964[status=PENDING, info=[inputFuture=[lki@f7977cd[status=PENDING, info=[inputFuture=[lld@ec6a882[status=PENDING, info=[futures=[lki@8798b93[status=PENDING, info=[inputFuture=[lki@af967d0[status=PENDING, info=[inputFuture=[lmb@4b2c3c9[status=PENDING, info=[delegate=[lng@e3acace[status=PENDING, setFuture=[lki@2274def[status=PENDING, info=[inputFuture=[lkh@a5530fc[status=PENDING, info=[inputFuture=[lmb@a1ad385[status=PENDING, info=[delegate=[lng@7bcc5da[status=PENDING, setFuture=[lkh@44da0b[status=PENDING, info=[function=[propagating=[cac@74260e8]]]]]]]]]], function=[propagating=[bwd@c3a2301]]]]], function=[propagating=[bwc@f3165a6]]]]]]]]]], function=[propagating=[bvr@9650be7]]]]], function=[propagating=[cur@550a394]]]]]]]], function=[propagating=[dce@da4ee3d]]]]], function=[propagating=[bvq@ffe3632]]]]], exceptionType=[class java.lang.Throwable], fallback=[propagating=[bwc@6c7f83]]]]]]], function=[propagating=[bvq@f5e6500]]]]
+11-30 20:06:25.501  1526  1563 W WellbeingSettingsProvid: 	at lkf.get(PG:47)
+11-30 20:06:25.501  1526  1563 W WellbeingSettingsProvid: 	at llt.get(PG:2)
+11-30 20:06:25.501  1526  1563 W WellbeingSettingsProvid: 	at com.google.android.apps.wellbeing.api.impl.WellbeingSettingsProvider.i(PG:1)
+11-30 20:06:25.501  1526  1563 W WellbeingSettingsProvid: 	at com.google.android.apps.wellbeing.api.impl.WellbeingSettingsProvider.call(PG:13)
+11-30 20:06:25.501  1526  1563 W WellbeingSettingsProvid: 	at android.content.ContentProvider.call(ContentProvider.java:2679)
+11-30 20:06:25.501  1526  1563 W WellbeingSettingsProvid: 	at android.content.ContentProvider$Transport.call(ContentProvider.java:628)
+11-30 20:06:25.501  1526  1563 W WellbeingSettingsProvid: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:307)
+11-30 20:06:25.501  1526  1563 W WellbeingSettingsProvid: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+11-30 20:06:25.501  1526  1563 W WellbeingSettingsProvid: 	at android.os.Binder.execTransact(Binder.java:1275)
+11-30 20:06:25.511  2932  3182 I VoiceDataDownloader: Superpack slicing strategy registered
+11-30 20:06:25.514  1398  3144 I CastDatabase: Opening the database
+11-30 20:06:25.517  2879  2971 D MDDTikTokTaskScheduler: Scheduling periodic tasks for MDD lib MDD.WIFI.CHARGING.PERIODIC.TASK 21600
+11-30 20:06:25.519  2932  3182 I VoiceDataDownloader: Superpack quota set for all voices.
+11-30 20:06:25.523  1785  1785 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_OPT_IN_STATUSES.
+11-30 20:06:25.531  1785  1785 I BgTaskExecutorImpl: Starting NONEXCLUSIVE background task UPDATE_GSERVICES_CONFIG.
+11-30 20:06:25.531  1785  1785 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@eb656fd
+11-30 20:06:25.531   522  1939 W InputManager-JNI: Input channel object '9ea7bed com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (client)' was disposed without first being removed with the input manager!
+11-30 20:06:25.535   522   590 W WindowManager: Failed looking up window session=Session{f2935b1 1785:u0a10132} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:944 android.view.IWindowSession$Stub.onTransact:1145 
+11-30 20:06:25.537  1009  1009 D AvrcpTargetJni: sendPlayerSettingsNative
+11-30 20:06:25.537  1009  1009 I bt_stack: [INFO:avrcp_service.cc(551)] virtual void bluetooth::avrcp::AvrcpService::SendPlayerSettingsChanged(std::vector<PlayerAttribute>, std::vector<uint8_t>)
+11-30 20:06:25.537  1009  1009 I bt_stack: [INFO:avrcp_service.cc(565)] attribute=PlayerAttribute::REPEAT : value=PlayerRepeatValue::OFF
+11-30 20:06:25.537  1009  1009 I bt_stack: attribute=PlayerAttribute::SHUFFLE : value=PlayerShuffleValue::OFF
+11-30 20:06:25.537  1009  1009 I bt_stack: 
+11-30 20:06:25.538  1785  2347 W SessionLifecycleManager: Client : AttachedClient[7852309091499351, ClientConfig[mFlags=[40000088001] mSuggestFlags=[0] mClientId=HOTWORD_SERVICE mSessionType=search publicSearchServiceCallerUid=-1]] has no associated SessionController
+11-30 20:06:25.538  1785  2347 W SearchServiceCore: Abort, client detached.
+11-30 20:06:25.538  1785  1785 I BgTaskExecutorImpl: Starting EXCLUSIVE background task SEND_GSA_HOME_REQUEST.
+11-30 20:06:25.539   522   590 I WindowManager: setOnBackInvokedCallback(): No window state for package:com.google.android.googlequicksearchbox
+11-30 20:06:25.542  2928  2928 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+11-30 20:06:25.542  2928  2928 D nativeloader: Configuring product-clns-9 for unbundled product apk /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk. target_sdk_version=33, uses_libraries=, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms:/product/lib64:/system/product/lib64
+11-30 20:06:25.556  1432  1992 W gle.android.gms: Long monitor contention with owner binder:1432_1 (1464) at void com.google.android.gms.ads.identifier.settings.b.l(boolean)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2) waiters=0 in boolean com.google.android.gms.ads.identifier.settings.b.o(int) for 269ms
+11-30 20:06:25.570  2932  3182 I VoiceDataDownloader: Got bundled voice en-us-x-multi-r53
+11-30 20:06:25.579   522  1604 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+11-30 20:06:25.579  1071  2047 D OneSearchSuggestProvider: Shut down the binder channel
+11-30 20:06:25.580  1071  1098 I IPCThreadState: oneway function results for code 2 on binder at 0x733d5199aa70 will be dropped but finished with status UNKNOWN_TRANSACTION
+11-30 20:06:25.581   522  1604 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+11-30 20:06:25.584   522  2846 W JobScheduler: Job didn't exist in JobStore: 4925c57 #u0a132/-151 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+11-30 20:06:25.586  1785  1785 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+11-30 20:06:25.593   522   549 I system_server: Using smaps_rollup for pss collection
+11-30 20:06:25.616  1785  2347 W SearchServiceCore: Abort, client detached.
+11-30 20:06:25.616  1785  2347 W SearchServiceCore: Abort, client detached.
+11-30 20:06:25.616  1785  2347 W SearchServiceCore: Abort, client detached.
+11-30 20:06:25.699  1785  2457 I ModelDownloadController: requestHotwordModelUpdate modelType-1 modelLocale-en-US
+11-30 20:06:25.701  1785  2457 I A       : Using proto config with mendel
+11-30 20:06:25.707  1785  2457 I A       : Proto config empty. Exit merge.
+11-30 20:06:25.711  1785  2457 I ModelDownloadController: MDD hotword model download ignored; looking for model in assets.
+11-30 20:06:25.724   522   539 W Looper  : Drained
+11-30 20:06:25.728  1531  1961 V ContactsProvider: 0 Dangling Contacts have been cleaned up.
+11-30 20:06:25.735   522   601 D CompatibilityChangeReporter: Compat change id reported: 218533173; UID 10139; state: ENABLED
+11-30 20:06:25.735   522   601 D CompatibilityChangeReporter: Compat change id reported: 262645982; UID 10139; state: ENABLED
+11-30 20:06:25.750  1785  2290 D StrictMode: StrictMode policy violation: android.os.strictmode.DiskReadViolation
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1666)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:269)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8063)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at java.io.FileInputStream.<init>(FileInputStream.java:160)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at java.io.FileInputStream.<init>(FileInputStream.java:115)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.speech.e.b.a.b(PG:2)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.languagepack.aw.<init>(PG:1)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.amm.q(Unknown Source:4115)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.amm.b(Unknown Source:47)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at dagger.a.e.b(PG:1)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.bl.b(PG:1)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.bm.a(PG:3)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.staticplugins.actions.b.b.a(PG:1)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.ok.f(Unknown Source:2998)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.ok.b(PG:1)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.search.core.service.g.a.c.a(PG:2)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at com.google.android.libraries.gsa.k.a.f.a(PG:2)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at com.google.common.util.concurrent.dx.a(PG:1)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at com.google.common.util.concurrent.cv.run(PG:4)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at com.google.common.util.concurrent.dz.run(PG:1)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at com.google.android.libraries.i.ae.run(PG:1)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at com.google.android.libraries.i.k.run(PG:2)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at com.google.android.libraries.i.p.run(PG:4)
+11-30 20:06:25.750  1785  2290 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+11-30 20:06:25.750   522   620 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+11-30 20:06:25.755   826   840 I PermissionControllerServiceImpl: Updating user sensitive for uid 10139
+11-30 20:06:25.755  2928  2928 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+11-30 20:06:25.763  1785  2290 D StrictMode: StrictMode policy violation: android.os.strictmode.DiskReadViolation
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1666)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at libcore.io.BlockGuardOs.fstat(BlockGuardOs.java:194)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at libcore.io.ForwardingOs.fstat(ForwardingOs.java:261)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at libcore.io.IoBridge.open(IoBridge.java:563)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at java.io.FileInputStream.<init>(FileInputStream.java:160)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at java.io.FileInputStream.<init>(FileInputStream.java:115)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.speech.e.b.a.b(PG:2)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.languagepack.aw.<init>(PG:1)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.amm.q(Unknown Source:4115)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.amm.b(Unknown Source:47)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at dagger.a.e.b(PG:1)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.bl.b(PG:1)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.bm.a(PG:3)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.staticplugins.actions.b.b.a(PG:1)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.ok.f(Unknown Source:2998)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.ok.b(PG:1)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.search.core.service.g.a.c.a(PG:2)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.libraries.gsa.k.a.f.a(PG:2)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.common.util.concurrent.dx.a(PG:1)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.common.util.concurrent.cv.run(PG:4)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.common.util.concurrent.dz.run(PG:1)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.libraries.i.ae.run(PG:1)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.libraries.i.k.run(PG:2)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.libraries.i.p.run(PG:4)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+11-30 20:06:25.763  1785  2290 D StrictMode: StrictMode policy violation: android.os.strictmode.DiskReadViolation
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1666)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at libcore.io.BlockGuardOs.read(BlockGuardOs.java:324)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at libcore.io.ForwardingOs.read(ForwardingOs.java:613)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at libcore.io.IoBridge.read(IoBridge.java:604)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at java.io.FileInputStream.read(FileInputStream.java:328)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at sun.nio.cs.StreamDecoder.readBytes(StreamDecoder.java:291)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at sun.nio.cs.StreamDecoder.implRead(StreamDecoder.java:355)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at sun.nio.cs.StreamDecoder.read(StreamDecoder.java:181)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at java.io.InputStreamReader.read(InputStreamReader.java:180)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at java.io.BufferedReader.fill(BufferedReader.java:172)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at java.io.BufferedReader.readLine(BufferedReader.java:337)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at java.io.BufferedReader.readLine(BufferedReader.java:403)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.speech.e.b.a.b(PG:3)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.languagepack.aw.<init>(PG:1)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.amm.q(Unknown Source:4115)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.amm.b(Unknown Source:47)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at dagger.a.e.b(PG:1)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.bl.b(PG:1)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.bm.a(PG:3)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.staticplugins.actions.b.b.a(PG:1)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.ok.f(Unknown Source:2998)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.ok.b(PG:1)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.apps.gsa.search.core.service.g.a.c.a(PG:2)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.libraries.gsa.k.a.f.a(PG:2)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.common.util.concurrent.dx.a(PG:1)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.common.util.concurrent.cv.run(PG:4)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.common.util.concurrent.dz.run(PG:1)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.libraries.i.ae.run(PG:1)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.libraries.i.k.run(PG:2)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at com.google.android.libraries.i.p.run(PG:4)
+11-30 20:06:25.763  1785  2290 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+11-30 20:06:25.764  1785  2454 I A       : Updating Gservices keys
+11-30 20:06:25.769  1785  2457 I ModelDownloadController: Handle the downloaded hotword model
+11-30 20:06:25.776   522   609 I RoleService: Granting default roles...
+11-30 20:06:25.784  2932  2991 W RankedDispatcher: The requested voice is not available for this app identifier
+11-30 20:06:25.784   522   601 D CompatibilityChangeReporter: Compat change id reported: 218533173; UID 10132; state: DISABLED
+11-30 20:06:25.785   522   601 D CompatibilityChangeReporter: Compat change id reported: 262645982; UID 10132; state: DISABLED
+11-30 20:06:25.785   522   601 D CompatibilityChangeReporter: Compat change id reported: 171306433; UID 10132; state: ENABLED
+11-30 20:06:25.785   522   601 D CompatibilityChangeReporter: Compat change id reported: 226439802; UID 10132; state: DISABLED
+11-30 20:06:25.795  2932  2991 I GoogleTTSServiceImpl: currentLocale = en-US
+11-30 20:06:25.798   826   840 I PermissionControllerServiceImpl: Updating user sensitive for uid 10132
+11-30 20:06:25.798   522   620 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+11-30 20:06:25.804   522   601 D CompatibilityChangeReporter: Compat change id reported: 218533173; UID 10187; state: ENABLED
+11-30 20:06:25.805   522   601 D CompatibilityChangeReporter: Compat change id reported: 262645982; UID 10187; state: ENABLED
+11-30 20:06:25.816  1785  2454 I BgTaskExecutorImpl: Starting NONEXCLUSIVE background task REFRESH_AUTH_TOKENS.
+11-30 20:06:25.819   826   840 I PermissionControllerServiceImpl: Updating user sensitive for uid 10187
+11-30 20:06:25.833   522   550 D OomAdjuster: Not killing cached processes
+11-30 20:06:25.836   826   826 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.flc.azkari, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+11-30 20:06:25.843   522  1726 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10142; state: DISABLED
+11-30 20:06:25.848  1785  1785 W ActivityThread: getPackageInfo() called with an older ApplicationInfo than the cached version for package com.google.android.googlequicksearchbox
+11-30 20:06:25.849  1071  2047 D OneSearchSuggestProvider: Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=z1{delegate=s1{logId=5, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=X1.T@e0f0db
+11-30 20:06:25.854  1785  2457 I ModelDownloadController: process baked model en-US/hotword.data
+11-30 20:06:25.854  2932  2991 W RankedDispatcher: The requested voice is not available for this app identifier
+11-30 20:06:25.855  2932  2991 I GoogleTTSServiceImpl: For default lang en-us is name en-US-language (en-us-x-iog-server)
+11-30 20:06:25.855  1638  3183 I TextToSpeech: Setting up the connection to TTS engine...
+11-30 20:06:25.858  1638  1638 I AiAiCaptions: TtsSynthesizerImpl::onInit(): status: true(0).
+11-30 20:06:25.862  1071  2047 D OneSearchSuggestProvider: Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=z1{delegate=s1{logId=9, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=X1.T@dfaa053
+11-30 20:06:25.869   522   601 D CompatibilityChangeReporter: Compat change id reported: 218533173; UID 10124; state: ENABLED
+11-30 20:06:25.869   522   601 D CompatibilityChangeReporter: Compat change id reported: 262645982; UID 10124; state: ENABLED
+11-30 20:06:25.871   522  2097 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+11-30 20:06:25.871   522  2097 D PackageManager: Clear ephemeral installer activity
+11-30 20:06:25.871   522   620 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+11-30 20:06:25.873   522  2096 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+11-30 20:06:25.873   522  2096 D PackageManager: Clear ephemeral installer activity
+11-30 20:06:25.886   522   911 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+11-30 20:06:25.886   522   911 D PackageManager: Clear ephemeral installer activity
+11-30 20:06:25.886   522   911 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+11-30 20:06:25.886   522   911 D PackageManager: Clear ephemeral installer activity
+11-30 20:06:25.887   522  2846 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+11-30 20:06:25.887   522  2846 D PackageManager: Clear ephemeral installer activity
+11-30 20:06:25.889  1511  1542 W putmethod.latin: Cleared Reference was only reachable from finalizer (only reported once)
+11-30 20:06:25.891  1785  2257 I DynamiteModule: Considering local module com.google.android.gms.cronet_dynamite:0 and remote module com.google.android.gms.cronet_dynamite:2411
+11-30 20:06:25.891  1785  2257 I DynamiteModule: Selected remote version of com.google.android.gms.cronet_dynamite, version >= 2411
+11-30 20:06:25.891  1785  2257 V DynamiteModule: Dynamite loader version >= 2, using loadModule2NoCrashUtils
+11-30 20:06:25.895   522   522 V NotificationListeners: enabling notification listener for 0: ComponentInfo{com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener}
+11-30 20:06:25.895   522   522 V NotificationListeners: Not registering ComponentInfo{com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener} is already bound
+11-30 20:06:25.895   522   522 V NotificationListeners: enabling notification listener for 0: ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationListenerService}
+11-30 20:06:25.895   522   522 V NotificationListeners: Not registering ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationListenerService} is already bound
+11-30 20:06:25.895   522   522 V NotificationAssistants: enabling notification assistant for 0: ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationAssistantService}
+11-30 20:06:25.896   522   522 V NotificationAssistants: Not registering ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationAssistantService} is already bound
+11-30 20:06:25.897   522  2846 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+11-30 20:06:25.897   522  2846 D PackageManager: Clear ephemeral installer activity
+11-30 20:06:25.897   522  2097 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+11-30 20:06:25.897   522  2097 D PackageManager: Clear ephemeral installer activity
+11-30 20:06:25.897  1033  1033 D TelephonyProvider: subIdString = 1 subId = 1
+11-30 20:06:25.898   522  1726 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+11-30 20:06:25.898   522  1726 D PackageManager: Clear ephemeral installer activity
+11-30 20:06:25.898   522  1726 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+11-30 20:06:25.898   522  1726 D PackageManager: Clear ephemeral installer activity
+11-30 20:06:25.900  1785  2347 I MicroDetectionState: Should stop hotword detection immediately - false
+11-30 20:06:25.900  1033  1033 D TelephonyProvider: setPreferredApnId: apn_id1:1
+11-30 20:06:25.902  1033  1033 D TelephonyProvider: setPreferredApnId: explicit_set_called1:true
+11-30 20:06:25.904  1033  1033 D TelephonyProvider: setPreferredApn: _id 1 subId 1
+11-30 20:06:25.904  1785  1785 I A       : Created gRPC endpoint to "search" for service class com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService
+11-30 20:06:25.908  1511  1542 I putmethod.latin: Background concurrent copying GC freed 323728(13MB) AllocSpace objects, 52(2080KB) LOS objects, 49% free, 6021KB/11MB, paused 31us,12us total 577.337ms
+11-30 20:06:25.923  1033  1033 D TelephonyProvider: setPreferredApn: apn_set_id1:0
+11-30 20:06:25.923   826   840 I PermissionControllerServiceImpl: Updating user sensitive for uid 10124
+11-30 20:06:25.925  1033  1033 D TelephonyProvider: setPreferredApn: mnc1:260
+11-30 20:06:25.925  1033  1033 D TelephonyProvider: setPreferredApn: mmsc1:http://mms.msg.eng.t-mobile.com/mms/wapenc
+11-30 20:06:25.926  1033  1033 D TelephonyProvider: setPreferredApn: mmsport1:
+11-30 20:06:25.926  1033  1033 D TelephonyProvider: setPreferredApn: mvno_match_data1:
+11-30 20:06:25.928  1033  1033 D TelephonyProvider: setPreferredApn: numeric1:310260
+11-30 20:06:25.929  1785  2457 I A       : Refusing EXCLUSIVE task 81, it is already pending. Try again in 294 seconds.
+11-30 20:06:25.929  1033  1033 D TelephonyProvider: setPreferredApn: owned_by1:1
+11-30 20:06:25.929  1033  1033 D TelephonyProvider: setPreferredApn: mcc1:310
+11-30 20:06:25.929  1033  1033 D TelephonyProvider: setPreferredApn: carrier_enabled1:1
+11-30 20:06:25.930  1033  1033 D TelephonyProvider: setPreferredApn: carrier_id1:-1
+11-30 20:06:25.930  1033  1033 D TelephonyProvider: setPreferredApn: proxy1:
+11-30 20:06:25.930  1033  1033 D TelephonyProvider: setPreferredApn: protocol1:IP
+11-30 20:06:25.931  1033  1033 D TelephonyProvider: setPreferredApn: port1:
+11-30 20:06:25.931  1033  1033 D TelephonyProvider: setPreferredApn: profile_id1:0
+11-30 20:06:25.931   522   550 I ActivityManager: com.google.android.packageinstaller is exempt from freezer
+11-30 20:06:25.931  1785  2457 I SodaSilentEnrollment: Executing HotwordSilentEnrollment, updateOnly: true
+11-30 20:06:25.932  1033  1033 D TelephonyProvider: setPreferredApn: roaming_protocol1:IP
+11-30 20:06:25.946  1033  1033 D TelephonyProvider: setPreferredApn: bearer1:0
+11-30 20:06:25.947  1785  2257 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.dm': No such file or directory
+11-30 20:06:25.948  1785  2257 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.dm': No such file or directory
+11-30 20:06:25.948  1398  1474 I HeterodyneSyncScheduler: Scheduling Phenotype for a PhenotypeSyncImmediately(6, assistant_auto_tng_libraries_user#com.google.android.googlequicksearchbox) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+11-30 20:06:25.949   825   878 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+11-30 20:06:25.949   825   878 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+11-30 20:06:25.951   522   550 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10094; state: DISABLED
+11-30 20:06:25.952   522   550 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10094; state: DISABLED
+11-30 20:06:25.954  2932  3191 I SP      : Creating database superpacks.db, version 17
+11-30 20:06:25.954  1033  1033 D TelephonyProvider: setPreferredApn: mvno_type1:
+11-30 20:06:25.954   522   550 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10094; state: DISABLED
+11-30 20:06:25.954  1033  1033 D TelephonyProvider: setPreferredApn: apn1:epc.tmobile.com
+11-30 20:06:25.955  2928  2928 V GraphicsEnvironment: Currently set values for:
+11-30 20:06:25.956   522   550 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10094; state: ENABLED
+11-30 20:06:25.956  1033  1033 D TelephonyProvider: setPreferredApn: user_editable1:1
+11-30 20:06:25.958   522   751 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=74, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+11-30 20:06:25.958   522   751 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=74, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+11-30 20:06:25.958   522   751 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=74, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+11-30 20:06:25.958   522   751 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=74, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+11-30 20:06:25.958   522   551 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10094; state: ENABLED
+11-30 20:06:25.959  2932  3191 I SP      : Registering ttsvoices.1842, url: null, constraints: *:*:*:*, flags: *, requested: 1842, current: -1
+11-30 20:06:25.961   522   539 I PreBootBroadcaster: Pre-boot of {com.google.android.providers.media.module/com.android.providers.media.MediaUpgradeReceiver} for user 0
+11-30 20:06:25.962  1033  1033 D TelephonyProvider: setPreferredApn: mmsproxy1:
+11-30 20:06:25.962  1033  1033 D TelephonyProvider: setPreferredApn: version1:4063232
+11-30 20:06:25.964  1033  1033 D TelephonyProvider: subId:1 mccmnc=310260 carrierId=1, match current APN size:  1
+11-30 20:06:25.964  1033  1033 D TelephonyProvider: match MNO APN: 1
+11-30 20:06:25.964  1033  1033 D TelephonyProvider: match carrier id APN: 0
+11-30 20:06:25.969   522   911 W JobScheduler: Job didn't exist in JobStore: b5679bd #u0a132/-45 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+11-30 20:06:25.970  2928  2928 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-30 20:06:25.970  2928  2928 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-30 20:06:25.970  2928  2928 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.gms: false
+11-30 20:06:25.970  2928  2928 V GraphicsEnvironment: com.google.android.gms is not listed in per-application setting
+11-30 20:06:25.970  2928  2928 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-30 20:06:25.974   522   758 D ConnectivityService: NetReassign [74 : null → 100] [c 0] [a 17] [i 10]
+11-30 20:06:25.975   522   758 D ConnectivityService: NetReassign [no changes] [c 0] [a 1] [i 0]
+11-30 20:06:25.980  2879  2982 E PhenotypeFlagCommitter: Retrieving snapshot for com.google.android.dialer failed
+11-30 20:06:25.980  2879  2982 E PhenotypeFlagCommitter: java.util.concurrent.TimeoutException: Timed out waiting for Task
+11-30 20:06:25.980  2879  2982 E PhenotypeFlagCommitter: 	at ofh.O(PG:7)
+11-30 20:06:25.980  2879  2982 E PhenotypeFlagCommitter: 	at nwm.d(PG:2)
+11-30 20:06:25.980  2879  2982 E PhenotypeFlagCommitter: 	at nwm.c(PG:2)
+11-30 20:06:25.980  2879  2982 E PhenotypeFlagCommitter: 	at htv.call(PG:66)
+11-30 20:06:25.980  2879  2982 E PhenotypeFlagCommitter: 	at svs.call(PG:7)
+11-30 20:06:25.980  2879  2982 E PhenotypeFlagCommitter: 	at syd.a(Unknown Source:2)
+11-30 20:06:25.980  2879  2982 E PhenotypeFlagCommitter: 	at sxh.run(PG:3)
+11-30 20:06:25.980  2879  2982 E PhenotypeFlagCommitter: 	at sye.run(Unknown Source:4)
+11-30 20:06:25.980  2879  2982 E PhenotypeFlagCommitter: 	at ocg.run(PG:1)
+11-30 20:06:25.980  2879  2982 E PhenotypeFlagCommitter: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-30 20:06:25.980  2879  2982 E PhenotypeFlagCommitter: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-30 20:06:25.980  2879  2982 E PhenotypeFlagCommitter: 	at oca.run(PG:19)
+11-30 20:06:25.980  2879  2982 E PhenotypeFlagCommitter: 	at nxu.run(PG:53)
+11-30 20:06:25.980  2879  2982 E PhenotypeFlagCommitter: 	at java.lang.Thread.run(Thread.java:1012)
+11-30 20:06:25.980  2879  2982 E PhenotypeFlagCommitter: 	at ocj.run(PG:6)
+11-30 20:06:25.980  2879  2982 I DialerFlags: com.android.dialer.phenotype.Flags$1.onSuccess:111 finished with result: false
+11-30 20:06:25.981  1638  2820 W ogle.android.as: Long monitor contention with owner aiai-autofill-0 (2703) at java.lang.Object erb.b()(PG:2) waiters=0 in java.lang.Object erb.b() for 2.322s
+11-30 20:06:25.983   982  3037 D NetworkMonitor/100: PROBE_HTTPS https://www.google.com/generate_204 time=1541ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Mon, 30 Nov 2026 20:06:26 GMT], X-Android-Received-Millis=[1796069185982], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796069185976]}
+11-30 20:06:25.986  1398  1481 W bwft    : Succeeded but not registered: com.google.android.libraries.search.assistant.invocation.device#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:25.987   982  3030 D NetworkMonitor/100: isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=1650ms
+11-30 20:06:25.987  1398  1481 W bwft    : Succeeded but not registered: com.google.android.apps.search.assistant.device#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:25.987  1398  1481 W bwft    : Succeeded but not registered: com.google.android.apps.search.assistant.user#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:25.989  1398  1481 W bwft    : Succeeded but not registered: com.google.android.apps.search.assistant.platform.ondevice.fulfillment.server.pop.user#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:25.990  1398  1481 W bwft    : Succeeded but not registered: com.google.android.libraries.search.audio.device#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:25.991  1398  1481 W bwft    : Succeeded but not registered: com.google.android.apps.search.faceviewer#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:25.991  1398  1481 W bwft    : Succeeded but not registered: com.google.android.apps.search.fedora.device#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:25.991  1398  1481 W bwft    : Succeeded but not registered: com.google.android.libraries.search.googleapp.device#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:25.992  1398  1481 W bwft    : Succeeded but not registered: com.google.android.libraries.search.googleapp.user#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:25.992   522  1389 W JobScheduler: Job didn't exist in JobStore: 202598 #u0a132/-111 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+11-30 20:06:25.996  1398  1481 W bwft    : Succeeded but not registered: com.google.android.apps.search.lens.device#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:25.997  1398  1481 W bwft    : Succeeded but not registered: com.google.android.apps.search.lens.user#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:25.997  1398  1481 W bwft    : Succeeded but not registered: com.google.android.apps.gsa.pcp.device#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:25.997  1398  1481 W bwft    : Succeeded but not registered: com.google.android.libraries.performance.primes#com.google.android.apps.wellbeing [CONTEXT service_id=51 ]
+11-30 20:06:25.998   522   758 I ConnectivityService: Update score for net 100 : +EVER_EVALUATED
+11-30 20:06:25.998   522   758 D ConnectivityService: [100 WIFI] validation passed
+11-30 20:06:25.998   522   758 I ConnectivityService: Update capabilities for net 100 : +VALIDATED
+11-30 20:06:25.998   522   758 I ConnectivityService: Update score for net 100 : +EVER_VALIDATED+IS_VALIDATED
+11-30 20:06:25.999   522   758 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 1]
+11-30 20:06:26.002  1033  1298 D com.android.ons.ONSProfileActivator: Internet connection available
+11-30 20:06:26.005   522   539 I GnssNetworkConnectivityHandler: updateNetworkState, state=CLOSED, connected=true, network=100, capabilities=[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps TransportInfo: <SSID: <unknown ssid>, BSSID: 02:00:00:00:00:00, MAC: 02:00:00:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: 1, RSSI: -50, Link speed: 2Mbps, Tx Link speed: 2Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: -1, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none><none>MLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>> SignalStrength: -50 AdminUids: [10157] SSID: "AndroidWifi" UnderlyingNetworks: Null], availableNetworkCount: 1
+11-30 20:06:26.007   522   539 I GnssLocationProvider: WakeLock acquired by handleDownloadPsdsData()
+11-30 20:06:26.008   335   335 D Zygote  : Forked child process 3201
+11-30 20:06:26.009   522   758 D ConnectivityService: Setting DNS servers for network 100 to [/10.0.2.3]
+11-30 20:06:26.009   522   758 D DnsManager: sendDnsConfigurationForNetwork(100, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, , [10.0.2.3])
+11-30 20:06:26.009   334   364 I resolv  : setDoh: No suitable DoH server found
+11-30 20:06:26.009   334   364 I netd    : DnsResolverService::setResolverConfiguration(100, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, "", [10.0.2.3]) -> (0) (0.1ms)
+11-30 20:06:26.009   334   364 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 100, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: , tlsServers: [10.0.2.3], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1]}) <0.14ms>
+11-30 20:06:26.010   522   758 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1626 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:3278 android.net.connectivity.com.android.server.ConnectivityService.sendGeneralBroadcast:3248 android.net.connectivity.com.android.server.ConnectivityService.sendInetConditionBroadcast:3225 android.net.connectivity.com.android.server.ConnectivityService.updateInetCondition:9807 
+11-30 20:06:26.011   522  3200 E GnssPsdsDownloader: No Long-Term PSDS servers were specified in the GnssConfiguration
+11-30 20:06:26.012  1526  1678 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+11-30 20:06:26.013   522  1635 W JobScheduler: Job didn't exist in JobStore: 7cc95d9 #u0a132/-47 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+11-30 20:06:26.015   522   751 W LastMileLogger: Failed to stop event tracing: /sys/kernel/debug/tracing/instances/wifi/tracing_on: open failed: ENOENT (No such file or directory)
+11-30 20:06:26.018  1398  1481 I HeterodyneSyncScheduler: Scheduling Phenotype for a PhenotypeSyncImmediately(6, com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+11-30 20:06:26.019  1398  1481 W bwft    : Succeeded but not registered: com.google.android.apps.gsa.pcp.user#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:26.020  1398  1481 W bwft    : Succeeded but not registered: com.google.android.gms.playlog.uploader [CONTEXT service_id=51 ]
+11-30 20:06:26.022  1398  1481 W bwft    : Succeeded but not registered: com.google.android.apps.podcasts_android.device#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:26.022  1785  2404 W earchbox:search: Long monitor contention with owner UserFacingBlocking0 (2398) at java.lang.Object com.google.android.apps.gsa.staticplugins.dx.b.v.call()(PG:1) waiters=0 in android.database.sqlite.SQLiteDatabase com.google.android.apps.gsa.staticplugins.dx.b.ad.a() for 212ms
+11-30 20:06:26.022  1785  3192 W earchbox:search: Long monitor contention with owner UserFacingBlocking0 (2398) at java.lang.Object com.google.android.apps.gsa.staticplugins.dx.b.v.call()(PG:1) waiters=1 in android.database.sqlite.SQLiteDatabase com.google.android.apps.gsa.staticplugins.dx.b.ad.a() for 168ms
+11-30 20:06:26.024   522  1635 W JobScheduler: Job didn't exist in JobStore: 3f70aac #u0a132/-131 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+11-30 20:06:26.026  1398  1481 W bwft    : Succeeded but not registered: com.google.android.apps.podcasts_android.user#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:26.030  1398  1452 W GoogleHttpServiceClient: Timeout on service connection
+11-30 20:06:26.030  1398  1452 W GoogleHttpServiceClient: java.lang.Throwable
+11-30 20:06:26.030  1398  1452 W GoogleHttpServiceClient: 	at aqzs.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 20:06:26.030  1398  1452 W GoogleHttpServiceClient: 	at aqzt.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 20:06:26.030  1398  1452 W GoogleHttpServiceClient: 	at aqzk.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 20:06:26.030  1398  1452 W GoogleHttpServiceClient: 	at aqzp.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 20:06:26.030  1398  1452 W GoogleHttpServiceClient: 	at aqzk.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+11-30 20:06:26.030  1398  1452 W GoogleHttpServiceClient: 	at aqzk.execute(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+11-30 20:06:26.030  1398  1452 W GoogleHttpServiceClient: 	at aqzk.execute(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+11-30 20:06:26.030  1398  1452 W GoogleHttpServiceClient: 	at anyu.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+11-30 20:06:26.030  1398  1452 W GoogleHttpServiceClient: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+11-30 20:06:26.030  1398  1452 W GoogleHttpServiceClient: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+11-30 20:06:26.030  1398  1452 W GoogleHttpServiceClient: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-30 20:06:26.030  1398  1452 W GoogleHttpServiceClient: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-30 20:06:26.030  1398  1452 W GoogleHttpServiceClient: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 20:06:26.030  1398  1452 W GoogleHttpServiceClient: 	at java.lang.Thread.run(Thread.java:1012)
+11-30 20:06:26.031   522  2414 D WifiMemoryStoreImpl: Set cluster Gf2b7ff19d1f5ab89 for Wf2b7ff19d1f5ab89: SUCCESS
+11-30 20:06:26.032   522  1635 D WifiMemoryStoreImpl: Set cluster Gf2b7ff19d1f5ab89 for Wd37547d42b6754ed: SUCCESS
+11-30 20:06:26.032   522   551 W ActivityManager: Slow operation: 101ms so far, now at startProcess: returned from zygote!
+11-30 20:06:26.035   522   551 W ActivityManager: Slow operation: 104ms so far, now at startProcess: done updating battery stats
+11-30 20:06:26.035   522   551 W ActivityManager: Slow operation: 104ms so far, now at startProcess: building log message
+11-30 20:06:26.035   522   551 I ActivityManager: Start proc 3201:com.google.android.packageinstaller/u0a94 for broadcast {com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver}
+11-30 20:06:26.035   522   551 W ActivityManager: Slow operation: 105ms so far, now at startProcess: starting to update pids map
+11-30 20:06:26.035  1638  2703 W AiAiAutofill: Failed to set whitelist for augmented autofill service.
+11-30 20:06:26.035  1638  2703 W AiAiAutofill: java.lang.SecurityException: caller is not user's Augmented Autofill Service
+11-30 20:06:26.035  1638  2703 W AiAiAutofill: 	at android.view.autofill.AutofillManager.setAugmentedAutofillWhitelist(AutofillManager.java:2676)
+11-30 20:06:26.035  1638  2703 W AiAiAutofill: 	at cjj.c(PG:7)
+11-30 20:06:26.035  1638  2703 W AiAiAutofill: 	at cju.g(PG:8)
+11-30 20:06:26.035  1638  2703 W AiAiAutofill: 	at cju.i(Unknown Source:3)
+11-30 20:06:26.035  1638  2703 W AiAiAutofill: 	at cju.d(Unknown Source:2)
+11-30 20:06:26.035  1638  2703 W AiAiAutofill: 	at cjk.d(PG:3)
+11-30 20:06:26.035  1638  2703 W AiAiAutofill: 	at cfo.run(PG:45)
+11-30 20:06:26.035  1638  2703 W AiAiAutofill: 	at dgq.run(PG:69)
+11-30 20:06:26.035  1638  2703 W AiAiAutofill: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+11-30 20:06:26.035  1638  2703 W AiAiAutofill: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+11-30 20:06:26.035  1638  2703 W AiAiAutofill: 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:307)
+11-30 20:06:26.035  1638  2703 W AiAiAutofill: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-30 20:06:26.035  1638  2703 W AiAiAutofill: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-30 20:06:26.035  1638  2703 W AiAiAutofill: 	at dgq.run(PG:67)
+11-30 20:06:26.035  1638  2703 W AiAiAutofill: 	at java.lang.Thread.run(Thread.java:1012)
+11-30 20:06:26.035  1638  2703 I AiAiAutofill: Connected AiAiAugmentedAutofillService.
+11-30 20:06:26.036   522   551 W ActivityManager: Slow operation: 105ms so far, now at startProcess: done updating pids map
+11-30 20:06:26.037  1398  1481 W bwft    : Succeeded but not registered: com.google.android.apps.search.pronunciationlearning#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:26.037  1398  1481 W bwft    : Succeeded but not registered: com.google.ar.sceneviewer.android.device#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:26.037  1398  1481 W bwft    : Succeeded but not registered: com.google.ar.sceneviewer.android.user#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:26.038  1398  1481 W bwft    : Succeeded but not registered: com.google.android.apps.search.smartsetup#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:26.039  1398  1481 W bwft    : Succeeded but not registered: com.google.android.apps.search.soundsearch.device#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:26.039  1398  1481 W bwft    : Succeeded but not registered: com.google.android.apps.search.soundsearch.user#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:26.039  1398  1481 W bwft    : Succeeded but not registered: com.google.android.libraries.assistant.symbiote#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:26.040  1398  1481 W bwft    : Succeeded but not registered: com.google.android.libraries.search.device#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:26.040  1398  1481 W bwft    : Succeeded but not registered: com.google.android.libraries.search.user#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:26.041  1398  1481 W bwft    : Succeeded but not registered: com.google.android.apps.search.transcription.device#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:26.041  1398  1481 W bwft    : Succeeded but not registered: com.google.android.apps.search.transcription.uidevice#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:26.042  1398  1481 W bwft    : Succeeded but not registered: com.google.android.apps.search.webglide.user#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-30 20:06:26.043   522   751 D WifiConfigStore: Writing to stores completed in 28 ms.
+11-30 20:06:26.052  1638  1638 I SP.AiAi : ====> Starting job {m:b:u:l, bg}
+11-30 20:06:26.058  1638  2116 I SP.AiAi : Scheduling job with delay of 0s for {W:b:I:l, bg}, 1 candidates
+11-30 20:06:26.064  1638  2116 I SP.AiAi : Scheduling job with delay of 0s for {W:b:u:l, bg}, 2 candidates
+11-30 20:06:26.068  1785  1785 I BgTaskExecutorImpl: Starting EXCLUSIVE background task SYNC_GEL_SHARED_PREFS.
+11-30 20:06:26.074  1785  2257 I earchbox:search: Waiting for a blocking GC ClassLinker
+11-30 20:06:26.088  1785  1827 I earchbox:search: JIT allocated 76KB for compiled code of java.lang.Object com.google.android.apps.gsa.binaries.velvet.app.ok.d()
+11-30 20:06:26.091  1785  1785 I BgTaskExecutorImpl: Starting EXCLUSIVE background task SPEAKERID_SILENT_ENROLLMENT.
+11-30 20:06:26.095  1398  1411 I FontLog : Fetch {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=Fail fast, resolution=null} [CONTEXT service_id=132 ]
+11-30 20:06:26.112  1751  2426 I FA      : App measurement disabled via the manifest
+11-30 20:06:26.113  1751  2426 I FA      : App measurement initialized, version: 77020
+11-30 20:06:26.113  1751  2426 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+11-30 20:06:26.113  1751  2426 I FA      : To enable faster debug mode event logging run:
+11-30 20:06:26.113  1751  2426 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.youtube.music
+11-30 20:06:26.119   334  3211 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10131 0}
+11-30 20:06:26.119   334  3212 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+11-30 20:06:26.126   334  3212 I resolv  : res_nsend: used send_dg 63 terrno: 0
+11-30 20:06:26.126   334  3212 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+11-30 20:06:26.139  3201  3201 I ackageinstaller: Using CollectorTypeCC GC.
+11-30 20:06:26.140   522   620 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+11-30 20:06:26.140   334  3213 I resolv  : res_nmkquery: (QUERY, IN, A)
+11-30 20:06:26.143  3201  3201 W ackageinstaller: Unexpected CPU variant for x86: x86_64.
+11-30 20:06:26.143  3201  3201 W ackageinstaller: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+11-30 20:06:26.147   334  3213 I resolv  : res_nsend: used send_dg 51 terrno: 0
+11-30 20:06:26.147   334  3213 I resolv  : doQuery: rcode=0, ancount=1, return value=51
+11-30 20:06:26.147  1398  1452 D TrafficStats: tagSocket(149) with statsTag=0x30006001, statsUid=10131
+11-30 20:06:26.151  3201  3201 E ackageinstaller: Not starting debugger since process cannot load the jdwp agent.
+11-30 20:06:26.152  1071  1129 D LoaderTask: load widgets
+11-30 20:06:26.154  1071  1129 D LoaderTask: bindWidgets
+11-30 20:06:26.154  1071  1129 D LoaderTask: save widgets in icon cache
+11-30 20:06:26.161  1398  1452 W ProviderHelper: Unknown dynamite feature providerinstaller.dynamite
+11-30 20:06:26.162   826   840 I PermissionControllerServiceImpl: Updating user sensitive for uid 10119
+11-30 20:06:26.174   825  1058 W ndroid.systemui: Long monitor contention with owner main (825) at int[] android.hardware.display.DisplayManagerGlobal.getDisplayIds(boolean)(DisplayManagerGlobal.java:243) waiters=0 in android.view.DisplayInfo android.hardware.display.DisplayManagerGlobal.getDisplayInfo(int) for 226ms
+11-30 20:06:26.182   522  2846 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10094; state: DISABLED
+11-30 20:06:26.182   522  2846 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10094; state: DISABLED
+11-30 20:06:26.182   825   825 W ActivityThread: getPackageInfo() called with an older ApplicationInfo than the cached version for package android
+11-30 20:06:26.190  1398  1452 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+11-30 20:06:26.190  1398  1452 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+11-30 20:06:26.192  1398  1452 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+11-30 20:06:26.193   522   522 W ActivityThread: getPackageInfo() called with an older ApplicationInfo than the cached version for package android
+11-30 20:06:26.200  2932  2991 W RankedDispatcher: The requested voice is not available for this app identifier
+11-30 20:06:26.200  2932  2991 I GoogleTTSServiceImpl: currentLocale = en-US
+11-30 20:06:26.201   522   601 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10094; state: ENABLED
+11-30 20:06:26.202  1398  1452 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 20:06:26.202  1398  1452 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 20:06:26.211  2932  3176 I VoiceDataDownloader: voicesToFetch en-us
+11-30 20:06:26.211  2932  3176 I VoiceDataDownloader: fetchVoiceInternal en-us
+11-30 20:06:26.224  1638  2116 I SP.AiAi : Scheduling: job start ({m:b:u:l, bg}), 1 started, 0 paused, 3 scheduled, 4 pending: manifests:webref-2-en-us-19071200 @ * {m:b:u:l, bg}, manifests:kg_collections_table-21051103 * {W:b:u:l, bg}, manifests:actions-ranking-table-211005 * {W:b:u:l, bg}, manifests:spelling_correction-22110320 * {W:b:I:l, bg}
+11-30 20:06:26.224  1638  2116 I SP.AiAi : Requesting download of URL https://gstatic.com/webref-ondevice/aiai/19071200_pir/2/en-us/superpacks_manifest.zip to webref-2-en-us-19071200.zip.fetched (constraints: m:b:u:l)
+11-30 20:06:26.230  1649  2034 I MediaUpgradeReceiver: ---> Start upgrade of media database external.db
+11-30 20:06:26.230   522   539 I ActivityManager: Posting BOOT_COMPLETED user #0
+11-30 20:06:26.231   522   539 I AppWidgetServiceImpl: Processing of handleUserUnlocked u0 took 0 ms
+11-30 20:06:26.231  1649  2034 I MediaUpgradeReceiver: <--- Finished upgrade of media database external.db in 1ms
+11-30 20:06:26.231  1649  2034 I MediaUpgradeReceiver: ---> Start upgrade of media database internal.db
+11-30 20:06:26.231  1649  2034 I MediaUpgradeReceiver: <--- Finished upgrade of media database internal.db in 0ms
+11-30 20:06:26.237   522   550 D SystemServerTimingAsync: ssm.UnlockedUser-0
+11-30 20:06:26.237   522   550 I SystemServiceManager: Calling onUnlockedUser 0
+11-30 20:06:26.237   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.security.FileIntegrityService
+11-30 20:06:26.237   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.security.FileIntegrityService took to complete: 0ms
+11-30 20:06:26.237   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.Installer
+11-30 20:06:26.237   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.Installer took to complete: 0ms
+11-30 20:06:26.237   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.os.DeviceIdentifiersPolicyService
+11-30 20:06:26.237   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.os.DeviceIdentifiersPolicyService took to complete: 0ms
+11-30 20:06:26.237   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.uri.UriGrantsManagerService$Lifecycle
+11-30 20:06:26.237   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.uri.UriGrantsManagerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.237   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.powerstats.PowerStatsService
+11-30 20:06:26.237   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.powerstats.PowerStatsService took to complete: 0ms
+11-30 20:06:26.237   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.permission.access.AccessCheckingService
+11-30 20:06:26.237   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.permission.access.AccessCheckingService took to complete: 0ms
+11-30 20:06:26.237   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.wm.ActivityTaskManagerService$Lifecycle
+11-30 20:06:26.237   522   550 I LaunchParamsPersister: Didn't find launch param folder for user 0
+11-30 20:06:26.237   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.wm.ActivityTaskManagerService$Lifecycle took to complete: 1ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.am.ActivityManagerService$Lifecycle
+11-30 20:06:26.238   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.am.ActivityManagerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.DataLoaderManagerService
+11-30 20:06:26.238   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.DataLoaderManagerService took to complete: 0ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.power.PowerManagerService
+11-30 20:06:26.238   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.power.PowerManagerService took to complete: 0ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.power.ThermalManagerService
+11-30 20:06:26.238   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.power.ThermalManagerService took to complete: 0ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.power.hint.HintManagerService
+11-30 20:06:26.238   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.power.hint.HintManagerService took to complete: 0ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.recoverysystem.RecoverySystemService$Lifecycle
+11-30 20:06:26.238   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.recoverysystem.RecoverySystemService$Lifecycle took to complete: 0ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.lights.LightsService
+11-30 20:06:26.238   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.lights.LightsService took to complete: 0ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.display.DisplayManagerService
+11-30 20:06:26.238   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.display.DisplayManagerService took to complete: 0ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.verify.domain.DomainVerificationService
+11-30 20:06:26.238   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.verify.domain.DomainVerificationService took to complete: 0ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.PackageInstallerService$Lifecycle
+11-30 20:06:26.238   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.UserManagerService$LifeCycle
+11-30 20:06:26.238   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.UserManagerService$LifeCycle took to complete: 0ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.om.OverlayManagerService
+11-30 20:06:26.238   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.om.OverlayManagerService took to complete: 0ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.resources.ResourcesManagerService
+11-30 20:06:26.238   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.resources.ResourcesManagerService took to complete: 0ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.sensorprivacy.SensorPrivacyService
+11-30 20:06:26.238   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.sensorprivacy.SensorPrivacyService took to complete: 0ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.sensors.SensorService
+11-30 20:06:26.238   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.sensors.SensorService took to complete: 0ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.SystemConfigService
+11-30 20:06:26.238   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.SystemConfigService took to complete: 0ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.BatteryService
+11-30 20:06:26.238   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.BatteryService took to complete: 0ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.usage.UsageStatsService
+11-30 20:06:26.238   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.usage.UsageStatsService took to complete: 0ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService
+11-30 20:06:26.238   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.CachedDeviceStateService
+11-30 20:06:26.238   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.CachedDeviceStateService took to complete: 0ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.BinderCallsStatsService$LifeCycle
+11-30 20:06:26.238   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.BinderCallsStatsService$LifeCycle took to complete: 0ms
+11-30 20:06:26.238   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.LooperStatsService$Lifecycle
+11-30 20:06:26.239   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.LooperStatsService$Lifecycle took to complete: 0ms
+11-30 20:06:26.239   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.rollback.RollbackManagerService
+11-30 20:06:26.239   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.rollback.RollbackManagerService took to complete: 0ms
+11-30 20:06:26.239   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.os.NativeTombstoneManagerService
+11-30 20:06:26.239   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.os.NativeTombstoneManagerService took to complete: 0ms
+11-30 20:06:26.239   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.os.BugreportManagerService
+11-30 20:06:26.239   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.os.BugreportManagerService took to complete: 0ms
+11-30 20:06:26.239   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.gpu.GpuService
+11-30 20:06:26.239   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.gpu.GpuService took to complete: 0ms
+11-30 20:06:26.239   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.security.rkp.RemoteProvisioningService
+11-30 20:06:26.239   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.security.rkp.RemoteProvisioningService took to complete: 0ms
+11-30 20:06:26.239   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.cpu.CpuMonitorService
+11-30 20:06:26.239   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.cpu.CpuMonitorService took to complete: 0ms
+11-30 20:06:26.239   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.security.KeyChainSystemService
+11-30 20:06:26.239   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.security.KeyChainSystemService took to complete: 0ms
+11-30 20:06:26.239   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.BinaryTransparencyService
+11-30 20:06:26.239   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.BinaryTransparencyService took to complete: 0ms
+11-30 20:06:26.239   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.telecom.TelecomLoaderService
+11-30 20:06:26.239   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.telecom.TelecomLoaderService took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.accounts.AccountManagerService$Lifecycle
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.accounts.AccountManagerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.content.ContentService$Lifecycle
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.content.ContentService$Lifecycle took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.deviceconfig.DeviceConfigInit$Lifecycle
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.deviceconfig.DeviceConfigInit$Lifecycle took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.DropBoxManagerService
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.DropBoxManagerService took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.role.RoleService
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.role.RoleService took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.vibrator.VibratorManagerService$Lifecycle
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.vibrator.VibratorManagerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.tare.InternalResourceService
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.tare.InternalResourceService took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.alarm.AlarmManagerService
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.alarm.AlarmManagerService took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.devicestate.DeviceStateManagerService
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.devicestate.DeviceStateManagerService took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.camera.CameraServiceProxy
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.camera.CameraServiceProxy took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.bluetooth.BluetoothService
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.bluetooth.BluetoothService took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.connectivity.IpConnectivityMetrics
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.connectivity.IpConnectivityMetrics took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.net.watchlist.NetworkWatchlistService$Lifecycle
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.net.watchlist.NetworkWatchlistService$Lifecycle took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.PinnerService
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.PinnerService took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.integrity.AppIntegrityManagerService
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.integrity.AppIntegrityManagerService took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.logcat.LogcatManagerService
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.logcat.LogcatManagerService took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.inputmethod.InputMethodManagerService$Lifecycle
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.inputmethod.InputMethodManagerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.accessibility.AccessibilityManagerService$Lifecycle
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.accessibility.AccessibilityManagerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.StorageManagerService$Lifecycle
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.StorageManagerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.usage.StorageStatsService$Lifecycle
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.usage.StorageStatsService$Lifecycle took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.UiModeManagerService
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.UiModeManagerService took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.locales.LocaleManagerService
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.locales.LocaleManagerService took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.grammaticalinflection.GrammaticalInflectionService
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.grammaticalinflection.GrammaticalInflectionService took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.apphibernation.AppHibernationService
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.apphibernation.AppHibernationService took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.locksettings.LockSettingsService$Lifecycle
+11-30 20:06:26.242   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.locksettings.LockSettingsService$Lifecycle took to complete: 0ms
+11-30 20:06:26.242   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.testharness.TestHarnessModeService
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.testharness.TestHarnessModeService took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.DeviceIdleController
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.DeviceIdleController took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.devicepolicy.DevicePolicyManagerService$Lifecycle
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.devicepolicy.DevicePolicyManagerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.musicrecognition.MusicRecognitionManagerService
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.musicrecognition.MusicRecognitionManagerService took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.contentcapture.ContentCaptureManagerService
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.contentcapture.ContentCaptureManagerService took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.systemcaptions.SystemCaptionsManagerService
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.systemcaptions.SystemCaptionsManagerService took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.texttospeech.TextToSpeechManagerService
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.texttospeech.TextToSpeechManagerService took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.ambientcontext.AmbientContextManagerService
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.ambientcontext.AmbientContextManagerService took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.wearable.WearableSensingManagerService
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.wearable.WearableSensingManagerService took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.speech.SpeechRecognitionManagerService
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.speech.SpeechRecognitionManagerService took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.appprediction.AppPredictionManagerService
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.appprediction.AppPredictionManagerService took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.contentsuggestions.ContentSuggestionsManagerService
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.contentsuggestions.ContentSuggestionsManagerService took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.searchui.SearchUiManagerService
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.searchui.SearchUiManagerService took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.smartspace.SmartspaceManagerService
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.smartspace.SmartspaceManagerService took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.graphics.fonts.FontManagerService$Lifecycle
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.graphics.fonts.FontManagerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.textservices.TextServicesManagerService$Lifecycle
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.textservices.TextServicesManagerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.textclassifier.TextClassificationManagerService$Lifecycle
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.textclassifier.TextClassificationManagerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.NetworkScoreService$Lifecycle
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.NetworkScoreService$Lifecycle took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.NetworkStatsServiceInitializer
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.NetworkStatsServiceInitializer took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.wifi.WifiService
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.wifi.WifiService took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.wifi.scanner.WifiScanningService
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.wifi.scanner.WifiScanningService took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.wifi.p2p.WifiP2pService
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.wifi.p2p.WifiP2pService took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.ConnectivityServiceInitializer
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.ConnectivityServiceInitializer took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.notification.NotificationManagerService
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.notification.NotificationManagerService took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.storage.DeviceStorageMonitorService
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.storage.DeviceStorageMonitorService took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.timedetector.TimeDetectorService$Lifecycle
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.timedetector.TimeDetectorService$Lifecycle took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.location.LocationManagerService$Lifecycle
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.location.LocationManagerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.timezonedetector.TimeZoneDetectorService$Lifecycle
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.timezonedetector.TimeZoneDetectorService$Lifecycle took to complete: 0ms
+11-30 20:06:26.243   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.location.altitude.AltitudeService$Lifecycle
+11-30 20:06:26.243   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.location.altitude.AltitudeService$Lifecycle took to complete: 0ms
+11-30 20:06:26.244   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.timezonedetector.location.LocationTimeZoneManagerService$Lifecycle
+11-30 20:06:26.244   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.timezonedetector.location.LocationTimeZoneManagerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.244   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.search.SearchManagerService$Lifecycle
+11-30 20:06:26.244   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.search.SearchManagerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.244   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.wallpaper.WallpaperManagerService$Lifecycle
+11-30 20:06:26.244   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.wallpaper.WallpaperManagerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.244   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.wallpapereffectsgeneration.WallpaperEffectsGenerationManagerService
+11-30 20:06:26.244   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.wallpapereffectsgeneration.WallpaperEffectsGenerationManagerService took to complete: 0ms
+11-30 20:06:26.244   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.audio.AudioService$Lifecycle
+11-30 20:06:26.244   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.audio.AudioService$Lifecycle took to complete: 0ms
+11-30 20:06:26.244   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.soundtrigger_middleware.SoundTriggerMiddlewareService$Lifecycle
+11-30 20:06:26.244   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.soundtrigger_middleware.SoundTriggerMiddlewareService$Lifecycle took to complete: 0ms
+11-30 20:06:26.244   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.DockObserver
+11-30 20:06:26.244   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.DockObserver took to complete: 0ms
+11-30 20:06:26.244   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.midi.MidiService$Lifecycle
+11-30 20:06:26.244   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.midi.MidiService$Lifecycle took to complete: 0ms
+11-30 20:06:26.244   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.adb.AdbService$Lifecycle
+11-30 20:06:26.244   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.adb.AdbService$Lifecycle took to complete: 0ms
+11-30 20:06:26.244   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.usb.UsbService$Lifecycle
+11-30 20:06:26.244   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.usb.UsbService$Lifecycle took to complete: 0ms
+11-30 20:06:26.244   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.twilight.TwilightService
+11-30 20:06:26.244   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.twilight.TwilightService took to complete: 0ms
+11-30 20:06:26.244   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.display.color.ColorDisplayService
+11-30 20:06:26.244   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.display.color.ColorDisplayService took to complete: 0ms
+11-30 20:06:26.244   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.job.JobSchedulerService
+11-30 20:06:26.244   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.job.JobSchedulerService took to complete: 0ms
+11-30 20:06:26.244   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.soundtrigger.SoundTriggerService
+11-30 20:06:26.244   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.soundtrigger.SoundTriggerService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.trust.TrustManagerService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.trust.TrustManagerService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.backup.BackupManagerService$Lifecycle
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.backup.BackupManagerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.appwidget.AppWidgetService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.appwidget.AppWidgetService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.voiceinteraction.VoiceInteractionManagerService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.voiceinteraction.VoiceInteractionManagerService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.GestureLauncherService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.GestureLauncherService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.SensorNotificationService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.SensorNotificationService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.emergency.EmergencyAffordanceService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.emergency.EmergencyAffordanceService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.blob.BlobStoreManagerService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.blob.BlobStoreManagerService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.dreams.DreamManagerService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.dreams.DreamManagerService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.print.PrintManagerService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.print.PrintManagerService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.security.AttestationVerificationManagerService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.security.AttestationVerificationManagerService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.companion.CompanionDeviceManagerService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.companion.CompanionDeviceManagerService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.companion.virtual.VirtualDeviceManagerService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.companion.virtual.VirtualDeviceManagerService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.restrictions.RestrictionsManagerService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.restrictions.RestrictionsManagerService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.media.MediaSessionService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.media.MediaSessionService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.media.MediaResourceMonitorService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.media.MediaResourceMonitorService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.biometrics.sensors.face.FaceService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.biometrics.sensors.face.FaceService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.biometrics.sensors.fingerprint.FingerprintService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.biometrics.sensors.fingerprint.FingerprintService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.biometrics.BiometricService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.biometrics.BiometricService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.biometrics.AuthService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.biometrics.AuthService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.ShortcutService$Lifecycle
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.ShortcutService$Lifecycle took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.LauncherAppsService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.LauncherAppsService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.CrossProfileAppsService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.CrossProfileAppsService took to complete: 0ms
+11-30 20:06:26.245   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.people.PeopleService
+11-30 20:06:26.245   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.people.PeopleService took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.media.metrics.MediaMetricsManagerService
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.media.metrics.MediaMetricsManagerService took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.BackgroundInstallControlService
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.BackgroundInstallControlService took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.media.projection.MediaProjectionManagerService
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.media.projection.MediaProjectionManagerService took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.slice.SliceManagerService$Lifecycle
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.slice.SliceManagerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.stats.StatsCompanion$Lifecycle
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.stats.StatsCompanion$Lifecycle took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.scheduling.RebootReadinessManagerService$Lifecycle
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.scheduling.RebootReadinessManagerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.stats.pull.StatsPullAtomService
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.stats.pull.StatsPullAtomService took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.stats.bootstrap.StatsBootstrapAtomService$Lifecycle
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.stats.bootstrap.StatsBootstrapAtomService$Lifecycle took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.incident.IncidentCompanionService
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.incident.IncidentCompanionService took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.sdksandbox.SdkSandboxManagerService$Lifecycle
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.sdksandbox.SdkSandboxManagerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.adservices.AdServicesManagerService$Lifecycle
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.adservices.AdServicesManagerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.ondevicepersonalization.OnDevicePersonalizationSystemService$Lifecycle
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.ondevicepersonalization.OnDevicePersonalizationSystemService$Lifecycle took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.MmsServiceBroker
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.MmsServiceBroker took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.autofill.AutofillManagerService
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.autofill.AutofillManagerService took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.credentials.CredentialManagerService
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.credentials.CredentialManagerService took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.translation.TranslationManagerService
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.translation.TranslationManagerService took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.selectiontoolbar.SelectionToolbarManagerService
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.selectiontoolbar.SelectionToolbarManagerService took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.clipboard.ClipboardService
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.clipboard.ClipboardService took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.appbinding.AppBindingService$Lifecycle
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.appbinding.AppBindingService$Lifecycle took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.tracing.TracingServiceProxy
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.tracing.TracingServiceProxy took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.policy.PermissionPolicyService
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.policy.PermissionPolicyService took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.StagingManager$Lifecycle
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.StagingManager$Lifecycle took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.app.GameManagerService$Lifecycle
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.app.GameManagerService$Lifecycle took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.safetycenter.SafetyCenterService
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.safetycenter.SafetyCenterService took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.appsearch.AppSearchModule$Lifecycle
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.appsearch.AppSearchModule$Lifecycle took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.media.MediaCommunicationService
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.media.MediaCommunicationService took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.compat.overrides.AppCompatOverridesService$Lifecycle
+11-30 20:06:26.246   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.compat.overrides.AppCompatOverridesService$Lifecycle took to complete: 0ms
+11-30 20:06:26.246   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.healthconnect.HealthConnectManagerService
+11-30 20:06:26.246   522   550 D HealthConnectManagerService: switchToSetupForUser: UserHandle{0}
+11-30 20:06:26.247   522   550 D HealthConnectBackupRestore: Performing user switch operations.
+11-30 20:06:26.247   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.healthconnect.HealthConnectManagerService took to complete: 1ms
+11-30 20:06:26.247   522   550 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.devicelock.DeviceLockService
+11-30 20:06:26.247   522   550 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.devicelock.DeviceLockService took to complete: 0ms
+11-30 20:06:26.247   522   550 V SystemServerTimingAsync: ssm.UnlockedUser-0 took to complete: 10ms
+11-30 20:06:26.247   522   541 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+11-30 20:06:26.254  1033  1033 D TelephonyProvider: subIdString = 1 subId = 1
+11-30 20:06:26.255  1785  2457 I A       : Using proto config with mendel
+11-30 20:06:26.257  1785  2457 I A       : Proto config empty. Exit merge.
+11-30 20:06:26.258  1033  1033 D TelephonyProvider: subIdString = 1 subId = 1
+11-30 20:06:26.264  1071  1129 D LoaderTask: finish icon update
+11-30 20:06:26.266   522   522 D CompatibilityChangeReporter: Compat change id reported: 175319604; UID 1000; state: ENABLED
+11-30 20:06:26.266   522   522 D CompatibilityChangeReporter: Compat change id reported: 195579280; UID 1000; state: ENABLED
+11-30 20:06:26.266   522   522 D CompatibilityChangeReporter: Compat change id reported: 175319604; UID 10168; state: ENABLED
+11-30 20:06:26.266   522   522 D CompatibilityChangeReporter: Compat change id reported: 195579280; UID 10168; state: ENABLED
+11-30 20:06:26.266   522   522 D CompatibilityChangeReporter: Compat change id reported: 175319604; UID 10169; state: ENABLED
+11-30 20:06:26.266   522   522 D CompatibilityChangeReporter: Compat change id reported: 195579280; UID 10169; state: ENABLED
+11-30 20:06:26.266   522   522 D CompatibilityChangeReporter: Compat change id reported: 175319604; UID 10124; state: ENABLED
+11-30 20:06:26.266   522   522 D CompatibilityChangeReporter: Compat change id reported: 195579280; UID 10124; state: ENABLED
+11-30 20:06:26.266   522   522 I NotificationHistory: Attempted to unlock gone/disabled user 0
+11-30 20:06:26.269   826   840 I PermissionControllerServiceImpl: Updating user sensitive for uid 10184
+11-30 20:06:26.270   522  3231 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+11-30 20:06:26.270   522  3231 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+11-30 20:06:26.274  1785  2454 I A       : Executing HotwordSilentEnrollment for user profile: 0
+11-30 20:06:26.274  1785  2454 I A       : Using proto config with mendel
+11-30 20:06:26.277   522   620 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+11-30 20:06:26.277  3201  3201 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10094; state: ENABLED
+11-30 20:06:26.277  3201  3201 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10094; state: ENABLED
+11-30 20:06:26.280  1071  1129 D QuickstepModelDelegate: Successfully registered for launcher snapshot logging!
+11-30 20:06:26.280   522   911 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10107; state: DISABLED
+11-30 20:06:26.282   522  1939 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10094; state: ENABLED
+11-30 20:06:26.285  1638  2063 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+11-30 20:06:26.286   522  3232 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 1000; state: ENABLED
+11-30 20:06:26.286   522  2098 D WifiNl80211Manager: Scan result ready event
+11-30 20:06:26.286   522  2098 D WifiNative: Scan result ready event
+11-30 20:06:26.288  1638  2063 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+11-30 20:06:26.288  1785  2454 I A       : Proto config empty. Exit merge.
+11-30 20:06:26.290  1785  1828 W earchbox:search: Cleared Reference was only reachable from finalizer (only reported once)
+11-30 20:06:26.295   522   590 D ConnectivityService: requestNetwork for uid/pid:10132/1785 activeRequest: null callbackRequest: 76 [NetworkRequest [ REQUEST id=77, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+11-30 20:06:26.295  3201  3201 D nativeloader: Configuring clns-shared-6 for other apk /system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk. target_sdk_version=34, uses_libraries=, library_path=/system/priv-app/GooglePackageInstaller/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user_de/0/com.google.android.packageinstaller:/system/priv-app/GooglePackageInstaller:/system/lib64:/system_ext/lib64
+11-30 20:06:26.295   522   758 D ConnectivityService: NetReassign [77 : null → 100] [c 0] [a 0] [i 1]
+11-30 20:06:26.301  1785  1828 I earchbox:search: Background concurrent copying GC freed 468804(27MB) AllocSpace objects, 25(3900KB) LOS objects, 49% free, 12MB/24MB, paused 120us,19us total 874.849ms
+11-30 20:06:26.302  3201  3201 V GraphicsEnvironment: Currently set values for:
+11-30 20:06:26.302  3201  3201 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-30 20:06:26.302  3201  3201 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-30 20:06:26.302  3201  3201 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.packageinstaller: false
+11-30 20:06:26.302  3201  3201 V GraphicsEnvironment: com.google.android.packageinstaller is not listed in per-application setting
+11-30 20:06:26.302  3201  3201 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-30 20:06:26.304   522   751 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=77, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]
+11-30 20:06:26.307   522   751 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=77, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]
+11-30 20:06:26.307   522   751 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=77, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]
+11-30 20:06:26.307   522   751 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=77, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]
+11-30 20:06:26.307   522   911 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10094. pid: 3201
+11-30 20:06:26.320  2932  3191 I SP      : Successfully got manifest for ttsvoices-manifest: manifests:ttsvoices-1842
+11-30 20:06:26.326   522   601 D CompatibilityChangeReporter: Compat change id reported: 218533173; UID 10128; state: ENABLED
+11-30 20:06:26.327   522   601 D CompatibilityChangeReporter: Compat change id reported: 262645982; UID 10128; state: DISABLED
+11-30 20:06:26.327   522   620 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+11-30 20:06:26.330  2932  3182 I VoiceDataDownloader: Superpacks created and default voices checked.
+11-30 20:06:26.330  2932  3182 I VoiceDataManager: start to download voice en-us
+11-30 20:06:26.330  2932  3182 I VoiceDataDownloader: Download of en-us started.
+11-30 20:06:26.330  2932  3182 I VoiceDataManager: start to download voice en-us
+11-30 20:06:26.330  2932  3182 I VoiceDataDownloader: Download of en-us started.
+11-30 20:06:26.330  2932  3182 I VoiceDataDownloader: Registered slicing strategy for en-us
+11-30 20:06:26.330  2932  3182 I VoiceDataDownloader: Getting pack name en-us-x-multi-r53
+11-30 20:06:26.330  2932  3182 I VoiceDataDownloader: Adding pack en-us-x-multi-r53 to superpack.
+11-30 20:06:26.330   522   601 D CompatibilityChangeReporter: Compat change id reported: 218533173; UID 10154; state: ENABLED
+11-30 20:06:26.330   522   601 D CompatibilityChangeReporter: Compat change id reported: 262645982; UID 10154; state: ENABLED
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Getting pack name en-us-x-multi-seanet-r53
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Adding pack en-us-x-multi-seanet-r53 to superpack.
+11-30 20:06:26.331   826   840 I PermissionControllerServiceImpl: Updating user sensitive for uid 10128
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Getting pack name en-us-x-afh-r53
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Adding pack en-us-x-afh-r53 to superpack.
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Getting pack name en-us-x-fis-r53
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Adding pack en-us-x-fis-r53 to superpack.
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Getting pack name en-us-x-afh-seanet-r53
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Adding pack en-us-x-afh-seanet-r53 to superpack.
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Getting pack name en-us-x-fis-seanet-r53
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Adding pack en-us-x-fis-seanet-r53 to superpack.
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Registered slicing strategy for en-us
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Getting pack name en-us-x-multi-r53
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Adding pack en-us-x-multi-r53 to superpack.
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Getting pack name en-us-x-multi-seanet-r53
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Adding pack en-us-x-multi-seanet-r53 to superpack.
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Getting pack name en-us-x-afh-r53
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Adding pack en-us-x-afh-r53 to superpack.
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Getting pack name en-us-x-fis-r53
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Adding pack en-us-x-fis-r53 to superpack.
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Getting pack name en-us-x-afh-seanet-r53
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Adding pack en-us-x-afh-seanet-r53 to superpack.
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Getting pack name en-us-x-fis-seanet-r53
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Adding pack en-us-x-fis-seanet-r53 to superpack.
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Syncing superpack en-us
+11-30 20:06:26.331  2932  3182 I VoiceDataDownloader: Syncing superpack en-us
+11-30 20:06:26.333  2932  3191 I SP      : Registering en-us.53, url: null, constraints: *:*:*:*, flags: *, requested: 53, current: -1
+11-30 20:06:26.333  2932  3191 I SP      : Registering en-us.53, url: null, constraints: *:*:*:*, flags: *, requested: 53, current: -1
+11-30 20:06:26.335   522   758 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 2]
+11-30 20:06:26.336  2932  3182 I VoiceDataManager: failed to download voice en-us
+11-30 20:06:26.336  2932  3182 I VoiceDataManager: bxg: Failed to sync packs (Reason=SYNC_PACK_FAILED)
+11-30 20:06:26.336  2932  3182 I VoiceDataManager: 	at bxn.a(PG:7)
+11-30 20:06:26.336  2932  3182 I VoiceDataManager: 	at fwr.a(PG:3)
+11-30 20:06:26.336  2932  3182 I VoiceDataManager: 	at gsz.run(PG:5)
+11-30 20:06:26.336  2932  3182 I VoiceDataManager: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-30 20:06:26.336  2932  3182 I VoiceDataManager: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-30 20:06:26.336  2932  3182 I VoiceDataManager: 	at java.lang.Thread.run(Thread.java:1012)
+11-30 20:06:26.336  2932  3182 I VoiceDataManager: Caused by: java.util.concurrent.CancellationException: Task was cancelled.
+11-30 20:06:26.336  2932  3182 I VoiceDataManager: 	at grk.s(PG:3)
+11-30 20:06:26.336  2932  3182 I VoiceDataManager: 	at grk.get(PG:4)
+11-30 20:06:26.336  2932  3182 I VoiceDataManager: 	at guf.a(PG:1)
+11-30 20:06:26.336  2932  3182 I VoiceDataManager: 	at guf.r(PG:2)
+11-30 20:06:26.336  2932  3182 I VoiceDataManager: 	at gsz.run(PG:4)
+11-30 20:06:26.336  2932  3182 I VoiceDataManager: 	... 3 more
+11-30 20:06:26.336  1638  1953 I AiAiEcho: Predicting[0]: 
+11-30 20:06:26.337  2932  3182 I VoiceGenerator: Cache cleared
+11-30 20:06:26.339  1638  1953 I AiAiEcho: EchoTargets: 
+11-30 20:06:26.339  1638  1953 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 20:06:26.341  1638  1953 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 20:06:26.343   825   878 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+11-30 20:06:26.346  1638  1953 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 20:06:26.349  2932  3191 I SP      : Successfully got manifest for en-us-manifest: manifests:en-us-53
+11-30 20:06:26.349   522   911 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+11-30 20:06:26.349   522   911 D PackageManager: Clear ephemeral installer activity
+11-30 20:06:26.355  2932  3191 I SP      : Syncing en-us (53) with slices: [{en-us-x-multi-r53, m:*:*:*}], metadata: false
+11-30 20:06:26.366  1785  2257 I earchbox:search: WaitForGcToComplete blocked ClassLinker on Background for 291.871ms
+11-30 20:06:26.564     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3238 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+11-30 20:06:26.381  1785  2454 I A       : Using proto config with mendel
+11-30 20:06:26.387  2932  3176 I GoogleTTSServiceImpl: Synthesis request for locale eng-USA and name en-US-language
+11-30 20:06:26.389  2932  3176 I VoiceDataManager: Download voice sync en-us-x-iog-lstm-embedded
+11-30 20:06:26.390  2932  3176 I VoiceDataDownloader: fetch bundled voice en-us
+11-30 20:06:26.390  2932  3176 I VoiceDataDownloader: fetchVoiceInternal en-us
+11-30 20:06:26.391  2932  3182 I VoiceDataDownloader: Download of en-us started.
+11-30 20:06:26.393  2932  3182 I VoiceDataDownloader: Registered slicing strategy for en-us
+11-30 20:06:26.393  2932  3182 I VoiceDataDownloader: Getting pack name en-us-x-multi-r53
+11-30 20:06:26.393  2932  3182 I VoiceDataDownloader: Adding pack en-us-x-multi-r53 to superpack.
+11-30 20:06:26.394  2932  3182 I VoiceDataDownloader: Getting pack name en-us-x-multi-seanet-r53
+11-30 20:06:26.394  2932  3182 I VoiceDataDownloader: Adding pack en-us-x-multi-seanet-r53 to superpack.
+11-30 20:06:26.394  2932  3182 I VoiceDataDownloader: Getting pack name en-us-x-afh-r53
+11-30 20:06:26.394  2932  3191 I SP      : Fetching en-us:en-us-x-multi-r53 from assets with params: {m:*:*:*, *, p {absolute:0}}
+11-30 20:06:26.394  2932  3182 I VoiceDataDownloader: Adding pack en-us-x-afh-r53 to superpack.
+11-30 20:06:26.394  2932  3182 I VoiceDataDownloader: Getting pack name en-us-x-fis-r53
+11-30 20:06:26.394  2932  3182 I VoiceDataDownloader: Adding pack en-us-x-fis-r53 to superpack.
+11-30 20:06:26.394  2932  3182 I VoiceDataDownloader: Getting pack name en-us-x-afh-seanet-r53
+11-30 20:06:26.394  2932  3182 I VoiceDataDownloader: Adding pack en-us-x-afh-seanet-r53 to superpack.
+11-30 20:06:26.394  2932  3182 I VoiceDataDownloader: Getting pack name en-us-x-fis-seanet-r53
+11-30 20:06:26.394  2932  3182 I VoiceDataDownloader: Adding pack en-us-x-fis-seanet-r53 to superpack.
+11-30 20:06:26.394  2932  3182 I VoiceDataDownloader: Syncing superpack en-us
+11-30 20:06:26.397  2932  3191 I SP      : Registering en-us.53, url: null, constraints: *:*:*:*, flags: *, requested: 53, current: 53
+11-30 20:06:26.402  2932  3191 I SP      : Syncing en-us (53) with slices: [{en-us-x-multi-r53, m:*:*:*}], metadata: false
+11-30 20:06:26.418  1398  1481 I HeterodyneSyncScheduler: Scheduling Phenotype for a PhenotypeSyncImmediately(6, assistant_auto_tng_libraries_device#com.google.android.googlequicksearchbox) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+11-30 20:06:26.420   825   878 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+11-30 20:06:26.420   825   878 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+11-30 20:06:26.421   825   878 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+11-30 20:06:26.421   826   840 I PermissionControllerServiceImpl: Updating user sensitive for uid 10154
+11-30 20:06:26.424   522   620 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+11-30 20:06:26.425  1071  1668 E OpenGLRenderer: Unable to match the desired swap behavior.
+11-30 20:06:26.427  1071  1668 E FrameEvents: updateAcquireFence: Did not find frame.
+11-30 20:06:26.427  1785  2454 I A       : Proto config empty. Exit merge.
+11-30 20:06:26.427  1785  2454 I MicroDataManager: Location for model with model type: 1 and locale: en-US, is : en-US/hotword.data
+11-30 20:06:26.428   522  3232 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 1000; state: ENABLED
+11-30 20:06:26.429  1785  2454 I A       : Using proto config with mendel
+11-30 20:06:26.430   522  3232 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 1000; state: ENABLED
+11-30 20:06:26.435  1785  2454 I A       : Proto config empty. Exit merge.
+11-30 20:06:26.436  2932  3191 I SP      : Fetching en-us:en-us-x-multi-r53 from assets with params: {m:*:*:*, *, p {absolute:0}}
+11-30 20:06:26.436  1785  2454 I MicroDataManager: Location for model with model type: 1 and locale: en-US, is : en-US/hotword.data
+11-30 20:06:26.436  2932  3191 I SP      : GC for 'en-us' (10) with ttl of 0 ms took 0 ms (0/0/0)
+11-30 20:06:26.436  2932  3182 I VoiceDataManager: failed to download voice en-us
+11-30 20:06:26.436  2932  3182 I VoiceDataManager: bxg: Failed to sync packs (Reason=SYNC_PACK_FAILED)
+11-30 20:06:26.436  2932  3182 I VoiceDataManager: 	at bxn.a(PG:7)
+11-30 20:06:26.436  2932  3182 I VoiceDataManager: 	at fwr.a(PG:3)
+11-30 20:06:26.436  2932  3182 I VoiceDataManager: 	at gsz.run(PG:5)
+11-30 20:06:26.436  2932  3182 I VoiceDataManager: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-30 20:06:26.436  2932  3182 I VoiceDataManager: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-30 20:06:26.436  2932  3182 I VoiceDataManager: 	at java.lang.Thread.run(Thread.java:1012)
+11-30 20:06:26.436  2932  3182 I VoiceDataManager: Caused by: java.util.concurrent.CancellationException: Task was cancelled.
+11-30 20:06:26.436  2932  3182 I VoiceDataManager: 	at grk.s(PG:3)
+11-30 20:06:26.436  2932  3182 I VoiceDataManager: 	at grk.get(PG:4)
+11-30 20:06:26.436  2932  3182 I VoiceDataManager: 	at guf.a(PG:1)
+11-30 20:06:26.436  2932  3182 I VoiceDataManager: 	at guf.r(PG:2)
+11-30 20:06:26.436  2932  3182 I VoiceDataManager: 	at gsz.run(PG:4)
+11-30 20:06:26.436  2932  3182 I VoiceDataManager: 	... 3 more
+11-30 20:06:26.437  2932  3182 I VoiceGenerator: Cache cleared
+11-30 20:06:26.630     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3247 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+11-30 20:06:26.451  1785  2454 I MicroDataManager: Already initialized, obtaining the hotword data immediately.
