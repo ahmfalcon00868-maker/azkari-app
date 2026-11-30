@@ -28,10 +28,11 @@ class SyncPending {
 
   /// هل [remote] يحتوي كل ما في [pushed] (بقيم مساوية أو أحدث)؟
   ///
-  /// يُستخدم للقراءة بعد الرفع: الانضمام يفضّل الأحدث، فإن لم يتغيّر شيء
-  /// فمعناه أن النسخة البعيدة ⊇ المرفوعة.
+  /// الاتجاه مهم: دمج المرفوع في البعيد يجب ألّا يغيّر البعيد
+  /// (`merge(pushed, remote) == remote`) ⇒ البعيد ⊇ المرفوع.
+  /// العكس (`merge == pushed`) يعني «المرفوع ⊇ البعيد»، وهو ليس فحصًا.
   static bool remoteContains(SyncDoc pushed, SyncDoc remote) =>
-      contentKey(pushed) == contentKey(pushed.merge(remote));
+      contentKey(remote) == contentKey(pushed.merge(remote));
 
   /// الجزء الذي يخصّ [device] وحده: مساهماته في العدادات والعناصر والقيم.
   ///

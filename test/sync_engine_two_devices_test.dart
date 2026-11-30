@@ -157,11 +157,16 @@ void main() {
       a = (await syncState(a, server)).state;
 
       server.afterWrite = (FakeSyncServer s) {
-        final SyncDoc other = s.doc(device: 'dev-bbbb');
-        other.counters[SyncKeys.tasbihLifetime] =
-            other.counter(SyncKeys.tasbihLifetime).bump('dev-bbbb', 1);
-        s.payload = deepCopy(other.toJson());
-        s.rev = s.rev + 1; // كاتب آخر سبقنا إلى النسخة التالية
+        // كاتب قديم استبدل الصف بمحتوى **لا يحتوي** مساهمتنا الأخيرة.
+        final SyncDoc stale = SyncDoc(device: 'dev-bbbb');
+        stale.counters[SyncKeys.tasbihLifetime] = DeviceCounter(
+          <String, CounterEntry>{
+            'dev-aaaa': const CounterEntry(n: 5, seq: 5),
+            'dev-bbbb': const CounterEntry(n: 1, seq: 1),
+          },
+        );
+        s.payload = deepCopy(stale.toJson());
+        s.rev = s.rev + 1; // نسخة جديدة برقم جديد لكن محتواها أقدم
       };
 
       final SyncRun run = await syncState(a, server, prepare: (p) async {
