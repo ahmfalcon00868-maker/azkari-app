@@ -504,6 +504,58 @@ class Runner:
                     raise AssertionError(f"التطبيق ليس في المقدمة: {focus[:160]}")
                 return f"foreground ✓ ({focus[:100]})"
             return f"focus: {focus[:140]}"
+        if action == "capture_longest":
+            var = step["var"]
+            min_len = int(step.get("min_len") or 20)
+            _, _, strings = self._now()
+            candidates = [x for x in strings if len(x) >= min_len]
+            if not candidates:
+                raise AssertionError(f"لا نص بطول ≥{min_len} لالتقاطه في '{var}'")
+            best = max(candidates, key=len)
+            self.vars[var] = " ".join(best.split())
+            self._save_vars()
+            return f"{var}={self.vars[var][:60]}… ({len(self.vars[var])} chars)"
+        if action == "assert_var_text":
+            var = step["var"]
+            stored = self.vars.get(var)
+            if not stored:
+                raise AssertionError(f"لا قيمة محفوظة لـ'{var}'")
+            _, _, strings = self._now()
+            haystack = [" ".join(x.split()) for x in strings]
+            if not any(stored in h for h in haystack):
+                raise AssertionError(
+                    f"'{var}' غير موجود على الشاشة (المحفوظ: {stored[:50]}…)"
+                )
+            return f"'{var}' ظاهر ✓ ({stored[:40]}…)"
+        if action == "probe_clickables":
+            nodes, _ = self._now()
+            clickables = [
+                n for n in nodes
+                if n["clickable"] and not n["text"] and not n["desc"]
+            ]
+            clickables.sort(key=lambda n: (n["y"], n["x"]))
+            self.last_strings = [
+                f"#{i} @({n['x']},{n['y']}) {n['cls'].split('.')[-1]}"
+                for i, n in enumerate(clickables)
+            ]
+            return f"{len(clickables)} unlabeled clickables: " + " | ".join(
+                self.last_strings[:8]
+            )
+        if action == "tap_unlabeled_clickable":
+            index = int(step.get("index") or 0)
+            nodes, _ = self._now()
+            clickables = [
+                n for n in nodes
+                if n["clickable"] and not n["text"] and not n["desc"]
+            ]
+            clickables.sort(key=lambda n: (n["y"], n["x"]))
+            if index >= len(clickables):
+                raise LookupError(
+                    f"لا يوجد عنصر قابل للضغط بلا وصف بالفهرس {index} "
+                    f"(المتاح {len(clickables)})"
+                )
+            node = clickables[index]
+            return self._tap(node, f"unlabeled#{index}")
         if action == "dismiss_tips":
             labels = [str(x) for x in (step.get("labels") or ["تخطي", "تجاوز", "إغلاق", "تم"])]
             max_rounds = int(step.get("max") or 4)
