@@ -20,12 +20,22 @@
 
 ## تشغيل سيناريو
 
-```bash
-gh workflow run qa_scenario.yml --ref arena/61463075-azkari-app \
-  -f scenario=smoke \
-  -f source_run=<build_apk run id، أو اتركه فارغًا لآخر تشغيل ناجح> \
-  -f api_level=34
+**الطريقة المعتمدة** (لأن GitHub لا يسمح بـ`workflow_dispatch` لسير عمل غير موجود على
+الفرع الافتراضي، ولا يجوز الدفع إلى `main`): عدّل ملف الطلب ثم ادفعه:
+
+```json
+// qa/trigger/request.json
+{ "request_id": "r2-<anything-new>", "scenario": "smoke",
+  "api_level": 34, "source_run": "<build_apk run id أو \"\" لآخر ناجح>",
+  "commit_evidence": true }
 ```
+
+```bash
+git add qa/trigger/request.json && git commit -m "qa: request <id>" && git push
+```
+
+أي تغيير في `qa/trigger/**` يُشغّل `QA · Emulator scenario` تلقائيًا. إيداع الدليل
+(`qa/runs/**`) لا يعيد التشغيل (مسار آخر).
 
 ثم يُقرأ الدليل من:
 ```
