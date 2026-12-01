@@ -55,11 +55,21 @@ void main() {
     });
 
     test('استدعاء تسجيل الاكتمال يقع داخل فرع اكتمال الفئة', () {
+      final int justFinished =
+          mainDart.indexOf('final justFinished = item.count == item.target;');
+      final int allDoneCheck = mainDart.indexOf(
+          'final bool allDone =\n                                      DailyTaskCompletion.isCategoryComplete(');
+      final int allDoneBranch =
+          mainDart.indexOf('if (allDone) {', allDoneCheck);
       final int call = mainDart.indexOf('s.recordCategoryCompletion(');
-      expect(call, greaterThan(0), reason: 'يجب أن يوجد استدعاء واحد على الأقل');
-      final String before = mainDart.substring(call - 500, call);
-      expect(before.contains('justFinished'), isTrue);
-      expect(before.contains('if (allDone)'), isTrue);
+
+      expect(justFinished, greaterThan(0));
+      expect(allDoneCheck, greaterThan(justFinished));
+      expect(allDoneBranch, greaterThan(allDoneCheck));
+      expect(call, greaterThan(allDoneBranch));
+      // الاستدعاء داخل نفس الفرع: بلا فاصل منطقي بين الشرط والاستدعاء.
+      expect(call - allDoneBranch, lessThan(400));
+
       // لا استدعاء آخر خارج هذا الموقع.
       expect(
         RegExp(r's\.recordCategoryCompletion\(').allMatches(mainDart).length,
