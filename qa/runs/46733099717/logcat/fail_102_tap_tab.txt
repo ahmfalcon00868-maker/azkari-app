@@ -1,0 +1,531 @@
+12-01 20:07:52.388  6693  6693 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 20:07:52.394  6693  6693 I AndroidRuntime: Using default boot image
+12-01 20:07:52.394  6693  6693 I AndroidRuntime: Leaving lock profiling enabled
+12-01 20:07:52.396  6693  6693 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 20:07:52.396  6693  6693 I app_process: Using CollectorTypeCC GC.
+12-01 20:07:52.469  6693  6693 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 20:07:52.480  6693  6693 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 20:07:52.480  6693  6693 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-01 20:07:52.486  6693  6693 W app_process: Unexpected CPU variant for x86: x86_64.
+12-01 20:07:52.486  6693  6693 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 20:07:52.487  6693  6693 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-01 20:07:52.488  6693  6693 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-01 20:07:52.501  6693  6693 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 20:07:52.503  6693  6693 D UiAutomationConnection: Created on user UserHandle{0}
+12-01 20:07:52.504  6693  6693 I UiAutomation: Initialized for user 0 on display 0
+12-01 20:07:52.504  6693  6693 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-01 20:07:52.505   525   818 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-01 20:07:52.505   525   818 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-01 20:07:52.506   525   818 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:07:52.507  1689  2998 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:07:52.507  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:07:52.507  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:07:52.507  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:07:52.507  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:07:52.507  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:07:52.507  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:07:52.507  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:07:52.507  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:07:52.507  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:07:52.508  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:07:52.509   525   525 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-01 20:07:52.512  1711  2413 I A       : NGA disabled due to not being eligible.
+12-01 20:07:52.515  6693  6707 V UiAutomation: Init UiAutomation@f31cbef[id=56, displayId=0, flags=0]
+12-01 20:07:52.516   525  1141 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:07:52.517   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:07:52.517  1689  1763 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:07:52.517  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:07:52.517  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:07:52.517  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:07:52.517  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:07:52.517  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:07:52.517  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:07:52.517  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:07:52.518  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:07:52.524  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:07:52.524  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:07:52.524   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:07:52.536  4077  4136 D EGL_emulation: app_time_stats: avg=4894.87ms min=4894.87ms max=4894.87ms count=1
+12-01 20:07:52.575  4077  4162 D EGL_emulation: app_time_stats: avg=4891.86ms min=4891.86ms max=4891.86ms count=1
+12-01 20:07:53.538  6693  6693 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-01 20:07:53.539   525  1141 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:07:53.539   525  1141 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-01 20:07:53.540  1689  2998 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:07:53.542  6693  6693 D AndroidRuntime: Shutting down VM
+12-01 20:07:53.545  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:07:53.545  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:07:53.545  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:07:53.545  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:07:53.546  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:07:53.546  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:07:53.546  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:07:53.546  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:07:53.546  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:07:53.546  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:07:53.547   525   525 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-01 20:07:53.548  1711  2402 I A       : NGA disabled due to not being eligible.
+12-01 20:07:53.548   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:07:53.566  4077  4136 D EGL_emulation: app_time_stats: avg=1029.50ms min=1029.50ms max=1029.50ms count=1
+12-01 20:07:53.605  4077  4162 D EGL_emulation: app_time_stats: avg=1029.41ms min=1029.41ms max=1029.41ms count=1
+12-01 20:07:54.483  6714  6714 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-01 20:07:54.483  6714  6714 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-01 20:07:54.495   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-01 20:07:54.938     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-01 20:07:54.496  6714  6715 I Gralloc4: mapper 4.x is not supported
+12-01 20:07:54.667  1094  1094 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=120.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=293663, downTime=293663, deviceId=-1, source=0x1002, displayId=0, eventId=-121702539 }
+12-01 20:07:54.670  1094  1094 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=120.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=293663, downTime=293663, deviceId=-1, source=0x1002, displayId=0, eventId=-597027050 }
+12-01 20:07:54.672   399   418 D audioserver: FGS Logger Transaction failed
+12-01 20:07:54.673   399   418 D audioserver: -129
+12-01 20:07:54.702  4077  4162 D EGL_emulation: app_time_stats: avg=1096.69ms min=1096.69ms max=1096.69ms count=1
+12-01 20:07:54.722   399   504 D AudioFlinger: mixer(0x744d056f8930) throttle end: throttle time(33)
+12-01 20:07:54.833   399   504 D audioserver: FGS Logger Transaction failed
+12-01 20:07:54.834   399   504 D audioserver: -129
+12-01 20:07:55.299  1094  1094 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=120.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=294295, downTime=294295, deviceId=-1, source=0x1002, displayId=0, eventId=-883098981 }
+12-01 20:07:55.299  1094  1094 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=120.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=294295, downTime=294295, deviceId=-1, source=0x1002, displayId=0, eventId=-1006314759 }
+12-01 20:07:55.301   399   418 D audioserver: FGS Logger Transaction failed
+12-01 20:07:55.301   399   418 D audioserver: -129
+12-01 20:07:55.536   399   504 D audioserver: FGS Logger Transaction failed
+12-01 20:07:55.537   399   504 D audioserver: -129
+12-01 20:07:56.130  1553  1553 I GoogleInputMethodService: GoogleInputMethodService.onKeyDown():2444 Received KEYCODE_BACK. isAllViewsInvisible=true
+12-01 20:07:56.130   525   543 D AutofillManagerService: onBackKeyPressed()
+12-01 20:07:56.132   525   543 D AutofillManagerServiceImpl: Set component for user 0 as ComponentInfo{com.google.android.gms/com.google.android.gms.autofill.service.AutofillService} and info as ServiceInfo{614a075 com.google.android.gms.autofill.service.AutofillService}
+12-01 20:07:56.132   525   543 D AutofillUI: destroySaveUiUiThread(): already destroyed
+12-01 20:07:56.133   525   525 D OomAdjuster: Not killing cached processes
+12-01 20:07:56.151  4077  4162 D EGL_emulation: app_time_stats: avg=237.30ms min=13.72ms max=765.91ms count=6
+12-01 20:07:56.247   525   525 D ActivityManager: sync unfroze 1573 com.google.android.ext.services for 6
+12-01 20:07:56.270   525   525 W Looper  : Slow dispatch took 137ms main h=android.os.Handler c=<recycled PooledLambda@10fae62> m=1
+12-01 20:07:56.278  1689  1689 D AugmentedAutofillService: handleOnConnected(): debug=true, verbose=false
+12-01 20:07:56.298  1689  3410 I AiAiAutofill: Connected AiAiAugmentedAutofillService.
+12-01 20:07:58.040  6734  6734 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 20:07:58.045  6734  6734 I AndroidRuntime: Using default boot image
+12-01 20:07:58.045  6734  6734 I AndroidRuntime: Leaving lock profiling enabled
+12-01 20:07:58.048  6734  6734 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 20:07:58.048  6734  6734 I app_process: Using CollectorTypeCC GC.
+12-01 20:07:58.118  6734  6734 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 20:07:58.128  6734  6734 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 20:07:58.128  6734  6734 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-01 20:07:58.134  6734  6734 W app_process: Unexpected CPU variant for x86: x86_64.
+12-01 20:07:58.134  6734  6734 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 20:07:58.135  6734  6734 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-01 20:07:58.136  6734  6734 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-01 20:07:58.150  6734  6734 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 20:07:58.152  6734  6734 D UiAutomationConnection: Created on user UserHandle{0}
+12-01 20:07:58.153  6734  6734 I UiAutomation: Initialized for user 0 on display 0
+12-01 20:07:58.153  6734  6734 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-01 20:07:58.154   525  1706 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-01 20:07:58.154   525  1706 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-01 20:07:58.156   525  1706 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:07:58.156  1689  1763 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:07:58.157  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:07:58.157  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:07:58.157  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:07:58.157  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:07:58.157  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:07:58.157  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:07:58.157  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:07:58.157  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:07:58.157  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:07:58.158  6734  6748 V UiAutomation: Init UiAutomation@f016a65[id=57, displayId=0, flags=0]
+12-01 20:07:58.162  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:07:58.162   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:07:58.164   525   538 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:07:58.166  1711  2413 I A       : NGA disabled due to not being eligible.
+12-01 20:07:58.171   525   525 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-01 20:07:58.182  4077  4136 D EGL_emulation: app_time_stats: avg=4615.60ms min=4615.60ms max=4615.60ms count=1
+12-01 20:07:58.196  1689  2998 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:07:58.196  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:07:58.196  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:07:58.196  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:07:58.197  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:07:58.199  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:07:58.199  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:07:58.199  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:07:58.199  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:07:58.199  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:07:58.199  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:07:58.200   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:07:58.226  4077  4162 D EGL_emulation: app_time_stats: avg=686.76ms min=19.77ms max=1950.72ms count=3
+12-01 20:07:58.404   342  4379 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 1859392
+12-01 20:07:59.166   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:07:59.204  6734  6734 W AccessibilityNodeInfoDumper: Fetch time: 13ms
+12-01 20:07:59.209   525  2710 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:07:59.209   525  2710 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-01 20:07:59.210  6734  6734 D AndroidRuntime: Shutting down VM
+12-01 20:07:59.211  1689  2998 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:07:59.226  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:07:59.226  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:07:59.226  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:07:59.226  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:07:59.226  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:07:59.226  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:07:59.226  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:07:59.226  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:07:59.226  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:07:59.226  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:07:59.227   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:07:59.231  4077  4162 D EGL_emulation: app_time_stats: avg=502.56ms min=49.71ms max=955.41ms count=2
+12-01 20:07:59.241   525   525 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-01 20:07:59.242  1711  2402 I A       : NGA disabled due to not being eligible.
+12-01 20:07:59.264  4077  4136 D EGL_emulation: app_time_stats: avg=1081.57ms min=1081.57ms max=1081.57ms count=1
+12-01 20:08:00.042   832   901 D EGL_emulation: app_time_stats: avg=59941.65ms min=59941.65ms max=59941.65ms count=1
+12-01 20:08:00.043  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:08:00.043  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:08:00.043  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:08:00.043  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:08:00.044  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:08:00.051   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:08:00.133  1553  1553 I GoogleInputMethodService: GoogleInputMethodService.onKeyDown():2444 Received KEYCODE_BACK. isAllViewsInvisible=true
+12-01 20:08:00.134   525   543 D AutofillManagerService: onBackKeyPressed()
+12-01 20:08:00.138   832   863 V WindowManagerShell: Transition requested: android.os.BinderProxy@b39fdaf TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.flc.azkari/com.ryanheise.audioservice.AudioServiceActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.flc.azkari/com.ryanheise.audioservice.AudioServiceActivity} numActivities=0 lastActiveTime=68814 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@75685bc} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 20:08:00.144   525   545 W ProcessStats: Tracking association SourceState{16d5661 com.google.android.googlequicksearchbox:search/10132 BTop #6411} whose proc state 2 is better than process ProcessState{c63616d com.google.android.googlequicksearchbox:interactor/10132 pkg=com.google.android.googlequicksearchbox} proc state 4 (7 skipped)
+12-01 20:08:00.151   402   402 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-01 20:08:00.153   525   606 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10192; state: ENABLED
+12-01 20:08:00.196   525  1652 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-01 20:08:00.205  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:08:00.206  1094  2013 D OneSearchSuggestProvider: Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=z1{delegate=s1{logId=13, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=X1.T@cfe9583
+12-01 20:08:00.207  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:08:00.207  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:08:00.207  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:08:00.222  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:08:00.343  1711  2760 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-01 20:08:00.544  1711  2760 I MicroDetectionState: Should stop hotword detection immediately - false
+12-01 20:08:00.592   525   542 V WindowManager: Sent Transition #10 createdAt=12-01 20:08:00.136 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.flc.azkari/com.ryanheise.audioservice.AudioServiceActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.flc.azkari/com.ryanheise.audioservice.AudioServiceActivity} numActivities=0 lastActiveTime=68814 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5cd9774 Task{d6ee2a5 #8 type=standard I=com.flc.azkari/com.ryanheise.audioservice.AudioServiceActivity}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 20:08:00.592   525   542 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-01 20:08:00.592   525   542 V WindowManager:     info={id=10 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{5279b07 Task{8715195 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xeb62a58 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{WCT{RemoteToken{5cd9774 Task{d6ee2a5 #8 type=standard I=com.flc.azkari/com.ryanheise.audioservice.AudioServiceActivity}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0xc831d9 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{ef3bae5 token=android.os.Binder@4ad99dc})/@0xcae9388 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0}]}
+12-01 20:08:00.595   832   863 V WindowManagerShell: onTransitionReady android.os.BinderProxy@b39fdaf: {id=10 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@22154c1} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x7fe6945 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@e4a1466} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0xbc4089a sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{ef3bae5 token=android.os.Binder@4ad99dc})/@0xe32c5cb sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0}]}
+12-01 20:08:00.595   832   863 V WindowManagerShell: Playing animation for (#10)android.os.BinderProxy@b39fdaf@0
+12-01 20:08:00.595   832   863 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@49c8ff9
+12-01 20:08:00.595   832   863 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@e1d5b3e
+12-01 20:08:00.596   832   863 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@5ceec
+12-01 20:08:00.596   832   863 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@e0d32b5
+12-01 20:08:00.596   832   863 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-01 20:08:00.596   832   863 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@e0fed4a
+12-01 20:08:00.597   832   863 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@850c4bb
+12-01 20:08:00.597   832   863 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@9f6edd8
+12-01 20:08:00.597   832   863 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=10 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@22154c1} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x7fe6945 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@e4a1466} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0xbc4089a sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{ef3bae5 token=android.os.Binder@4ad99dc})/@0xe32c5cb sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0}]}
+12-01 20:08:00.597   832   863 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@3af1a1f, appThread = android.app.IApplicationThread$Stub$Proxy@e7dc16c, debugName = LauncherToDream }}
+12-01 20:08:00.598   832   863 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@2027335, appThread = android.app.IApplicationThread$Stub$Proxy@a2363ca, debugName = QuickstepLaunchHome }}
+12-01 20:08:00.598   832   863 D RemoteTransitionHandler: Found filterPair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@2027335, appThread = android.app.IApplicationThread$Stub$Proxy@a2363ca, debugName = QuickstepLaunchHome }}
+12-01 20:08:00.598   832   863 V WindowManagerShell:  Delegate animation for #10 to RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@2027335, appThread = android.app.IApplicationThread$Stub$Proxy@a2363ca, debugName = QuickstepLaunchHome }
+12-01 20:08:00.599  1411  1411 W SystemServiceRegistry: No service published for: persistent_data_block
+12-01 20:08:00.600   832   863 V WindowManagerShell:  animated by com.android.wm.shell.transition.RemoteTransitionHandler@9f6edd8
+12-01 20:08:00.616  1711  2704 I A       : GMSCore Auth returned 0 accounts.
+12-01 20:08:00.616  1711  2704 I A       : GoogleOwnersProvider returned 0 accounts.
+12-01 20:08:00.631   832   863 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#10)android.os.BinderProxy@b39fdaf@0
+12-01 20:08:00.633   525   542 V WindowManager: Finish Transition #10: created at 12-01 20:08:00.136 collect-started=0.028ms request-sent=0.078ms started=4.005ms ready=6.759ms sent=449.794ms finished=495.573ms
+12-01 20:08:00.634   832   863 V WindowManagerShell: Track 0 became idle
+12-01 20:08:00.635   832   863 V WindowManagerShell: All active transition animations finished
+12-01 20:08:00.779   525  2136 I ImeTracker: com.google.android.apps.nexuslauncher:fd8bee13: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-01 20:08:00.779   525  2136 I ImeTracker: com.google.android.apps.nexuslauncher:fd8bee13: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-01 20:08:00.812  1553  1553 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-01 20:08:00.812  1553  1553 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-01 20:08:00.813  1553  1553 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.google.android.apps.nexuslauncher fieldId=0 fieldName=null extras=null}, false)
+12-01 20:08:00.813  1553  1553 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-01 20:08:00.813  1553  1553 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-01 20:08:00.994   525  6764 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-01 20:08:01.011  4077  4077 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@c6f7964
+12-01 20:08:01.011   525  1859 D CoreBackPreview: Window{d8ac82b u0 com.flc.azkari/com.ryanheise.audioservice.AudioServiceActivity}: Setting back callback null
+12-01 20:08:01.013   525  1859 W InputManager-JNI: Input channel object 'd8ac82b com.flc.azkari/com.ryanheise.audioservice.AudioServiceActivity (client)' was disposed without first being removed with the input manager!
+12-01 20:08:01.399  1094  1094 D SearchTargetUtil:  query= size=15
+12-01 20:08:01.400  1094  1094 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=new $2000 charitable tax deduction 2026,group_id=web50384,response_id=07a94d89-d99a-47e9-a273-3470b67534a0,support_query_builder=false,} searchAction=new $2000 charitable tax deduction 2026 searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: cb60399c-2341-4ca9-9b96-4821bad25b11
+12-01 20:08:01.400  1094  1094 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=federal aviation administration,group_id=web50384,response_id=07a94d89-d99a-47e9-a273-3470b67534a0,support_query_builder=false,} searchAction=federal aviation administration searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: f2b5b6d1-d5e0-4e6c-b55a-23587274cca7
+12-01 20:08:01.400  1094  1094 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=henry cavill voltron movie trailer,group_id=web50384,response_id=07a94d89-d99a-47e9-a273-3470b67534a0,support_query_builder=false,} searchAction=henry cavill voltron movie trailer searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: dce239e0-a37f-4e36-a8d3-2e710e537e37
+12-01 20:08:01.400  1094  1094 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABfCAMAAAAgajJyAAAAnFBMVEX///8AAAC6DC+lr7WhrLKNjY3z8/Ourq7Dw8Pr6+u1AAva2tq1tbXY3N/JyckpKSltbW20AADFy895eXnk5OS2ABfqyMr78/UUFBS6wsa5ACq4ACahoaHR1tm3AB3++vu+KkDNb3mxur+ZmZnPeIDgq7AfHx+CgoLnwMTUh4/15udSUlJERERgYGDGUV/DSVnBPlDu09bamqA4ODimdI4UAAAFl0lEQVRogbWaiXaqMBCGoyCLKBXEBQGpWGtb9XZ7/3e7k0nYE0Cwc04PLYH/yySTZUIJaTVvLre4/fVWm6uK1FTlMfqqzIDxAH01MmWWAGFYK6F+Q3ky0IeI62/ENpiQ6v9zpiJz3gYSMv39WGwDCa36BUKfnk71P+X6g3yg+nO4fgUN+gMIHfWBsO5FcLvq9yTcod+LcJd+gdA1lu7Uv5twt/6drZTqP1f096VpIuhPAH2PkLiqDwEf51Yb3kjwWdVaAb5If115TEQwVVq3ToCD4PXYy01EiIl3ByCo6ZPiyimYBKeb/gDnm+rna7MimgYZoGsflABUPwb9hG9gvLloou0PWKX6+TNeSggeANifCNHK+jlh+iAA6MNNEo7QnmJG8B4HULH+xxG3VyDMFWX+QIDqZ/VHAuFigwG7YO8AwHfhxWUOGMVEc32456z2wa4nYBespvuvl9N6wwsogHbsFq7pwx9vP4fnKVC6DzQP+/PgTL/e3z5KJUVAbGl5Qfx9OgRThwIUVyNN5vl0mALgtE7XDtPWzxc7BdgcoMHP9ro4zqzMlx8EKGoiTRpMFycB1U/dpFfes7YAwAwe0m1ebS1K6I4eGAL5SCmrzy60pa1Ux5IDFnRoLL0iQ1Vds6SuuUjm6trsNqOvPZE405mVAXE4ubAC7cauv1CbiDOwrkne32aiFv2yUA8BHvy6mM3qALgYcAntY1YHg+ij0dJmij5VVOYFeeaSGb4aVYBNTCnAgCtcLugFBdAKISOmbiCC7hGVKK+7XQUYVcAoB8zYn0dsS1tPnZlgp3sJzohR6klngK7rYRkwIbTTbfO85QTbmvHGAQDW3r4anQHc6gD448wB9mgbohes8sYv3Fw+AjCB8XdGQNZSUPsnhtUfA4D+0S2bSZ4pIhszjwOwQh68bBa+dgSEkW3ziaEb4IhvXy2tI4CZWQEchQD9jEX0VowabYBsxcQZrgjYLkIBAEboggO0EsCTAPBRbloJwGOzAqCB783qAGshAxRW5a4AfqsIYCYGEM+yLG/7hwC0OuCoifrggQBxmMoAC/1vAYY8ih4DkI8DG+Zp7S8BNHy9vwQs/whga7N+ALsjII3buwHhPYAruR8Ak3QrIFuM4j6A0ehmtgCI9jq6TAy2R6sA6L7YawHQnm4AbEnJagBmxuTp3LSiyQC30Zlvxzb0HCWpAkzcfLIMIhYCzpcGgE5Ys6x/Pp0Tz3qqAJouObvDCSHeEeO+HEX2qwRwxZlnc/oHydFuXwRMwjBMAXRHuIIkbjp+waMYTRCm4UQAMGl0xadPZx/kaaxfWpPpKs4AmP8Fq/37N3p87jIOqP04+10tT863FR5m4sU0Npg+01DWJi2ALdWH4H2pJuKKS7KdJ9XX2MFbIU+GJFADhnlrAERLKp8kNQC0h0oJ7LuHxvTpjWoinn7MkACojz62dwEwDj4Ywc9jP9U/lE9b4CnFawZEKjv3KAJ2q5SQfrrxUv3VuAZg9ZAAYsxCq4CMkJ+pMf2Xoj5rIvz25UkBMHiSuA4Y7/ackH0/q+tzwNzFvEkC0OiLolNHRohygxffy/pjh59VeLSVZB7QhAcBm92uTijZ+7Sif8rOTSEM5VGEMW+2E34E+jAnsuOceSOA5rUiQvBctOqpLNPPzt+bABkhKBPGu6JV9H/K+gj41SoAg7QQpDat6vMFJ0oBxHrFc7iehLp+mqyE/DecxAq7T/yG0Jkg0oeNJhIWhbyoFCSSnhbqv4v0IWaf8jUZ7FI+QOreSqjvg379sO6GAOaKUSvtSGjQxzXwCFPvBfY1AutEWDXp0444YmsJC1PCRwOhRR8W1lBSgOa2EVYvLfptlvmwEpqD+mp//bwf1mIbrJ8RpDZUv43gDtZnhKb/DBmqz2opt+H64IMrt3b9/xpZpT0CEUFqAAAAAElFTkSuQmCC,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=ohio state buckeyes football,group_id=web50384,response_id=07a94d89-d99a-47e9-a273-3470b67534a0,support_query_builder=false,} searchAction=Ohio State Buckeyes football searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 72547334-f582-4b12-a24a-4949492da063
+12-01 20:08:01.400  1094  1094 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=nintendo switch 2 games,group_id=web50384,response_id=07a94d89-d99a-47e9-a273-3470b67534a0,support_query_builder=false,} searchAction=nintendo switch 2 games searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: d46059a0-2fc9-4567-89fa-68cfe9443b38
+12-01 20:08:01.400  1094  1094 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=mcdonalds home alone meal price,group_id=web50384,response_id=07a94d89-d99a-47e9-a273-3470b67534a0,support_query_builder=false,} searchAction=mcdonalds home alone meal price searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 83a1b691-6512-4432-9b28-45f92a2f2da9
+12-01 20:08:01.400  1094  1094 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAGAAYAMBIgACEQEDEQH/xAAcAAACAwEBAQEAAAAAAAAAAAAFBgMEBwIBAAj/xAA0EAACAQMCBAQEBAcBAQAAAAABAgMABBEFIQYSMUETIlFhMnGBkQcUocEjQmKx0eHwUiT/xAAZAQADAQEBAAAAAAAAAAAAAAABAgMEAAX/xAAfEQACAgMBAQADAAAAAAAAAAAAAQIRAxIhMUEEIlH/2gAMAwEAAhEDEQA/ANCid4myhqw18+PhqsT6Vw5OKqzMTfmZWBAr2Dm5sOd/nVE+JnIzUkMpVwDufWgcFwgIrloM1JbspUE96Danxrw3pqO0+rW7MhwyQt4jA/IUjdBSsvyQkdqqyRH0qvo3GWja4peykkMYIBZgMgkgDKg8wGSN8Y96OmNHXmUhgehHeipHONAN0IrhI98miklvlq5MIUbijsCilnlHvX0avIdzVswgjpU0MIXtRsFEBTJ67V94XpvUzQsD0r1VZeooWNRCIidq7SzHxsQoHUnYVetU7lRQvja/g0vhy7vbwZhQAlQueY52GMdzgb7b0rkMkZX+JvGMqSz6PayXEcsEjRvLFJyoVOeZcDc7EDJ98dc0P4C4W0trJNW4kKrHKP8A5oC5GV/9YG5+VJ8l9eavr0UiQrPLzACIqWXlG249K2fhjULaPSI7eQRYgAEkfh83hkDsOuP2qE5NGmEUxH1PR4NH1cSaXIDC5zgdgex+laRwRqF/exvFcXEYjWXARyFKgjPl3yflg9TuNqXNSa2vNRBVAHfzMBn5d960bhvToobWNpLeCRgBiYLlsjcZO/3pISbkCcQp4FeNEAM4qPVdVtdMRTcsct8KqMk1DpOs2esRyG2LB0+KNxgj3q+yuiOp20YzXYAFduu9RPkUwtAjTNaERCXPnQ/zEZK/5o4WjlUPGVdSNmU7Gs8jnYNyuu/qKNaTqE1scRuCh6o/SutHeDXGhJ2pF/F+xv7zQ4oNOMZe4kEMgkGcqSMAEjA7nttnenFNREyYC+CT3zn9aU+MzcSTJ4AeWSFCI0XfLt/rH3oehToAcFcNSwia10+5S1ghwk17bwIbi4fuedshFzkBcE471e13SlsmM9rrF8J41OXuZRJnH02+m3tTDpcKaBocMNzLyzEc0jA4853P6+vpWb6lPNxZr9xY20ztCVdFMRHnYAk4zt2x9cZ70rknwemuhjh3TLjUFv5pV8W7tSGZkOecNvnHQjAyMdc99q1TRAi2KhFVSDysF6ZG2frsaEcKaYNNWW4dOSa4iiMq7bSBcNj+nYEfWrGva6mlRqsYHjTEkbdPUmpxjp+w23wocUWudTSR8skiAKuAd+9UOGtH8LXZru3kY2sCeH5juZCM+nYH9aX9V1ya6kLs3isn/rfaorLiOa31+0kssxRSmOO5jk8ysMgHH0OxpU1tYW7jRqgXm3qOZDVvkx0qKYbVoImcmQHHirsOh/7pVyKWJVGCVP3zQtppri2bwFPOM4icDGevyx8/UUFtJb4EC+i5d/MUwVIz0IH3+Wa8uGV/0vqmPlnJIRzI6Op3xmrtlZCOebVLhXE7KUjRjkRrnqAO5/t9aVbDUhp9jNfJa3F66MI4YUbYyHpnmIOPvQXS9R4qe7jv+JpZTbcxK2VqAx5/5efB2XODtntnbNbscpSQusU+sB8acYXOpzyW1sSEJI5l7VN+HvLZazYkjYuFH12oFfWd5NqFzcvbBGd2kMadsnPTrinD8N9OmctrE8bKiZS3UjfPRmx7bj70/ILpOUnNmuLIeTOKSOMSLhZ74PyrbkxHzDbB9Pcn+1MMd07rjmO3qKVuKXSzgvLuOVw03KPBBDI0nZsEHBGM7EfDQlJNcDH3ojJev4/iNuG6j2qd2bxVK4Ct8O+KFA7gbYojbtDKyrd58AkBipxt7VOhjbuGNZTVeH7K8ZgZXjCzD0kGzD75qxcXIz8QrLPw2vJbC51C1eQS2nlZCvQnfze2RgY9vanG51bIITAqykTYiwveRos6YaJiMhNt9wTnv61HwtqN9q+qGwWSPxHOxYEgLvkkHrjH7VS0/VUFl4Fw3h+ECQAd1GaeeCdMhEL6wqgyXHkVuUDAHX7n+3vXl4obT1aNPisKcNWyWUF5ytubhoomKkc2PLzAdhnP2NeX8MV40dhGwEMR5pJeuPf5n0/xVm+uUAMKycoA85Xr8hSxxRqi21gbe3BiMsg5uUjLbdz22FejBaqkJJWrYtXgMd68cTtKwlKxgjDNvgHHbNMMKy6XZRwh3nYI2WA5vMST2O2M0tWUR8VfyqASg5TbvRe11C6WH8vcpmZSQEDBRIv9JHp6VH8tviRPCl1jDp98zQIxbmyBn2NJnHOtia8FpHjlgzzYI3b/AL96KG5ncKIonFwyeU+MWyMbd9/rSldW0puG/O26wyKOY8yBVIG2fv8ASoYG/paSKizwu0mOU5G2c+361KlxFESv8N8ggHr1/wB9PnXBhDY8NQPf1rkKxlZ0XlGPhA2961ieGiWFvCuj2XgIscqRBhyHykkb5+ff3rscsihwWx6Ebj1Bqjw3eKdFhWcKWRmTynOBnP70Siu7aKXn5fIxw2Ox9f2P0qMstOhNRR067h02+F/GtqZxjP5iMSBvoeh9xvWn8PcU6bxJaMzRCG5tyFmjB+HPQqfQ7/Y1+dZbxiM8xJ770U4X16fT9WX8uAxuEMPKTgeoP0I/U1rUUuJHNs0S/wCJ3ae5jnjQXENw8TQxdDynZhnsVwd/Whlykuowl7WSKZYyZXXnAbf2PXFBNQ0eG+uXu557gTOeaQo+Ax+WNugqlJp1vFjlaUkHIJlb/NcoNOxnli40xk0+YI4cehB9tq5biGK8Zra/jjBzgShsYPqD/Kfrj70LgmaMLGPifeh974lwxRcrKCQcgjf9jUPyoKVNiYXVoYDEthdhjetJtkKG5XK9Mb/t61Q1nUjPeESBAHxgMxJG2N987envQNmnECJviLIUMg2zVHUJrn+HIWYAHAPpUccHfpZsYI47u4ZktIGmaM7lSoA2/qIqDUWlspFS8HIzA4UebJ+9DtK1k2jxZUkAkPk/EDV7idorrT4rmB+YJJzKcY8rdf1xT3JTSfgHTQx6aj29gpDh1c84aPcDPY1YWcqeuc9fT7UtcP3bJpyqkjK0bkZ64HXP6mr9zrckc6fwQ8ZG0jLlfuKyz23aD8P/2Q==,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=outlander,group_id=web50384,response_id=07a94d89-d99a-47e9-a273-3470b67534a0,support_query_builder=false,} searchAction=Outlander searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: nu
+12-01 20:08:01.400  1094  1094 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=uscis visa bulletin december 2026,group_id=web50384,response_id=07a94d89-d99a-47e9-a273-3470b67534a0,support_query_builder=false,} searchAction=uscis visa bulletin december 2026 searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: af83913b-602d-41d3-a657-971c5695f17e
+12-01 20:08:01.400  1094  1094 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=lausd schools closed,group_id=web50384,response_id=07a94d89-d99a-47e9-a273-3470b67534a0,support_query_builder=false,} searchAction=lausd schools closed searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 58602722-7b03-4c77-a5e8-4c44e230cece
+12-01 20:08:01.401  1094  1094 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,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,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=
+12-01 20:08:01.401  1094  1094 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=nvidia linux driver rust rewrite,group_id=web50384,response_id=07a94d89-d99a-47e9-a273-3470b67534a0,support_query_builder=false,} searchAction=nvidia linux driver rust rewrite searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 2a519a2c-db6d-4720-92b4-aa84b10817cb
+12-01 20:08:01.401  1094  1094 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=ai cyber attacks canada,group_id=web50384,response_id=07a94d89-d99a-47e9-a273-3470b67534a0,support_query_builder=false,} searchAction=ai cyber attacks canada searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 58e91413-9fe0-4988-891c-cad37895bd41
+12-01 20:08:01.401  1094  1094 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=nyt strands hints,group_id=web50384,response_id=07a94d89-d99a-47e9-a273-3470b67534a0,support_query_builder=false,} searchAction=nyt strands hints searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 17ffd30e-9b17-46cd-8519-c5aa1d926f9a
+12-01 20:08:01.401  1094  1094 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=canada border crossing,group_id=web50384,response_id=07a94d89-d99a-47e9-a273-3470b67534a0,support_query_builder=false,} searchAction=canada border crossing searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: a6d51b3d-dbb6-4025-b20c-df1d63428c7a
+12-01 20:08:01.401  1094  1094 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=tarik skubal mlbpa,group_id=web50384,response_id=07a94d89-d99a-47e9-a273-3470b67534a0,support_query_builder=false,} searchAction=tarik skubal mlbpa searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: d1a26b89-71c9-4ce9-bf16-4491a157261d
+12-01 20:08:01.727  6765  6765 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 20:08:01.733  6765  6765 I AndroidRuntime: Using default boot image
+12-01 20:08:01.733  6765  6765 I AndroidRuntime: Leaving lock profiling enabled
+12-01 20:08:01.734  6765  6765 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 20:08:01.735  6765  6765 I app_process: Using CollectorTypeCC GC.
+12-01 20:08:01.781   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:08:01.805  6765  6765 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 20:08:01.816  6765  6765 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 20:08:01.816  6765  6765 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-01 20:08:01.821  6765  6765 W app_process: Unexpected CPU variant for x86: x86_64.
+12-01 20:08:01.821  6765  6765 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 20:08:01.823  6765  6765 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-01 20:08:01.823  6765  6765 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-01 20:08:01.837  6765  6765 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 20:08:01.839  6765  6765 D UiAutomationConnection: Created on user UserHandle{0}
+12-01 20:08:01.839  6765  6765 I UiAutomation: Initialized for user 0 on display 0
+12-01 20:08:01.839  6765  6765 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-01 20:08:01.840   525  1859 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-01 20:08:01.840   525  1859 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-01 20:08:01.841   525  1859 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:08:01.844  1711  2413 I A       : NGA disabled due to not being eligible.
+12-01 20:08:01.844  1689  6757 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:08:01.845  6765  6779 V UiAutomation: Init UiAutomation@6e939a0[id=58, displayId=0, flags=0]
+12-01 20:08:01.846  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:08:01.846  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:08:01.846  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:08:01.846  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:08:01.846  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:08:01.846  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:08:01.846  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:08:01.846  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:08:01.846  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:08:01.849   525   525 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-01 20:08:01.850  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:08:01.850   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:08:01.855  1689  6757 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:08:01.856   525  1859 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:08:01.857  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:08:01.857  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:08:01.857  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:08:01.860  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:08:01.860  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:08:01.860  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:08:01.860  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:08:01.860  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:08:01.861  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:08:01.864  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:08:01.864   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:08:02.783   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:08:02.851   525  2057 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10161; state: DISABLED
+12-01 20:08:02.858  6765  6765 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@3ddd8; boundsInParent: Rect(0, 0 - 0, 38); boundsInScreen: Rect(70, 179 - 70, 213); boundsInWindow: Rect(70, 179 - 70, 213); packageName: com.google.android.apps.nexuslauncher; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.apps.nexuslauncher:id/subtitle_text; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-01 20:08:02.861  6765  6765 W AccessibilityNodeInfoDumper: Fetch time: 9ms
+12-01 20:08:02.862   525  1859 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:08:02.862   525  1859 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-01 20:08:02.863  6765  6765 D AndroidRuntime: Shutting down VM
+12-01 20:08:02.863  1689  6757 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:08:02.866  1711  2402 I A       : NGA disabled due to not being eligible.
+12-01 20:08:02.866  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:08:02.866  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:08:02.866  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:08:02.866  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:08:02.867  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:08:02.867  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:08:02.867  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:08:02.867  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:08:02.868  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:08:02.868  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:08:02.874   525   525 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-01 20:08:02.878   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:08:03.742  1553  1553 I GoogleInputMethodService: GoogleInputMethodService.onKeyDown():2444 Received KEYCODE_BACK. isAllViewsInvisible=true
+12-01 20:08:03.743  1094  1094 D TaplEvents: Main / Key event: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=302738000000, downTime=302738000000, deviceId=-1, source=0x0, displayId=-1 }
+12-01 20:08:03.743   525   543 D AutofillManagerService: onBackKeyPressed()
+12-01 20:08:03.743  1094  1094 D TaplEvents: Main / Key event: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=302738000000, downTime=302738000000, deviceId=-1, source=0x0, displayId=-1 }
+12-01 20:08:04.104   525  3357 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-01 20:08:05.340  6789  6789 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 20:08:05.345  6789  6789 I AndroidRuntime: Using default boot image
+12-01 20:08:05.345  6789  6789 I AndroidRuntime: Leaving lock profiling enabled
+12-01 20:08:05.347  6789  6789 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 20:08:05.347  6789  6789 I app_process: Using CollectorTypeCC GC.
+12-01 20:08:05.417  6789  6789 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 20:08:05.428  6789  6789 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 20:08:05.429  6789  6789 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-01 20:08:05.434  6789  6789 W app_process: Unexpected CPU variant for x86: x86_64.
+12-01 20:08:05.434  6789  6789 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 20:08:05.436  6789  6789 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-01 20:08:05.437  6789  6789 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-01 20:08:05.451  6789  6789 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 20:08:05.453  6789  6789 D UiAutomationConnection: Created on user UserHandle{0}
+12-01 20:08:05.453  6789  6789 I UiAutomation: Initialized for user 0 on display 0
+12-01 20:08:05.453  6789  6789 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-01 20:08:05.454   525  2136 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-01 20:08:05.454   525  2136 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-01 20:08:05.456   525  2136 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:08:05.457  1689  6757 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:08:05.457  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:08:05.457  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:08:05.457  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:08:05.457  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:08:05.457  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:08:05.457  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:08:05.457  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:08:05.457  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:08:05.458  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:08:05.459   525   525 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-01 20:08:05.460  1711  2411 I A       : NGA disabled due to not being eligible.
+12-01 20:08:05.466  6789  6803 V UiAutomation: Init UiAutomation@4936c2d[id=59, displayId=0, flags=0]
+12-01 20:08:05.467   525  2141 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:08:05.467  1689  2998 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:08:05.476  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:08:05.476  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:08:05.477  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:08:05.477  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:08:05.477  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:08:05.477  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:08:05.478  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:08:05.478  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:08:05.478  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:08:05.480   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:08:05.482  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:08:05.483  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:08:05.483   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:08:05.613   525  2136 D OomAdjuster: Not killing cached processes
+12-01 20:08:06.486  6789  6789 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@3dde9; boundsInParent: Rect(0, 0 - 0, 38); boundsInScreen: Rect(70, 179 - 70, 213); boundsInWindow: Rect(70, 179 - 70, 213); packageName: com.google.android.apps.nexuslauncher; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.apps.nexuslauncher:id/subtitle_text; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-01 20:08:06.487  6789  6789 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-01 20:08:06.488   525  1706 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:08:06.488   525  1706 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-01 20:08:06.490  1689  1774 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:08:06.490  6789  6789 D AndroidRuntime: Shutting down VM
+12-01 20:08:06.492  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:08:06.493  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:08:06.493  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:08:06.493  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:08:06.494  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:08:06.494  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:08:06.494  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:08:06.494  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:08:06.494  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:08:06.494  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:08:06.496  1711  2412 I A       : NGA disabled due to not being eligible.
+12-01 20:08:06.497   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:08:06.497   525   525 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-01 20:08:07.377  1553  1553 I GoogleInputMethodService: GoogleInputMethodService.onKeyDown():2444 Received KEYCODE_BACK. isAllViewsInvisible=true
+12-01 20:08:07.377  1094  1094 D TaplEvents: Main / Key event: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=306374000000, downTime=306374000000, deviceId=-1, source=0x0, displayId=-1 }
+12-01 20:08:07.377   525   543 D AutofillManagerService: onBackKeyPressed()
+12-01 20:08:07.377  1094  1094 D TaplEvents: Main / Key event: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=306374000000, downTime=306374000000, deviceId=-1, source=0x0, displayId=-1 }
+12-01 20:08:07.612  1411  5879 E WakeLock: GCM_HB_ALARM release without a matched acquire!
+12-01 20:08:07.612  1411  5879 W WakeLock: GCM_HB_ALARM counter does not exist
+12-01 20:08:07.613  1411  5879 E WakeLock: GCM_HB_ALARM release without a matched acquire!
+12-01 20:08:07.613  1411  5879 W WakeLock: GCM_HB_ALARM counter does not exist
+12-01 20:08:07.614   525   762 D ConnectivityService: reportNetworkConnectivity(102, false) by 10131
+12-01 20:08:07.614   999  5931 D NetworkMonitor/102: Forcing reevaluation for UID 10131. Dns signal count: 0
+12-01 20:08:07.615  1411  5879 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_CONN_ALARM type: 2 triggerAtMillis: 425781]
+12-01 20:08:07.616   999  6815 D TrafficStats: tagSocket(89) with statsTag=0xffffff81, statsUid=-1
+12-01 20:08:07.616   999  6814 D TrafficStats: tagSocket(89) with statsTag=0xffffff81, statsUid=-1
+12-01 20:08:07.617   999  6815 D TrafficStats: tagSocket(90) with statsTag=0xffffff81, statsUid=-1
+12-01 20:08:07.617   999  6814 D TrafficStats: tagSocket(89) with statsTag=0xffffff81, statsUid=-1
+12-01 20:08:07.618   336  6816 I resolv  : ResNSendHandler::run: 0 / {102 983142 102 983142 1073 1}
+12-01 20:08:07.618   336  6816 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x706705723a50
+12-01 20:08:07.618   336  6817 I resolv  : ResNSendHandler::run: 0 / {102 983142 102 983142 1073 1}
+12-01 20:08:07.620   336  6818 I resolv  : ResNSendHandler::run: 0 / {102 983142 102 983142 1073 1}
+12-01 20:08:07.621   336  6819 I resolv  : ResNSendHandler::run: 0 / {102 983142 102 983142 1073 1}
+12-01 20:08:07.621   336  6819 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7066257252b0
+12-01 20:08:07.623   336  6817 I resolv  : res_nsend: used send_dg 256 terrno: 0
+12-01 20:08:07.623   336  6818 I resolv  : res_nsend: used send_dg 63 terrno: 0
+12-01 20:08:07.625   999   999 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:08:07.626   999   999 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:08:07.626   999   999 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:08:07.627   999   999 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:08:07.628   999   999 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:08:07.628   999   999 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:08:07.629   999   999 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:08:07.629   999   999 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:08:07.630   999   999 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:08:07.630   999   999 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:08:07.631   999   999 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:08:07.631   999   999 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:08:07.632   999   999 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:08:07.632   999   999 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:08:07.633   999   999 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:08:07.633   999   999 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:08:07.634   999   999 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:08:07.634   999  6814 D NetworkMonitor/102: PROBE_DNS www.google.com 17ms OK 142.251.155.119,142.251.150.119,142.251.153.119,142.251.151.119,142.251.154.119,142.251.156.119,142.251.157.119,142.251.152.119,2001:4860:482d:7700::,2001:4860:4826:7700::,2001:4860:482c:7700::,2001:4860:482a:7700::,2001:4860:4827:7700::,2001:4860:4828:7700::,2001:4860:482b:7700::,2001:4860:4829:7700::
+12-01 20:08:07.634   999   999 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:08:07.635   336  6820 I resolv  : GetAddrInfoHandler::run: {102 983142 102 983142 1073 1}
+12-01 20:08:07.636   999  6815 D NetworkMonitor/102: PROBE_DNS connectivitycheck.gstatic.com 20ms OK 142.251.150.120,2001:4860:4826:7800::
+12-01 20:08:07.636   336  6822 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-01 20:08:07.637   336  6822 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7066257252b0
+12-01 20:08:07.637   336  6822 I resolv  : doQuery: rcode=0, ancount=8, return value=160
+12-01 20:08:07.637   336  6821 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-01 20:08:07.637   336  6821 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x706505727490
+12-01 20:08:07.637   336  6821 I resolv  : doQuery: rcode=0, ancount=8, return value=256
+12-01 20:08:07.638   999  6814 D TrafficStats: tagSocket(90) with statsTag=0xffffff81, statsUid=-1
+12-01 20:08:07.639   336  6823 I resolv  : GetAddrInfoHandler::run: {102 983142 102 983142 1073 1}
+12-01 20:08:07.640   336  6824 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-01 20:08:07.640   336  6825 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-01 20:08:07.640   336  6825 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x706705722710
+12-01 20:08:07.640   336  6825 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-01 20:08:07.640   336  6824 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x706705723a50
+12-01 20:08:07.640   336  6824 I resolv  : doQuery: rcode=0, ancount=1, return value=75
+12-01 20:08:07.641   999  6815 D TrafficStats: tagSocket(89) with statsTag=0xffffff81, statsUid=-1
+12-01 20:08:07.649   999  6815 D NetworkMonitor/102: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=12ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Tue, 01 Dec 2026 20:08:08 GMT], X-Android-Received-Millis=[1796155687648], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796155687645]}
+12-01 20:08:07.654   999  6814 D NetworkMonitor/102: PROBE_HTTPS https://www.google.com/generate_204 time=20ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Tue, 01 Dec 2026 20:08:08 GMT], X-Android-Received-Millis=[1796155687654], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796155687650]}
+12-01 20:08:07.654   999  6813 D NetworkMonitor/102: isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=39ms
+12-01 20:08:07.655   525   762 D ConnectivityService: [102 CELLULAR] validation passed
+12-01 20:08:07.793   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:08:08.794   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:08:08.970  6826  6826 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 20:08:08.975  6826  6826 I AndroidRuntime: Using default boot image
+12-01 20:08:08.975  6826  6826 I AndroidRuntime: Leaving lock profiling enabled
+12-01 20:08:08.977  6826  6826 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 20:08:08.978  6826  6826 I app_process: Using CollectorTypeCC GC.
+12-01 20:08:09.047  6826  6826 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 20:08:09.058  6826  6826 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 20:08:09.058  6826  6826 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-01 20:08:09.063  6826  6826 W app_process: Unexpected CPU variant for x86: x86_64.
+12-01 20:08:09.063  6826  6826 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 20:08:09.065  6826  6826 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-01 20:08:09.066  6826  6826 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-01 20:08:09.080  6826  6826 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 20:08:09.082  6826  6826 D UiAutomationConnection: Created on user UserHandle{0}
+12-01 20:08:09.082  6826  6826 I UiAutomation: Initialized for user 0 on display 0
+12-01 20:08:09.082  6826  6826 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-01 20:08:09.084   525  1706 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-01 20:08:09.084   525  1706 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-01 20:08:09.086   525  1706 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:08:09.087  1689  1774 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:08:09.087   525   525 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-01 20:08:09.089  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:08:09.089  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:08:09.089  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:08:09.089  1711  2411 I A       : NGA disabled due to not being eligible.
+12-01 20:08:09.090  6826  6840 V UiAutomation: Init UiAutomation@95b727f[id=60, displayId=0, flags=0]
+12-01 20:08:09.091  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:08:09.091  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:08:09.092   525  2397 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:08:09.092  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:08:09.092  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:08:09.092  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:08:09.093  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:08:09.093  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:08:09.095  1689  1774 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:08:09.096  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:08:09.096  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:08:09.096  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:08:09.096  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:08:09.096  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:08:09.096  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:08:09.096  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:08:09.096  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:08:09.097  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:08:09.099  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:08:09.099   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:08:09.100   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:08:09.172   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:08:10.100  6826  6826 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@3ddee; boundsInParent: Rect(0, 0 - 0, 38); boundsInScreen: Rect(70, 179 - 70, 213); boundsInWindow: Rect(70, 179 - 70, 213); packageName: com.google.android.apps.nexuslauncher; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.apps.nexuslauncher:id/subtitle_text; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-01 20:08:10.101  6826  6826 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-01 20:08:10.103  1689  1774 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:08:10.103   525  2057 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:08:10.103   525  2057 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-01 20:08:10.104  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:08:10.104  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:08:10.104  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:08:10.104  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:08:10.104  1689  2176 I AiAiEcho: Predicting[0]: 
+12-01 20:08:10.105  1689  2176 I AiAiEcho: EchoTargets: 
+12-01 20:08:10.105  1689  2176 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:08:10.105  1689  2176 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:08:10.105  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:08:10.108   525   525 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-01 20:08:10.109  6826  6826 D AndroidRuntime: Shutting down VM
+12-01 20:08:10.110  1689  2176 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:08:10.116  1711  2412 I A       : NGA disabled due to not being eligible.
+12-01 20:08:10.117   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:08:10.125  1094  1114 W System  : A resource failed to call release. 
+12-01 20:08:10.125  1094  1114 W System  : A resource failed to call release. 
+12-01 20:08:10.125  1094  1114 W System  : A resource failed to call release. 
+12-01 20:08:10.184   525   613 D ActivityManager: freezing 1783 com.google.process.gservices
+12-01 20:08:10.184   525   613 D ActivityManager: freezing 2391 android.process.media
+12-01 20:08:10.184   525   613 D ActivityManager: freezing 1512 android.process.acore
+12-01 20:08:10.335   525  2057 W ProcessStats: Tracking association SourceState{16d5661 com.google.android.googlequicksearchbox:search/10132 BTop #6443} whose proc state 2 is better than process ProcessState{c63616d com.google.android.googlequicksearchbox:interactor/10132 pkg=com.google.android.googlequicksearchbox} proc state 4 (178 skipped)
+12-01 20:08:10.687   525   613 D ActivityManager: freezing 4077 com.flc.azkari
+12-01 20:08:11.388     0     0 I binder  : undelivered transaction 407773, process died.
+12-01 20:08:10.988  1553  1553 I GoogleInputMethodService: GoogleInputMethodService.onKeyDown():2444 Received KEYCODE_BACK. isAllViewsInvisible=true
+12-01 20:08:10.988  1094  1094 D TaplEvents: Main / Key event: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=309985000000, downTime=309985000000, deviceId=-1, source=0x0, displayId=-1 }
+12-01 20:08:10.988   525   543 D AutofillManagerService: onBackKeyPressed()
+12-01 20:08:10.989  1094  1094 D TaplEvents: Main / Key event: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=309985000000, downTime=309985000000, deviceId=-1, source=0x0, displayId=-1 }
+12-01 20:08:12.954     0     0 I logd    : logdr: UID=0 GID=0 PID=6851 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
