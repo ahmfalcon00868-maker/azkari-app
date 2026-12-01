@@ -41,7 +41,10 @@ void main() {
       );
       // الإزالة تحفظ الحالة عبر المسار الموجود نفسه ولا تحذف الذكر.
       expect(mainDart.contains('onRemoveFavorite:'), isTrue);
-      expect(mainDart.contains('item.favorite = false;'), isTrue);
+      expect(
+        mainDart.contains('setFavoriteAndSave(item, value: false)'),
+        isTrue,
+      );
       // لا مساس بمفتاح التخزين ولا بإعادة التهيئة.
       expect(mainDart.contains("remove('azkarState')"), isFalse);
     });
@@ -209,7 +212,8 @@ void main() {
       expect(mainDart.contains('final bool ok = await saveFavoritesNow();'), isTrue);
       final store =
           File('lib/services/favorites_store.dart').readAsStringSync();
-      expect(store.contains("prefs.setString(key,"), isTrue);
+      expect(store.contains('static Future<bool> saveWith('), isTrue);
+      expect(store.contains('saveWith(items, prefs.setString)'), isTrue);
       expect(store.contains("'azkarState'"), isTrue);
     });
 
