@@ -1,8 +1,8 @@
 {
- "name": "r18s-habits-sleep",
+ "name": "r18q-habits-sleep",
  "package": "com.flc.azkari",
  "continue_on_error": true,
- "note": "إكمال «أذكار النوم» بضغطات عدّاد على مواضع من تخطيط مستقر، ثم تحقق من العلم والبقاء بعد إعادة التشغيل. + استكشاف تخطيط أذكار الاستيقاظ (فئة بلا عادة) لاختبار الفئة 7.",
+ "note": "إكمال «أذكار النوم» بضغطات عدّاد على مواضع من تخطيط مستقر، ثم تحقق من العلم والبقاء بعد إعادة التشغيل.",
  "steps": [
   {
    "action": "launch"
@@ -133,8 +133,8 @@
    "x1": 360,
    "y1": 1300,
    "x2": 360,
-   "y2": 950,
-   "ms": 250
+   "y2": 1000,
+   "ms": 1200
   },
   {
    "action": "sleep",
@@ -143,29 +143,83 @@
   {
    "action": "tap_xy",
    "x": 360,
-   "y": 628
+   "y": 648
   },
   {
    "action": "sleep",
-   "ms": 200
+   "ms": 120
   },
   {
    "action": "tap_xy",
    "x": 360,
-   "y": 628
+   "y": 678
   },
   {
    "action": "sleep",
-   "ms": 200
+   "ms": 120
   },
   {
    "action": "tap_xy",
    "x": 360,
-   "y": 628
+   "y": 708
   },
   {
    "action": "sleep",
-   "ms": 200
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 648
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 678
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 708
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 648
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 678
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 708
+  },
+  {
+   "action": "sleep",
+   "ms": 120
   },
   {
    "action": "tap_text",
@@ -181,8 +235,8 @@
    "x1": 360,
    "y1": 1300,
    "x2": 360,
-   "y2": 950,
-   "ms": 250
+   "y2": 1000,
+   "ms": 1200
   },
   {
    "action": "sleep",
@@ -193,8 +247,8 @@
    "x1": 360,
    "y1": 1300,
    "x2": 360,
-   "y2": 950,
-   "ms": 250
+   "y2": 1000,
+   "ms": 1200
   },
   {
    "action": "sleep",
@@ -205,8 +259,20 @@
    "x1": 360,
    "y1": 1300,
    "x2": 360,
-   "y2": 950,
-   "ms": 250
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
   },
   {
    "action": "sleep",
@@ -215,44 +281,20 @@
   {
    "action": "tap_xy",
    "x": 360,
-   "y": 548
+   "y": 434
   },
   {
    "action": "sleep",
-   "ms": 200
+   "ms": 120
   },
   {
-   "action": "tap_text",
-   "text": "إلغاء",
-   "optional": true
-  },
-  {
-   "action": "sleep",
-   "ms": 400
-  },
-  {
-   "action": "swipe",
-   "x1": 360,
-   "y1": 1300,
-   "x2": 360,
-   "y2": 950,
-   "ms": 250
+   "action": "tap_xy",
+   "x": 360,
+   "y": 464
   },
   {
    "action": "sleep",
-   "ms": 1200
-  },
-  {
-   "action": "swipe",
-   "x1": 360,
-   "y1": 1300,
-   "x2": 360,
-   "y2": 950,
-   "ms": 250
-  },
-  {
-   "action": "sleep",
-   "ms": 1200
+   "ms": 120
   },
   {
    "action": "tap_xy",
@@ -261,34 +303,7 @@
   },
   {
    "action": "sleep",
-   "ms": 200
-  },
-  {
-   "action": "tap_xy",
-   "x": 360,
-   "y": 924
-  },
-  {
-   "action": "sleep",
-   "ms": 200
-  },
-  {
-   "action": "tap_xy",
-   "x": 360,
-   "y": 924
-  },
-  {
-   "action": "sleep",
-   "ms": 200
-  },
-  {
-   "action": "tap_xy",
-   "x": 360,
-   "y": 924
-  },
-  {
-   "action": "sleep",
-   "ms": 200
+   "ms": 120
   },
   {
    "action": "tap_text",
@@ -304,8 +319,8 @@
    "x1": 360,
    "y1": 1300,
    "x2": 360,
-   "y2": 950,
-   "ms": 250
+   "y2": 1000,
+   "ms": 1200
   },
   {
    "action": "sleep",
@@ -316,8 +331,8 @@
    "x1": 360,
    "y1": 1300,
    "x2": 360,
-   "y2": 950,
-   "ms": 250
+   "y2": 1000,
+   "ms": 1200
   },
   {
    "action": "sleep",
@@ -326,11 +341,29 @@
   {
    "action": "tap_xy",
    "x": 360,
-   "y": 478
+   "y": 480
   },
   {
    "action": "sleep",
-   "ms": 200
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 510
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 540
+  },
+  {
+   "action": "sleep",
+   "ms": 120
   },
   {
    "action": "tap_text",
@@ -346,8 +379,8 @@
    "x1": 360,
    "y1": 1300,
    "x2": 360,
-   "y2": 950,
-   "ms": 250
+   "y2": 1000,
+   "ms": 1200
   },
   {
    "action": "sleep",
@@ -356,11 +389,83 @@
   {
    "action": "tap_xy",
    "x": 360,
-   "y": 630
+   "y": 627
   },
   {
    "action": "sleep",
-   "ms": 200
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 657
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 687
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 627
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 657
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 687
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 627
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 657
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 687
+  },
+  {
+   "action": "sleep",
+   "ms": 120
   },
   {
    "action": "tap_text",
@@ -376,8 +481,8 @@
    "x1": 360,
    "y1": 1300,
    "x2": 360,
-   "y2": 950,
-   "ms": 250
+   "y2": 1000,
+   "ms": 1200
   },
   {
    "action": "sleep",
@@ -388,8 +493,104 @@
    "x1": 360,
    "y1": 1300,
    "x2": 360,
-   "y2": 950,
-   "ms": 250
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 473
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 503
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 533
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 675
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 705
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 735
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
   },
   {
    "action": "sleep",
@@ -400,24 +601,21 @@
    "x1": 360,
    "y1": 1300,
    "x2": 360,
-   "y2": 950,
-   "ms": 250
+   "y2": 1000,
+   "ms": 1200
   },
   {
    "action": "sleep",
    "ms": 1200
   },
   {
-   "action": "swipe",
-   "x1": 360,
-   "y1": 1300,
-   "x2": 360,
-   "y2": 950,
-   "ms": 250
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
   },
   {
    "action": "sleep",
-   "ms": 1200
+   "ms": 120
   },
   {
    "action": "tap_xy",
@@ -426,7 +624,16 @@
   },
   {
    "action": "sleep",
-   "ms": 200
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
   },
   {
    "action": "tap_text",
@@ -580,175 +787,6 @@
   {
    "action": "dump_prefs",
    "name": "after_restart"
-  },
-  {
-   "action": "assert_no_crash",
-   "gate": true
-  },
-  {
-   "action": "back"
-  },
-  {
-   "action": "sleep",
-   "ms": 1800
-  },
-  {
-   "action": "scroll_up"
-  },
-  {
-   "action": "sleep",
-   "ms": 500
-  },
-  {
-   "action": "scroll_up"
-  },
-  {
-   "action": "sleep",
-   "ms": 500
-  },
-  {
-   "action": "tap_text",
-   "text": "أذكار الاستيقاظ",
-   "gate": true
-  },
-  {
-   "action": "sleep",
-   "ms": 2500
-  },
-  {
-   "action": "dismiss_tips"
-  },
-  {
-   "action": "sleep",
-   "ms": 1200
-  },
-  {
-   "action": "sleep",
-   "ms": 1200
-  },
-  {
-   "action": "dump",
-   "name": "wakeup_00"
-  },
-  {
-   "action": "swipe",
-   "x1": 360,
-   "y1": 1300,
-   "x2": 360,
-   "y2": 950,
-   "ms": 250
-  },
-  {
-   "action": "sleep",
-   "ms": 1200
-  },
-  {
-   "action": "dump",
-   "name": "wakeup_01"
-  },
-  {
-   "action": "swipe",
-   "x1": 360,
-   "y1": 1300,
-   "x2": 360,
-   "y2": 950,
-   "ms": 250
-  },
-  {
-   "action": "sleep",
-   "ms": 1200
-  },
-  {
-   "action": "dump",
-   "name": "wakeup_02"
-  },
-  {
-   "action": "swipe",
-   "x1": 360,
-   "y1": 1300,
-   "x2": 360,
-   "y2": 950,
-   "ms": 250
-  },
-  {
-   "action": "sleep",
-   "ms": 1200
-  },
-  {
-   "action": "dump",
-   "name": "wakeup_03"
-  },
-  {
-   "action": "swipe",
-   "x1": 360,
-   "y1": 1300,
-   "x2": 360,
-   "y2": 950,
-   "ms": 250
-  },
-  {
-   "action": "sleep",
-   "ms": 1200
-  },
-  {
-   "action": "dump",
-   "name": "wakeup_04"
-  },
-  {
-   "action": "swipe",
-   "x1": 360,
-   "y1": 1300,
-   "x2": 360,
-   "y2": 950,
-   "ms": 250
-  },
-  {
-   "action": "sleep",
-   "ms": 1200
-  },
-  {
-   "action": "dump",
-   "name": "wakeup_05"
-  },
-  {
-   "action": "swipe",
-   "x1": 360,
-   "y1": 1300,
-   "x2": 360,
-   "y2": 950,
-   "ms": 250
-  },
-  {
-   "action": "sleep",
-   "ms": 1200
-  },
-  {
-   "action": "dump",
-   "name": "wakeup_06"
-  },
-  {
-   "action": "swipe",
-   "x1": 360,
-   "y1": 1300,
-   "x2": 360,
-   "y2": 950,
-   "ms": 250
-  },
-  {
-   "action": "sleep",
-   "ms": 1200
-  },
-  {
-   "action": "dump",
-   "name": "wakeup_07"
-  },
-  {
-   "action": "swipe",
-   "x1": 360,
-   "y1": 1300,
-   "x2": 360,
-   "y2": 950,
-   "ms": 250
   },
   {
    "action": "assert_no_crash",

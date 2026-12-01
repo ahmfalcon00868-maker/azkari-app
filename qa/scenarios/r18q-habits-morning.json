@@ -1,0 +1,6305 @@
+{
+ "name": "r18q-habits-morning",
+ "package": "com.flc.azkari",
+ "continue_on_error": true,
+ "note": "إكمال «أذكار الصباح» بضغطات عدّاد على مواضع من تخطيط مستقر، ثم تحقق من العلم والبقاء بعد إعادة التشغيل.",
+ "steps": [
+  {
+   "action": "launch"
+  },
+  {
+   "action": "sleep",
+   "ms": 9000
+  },
+  {
+   "action": "tap_text",
+   "text": "متابعة",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 3000
+  },
+  {
+   "action": "tap_text",
+   "text": "مركز الإشعارات",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "tap_text",
+   "text": "متوازن",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "tap_text",
+   "text": "متابعة",
+   "optional": true
+  },
+  {
+   "action": "tap_text",
+   "text": "تم",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 4000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "assert_screen",
+   "any": [
+    "المهام اليومية"
+   ],
+   "gate": true
+  },
+  {
+   "action": "dump_prefs",
+   "name": "baseline"
+  },
+  {
+   "action": "tap_tab",
+   "text": "الأذكار",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "scroll_up"
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "scroll_up"
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "tap_text",
+   "text": "أذكار الصباح",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "dump_prefs",
+   "name": "before_reader"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "reader_open"
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 586
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 616
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 646
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 672
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 702
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 732
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 672
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 702
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 732
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 672
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 702
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 732
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 476
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 506
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 536
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 476
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 506
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 536
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 476
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 506
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 536
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 580
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 610
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 640
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 580
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 610
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 640
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 580
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 610
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 640
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 703
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 733
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 763
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 629
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 659
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 689
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 567
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 597
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 627
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 567
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 597
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 627
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 567
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 597
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 627
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 701
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 731
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 761
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 701
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 731
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 761
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 701
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 731
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 761
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 701
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 731
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 761
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 691
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 721
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 751
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 593
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 623
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 653
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 593
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 623
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 653
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 593
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 623
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 653
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 593
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 623
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 653
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 593
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 623
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 653
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 593
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 623
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 653
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 593
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 623
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 653
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 567
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 597
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 627
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 567
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 597
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 627
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 567
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 597
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 627
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 469
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 499
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 529
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 587
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 617
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 647
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 489
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 519
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 549
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 489
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 519
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 549
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 489
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 519
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 549
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 479
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 509
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 539
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 479
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 509
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 539
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 479
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 509
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 539
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 453
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 483
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 513
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 453
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 483
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 513
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 453
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 483
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 513
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 487
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 517
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 547
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 461
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 491
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 521
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 461
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 491
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 521
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 461
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 491
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 521
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 579
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 609
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 639
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 486
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 516
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 546
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 688
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 718
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 748
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 688
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 718
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 748
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 688
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 718
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 748
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 590
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 620
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 650
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 590
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 620
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 650
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 590
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 620
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 650
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 590
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 620
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 650
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 590
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 620
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 650
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 590
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 620
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 650
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 590
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 620
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 650
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 590
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 620
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 650
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 590
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 620
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 650
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 590
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 620
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 650
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 492
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 522
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 552
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 492
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 522
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 552
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 492
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 522
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 552
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 554
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 584
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 614
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 554
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 584
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 614
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 554
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 584
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 614
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 472
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 502
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 532
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 472
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 502
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 532
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 472
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 502
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 532
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 674
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 704
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 734
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 674
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 704
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 734
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 674
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 704
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 734
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 664
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 694
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 724
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 664
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 694
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 724
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 664
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 694
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 724
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 664
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 694
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 724
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 664
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 694
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 724
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 664
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 694
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 724
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 664
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 694
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 724
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 664
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 694
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 724
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 664
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 694
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 724
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 664
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 694
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 724
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 688
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 718
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 748
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "dump_prefs",
+   "name": "after_complete"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "after_complete"
+  },
+  {
+   "action": "dump",
+   "name": "zz_reader_done"
+  },
+  {
+   "action": "shot",
+   "name": "zz_reader_done"
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 120
+  },
+  {
+   "action": "sleep",
+   "ms": 600
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 120
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "back"
+  },
+  {
+   "action": "sleep",
+   "ms": 1800
+  },
+  {
+   "action": "tap_tab",
+   "text": "المهام اليومية",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dump",
+   "name": "zz_home"
+  },
+  {
+   "action": "shot",
+   "name": "zz_home"
+  },
+  {
+   "action": "dump_prefs",
+   "name": "after_home"
+  },
+  {
+   "action": "force_stop"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "launch",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 9000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "dump",
+   "name": "zz_home_after_restart"
+  },
+  {
+   "action": "shot",
+   "name": "zz_home_after_restart"
+  },
+  {
+   "action": "dump_prefs",
+   "name": "after_restart_home"
+  },
+  {
+   "action": "tap_tab",
+   "text": "الأذكار",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 600
+  },
+  {
+   "action": "tap_text",
+   "text": "أذكار الصباح",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "dump",
+   "name": "zz_reader_after_restart"
+  },
+  {
+   "action": "shot",
+   "name": "zz_reader_after_restart"
+  },
+  {
+   "action": "dump_prefs",
+   "name": "after_restart"
+  },
+  {
+   "action": "assert_no_crash",
+   "gate": true
+  },
+  {
+   "action": "logcat_mark",
+   "name": "final"
+  }
+ ]
+}
