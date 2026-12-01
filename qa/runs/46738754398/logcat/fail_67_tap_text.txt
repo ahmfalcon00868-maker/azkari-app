@@ -1,0 +1,1110 @@
+12-01 20:35:56.862  5463  5463 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-01 20:35:56.862  5463  5463 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-01 20:35:56.876   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-01 20:35:56.876  5463  5464 I Gralloc4: mapper 4.x is not supported
+12-01 20:35:57.048     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-01 20:35:57.405  1082  1082 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=167056, downTime=167056, deviceId=-1, source=0x1002, displayId=0, eventId=-1064497842 }
+12-01 20:35:57.432  4069  4134 D EGL_emulation: app_time_stats: avg=2363.14ms min=2363.14ms max=2363.14ms count=1
+12-01 20:35:57.682   157  5395 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-01 20:35:57.682   157  5395 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-01 20:35:57.682   157  5395 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 2 records below.
+12-01 20:35:57.682   157  5395 W keystore2: system/security/keystore2/src/watchdog.rs:154 - ThreadId(5) IKeystoreSecurityLevel::generateKey Pending: 10.006049658s Overdue 5.006050086s: SecurityLevel r#TRUSTED_ENVIRONMENT
+12-01 20:35:57.682   157  5395 W keystore2: system/security/keystore2/src/watchdog.rs:164 - ThreadId(5) Calling get_rkpd_attestation_key() Pending: 10.005952423s Overdue 9.505952758s
+12-01 20:35:57.682   157  5395 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-01 20:35:57.715   157   167 W keystore2: system/security/keystore2/src/remote_provisioning.rs:102 - Error occurred: system/security/keystore2/src/rkpd_client.rs:214: Waiting for RKPD key timed out: Elapsed(())
+12-01 20:35:57.715   157   167 W keystore2: 
+12-01 20:35:57.715   157   167 W keystore2: Caused by:
+12-01 20:35:57.715   157   167 W keystore2:     Error::Rc(r#OUT_OF_KEYS_TRANSIENT_ERROR)
+12-01 20:35:57.715   519   809 I RemoteProvisionSysSvc: Requesting cancellation for client 151442554
+12-01 20:35:57.715   519   809 I RegistrationProxy: Attempting to cancel getKeyAsync for 218223659
+12-01 20:35:57.715  3711  3725 I RkpdRegistrationBinder: cancelGetKey(165891524)
+12-01 20:35:57.716   157  5395 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-01 20:35:57.716   157  5395 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-01 20:35:57.716   157  5395 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 1 records below.
+12-01 20:35:57.716   157  5395 W keystore2: system/security/keystore2/src/watchdog.rs:154 - ThreadId(5) IKeystoreSecurityLevel::generateKey Pending: 10.039962047s Overdue 5.039962474s: SecurityLevel r#TRUSTED_ENVIRONMENT
+12-01 20:35:57.716   157  5395 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-01 20:35:57.719  3711  3864 I RkpdRegistrationBinder: getKey was interrupted
+12-01 20:35:57.734   519   606 D ActivityManager: freezing 3711 com.google.android.rkpdapp
+12-01 20:35:57.759   519   519 I RemoteProvisionSysSvc: Operation cancelled for client 151442554
+12-01 20:35:57.759   157  4474 W keystore2: system/security/keystore2/src/rkpd_client.rs:163 - IGetKeyCallback cancelled
+12-01 20:35:57.759   157  4474 E keystore2: system/security/keystore2/src/rkpd_client.rs:63 - SafeSender::send() failed
+12-01 20:35:57.759   157  5395 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-01 20:35:57.759   157  5395 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-01 20:35:57.759   157  5395 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 1 records below.
+12-01 20:35:57.759   157  5395 W keystore2: system/security/keystore2/src/watchdog.rs:154 - ThreadId(5) IKeystoreSecurityLevel::generateKey Pending: 10.083523638s Overdue 5.083524092s: SecurityLevel r#TRUSTED_ENVIRONMENT
+12-01 20:35:57.759   157  5395 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-01 20:35:58.088   519   607 D OomAdjuster: Not killing cached processes
+12-01 20:35:58.444  4069  4134 D EGL_emulation: app_time_stats: avg=50.81ms min=24.72ms max=177.83ms count=19
+12-01 20:35:58.535  1416  1416 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.scheduler.ACTION_PROXY_SCHEDULE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-01 20:35:58.652  2895  3035 I id.gms.unstable: Background concurrent copying GC freed 185528(7235KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 8312KB/16MB, paused 56us,27us total 256.045ms
+12-01 20:35:58.653  1082  1082 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=168300, downTime=167056, deviceId=-1, source=0x1002, displayId=0, eventId=-586768785 }
+12-01 20:35:58.699   336  5471 I resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10131 0}
+12-01 20:35:58.705  1416  4576 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-01 20:35:58.746  1416  1991 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService finished executing. cause:4 result: 3 elapsed_millis: 11201 uptime_millis: 11201 exec_start_elapsed_seconds: 157 [CONTEXT service_id=218 ]
+12-01 20:35:58.790   824   824 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:35:58.828  1416  2814 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService started execution. cause:5 exec_start_elapsed_seconds: 168 [CONTEXT service_id=218 ]
+12-01 20:35:58.914   336  5480 I resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10131 0}
+12-01 20:35:58.914   336  5481 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-01 20:35:58.914   336  5481 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-01 20:35:58.914   336  5481 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-01 20:35:58.915   336  5481 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-01 20:35:58.915   336  5481 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-01 20:35:58.915   336  5482 I resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10131 0}
+12-01 20:35:58.915   336  5483 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-01 20:35:58.915   336  5483 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-01 20:35:58.916   336  5483 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-01 20:35:58.916   336  5483 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-01 20:35:58.916   336  5483 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-01 20:35:58.916  1416  2814 W CCTUploader: Clearcut transport failed to make network request after 12 milliseconds.
+12-01 20:35:58.916  1416  2814 W CCTUploader: java.io.IOException: avvw: Failed to process request
+12-01 20:35:58.916  1416  2814 W CCTUploader: 	at aakv.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):59)
+12-01 20:35:58.916  1416  2814 W CCTUploader: 	at aali.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):31)
+12-01 20:35:58.916  1416  2814 W CCTUploader: 	at com.google.android.gms.clearcut.uploader.QosUploaderChimeraService.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):103)
+12-01 20:35:58.916  1416  2814 W CCTUploader: 	at com.google.android.gms.clearcut.uploader.QosUploaderChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-01 20:35:58.916  1416  2814 W CCTUploader: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-01 20:35:58.916  1416  2814 W CCTUploader: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-01 20:35:58.916  1416  2814 W CCTUploader: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-01 20:35:58.916  1416  2814 W CCTUploader: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-01 20:35:58.916  1416  2814 W CCTUploader: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-01 20:35:58.916  1416  2814 W CCTUploader: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-01 20:35:58.916  1416  2814 W CCTUploader: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-01 20:35:58.916  1416  2814 W CCTUploader: 	at java.lang.Thread.run(Thread.java:1012)
+12-01 20:35:58.916  1416  2814 W CCTUploader: Caused by: avvw: Failed to process request
+12-01 20:35:58.916  1416  2814 W CCTUploader: 	at avxk.onFailed(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-01 20:35:58.916  1416  2814 W CCTUploader: 	at jf.onFailed(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)
+12-01 20:35:58.916  1416  2814 W CCTUploader: 	at ih.run(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):1)
+12-01 20:35:58.916  1416  2814 W CCTUploader: 	at dlpk.execute(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-01 20:35:58.916  1416  2814 W CCTUploader: 	at org.chromium.net.impl.CronetUrlRequest.onNativeAdapterDestroyed(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):4)
+12-01 20:35:58.916  1416  2814 W CCTUploader: Caused by: iq: Exception in CronetUrlRequest: net::ERR_NAME_NOT_RESOLVED, ErrorCode=1, InternalErrorCode=-105, Retryable=false
+12-01 20:35:58.916  1416  2814 W CCTUploader: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-01 20:35:58.931  1416  2872 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService finished executing. cause:5 result: 2 elapsed_millis: 110 uptime_millis: 110 exec_start_elapsed_seconds: 168 [CONTEXT service_id=218 ]
+12-01 20:35:58.945  1416  3797 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService started execution. cause:5 exec_start_elapsed_seconds: 168 [CONTEXT service_id=218 ]
+12-01 20:35:58.951  1416  3797 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService finished executing. cause:5 result: 1 elapsed_millis: 12 uptime_millis: 12 exec_start_elapsed_seconds: 168 [CONTEXT service_id=218 ]
+12-01 20:35:58.965  1416  5485 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 168 [CONTEXT service_id=218 ]
+12-01 20:35:58.966  1416  5485 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:5 result: 2 elapsed_millis: 6 uptime_millis: 6 exec_start_elapsed_seconds: 168 [CONTEXT service_id=218 ]
+12-01 20:35:58.978  1473  4321 I GCM-GMS : Registering GMS 745476177629
+12-01 20:35:58.978  1416  3797 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.gcm.gmsproc.GcmInGmsTaskService started execution. cause:5 exec_start_elapsed_seconds: 168 [CONTEXT service_id=218 ]
+12-01 20:35:58.981  1473  4321 W GCM-GMS : Failed to get registration: java.io.IOException: AUTHENTICATION_FAILED
+12-01 20:35:58.983  1416  5485 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.gcm.gmsproc.GcmInGmsTaskService finished executing. cause:5 result: 3 elapsed_millis: 9 uptime_millis: 9 exec_start_elapsed_seconds: 168 [CONTEXT service_id=218 ]
+12-01 20:35:58.993  1416  3797 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.chimera.container.ConfigService started execution. cause:5 exec_start_elapsed_seconds: 168 [CONTEXT service_id=218 ]
+12-01 20:35:58.994  1473  4794 I ChimeraConfigurator: Starting update, reason: 1 urgentFeatures: 
+12-01 20:35:59.007  1473  4794 I GmsDebugLogger: [52] 
+12-01 20:35:59.009  1473  4794 I ChimeraConfigService: Scheduling checkin for one-off execution between [3300,43200] seconds from now (1796157359009) [CONTEXT service_id=264 ]
+12-01 20:35:59.014  1473  4794 I ChimeraConfigService: Scheduling checkin every 43200 seconds, with flex of 1800 seconds [CONTEXT service_id=264 ]
+12-01 20:35:59.017  1416  3797 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.chimera.container.ConfigService finished executing. cause:5 result: 2 elapsed_millis: 28 uptime_millis: 28 exec_start_elapsed_seconds: 168 [CONTEXT service_id=218 ]
+12-01 20:35:59.934  1082  1082 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=169585, downTime=169585, deviceId=-1, source=0x1002, displayId=0, eventId=-630305679 }
+12-01 20:36:00.016  4069  4134 D EGL_emulation: app_time_stats: avg=219.03ms min=29.67ms max=1268.46ms count=7
+12-01 20:36:00.032  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:00.032  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:00.032  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:00.032  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:00.033  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:36:00.036   824   824 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:36:00.037   824   883 D EGL_emulation: app_time_stats: avg=60003.70ms min=60003.70ms max=60003.70ms count=1
+12-01 20:36:00.550   336  5496 I resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10131 0}
+12-01 20:36:00.551  1473  3554 W enyb    : [{0}] Failed to resolve name. status={1}
+12-01 20:36:01.061  4069  4134 D EGL_emulation: app_time_stats: avg=49.96ms min=32.78ms max=66.87ms count=20
+12-01 20:36:01.133  1082  1082 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=170786, downTime=169585, deviceId=-1, source=0x1002, displayId=0, eventId=-595876497 }
+12-01 20:36:02.383  1082  1082 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=172035, downTime=172035, deviceId=-1, source=0x1002, displayId=0, eventId=-962487497 }
+12-01 20:36:02.398  4069  4134 D EGL_emulation: app_time_stats: avg=321.52ms min=24.44ms max=1188.96ms count=4
+12-01 20:36:02.621   519   533 W ProcessStats: Tracking association SourceState{b13ad86 com.google.android.gms/10131 Service #5469} whose proc state 8 is better than process ProcessState{5f2507 com.google.process.gservices/10131 pkg=com.google.android.gsf} proc state 13 (167 skipped)
+12-01 20:36:02.997   336  5502 I resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10131 0}
+12-01 20:36:02.997  1473  3554 W enyb    : [{0}] Failed to resolve name. status={1}
+12-01 20:36:03.413  4069  4134 D EGL_emulation: app_time_stats: avg=45.64ms min=24.35ms max=69.46ms count=21
+12-01 20:36:03.604  1082  1082 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=173255, downTime=172035, deviceId=-1, source=0x1002, displayId=0, eventId=-85007887 }
+12-01 20:36:03.635   519   548 D OomAdjuster: Not killing cached processes
+12-01 20:36:03.649  1416  3797 E WakeLock: GCM_HB_ALARM release without a matched acquire!
+12-01 20:36:03.649  1416  3797 W WakeLock: GCM_HB_ALARM counter does not exist
+12-01 20:36:03.656  1416  3797 E WakeLock: GCM_HB_ALARM release without a matched acquire!
+12-01 20:36:03.664  1416  3797 W WakeLock: GCM_HB_ALARM counter does not exist
+12-01 20:36:03.665  1416  3797 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_CONN_ALARM type: 2 triggerAtMillis: 294102]
+12-01 20:36:04.891  1082  1082 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=174542, downTime=174542, deviceId=-1, source=0x1002, displayId=0, eventId=-1059027047 }
+12-01 20:36:04.917  4069  4134 D EGL_emulation: app_time_stats: avg=247.83ms min=44.52ms max=1214.66ms count=6
+12-01 20:36:05.945  4069  4134 D EGL_emulation: app_time_stats: avg=44.27ms min=17.86ms max=65.54ms count=21
+12-01 20:36:06.123  1082  1082 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=175742, downTime=174542, deviceId=-1, source=0x1002, displayId=0, eventId=-463116163 }
+12-01 20:36:07.353  1082  1082 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=434.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=177004, downTime=177004, deviceId=-1, source=0x1002, displayId=0, eventId=-207211186 }
+12-01 20:36:07.354  1082  1082 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=434.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=177004, downTime=177004, deviceId=-1, source=0x1002, displayId=0, eventId=-261351069 }
+12-01 20:36:07.387  4069  4134 D EGL_emulation: app_time_stats: avg=235.23ms min=32.16ms max=1168.31ms count=6
+12-01 20:36:07.502  1082  1082 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=464.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=177154, downTime=177154, deviceId=-1, source=0x1002, displayId=0, eventId=-514343739 }
+12-01 20:36:07.503  1082  1082 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=464.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=177154, downTime=177154, deviceId=-1, source=0x1002, displayId=0, eventId=-45152749 }
+12-01 20:36:07.649  1082  1082 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=494.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=177301, downTime=177301, deviceId=-1, source=0x1002, displayId=0, eventId=-624508676 }
+12-01 20:36:07.651  1082  1082 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=494.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=177301, downTime=177301, deviceId=-1, source=0x1002, displayId=0, eventId=-325347776 }
+12-01 20:36:07.857  5528  5528 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 20:36:07.862  5528  5528 I AndroidRuntime: Using default boot image
+12-01 20:36:07.862  5528  5528 I AndroidRuntime: Leaving lock profiling enabled
+12-01 20:36:07.864  5528  5528 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 20:36:07.864  5528  5528 I app_process: Using CollectorTypeCC GC.
+12-01 20:36:07.931  5528  5528 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 20:36:07.941  5528  5528 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 20:36:07.941  5528  5528 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-01 20:36:07.947  5528  5528 W app_process: Unexpected CPU variant for x86: x86_64.
+12-01 20:36:07.947  5528  5528 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 20:36:07.948  5528  5528 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-01 20:36:07.949  5528  5528 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-01 20:36:07.963  5528  5528 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 20:36:07.965  5528  5528 D UiAutomationConnection: Created on user UserHandle{0}
+12-01 20:36:07.965  5528  5528 I UiAutomation: Initialized for user 0 on display 0
+12-01 20:36:07.965  5528  5528 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-01 20:36:07.966   519  2334 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-01 20:36:07.966   519  2334 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-01 20:36:07.968   519  2334 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:36:07.968  1640  3366 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:36:07.969   519   519 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-01 20:36:07.969  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:07.969  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:07.969  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:07.969  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:07.970  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:07.970  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:07.970  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:07.970  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:07.971  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:36:07.971  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:36:07.971  5528  5542 V UiAutomation: Init UiAutomation@1ce2926[id=26, displayId=0, flags=0]
+12-01 20:36:07.976   519  2334 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:36:07.981  1678  2349 I A       : NGA disabled due to not being eligible.
+12-01 20:36:07.984  1640  3366 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:36:07.984  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:07.984  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:07.984  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:07.984  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:07.984  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:07.984  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:07.984  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:07.985  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:07.985  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:36:07.985  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:36:07.997   824   824 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:36:07.997   824   824 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:36:08.016  4069  4122 D EGL_emulation: app_time_stats: avg=12986.72ms min=12986.72ms max=12986.72ms count=1
+12-01 20:36:08.022   519  2334 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-01 20:36:08.136   519   606 D ActivityManager: freezing 825 com.google.android.permissioncontroller
+12-01 20:36:08.335   157  5395 I keystore2: system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-01 20:36:08.782   824   824 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:36:09.028  5528  5528 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-01 20:36:09.030   519   533 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:36:09.030  1640  1740 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:36:09.031   519   533 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-01 20:36:09.031  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:09.031  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:09.031  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:09.031  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:09.031  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:09.032  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:09.032  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:09.032  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:09.032  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:36:09.033  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:36:09.033  1678  2348 I A       : NGA disabled due to not being eligible.
+12-01 20:36:09.035   519   519 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-01 20:36:09.036  5528  5528 D AndroidRuntime: Shutting down VM
+12-01 20:36:09.037   824   824 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:36:09.066  4069  4122 D EGL_emulation: app_time_stats: avg=1049.44ms min=1049.44ms max=1049.44ms count=1
+12-01 20:36:09.107  4069  4134 D EGL_emulation: app_time_stats: avg=573.48ms min=147.59ms max=1037.85ms count=3
+12-01 20:36:10.773  5546  5546 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 20:36:10.777  5546  5546 I AndroidRuntime: Using default boot image
+12-01 20:36:10.777  5546  5546 I AndroidRuntime: Leaving lock profiling enabled
+12-01 20:36:10.779  5546  5546 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 20:36:10.780  5546  5546 I app_process: Using CollectorTypeCC GC.
+12-01 20:36:10.846  5546  5546 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 20:36:10.856  5546  5546 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 20:36:10.856  5546  5546 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-01 20:36:10.862  5546  5546 W app_process: Unexpected CPU variant for x86: x86_64.
+12-01 20:36:10.862  5546  5546 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 20:36:10.863  5546  5546 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-01 20:36:10.864  5546  5546 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-01 20:36:10.877  5546  5546 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 20:36:10.879  5546  5546 D UiAutomationConnection: Created on user UserHandle{0}
+12-01 20:36:10.879  5546  5546 I UiAutomation: Initialized for user 0 on display 0
+12-01 20:36:10.879  5546  5546 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-01 20:36:10.880   519   533 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-01 20:36:10.880   519   533 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-01 20:36:10.882   519   533 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:36:10.882  1640  1740 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:36:10.883  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:10.883  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:10.883  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:10.883  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:10.883  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:10.883  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:10.883  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:10.883  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:10.883   519   533 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:36:10.883  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:36:10.883  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:36:10.884   824   824 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:36:10.884  5546  5560 V UiAutomation: Init UiAutomation@2e7f86[id=27, displayId=0, flags=0]
+12-01 20:36:10.885  1678  2349 I A       : NGA disabled due to not being eligible.
+12-01 20:36:10.888  1640  1740 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:36:10.888  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:10.888  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:10.888  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:10.888  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:10.888  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:10.888  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:10.888  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:10.888  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:10.900   519   519 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-01 20:36:10.900  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:36:10.900  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:36:10.901   824   824 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:36:10.932  4069  4122 D EGL_emulation: app_time_stats: avg=1865.86ms min=1865.86ms max=1865.86ms count=1
+12-01 20:36:10.962  4069  4134 D EGL_emulation: app_time_stats: avg=1854.56ms min=1854.56ms max=1854.56ms count=1
+12-01 20:36:11.925  5546  5546 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-01 20:36:11.927  1640  1740 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:36:11.927   519   897 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:36:11.927   519   897 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-01 20:36:11.927  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:11.927  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:11.927  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:11.928  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:11.928  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:11.928  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:11.928  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:11.928  1678  2348 I A       : NGA disabled due to not being eligible.
+12-01 20:36:11.929  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:11.929  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:36:11.929  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:36:11.929   519   519 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-01 20:36:11.931   824   824 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:36:11.932  5546  5546 D AndroidRuntime: Shutting down VM
+12-01 20:36:11.962  4069  4122 D EGL_emulation: app_time_stats: avg=1029.26ms min=1029.26ms max=1029.26ms count=1
+12-01 20:36:12.019  4069  4134 D EGL_emulation: app_time_stats: avg=1056.01ms min=1056.01ms max=1056.01ms count=1
+12-01 20:36:13.680  5564  5564 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 20:36:13.685  5564  5564 I AndroidRuntime: Using default boot image
+12-01 20:36:13.685  5564  5564 I AndroidRuntime: Leaving lock profiling enabled
+12-01 20:36:13.687  5564  5564 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 20:36:13.687  5564  5564 I app_process: Using CollectorTypeCC GC.
+12-01 20:36:13.718   519   606 D ActivityManager: freezing 2895 com.google.android.gms.unstable
+12-01 20:36:13.757  5564  5564 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 20:36:13.766  5564  5564 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 20:36:13.767  5564  5564 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-01 20:36:13.772  5564  5564 W app_process: Unexpected CPU variant for x86: x86_64.
+12-01 20:36:13.772  5564  5564 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 20:36:13.773  5564  5564 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-01 20:36:13.774  5564  5564 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-01 20:36:13.788  5564  5564 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 20:36:13.790  5564  5564 D UiAutomationConnection: Created on user UserHandle{0}
+12-01 20:36:13.790  5564  5564 I UiAutomation: Initialized for user 0 on display 0
+12-01 20:36:13.790  5564  5564 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-01 20:36:13.792   519  2334 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-01 20:36:13.792   519  2334 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-01 20:36:13.793   519  2334 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:36:13.793  1640  3366 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:36:13.794   519   519 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-01 20:36:13.794  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:13.794  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:13.794  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:13.794  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:13.795  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:13.795  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:13.795  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:13.795  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:13.795  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:36:13.795  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:36:13.796   824   824 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:36:13.796  1678  2349 I A       : NGA disabled due to not being eligible.
+12-01 20:36:13.798  5564  5578 V UiAutomation: Init UiAutomation@19dc79c[id=28, displayId=0, flags=0]
+12-01 20:36:13.800   519  1854 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:36:13.800  1640  3366 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:36:13.801  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:13.801  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:13.801  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:13.801  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:13.801  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:13.801  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:13.801  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:13.802  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:13.824  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:36:13.824  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:36:13.850   519  1995 D OomAdjuster: Not killing cached processes
+12-01 20:36:13.864  4069  4134 D EGL_emulation: app_time_stats: avg=1845.05ms min=1845.05ms max=1845.05ms count=1
+12-01 20:36:13.867   824   824 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:36:13.868  4069  4122 D EGL_emulation: app_time_stats: avg=1905.68ms min=1905.68ms max=1905.68ms count=1
+12-01 20:36:14.419   970  5581 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-01 20:36:14.420   970  5580 D TrafficStats: tagSocket(68) with statsTag=0xffffff81, statsUid=-1
+12-01 20:36:14.420   970  5580 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-01 20:36:14.421   970  5581 D TrafficStats: tagSocket(68) with statsTag=0xffffff81, statsUid=-1
+12-01 20:36:14.421   970  5580 D NetworkMonitor/101: PROBE_DNS www.google.com 1ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkQuery failed: ENONET (Machine is not on the network)
+12-01 20:36:14.421   970  5581 D NetworkMonitor/101: PROBE_DNS connectivitycheck.gstatic.com 1ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkQuery failed: ENONET (Machine is not on the network)
+12-01 20:36:14.422   336  5582 I resolv  : GetAddrInfoHandler::run: {101 983141 101 983141 1073 1}
+12-01 20:36:14.422   336  5583 I resolv  : GetAddrInfoHandler::run: {101 983141 101 983141 1073 1}
+12-01 20:36:14.423   970  5581 D NetworkMonitor/101: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "connectivitycheck.gstatic.com": No address associated with hostname
+12-01 20:36:14.423   970  5580 D NetworkMonitor/101: PROBE_HTTPS https://www.google.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "www.google.com": No address associated with hostname
+12-01 20:36:14.424   336  5584 I resolv  : GetAddrInfoHandler::run: {101 983141 101 983141 1073 1}
+12-01 20:36:14.424   970  5579 D NetworkMonitor/101: PROBE_FALLBACK http://play.googleapis.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "play.googleapis.com": No address associated with hostname
+12-01 20:36:14.424   970  5579 D NetworkMonitor/101: isCaptivePortal: isSuccessful()=false isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=6ms
+12-01 20:36:14.425   519   754 D ConnectivityService: [101 CELLULAR] validation failed
+12-01 20:36:14.430   519  1995 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1303 android.content.Context.sendBroadcastMultiplePermissions:2422 android.content.Context.sendBroadcastMultiplePermissions:2410 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3767 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2159 
+12-01 20:36:14.432   519   754 D ConnectivityService: [101 CELLULAR] EVENT_NETWORK_INFO_CHANGED, going from CONNECTED to DISCONNECTED
+12-01 20:36:14.432   519   754 D ConnectivityService: [101 CELLULAR] disconnected, was satisfying 60
+12-01 20:36:14.433   824   824 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:36:14.460   336   382 I netd    : tetherGetStats() -> {[]} <1.31ms>
+12-01 20:36:14.462   519   823 D NetworkStatsObservers: Unregistering RequestInfo from pid/uid:519/1000(android) for DataUsageRequest [ requestId=4, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3453944 ] accessLevel:3
+12-01 20:36:14.462   970  1009 D UpstreamNetworkMonitor: Lost default Internet network: 101
+12-01 20:36:14.466   336   382 I netd    : wakeupDelInterface(eth0, 437197393933:eth0, -2147483648, -2147483648) <1.41ms>
+12-01 20:36:14.467   336   382 I netd    : setNetworkAllowlist([]) <0.02ms>
+12-01 20:36:14.469   824   824 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:36:14.470   336   382 I netd    : idletimerRemoveInterface(eth0, 10, 0) <0.59ms>
+12-01 20:36:14.470   519   754 D ConnectivityService: Sending DISCONNECTED broadcast for type 0 [101 CELLULAR] isDefaultNetwork=true
+12-01 20:36:14.471   519   754 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1626 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:3278 android.net.connectivity.com.android.server.ConnectivityService.sendLegacyNetworkBroadcast:10154 android.net.connectivity.com.android.server.ConnectivityService$LegacyTypeTracker.remove:1165 android.net.connectivity.com.android.server.ConnectivityService$LegacyTypeTracker.remove:1182 
+12-01 20:36:14.471   519   754 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 0]
+12-01 20:36:14.473   336   382 I netd    : networkDestroy(101) <1.20ms>
+12-01 20:36:14.473   336   382 I resolv  : DNS cache flushed
+12-01 20:36:14.473   336   382 W resolv  : resolv_stats_set_addrs: Network 101 not found for PROTO_DOT
+12-01 20:36:14.473   336   382 W resolv  : resolv_stats_set_addrs: Network 101 not found for PROTO_DOH
+12-01 20:36:14.473   336   382 I netd    : destroyNetworkCache(101) <0.34ms>
+12-01 20:36:14.474   824   824 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:36:14.477   336   382 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.55ms>
+12-01 20:36:14.550   336  5586 I resolv  : GetAddrInfoHandler::run: {0 786432 0 983040 10131 0}
+12-01 20:36:14.550  1416  4368 W enyb    : [{0}] Failed to resolve name. status={1}
+12-01 20:36:14.814  5564  5564 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-01 20:36:14.816   519  2334 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:36:14.816   519  2334 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-01 20:36:14.816  1640  1740 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:36:14.817  1678  2348 I A       : NGA disabled due to not being eligible.
+12-01 20:36:14.818  5564  5564 D AndroidRuntime: Shutting down VM
+12-01 20:36:14.818   519   519 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-01 20:36:14.824  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:14.824  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:14.824  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:14.825  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:14.825  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:14.825  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:14.825  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:14.825  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:14.825  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:36:14.827  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:36:14.835   824   824 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:36:14.895   824   855 W Looper  : Slow dispatch took 57ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda1@71d9f83 m=0
+12-01 20:36:14.896  4069  4122 D EGL_emulation: app_time_stats: avg=1028.49ms min=1028.49ms max=1028.49ms count=1
+12-01 20:36:14.899  4069  4134 D EGL_emulation: app_time_stats: avg=1034.76ms min=1034.76ms max=1034.76ms count=1
+12-01 20:36:14.974  1562  5587 I DeviceStatusMonitor: DeviceStatusMonitor.handleBroadcast():122 onReceive() : Action = android.net.conn.CONNECTIVITY_CHANGE
+12-01 20:36:14.974  1562  5587 I DeviceStatusMonitor: DeviceStatusMonitor.getCurrentNetworkState():194 getCurrentNetworkState(): no networks
+12-01 20:36:14.974  1562  5587 I DeviceStatusMonitor: DeviceStatusMonitor.notifyIfNetworkChanged():179 notifyIfNetworkChanged: newState = NO_CONNECTION, airplaneModeOn = true, notifyAnyway = false
+12-01 20:36:14.975  1562  1562 I NetworkInfoNotification: NetworkInfoNotification$Listener.onReceive():98 onNetworkLost: networkState = NO_CONNECTION, isAirplaneModeOn = true
+12-01 20:36:14.975  1562  5589 I NetworkInfoNotification: NetworkInfoNotification$Listener.onReceive():98 onNetworkLost: networkState = NO_CONNECTION, isAirplaneModeOn = true
+12-01 20:36:14.976  1562  5588 I NetworkInfoNotification: NetworkInfoNotification$Listener.onReceive():98 onNetworkLost: networkState = NO_CONNECTION, isAirplaneModeOn = true
+12-01 20:36:15.539  3087  4001 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-01 20:36:15.540  3087  3087 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCompleted:118 discarding deferred status [CONTEXT enable_persistent_logger=true ]
+12-01 20:36:15.543  3087  3087 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.prepareStop:371 no more tasks, stopping service if no task are added in 5000 millis [CONTEXT enable_persistent_logger=true ]
+12-01 20:36:15.543  3087  3087 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_AUTO_RETRY_ACTIVATION
+12-01 20:36:15.544  3087  3087 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:68 task received [CONTEXT enable_persistent_logger=true ]
+12-01 20:36:15.544  3087  3087 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:73 TaskExecutor already running [CONTEXT enable_persistent_logger=true ]
+12-01 20:36:15.545  3087  3087 I DialerTasks: com.android.voicemail.impl.scheduling.Tasks.createTask:59 Task.createTask create task:com.android.voicemail.impl.ActivationTask [CONTEXT enable_persistent_logger=true ]
+12-01 20:36:15.545  3087  3087 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCreate:81 retry #2 for com.android.voicemail.impl.ActivationTask@6f54dfe queued, executing in 5000 [CONTEXT enable_persistent_logger=true ]
+12-01 20:36:15.547  3087  3087 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.addTask:299 com.android.voicemail.impl.ActivationTask@6f54dfe added [CONTEXT enable_persistent_logger=true ]
+12-01 20:36:15.547  3087  3087 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.runNextTask:345 minimal wait time:4998 [CONTEXT enable_persistent_logger=true ]
+12-01 20:36:15.548  3087  3087 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.sleep:355 sleep for 4998 millis [CONTEXT enable_persistent_logger=true ]
+12-01 20:36:16.556  5593  5593 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 20:36:16.561  5593  5593 I AndroidRuntime: Using default boot image
+12-01 20:36:16.561  5593  5593 I AndroidRuntime: Leaving lock profiling enabled
+12-01 20:36:16.562  5593  5593 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 20:36:16.563  5593  5593 I app_process: Using CollectorTypeCC GC.
+12-01 20:36:16.628  5593  5593 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 20:36:16.638  5593  5593 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 20:36:16.638  5593  5593 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-01 20:36:16.643  5593  5593 W app_process: Unexpected CPU variant for x86: x86_64.
+12-01 20:36:16.643  5593  5593 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 20:36:16.646  5593  5593 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-01 20:36:16.646  5593  5593 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-01 20:36:16.660  5593  5593 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 20:36:16.662  5593  5593 D UiAutomationConnection: Created on user UserHandle{0}
+12-01 20:36:16.662  5593  5593 I UiAutomation: Initialized for user 0 on display 0
+12-01 20:36:16.662  5593  5593 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-01 20:36:16.664   519  2334 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-01 20:36:16.664   519  2334 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-01 20:36:16.666   519  2334 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:36:16.667  1640  1740 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:36:16.668  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:16.668  1678  2349 I A       : NGA disabled due to not being eligible.
+12-01 20:36:16.668  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:16.668  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:16.668  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:16.682  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:16.682  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:16.682  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:16.682  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:16.686  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:36:16.686  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:36:16.721   824   824 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:36:16.722   519   519 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-01 20:36:16.722  4069  4134 D EGL_emulation: app_time_stats: avg=1823.82ms min=1823.82ms max=1823.82ms count=1
+12-01 20:36:16.732  5593  5607 V UiAutomation: Init UiAutomation@98596d7[id=29, displayId=0, flags=0]
+12-01 20:36:16.733  4069  4122 D EGL_emulation: app_time_stats: avg=1836.25ms min=1836.25ms max=1836.25ms count=1
+12-01 20:36:16.734   519  2334 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:36:16.735  1640  1740 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:36:16.735  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:16.735  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:16.735  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:16.735  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:16.735  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:16.735  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:16.735  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:16.736  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:16.740  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:36:16.741  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:36:16.741   824   824 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:36:17.441   519  2334 D ConnectivityService: registerNetworkAgent NetworkAgentInfo{network{102}  handle{441492361229}  ni{MOBILE[HSPA] CONNECTING extra: epc.tmobile.com} created=2026-12-01T20:36:17.441Z Score(Policies :  ; KeepConnected : 0)   lp{{LinkAddresses: [ ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ ]}}  nc{[ Transports: CELLULAR Capabilities: MMS&SUPL&DUN&FOTA&IMS&CBS&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=14Kbps LinkDnBandwidth>=14Kbps Specifier: <TelephonyNetworkSpecifier [mSubId = 1]> SubscriptionIds: {1} UnderlyingNetworks: Null]}  factorySerialNumber=4}
+12-01 20:36:17.442   519  1854 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1303 android.content.Context.sendBroadcastMultiplePermissions:2422 android.content.Context.sendBroadcastMultiplePermissions:2410 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3767 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2159 
+12-01 20:36:17.442   336   382 I netd    : getFwmarkForNetwork(102) -> {MarkMaskParcel{mark: 102, mask: 65535}} <0.00ms>
+12-01 20:36:17.444   824   824 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:36:17.451   519   754 D ConnectivityService: [102 CELLULAR] EVENT_NETWORK_INFO_CHANGED, going from CONNECTING to CONNECTING
+12-01 20:36:17.452   970  5609 D NetworkMonitor/102: checkAndRenewResourceConfig: update captive portal https urls to [https://www.google.com/generate_204]
+12-01 20:36:17.452   970  5609 D NetworkMonitor/102: checkAndRenewResourceConfig: update captive portal http urls to [http://connectivitycheck.gstatic.com/generate_204]
+12-01 20:36:17.452   970  5609 D NetworkMonitor/102: checkAndRenewResourceConfig: update captive portal fallback urls to[http://www.google.com/gen_204, http://play.googleapis.com/generate_204]
+12-01 20:36:17.452   970  5609 D NetworkMonitor: Starting on network 102 with capport HTTPS URL [https://www.google.com/generate_204] and HTTP URL [http://connectivitycheck.gstatic.com/generate_204]
+12-01 20:36:17.454   519   754 D ConnectivityService: Adding iface eth0 to network 102
+12-01 20:36:17.454   336   382 E Netd    : no such netId 102
+12-01 20:36:17.454   336   382 I netd    : networkAddInterface(102, eth0) -> ServiceSpecificException(64, "Machine is not on the network") <0.04ms>
+12-01 20:36:17.455   519   754 W ConnectivityService: Exception adding interface: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-01 20:36:17.455   336   382 I netd    : interfaceSetMtu(eth0, 1500) <0.09ms>
+12-01 20:36:17.455   336   382 E Netd    : no such netId 102
+12-01 20:36:17.455   336   382 I netd    : networkAddRouteParcel(102, RouteInfoParcel{destination: 10.0.2.0/24, ifName: eth0, nextHop: , mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.01ms>
+12-01 20:36:17.455   519   754 E ConnectivityService: Exception in networkAddRouteParcel for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-01 20:36:17.455   336   382 E Netd    : no such netId 102
+12-01 20:36:17.455   336   382 I netd    : networkAddRouteParcel(102, RouteInfoParcel{destination: 0.0.0.0/0, ifName: eth0, nextHop: 10.0.2.2, mtu: 1500}) -> ServiceSpecificException(64, "Machine is not on the network") <0.01ms>
+12-01 20:36:17.456   519  1854 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1303 android.content.Context.sendBroadcastMultiplePermissions:2422 android.content.Context.sendBroadcastMultiplePermissions:2410 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3767 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2159 
+12-01 20:36:17.456   519   754 E ConnectivityService: Exception in networkAddRouteParcel for gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-01 20:36:17.457   519   754 D ConnectivityService: Setting DNS servers for network 102 to [/10.0.2.3]
+12-01 20:36:17.459   824   824 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:36:17.475   336   382 I netd    : tetherGetStats() -> {[]} <0.39ms>
+12-01 20:36:17.476   519   754 D ConnectivityService: [102 CELLULAR] EVENT_NETWORK_INFO_CHANGED, going from CONNECTING to CONNECTED
+12-01 20:36:17.476   336   382 I netd    : networkCreate(NativeNetworkConfig{netId: 102, networkType: PHYSICAL, permission: 0, secure: false, vpnType: -1, excludeLocalRoutes: false}) <0.01ms>
+12-01 20:36:17.476   336   382 I netd    : createNetworkCache(102) <0.07ms>
+12-01 20:36:17.476   519   754 D DnsManager: sendDnsConfigurationForNetwork(102, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, , [])
+12-01 20:36:17.476   336   382 I resolv  : resolv_set_nameservers: netid = 102, addr = 10.0.2.3
+12-01 20:36:17.476   336   382 I netd    : DnsResolverService::setResolverConfiguration(102, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, "", []) -> (0) (0.05ms)
+12-01 20:36:17.476   336   382 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 102, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: , tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [0]}) <0.07ms>
+12-01 20:36:17.476   336   382 I netd    : setNetworkAllowlist([NativeUidRangeConfig{netId: 102, uidRanges: [UidRangeParcel{start: 0, stop: 99999}], subPriority: 0}]) <0.00ms>
+12-01 20:36:17.476   519   754 W DnsManager: updatePrivateDns(102, PrivateDnsConfig{true:/[]})
+12-01 20:36:17.476   519   754 D ConnectivityService: Setting DNS servers for network 102 to [/10.0.2.3]
+12-01 20:36:17.476   519   754 D DnsManager: sendDnsConfigurationForNetwork(102, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, , [10.0.2.3])
+12-01 20:36:17.476   336   382 I resolv  : setDoh: No suitable DoH server found
+12-01 20:36:17.476   336   382 I netd    : DnsResolverService::setResolverConfiguration(102, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, "", [10.0.2.3]) -> (0) (0.2ms)
+12-01 20:36:17.477   336   382 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 102, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: , tlsServers: [10.0.2.3], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [0]}) <0.18ms>
+12-01 20:36:17.478   519   754 D ConnectivityService: Adding iface eth0 to network 102
+12-01 20:36:17.478   336  5610 W resolv  : Validating DnsTlsServer 10.0.2.3 with mark 0xf0066
+12-01 20:36:17.479   336   382 I netd    : networkAddInterface(102, eth0) <0.98ms>
+12-01 20:36:17.479   336   382 I netd    : wakeupAddInterface(eth0, 441492361229:eth0, -2147483648, -2147483648) <0.32ms>
+12-01 20:36:17.479   336   382 I netd    : interfaceSetMtu(eth0, 1500) <0.03ms>
+12-01 20:36:17.479   336   382 I netd    : networkAddRouteParcel(102, RouteInfoParcel{destination: 10.0.2.0/24, ifName: eth0, nextHop: , mtu: 0}) <0.11ms>
+12-01 20:36:17.480   336   382 I netd    : networkAddRouteParcel(102, RouteInfoParcel{destination: 0.0.0.0/0, ifName: eth0, nextHop: 10.0.2.2, mtu: 1500}) <0.03ms>
+12-01 20:36:17.480   519   754 D ConnectivityService: Setting DNS servers for network 102 to [/10.0.2.3]
+12-01 20:36:17.480   519   754 D DnsManager: sendDnsConfigurationForNetwork(102, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, , [10.0.2.3])
+12-01 20:36:17.480   336   382 I resolv  : setDoh: No suitable DoH server found
+12-01 20:36:17.480   336   382 I netd    : DnsResolverService::setResolverConfiguration(102, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, "", [10.0.2.3]) -> (0) (0.05ms)
+12-01 20:36:17.480   336   382 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 102, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: , tlsServers: [10.0.2.3], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [0]}) <0.08ms>
+12-01 20:36:17.481   336  5610 W resolv  : SSL_connect ssl error =5, mark 0xf0066: Connection refused
+12-01 20:36:17.482   336  5610 W resolv  : TLS Handshake failed
+12-01 20:36:17.482   336  5610 W resolv  : query failed
+12-01 20:36:17.482   336  5610 W resolv  : validateDnsTlsServer returned 0 for 10.0.2.3
+12-01 20:36:17.482   336  5610 W resolv  : Validation failed
+12-01 20:36:17.503   336   382 I netd    : tetherGetStats() -> {[]} <0.47ms>
+12-01 20:36:17.505   519   754 D ConnectivityService: Switching to new default network for: uid/pid:1000/519 activeRequest: 1 callbackRequest: 1 [NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 1 order: 2147483647 using NetworkAgentInfo{network{102}  handle{441492361229}  ni{MOBILE[HSPA] CONNECTED extra: epc.tmobile.com} created=2026-12-01T20:36:17.441Z Score(Policies :  ; KeepConnected : 0)  created 187129  lp{{InterfaceName: eth0 LinkAddresses: [ 10.0.2.15/24 ] DnsAddresses: [ /10.0.2.3 ] Domains: null MTU: 1500 TcpBufferSizes: 2097152,6291456,16777216,512000,2097152,8388608 Routes: [ 0.0.0.0/0 -> 10.0.2.2 eth0 mtu 1500,10.0.2.0/24 -> 0.0.0.0 eth0 mtu 0 ]}}  nc{[ Transports: CELLULAR Capabilities: MMS&SUPL&DUN&FOTA&IMS&CBS&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=14Kbps LinkDnBandwidth>=14Kbps Specifier: <TelephonyNetworkSpecifier [mSubId = 1]> SubscriptionIds: {1} UnderlyingNetworks: Null]}  factorySerialNumber=4}
+12-01 20:36:17.505   336   382 I netd    : networkSetDefault(102) <0.06ms>
+12-01 20:36:17.505   336   373 E NetlinkEvent: NetlinkEvent::FindParam(): Parameter 'INTERFACE' not found
+12-01 20:36:17.505   336   373 E NetlinkEvent: NetlinkEvent::FindParam(): Parameter 'STATE' not found
+12-01 20:36:17.505   336   373 E NetlinkEvent: NetlinkEvent::FindParam(): Parameter 'TIME_NS' not found
+12-01 20:36:17.506   336   373 E NetlinkEvent: NetlinkEvent::FindParam(): Parameter 'UID' not found
+12-01 20:36:17.507   336   382 I netd    : idletimerAddInterface(eth0, 10, 0) <1.59ms>
+12-01 20:36:17.507   970  5612 D TrafficStats: tagSocket(75) with statsTag=0xffffff81, statsUid=-1
+12-01 20:36:17.507   970  5613 D TrafficStats: tagSocket(90) with statsTag=0xffffff81, statsUid=-1
+12-01 20:36:17.508   970  5613 D TrafficStats: tagSocket(90) with statsTag=0xffffff81, statsUid=-1
+12-01 20:36:17.509   970  5612 D TrafficStats: tagSocket(89) with statsTag=0xffffff81, statsUid=-1
+12-01 20:36:17.511   336  5614 I resolv  : ResNSendHandler::run: 0 / {102 983142 102 983142 1073 1}
+12-01 20:36:17.511   336  5615 I resolv  : ResNSendHandler::run: 0 / {102 983142 102 983142 1073 1}
+12-01 20:36:17.512   336  5614 I resolv  : res_nsend: used send_dg 63 terrno: 0
+12-01 20:36:17.512   970   970 D TrafficStats: tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:17.513   336  5615 I resolv  : res_nsend: used send_dg 160 terrno: 0
+12-01 20:36:17.513   970   970 D TrafficStats: tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:17.513   970  5613 D NetworkMonitor/102: PROBE_DNS connectivitycheck.gstatic.com 5ms OK 142.251.150.120
+12-01 20:36:17.514   970   970 D TrafficStats: tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:17.514   336  5616 I resolv  : GetAddrInfoHandler::run: {102 983142 102 983142 1073 1}
+12-01 20:36:17.515   336  5617 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-01 20:36:17.515   336  5617 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77455f2a4a90
+12-01 20:36:17.515   336  5617 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-01 20:36:17.515   970   970 D TrafficStats: tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:17.515   970  5613 D TrafficStats: tagSocket(89) with statsTag=0xffffff81, statsUid=-1
+12-01 20:36:17.516   970   970 D TrafficStats: tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:17.517   970   970 D TrafficStats: tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:17.517   970   970 D TrafficStats: tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:17.518   970   970 D TrafficStats: tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:17.518   970   970 D TrafficStats: tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:17.519   970  5612 D NetworkMonitor/102: PROBE_DNS www.google.com 12ms OK 142.251.151.119,142.251.157.119,142.251.153.119,142.251.154.119,142.251.156.119,142.251.155.119,142.251.152.119,142.251.150.119
+12-01 20:36:17.520   336  5619 I resolv  : GetAddrInfoHandler::run: {102 983142 102 983142 1073 1}
+12-01 20:36:17.520   336  5620 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-01 20:36:17.520   336  5620 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77447f2af490
+12-01 20:36:17.520   336  5620 I resolv  : doQuery: rcode=0, ancount=8, return value=160
+12-01 20:36:17.521   970  5613 D NetworkMonitor/102: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=7ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Tue, 01 Dec 2026 20:36:17 GMT], X-Android-Received-Millis=[1796157377521], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796157377519]}
+12-01 20:36:17.522   970  5612 D TrafficStats: tagSocket(75) with statsTag=0xffffff81, statsUid=-1
+12-01 20:36:17.527   336   382 I netd    : tetherGetStats() -> {[]} <0.31ms>
+12-01 20:36:17.529   336   382 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.51ms>
+12-01 20:36:17.534   519   777 D NetworkTimeUpdateService: New default network 102; checking time.
+12-01 20:36:17.534   824   824 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:36:17.535   824   824 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:36:17.536   970  1009 D UpstreamNetworkMonitor: New default Internet network: 102
+12-01 20:36:17.541   519   754 D ConnectivityService: Sending CONNECTED broadcast for type 0 [102 CELLULAR] isDefaultNetwork=true
+12-01 20:36:17.542   519   754 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1626 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:3278 android.net.connectivity.com.android.server.ConnectivityService.sendGeneralBroadcast:3248 android.net.connectivity.com.android.server.ConnectivityService.sendConnectedBroadcast:3221 android.net.connectivity.com.android.server.ConnectivityService.sendLegacyNetworkBroadcast:10126 
+12-01 20:36:17.545   519   745 D NetworkStatsObservers: Registering observer for RequestInfo from pid/uid:519/1000(android) for DataUsageRequest [ requestId=5, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3452669 ] accessLevel:3
+12-01 20:36:17.545   336   382 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.42ms>
+12-01 20:36:17.547   336   382 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.54ms>
+12-01 20:36:17.548   519   754 D ConnectivityService: NetReassign [76 : null → 102, 104 : null → 102, 111 : null → 102, 41 : null → 102, 74 : null → 102, 85 : null → 102, 90 : null → 102, 83 : null → 102, 43 : null → 102, 100 : null → 102, 27 : null → 102, 31 : null → 102, 62 : null → 102, 1 : null → 102, 17 : null → 102, 56 : null → 102, 107 : null → 102, 102 : null → 102, 7 : null → 102, 35 : null → 102, 98 : null → 102, 2 : null → 102, 47 : null → 102, 33 : null → 102, 24 : null → 102, 94 : null → 102, 45 : null → 102, 69 : null → 102, 14 : null → 102, 38 : null → 102, 60 : null → 102, 109 : null → 102, 19 : null → 102, 53 : null → 102, 67 : null → 102, 71 : null → 102, 58 : null → 102, 22 : null → 102, 113 : null → 102, 78 : null → 102, 80 : null → 102, 49 : null → 102, 51 : null → 102] [c 0] [a 40] [i 4]
+12-01 20:36:17.549   824   824 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:36:17.550   970  5612 D NetworkMonitor/102: PROBE_HTTPS https://www.google.com/generate_204 time=30ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Tue, 01 Dec 2026 20:36:17 GMT], X-Android-Received-Millis=[1796157377549], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796157377546]}
+12-01 20:36:17.550   970  5611 D NetworkMonitor/102: isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=45ms
+12-01 20:36:17.552   519   754 I ConnectivityService: Update score for net 102 : +EVER_EVALUATED
+12-01 20:36:17.553   519   754 D ConnectivityService: [102 CELLULAR] validation passed
+12-01 20:36:17.553   519   754 I ConnectivityService: Update capabilities for net 102 : +VALIDATED
+12-01 20:36:17.553   519   754 I ConnectivityService: Update score for net 102 : +EVER_VALIDATED+IS_VALIDATED
+12-01 20:36:17.553  1035  1342 D com.android.ons.ONSProfileActivator: Internet connection available
+12-01 20:36:17.554   519   538 I GnssNetworkConnectivityHandler: updateNetworkState, state=CLOSED, connected=true, network=102, capabilities=[ Transports: CELLULAR Capabilities: MMS&SUPL&DUN&FOTA&IMS&CBS&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=14Kbps LinkDnBandwidth>=14Kbps Specifier: <TelephonyNetworkSpecifier [mSubId = 1]> SubscriptionIds: {1} UnderlyingNetworks: Null], availableNetworkCount: 1
+12-01 20:36:17.554   519   754 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 1]
+12-01 20:36:17.558   519   754 D ConnectivityService: Setting DNS servers for network 102 to [/10.0.2.3]
+12-01 20:36:17.559   519   754 D DnsManager: sendDnsConfigurationForNetwork(102, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, , [10.0.2.3])
+12-01 20:36:17.559   336   382 I resolv  : setDoh: No suitable DoH server found
+12-01 20:36:17.559   336   382 I netd    : DnsResolverService::setResolverConfiguration(102, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, "", [10.0.2.3]) -> (0) (0.1ms)
+12-01 20:36:17.559   336   382 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 102, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: , tlsServers: [10.0.2.3], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [0]}) <0.15ms>
+12-01 20:36:17.559   824   824 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:36:17.561   336  5621 W resolv  : Validating DnsTlsServer 10.0.2.3 with mark 0xf0066
+12-01 20:36:17.561  3087  3087 I DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.startWork:66 starting work
+12-01 20:36:17.562  3087  3234 I DialerCountryCodeProvider: com.android.dialer.businessvoice.verifiedcall.impl.i18n.CountryCodeProvider.getSimCountryCodeInternal:85 returning Redacted-2-chars
+12-01 20:36:17.562  3087  3234 I DialerCachedVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.CachedVerifiedNumberProvider.refreshConstellationInfo:190 Retrieving constellation info and refreshing the cache.
+12-01 20:36:17.563   336  5621 W resolv  : SSL_connect ssl error =5, mark 0xf0066: Connection refused
+12-01 20:36:17.563   336  5621 W resolv  : TLS Handshake failed
+12-01 20:36:17.563   336  5621 W resolv  : query failed
+12-01 20:36:17.563   336  5621 W resolv  : validateDnsTlsServer returned 0 for 10.0.2.3
+12-01 20:36:17.564   336  5621 W resolv  : Validation failed
+12-01 20:36:17.566   336   382 I netd    : tetherGetStats() -> {[]} <0.22ms>
+12-01 20:36:17.570   336   382 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.39ms>
+12-01 20:36:17.571   336   382 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.33ms>
+12-01 20:36:17.572   336   382 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.29ms>
+12-01 20:36:17.573   336   382 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.28ms>
+12-01 20:36:17.591   519   599 D ActivityManager: sync unfroze 1723 com.google.android.youtube for 6
+12-01 20:36:17.596   519  1854 W ProcessStats: Tracking association SourceState{2e4124e com.google.android.dialer/10128 ImpBg #5492} whose proc state 6 is better than process ProcessState{b1076ce com.google.android.gms/10131 pkg=com.google.android.gms} proc state 8 (12 skipped)
+12-01 20:36:17.601   519   754 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1626 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:3278 android.net.connectivity.com.android.server.ConnectivityService.sendGeneralBroadcast:3248 android.net.connectivity.com.android.server.ConnectivityService.sendInetConditionBroadcast:3225 android.net.connectivity.com.android.server.ConnectivityService.updateInetCondition:9807 
+12-01 20:36:17.603  3087  3252 W DialerVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.VerifiedNumberProvider.lambda$getConstellationResponse$1:155 Failed to get constellation token.
+12-01 20:36:17.603  3087  3252 W DialerVerifiedNumberProvider: nkq: 5005: 
+12-01 20:36:17.603  3087  3252 W DialerVerifiedNumberProvider: 	at nov.au(PG:1)
+12-01 20:36:17.603  3087  3252 W DialerVerifiedNumberProvider: 	at nnf.g(PG:2)
+12-01 20:36:17.603  3087  3252 W DialerVerifiedNumberProvider: 	at npo.a(Unknown Source:2)
+12-01 20:36:17.603  3087  3252 W DialerVerifiedNumberProvider: 	at npy.dm(PG:9)
+12-01 20:36:17.603  3087  3252 W DialerVerifiedNumberProvider: 	at ncz.onTransact(PG:4)
+12-01 20:36:17.603  3087  3252 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-01 20:36:17.603  3087  3252 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-01 20:36:17.613  3087  3234 W DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.lambda$syncConstellation$2:110 Constellation api request failed, status code: 5005
+12-01 20:36:17.614  3087  3229 I WM-WorkerWrapper: Worker result RETRY for Work [ id=561f38a9-ee16-4d3a-a194-dd9b6a7eb2bc, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker } ]
+12-01 20:36:17.619   519   599 D ActivityManager: sync unfroze 3711 com.google.android.rkpdapp for 6
+12-01 20:36:17.624   519   599 D ActivityManager: sync unfroze 3766 com.google.android.gm for 6
+12-01 20:36:17.635  3711  3760 D CompatibilityChangeReporter: Compat change id reported: 263076149; UID 10188; state: ENABLED
+12-01 20:36:17.645   519  1992 W JobScheduler: Job didn't exist in JobStore: f9caa25 #u0a128/15 com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+12-01 20:36:17.650  1678  1678 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPLOAD_ASSISTANT_DEVICE_SETTINGS.
+12-01 20:36:17.654  3711  5625 I RkpdPeriodicProvisioner: Waking up; checking provisioning state.
+12-01 20:36:17.657  3711  5625 V RkpdServerInterface: Requesting data from server. Attempt 1
+12-01 20:36:17.829     0     0 I servicemanager: Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
+12-01 20:36:17.660  3711  5626 I DrmHalHidl: No hidl drm factories found
+12-01 20:36:17.660   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.drm@1.0::IDrmFactory/default in either framework or device VINTF manifest.
+12-01 20:36:17.660  3711  5626 E DrmHalHidl: Failed to find passthrough drm factories
+12-01 20:36:17.834     0     0 I servicemanager: Since 'android.hardware.drm.IDrmFactory/clearkey' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+12-01 20:36:17.666   336  5627 I resolv  : GetAddrInfoHandler::run: {102 102 102 983142 10188 0}
+12-01 20:36:17.842     0     0 I init    : starting service 'vendor.drm-clearkey-service'...
+12-01 20:36:17.845     0     0 I init    : ... started service 'vendor.drm-clearkey-service' has pid 5632
+12-01 20:36:17.847     0     0 I init    : Control message: Processed ctl.interface_start for 'aidl/android.hardware.drm.IDrmFactory/clearkey' from pid: 134 (/system/bin/servicemanager)
+12-01 20:36:17.678   336  5633 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-01 20:36:17.685   336  5633 I resolv  : res_nsend: used send_dg 179 terrno: 0
+12-01 20:36:17.685   336  5633 I resolv  : doQuery: rcode=0, ancount=8, return value=179
+12-01 20:36:17.686  3711  5625 D TrafficStats: tagSocket(6) with statsTag=0x0, statsUid=-1
+12-01 20:36:17.692  5593  5593 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-01 20:36:17.693   519  1997 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:36:17.693   519  1997 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-01 20:36:17.693  1640  3366 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:36:17.694   519   519 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-01 20:36:17.694  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:17.694  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:17.694  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:17.694  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:17.695  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:17.695  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:17.695  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:17.695  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:17.695  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:36:17.696  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:36:17.699  1678  2350 I A       : NGA disabled due to not being eligible.
+12-01 20:36:17.711  5593  5593 D AndroidRuntime: Shutting down VM
+12-01 20:36:17.715   824   824 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:36:17.728  1678  5301 I NetworkRecognitionRnr: Using pair HTTP connection
+12-01 20:36:17.735  5632  5632 I AidlLazyServiceRegistrar: Registering service android.hardware.drm.IDrmFactory/clearkey
+12-01 20:36:17.744  1678  2867 W LocationOracle: getBestLocation(): no location is available
+12-01 20:36:17.910     0     0 I servicemanager: Found android.hardware.drm.IDrmFactory/clearkey in device VINTF manifest.
+12-01 20:36:17.920     0     0 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-01 20:36:17.750  3711  5626 I DrmUtils: found IDrmFactory. Instance name:[android.hardware.drm.IDrmFactory/clearkey]
+12-01 20:36:17.756  3711  5626 I DrmUtils: found IDrmFactory. Instance name:[android.hardware.drm.IDrmFactory/widevine]
+12-01 20:36:17.757   395   395 I WVCdm-DrmFactory: [app][com.google.android.rkpdapp] calling virtual ::ndk::ScopedAStatus wvdrm::hardware::drm::widevine::WVDrmFactory::createDrmPlugin(const Uuid &, const string &, std::shared_ptr< ::aidl::android::hardware::drm::IDrmPlugin> *)
+12-01 20:36:17.758   395   395 D WVCdm   : Instantiating CDM metrics queue
+12-01 20:36:17.758   395   395 D WVCdm   : Instantiating CDM.
+12-01 20:36:17.759  1678  2610 I A       : [Upload] Connected
+12-01 20:36:17.785   395   395 D WVCdm   : [cdm_engine.cpp(581):QueryStatus] security_level = Default, query_token = WidevineCdmVersion
+12-01 20:36:17.793   395   395 I WVCdm   : [file_utils.cpp(38):Exists] stat failed: ENOENT
+12-01 20:36:17.793   395   395 I WVCdm   : [oemcrypto_adapter_dynamic.cpp(837):Initialize] Level 3 Build Info (v18): {"soc_vendor":"L3_28615","soc_model":"X86 64 bit","ta_ver":"18.1.0+May  1 2023_06:32:45_","uses_opk":false,"tee_os":"none","tee_os_ver":"0.0.0","form_factor":"L3","implementer":"Widevine","fused":false}
+12-01 20:36:17.808  4069  4134 D EGL_emulation: app_time_stats: avg=1085.12ms min=1085.12ms max=1085.12ms count=1
+12-01 20:36:17.812  3766  5630 E GnpSdk  : [TargetCreatorHelperImpl] Failed to get android ID.
+12-01 20:36:17.819   395  5637 I WVCdm   : [(0):] Level3 Library 28615 May  1 2023 06:32:45
+12-01 20:36:17.825  1678  2348 W CronetNetworkRqstWrppr: Upload request without a content type.
+12-01 20:36:17.838   395  5637 I WVCdm   : [file_utils.cpp(38):Exists] stat failed: ENOENT
+12-01 20:36:17.838   395  5637 D WVCdm   : [file_store.cpp(463):Open] File does not exist: file = /data/vendor/mediadrm/IDM1013/L3/ay64.dat, identifier = 
+12-01 20:36:17.839   395  5637 I WVCdm   : [file_utils.cpp(38):Exists] stat failed: ENOENT
+12-01 20:36:17.840   395  5637 I WVCdm   : [file_utils.cpp(38):Exists] stat failed: ENOENT
+12-01 20:36:17.840   395  5637 D WVCdm   : [file_store.cpp(463):Open] File does not exist: file = /data/vendor/mediadrm/IDM1013/L3/ay64.dat6, identifier = 
+12-01 20:36:17.850   395   395 I WVCdm   : [oemcrypto_adapter_dynamic.cpp(851):Initialize] L3 Initialized. Trying L1.
+12-01 20:36:17.851   395   395 W WVCdm   : [oemcrypto_adapter_dynamic.cpp(864):Initialize] Could not load oemcrypto from path liboemcrypto.so.  dlopen failed: library "liboemcrypto.so" not found
+12-01 20:36:17.851   395   395 W WVCdm   : [oemcrypto_adapter_dynamic.cpp(868):Initialize] Could not load oemcrypto. Falling back to L3.
+12-01 20:36:17.851   395   395 E WVCdm   : [oemcrypto_adapter_dynamic.cpp(1337):ValidateOrInstallL1KeyboxOrCert] L1 not initialized. Falling back to L3
+12-01 20:36:17.851   395   395 I WVCdm   : [file_utils.cpp(38):Exists] stat failed: ENOENT
+12-01 20:36:17.851   395   395 W WVCdm   : [oemcrypto_adapter_dynamic.cpp(1549):OEMCrypto_InitializeAndCheckKeybox] Keybox error: 25. Falling back to L3.
+12-01 20:36:17.851   395   395 I WVCdm   : [oemcrypto_adapter_dynamic.cpp(900):Level1Terminate] L1 Terminate not needed
+12-01 20:36:17.851   395   395 D WVCdm   : [crypto_session.cpp(439):CacheVersion] OEMCrypto version (default security level): 18.1
+12-01 20:36:17.851   395   395 D WVCdm   : [crypto_session.cpp(448):CacheVersion] OEMCrypto version (L3 security level): 18.1
+12-01 20:36:17.851   395   395 D WVCdm   : [cdm_engine.cpp(581):QueryStatus] security_level = Default, query_token = ProvisioningModel
+12-01 20:36:17.851  3711  5626 I RkpdWidevine: Not a WV provisioning 4.0 device. No provisioning required.
+12-01 20:36:17.851   468  4250 D statsd_drm: statsd_mediadrm skipping empty entry
+12-01 20:36:17.852   395   395 I WVCdm   : [file_utils.cpp(38):Exists] stat failed: ENOENT
+12-01 20:36:17.854   395   395 I WVCdm   : [(0):] L3 Terminate.
+12-01 20:36:17.854  3711  3742 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=2645e9fc-f817-4fd0-b193-bc64c54b1e4b, tags={ com.android.rkpdapp.provisioner.WidevineProvisioner, WidevineProvisioner } ]
+12-01 20:36:17.857   519  1997 W JobScheduler: Job didn't exist in JobStore: 6798a18 #u0a188/1 com.google.android.rkpdapp/androidx.work.impl.background.systemjob.SystemJobService
+12-01 20:36:17.858  3711  5625 V RkpdServerInterface: Network request completed successfully.
+12-01 20:36:17.859  3711  5625 I RkpdPeriodicProvisioner: Total services found implementing IRPC: 1
+12-01 20:36:17.859  3711  5625 I RkpdPeriodicProvisioner: Starting provisioning for com.android.rkpdapp.interfaces.SystemInterface{android.hardware.security.keymint.IRemotelyProvisionedComponent/default}
+12-01 20:36:17.859  3711  5625 I RkpdKeyPoolStats: PoolStats{keysInUse=0, idealTotalSignedKeys=12, keysToGenerate=12, keysUnassigned=0}
+12-01 20:36:17.859  3711  5625 I RkpdProvisioner: Requested number of keys for provisioning: 12
+12-01 20:36:17.864   336  5642 I resolv  : GetAddrInfoHandler::run: {102 102 102 983142 10139 0}
+12-01 20:36:17.865   336  5643 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-01 20:36:17.865   336  5643 I resolv  : res_nsend: used send_dg 169 terrno: 0
+12-01 20:36:17.866   336  5643 I resolv  : doQuery: rcode=0, ancount=8, return value=169
+12-01 20:36:17.883  3711  5625 W RkpdSystemInterface: HAL returned a batch size that's too small (20), defaulting to 20
+12-01 20:36:17.885  3711  5625 I RkpdServerInterface: request_id: 12db8a28-9abd-457f-b006-ef7d0430b173
+12-01 20:36:17.885  3711  5625 V RkpdServerInterface: Requesting data from server. Attempt 1
+12-01 20:36:17.919  1678  2454 I A       : is_applicable:0
+12-01 20:36:17.943   519   599 D ActivityManager: sync unfroze 2009 com.google.android.contacts for 6
+12-01 20:36:17.960  1678  1678 I BgTaskExecutorImpl: Starting PERIODIC background task GELLER_CORE_RELAXED_REFRESH_TASK.
+12-01 20:36:17.964  1678  5322 I A       : Attempting to cache the data for corpora [21].
+12-01 20:36:17.964  1678  2475 W SearchServiceCore: Abort, client detached.
+12-01 20:36:17.965  1678  2346 W LocationOracle: No location returned by GMS core getLastLocation()
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: Exception in upload method
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: com.google.android.apps.gsa.shared.r.d: Error code: 262182
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.ab.bk.d(PG:5)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.ar.d(PG:1)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.bo.b(PG:5)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.e.a(PG:2)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.a.run(PG:2)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.i(PG:1)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:12)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.c.a(PG:1)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bu.cancel(PG:1)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:17)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.bk.b.h.run(PG:2)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.i(PG:1)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:12)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.aj.a(PG:2)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.c.a(PG:1)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.o.c(PG:2)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.r.a(PG:1)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.c.e(PG:2)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.c.c(PG:3)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:5)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.cd.g.a.f.e(PG:2)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at java.lang.Thread.run(Thread.java:1012)
+12-01 20:36:17.970  1678  2455 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-01 20:36:17.970  1678  2610 I NetworkRecognitionRnr: Using pair HTTP connection
+12-01 20:36:17.971  1678  1678 E A       : onError
+12-01 20:36:17.971  1678  1678 E A       : com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
+12-01 20:36:17.971  1678  1678 E A       : 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
+12-01 20:36:17.971  1678  1678 E A       : 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-01 20:36:17.971  1678  1678 E A       : 	at com.google.cd.g.a.f.e(PG:2)
+12-01 20:36:17.971  1678  1678 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-01 20:36:17.971  1678  1678 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-01 20:36:17.971  1678  1678 E A       : 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-01 20:36:17.971  1678  1678 E A       : 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-01 20:36:17.971  1678  1678 E A       : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-01 20:36:17.971  1678  1678 E A       : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-01 20:36:17.971  1678  1678 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-01 20:36:17.971  1678  1678 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-01 20:36:17.971  1678  1678 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-01 20:36:17.971  1678  1678 E A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-01 20:36:17.971  1678  1678 E A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-01 20:36:17.971  1678  1678 E A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-01 20:36:17.971  1678  1678 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-01 20:36:17.971  1678  1678 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+12-01 20:36:17.971  1678  1678 E A       : 	... 15 more
+12-01 20:36:17.971  1678  1678 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+12-01 20:36:17.971  1678  1678 E A       : 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
+12-01 20:36:17.971  1678  1678 E A       : 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
+12-01 20:36:17.971  1678  1678 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
+12-01 20:36:17.971  1678  1678 E A       : 	... 12 more
+12-01 20:36:17.971  1678  1678 I BgTaskExecutorImpl: Starting PERIODIC background task GELLER_PKG_REFRESH_TASK.
+12-01 20:36:17.972  1678  2867 I A       : [Upload] Connected
+12-01 20:36:17.977  1678  1678 W A       : Failed to sync device settings.
+12-01 20:36:17.977  1678  1678 I A       : Retrying to sync device settings.
+12-01 20:36:17.979  1678  5301 E GnpSdk  : [TargetCreatorHelperImpl] Failed to get android ID.
+12-01 20:36:17.989  1678  5319 I A       : Attempting to cache the data for corpora [].
+12-01 20:36:17.993   519  2320 W JobScheduler: Job didn't exist in JobStore: b29eb04 #u0a132/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-01 20:36:17.994  1678  1678 I BgTaskExecutorImpl: Starting PERIODIC background task MDD_CELLULAR_CHARGING_TASK.
+12-01 20:36:17.997  1678  2475 W SearchServiceCore: Abort, client detached.
+12-01 20:36:18.002  1678  5308 E SingleDataFileGroupPop: Failed to add file group 
+12-01 20:36:18.002  1678  1678 I BgTaskExecutorImpl: Starting PERIODIC background task MDH_FORCED_SYNC.
+12-01 20:36:18.003  1678  1678 I BgTaskExecutorImpl: Starting PERIODIC background task NGA_PRIORITY_DOWNLOAD_TASK.
+12-01 20:36:18.005  1678  5308 I A       : Download file group for language pack: en-US
+12-01 20:36:18.005  1678  5308 W A       : Locale en-US is not compatible, please check manifest exists
+12-01 20:36:18.005  1678  5308 I A       : Using proto config with mendel
+12-01 20:36:18.005  1678  5308 I A       : Proto config empty. Exit merge.
+12-01 20:36:18.005  1678  5308 E HotwordModelPopulator: HotwordLocaleConfig does not have a valid URL for model en-US, type OK_GOOGLE: en-US/hotword.data! This model will not be downloaded or updated
+12-01 20:36:18.005  1678  5308 I A       : Using proto config with mendel
+12-01 20:36:18.005  1678  5308 I A       : Proto config empty. Exit merge.
+12-01 20:36:18.005  1678  5320 I A       : Starting new batch; batchId=2 corpus=1004
+12-01 20:36:18.005  1678  5308 I HotwordModelPopulator: #updateHotwordFileGroup group name: hotword_model_en-US_okhey, raw locale: en-US, locale: en-US
+12-01 20:36:18.012  1678  1678 I BgTaskExecutorImpl: Starting PERIODIC background task REFRESH_AUTH_TOKENS.
+12-01 20:36:18.013  1678  2475 W SearchServiceCore: Abort, client detached.
+12-01 20:36:18.013  1678  2475 W SearchServiceCore: Abort, client detached.
+12-01 20:36:18.013  1678  2475 W SearchServiceCore: Abort, client detached.
+12-01 20:36:18.013  1678  2475 W SearchServiceCore: Abort, client detached.
+12-01 20:36:18.017  1678  2349 I A       : Reading YouTube deletion data
+12-01 20:36:18.017  1678  2349 I A       : There is no logged in account in AGSA.
+12-01 20:36:18.018  1678  1678 I BgTaskExecutorImpl: Starting PERIODIC background task REFRESH_NOW_CONFIGURATION.
+12-01 20:36:18.019  1678  2475 W SearchServiceCore: Abort, client detached.
+12-01 20:36:18.020  1678  2475 W SearchServiceCore: Abort, client detached.
+12-01 20:36:18.022  1678  1678 I BgTaskExecutorImpl: Starting PERIODIC background task REFRESH_SEARCH_HISTORY.
+12-01 20:36:18.025  1678  1678 I BgTaskExecutorImpl: Starting PERIODIC background task TNG_DISCOVER_CLEANUP.
+12-01 20:36:18.028  1678  5305 W LocationOracle: getBestLocation(): no location is available
+12-01 20:36:18.029  1678  2475 I TngDiscoverClean: Trying to cleanup TNG:Discover flag change
+12-01 20:36:18.029  1678  2475 I TngDiscoverClean: Starting FeedSync in TNG:Discover
+12-01 20:36:18.033  1678  2475 W SearchServiceCore: Abort, client detached.
+12-01 20:36:18.033  1678  2475 W SearchServiceCore: Abort, client detached.
+12-01 20:36:18.038  1678  1678 I BgTaskExecutorImpl: Starting PERIODIC background task TNG_MINUS_ONE_SYNC.
+12-01 20:36:18.040  1678  1678 I BgTaskExecutorImpl: Starting PERIODIC background task TNG_VOICE_SEARCH_SYNC.
+12-01 20:36:18.045  1562  5587 I DeviceStatusMonitor: DeviceStatusMonitor.handleBroadcast():122 onReceive() : Action = android.net.conn.CONNECTIVITY_CHANGE
+12-01 20:36:18.046  1562  5587 I DeviceStatusMonitor: DeviceStatusMonitor.notifyIfNetworkChanged():179 notifyIfNetworkChanged: newState = METERED, airplaneModeOn = true, notifyAnyway = false
+12-01 20:36:18.046  1562  5589 I NetworkInfoNotification: NetworkInfoNotification$Listener.onReceive():98 onNetworkLost: networkState = METERED, isAirplaneModeOn = true
+12-01 20:36:18.046  1562  1562 I NetworkInfoNotification: NetworkInfoNotification$Listener.onReceive():98 onNetworkLost: networkState = METERED, isAirplaneModeOn = true
+12-01 20:36:18.046  1562  5652 I NetworkInfoNotification: NetworkInfoNotification$Listener.onReceive():98 onNetworkLost: networkState = METERED, isAirplaneModeOn = true
+12-01 20:36:18.047  1416  5485 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_CONN_ALARM type: 2 triggerAtMillis: 192858]
+12-01 20:36:18.048  2009  5649 E GnpSdk  : [TargetCreatorHelperImpl] Failed to get android ID.
+12-01 20:36:18.054  1678  2346 E HotwordModelPopulator: Failed to add hotword file group for 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/7db96c566dbd33b2218d5799ec330d22/hotword.data
+12-01 20:36:18.057  1678  2475 I TngVoiceSearchSync: Syncing TNG:VoiceSearch
+12-01 20:36:18.059  1678  2475 I TngMinusOneSync: Syncing TNG:-1
+12-01 20:36:18.059  1678  2475 W TngMinusOneSync: TNG state changed: FIRST_ENROLLED
+12-01 20:36:18.060  1678  2475 W SearchServiceCore: Abort, client detached.
+12-01 20:36:18.060  1678  2475 W SearchServiceCore: Abort, client detached.
+12-01 20:36:18.060  1678  2475 W SearchServiceCore: Abort, client detached.
+12-01 20:36:18.060  1678  2475 W SearchServiceCore: Abort, client detached.
+12-01 20:36:18.060  1678  2475 W SearchServiceCore: Abort, client detached.
+12-01 20:36:18.066  1678  1678 I BgTaskExecutorImpl: Starting PERIODIC background task UPDATE_LANGUAGE_PACKS.
+12-01 20:36:18.069  1678  5322 I A       : Skip LanguagePack auto-update because controller is uninitialized.
+12-01 20:36:18.077  1678  1836 I earchbox:search: JIT allocated 100KB for compiled code of java.lang.Object com.google.android.apps.gsa.binaries.velvet.app.amm.c()
+12-01 20:36:18.077  1678  1836 I earchbox:search: Compiler allocated 5212KB to compile java.lang.Object com.google.android.apps.gsa.binaries.velvet.app.amm.c()
+12-01 20:36:18.081  1678  2348 I LanguagePackUpdateContr: Queuing language pack download for: en-US
+12-01 20:36:18.081  1678  1678 I LanguagePackUpdateContr: #finishInitRunnable run
+12-01 20:36:18.082  1678  2475 W SearchServiceCore: Abort, client detached.
+12-01 20:36:18.082  1678  2475 W SearchServiceCore: Abort, client detached.
+12-01 20:36:18.082  1678  2867 I LanguagePackUpdateContr: Proceeding with download, not active: en-US-v306-f28
+12-01 20:36:18.094   519  2320 D CompatibilityChangeReporter: Compat change id reported: 271850009; UID 10086; state: ENABLED
+12-01 20:36:18.098  1678  5305 E A       : unrecognized content type: text/html; charset=UTF-8
+12-01 20:36:18.098  1678  2475 W SearchServiceCore: Abort, client detached.
+12-01 20:36:18.106  3711  5625 V RkpdServerInterface: Network request completed successfully.
+12-01 20:36:18.125  3711  5625 I RkpdProvisioner: Total provisioned keys: 12
+12-01 20:36:18.126  3711  5625 I RkpdPeriodicProvisioner: Logging atom metric for pool status, total: 12, numExpiring: 0, numUnassigned: 12
+12-01 20:36:18.126  3711  5625 I RkpdPeriodicProvisioner: Successfully provisioned com.android.rkpdapp.interfaces.SystemInterface{android.hardware.security.keymint.IRemotelyProvisionedComponent/default}
+12-01 20:36:18.127  3711  3742 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=634adde9-a6ec-4641-aecf-2ac7b9e14fac, tags={ com.android.rkpdapp.provisioner.PeriodicProvisioner } ]
+12-01 20:36:18.130   519  2320 W JobScheduler: Job didn't exist in JobStore: fe3ae82 #u0a188/0 com.google.android.rkpdapp/androidx.work.impl.background.systemjob.SystemJobService
+12-01 20:36:18.542  1035  1035 D TelephonyManager: requestModemActivityInfo: Sending result to app: ModemActivityInfo{ mTimestamp=188188 mSleepTimeMs=0 mIdleTimeMs=188185 mActivityStatsTechSpecificInfo=[{mRat=UNKNOWN,mFrequencyRange=UNKNOWN,mTxTimeMs[]=[0, 0, 0, 0, 0],mRxTimeMs=0}]}
+12-01 20:36:18.781   824   824 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:36:19.008   519  2334 D OomAdjuster: Not killing cached processes
+12-01 20:36:19.010  1678  5301 I A       : Scheduled one-off task for batch; batchId=2 taskId=-1000003 corpora=[1004]
+12-01 20:36:19.010  1678  5301 I A       : Pending callbacks: 1
+12-01 20:36:19.465  5656  5656 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 20:36:19.470  5656  5656 I AndroidRuntime: Using default boot image
+12-01 20:36:19.470  5656  5656 I AndroidRuntime: Leaving lock profiling enabled
+12-01 20:36:19.472  5656  5656 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 20:36:19.472  5656  5656 I app_process: Using CollectorTypeCC GC.
+12-01 20:36:19.540  5656  5656 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 20:36:19.550  5656  5656 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 20:36:19.550  5656  5656 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-01 20:36:19.556  5656  5656 W app_process: Unexpected CPU variant for x86: x86_64.
+12-01 20:36:19.556  5656  5656 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 20:36:19.557  5656  5656 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-01 20:36:19.558  5656  5656 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-01 20:36:19.571  5656  5656 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 20:36:19.574  5656  5656 D UiAutomationConnection: Created on user UserHandle{0}
+12-01 20:36:19.574  5656  5656 I UiAutomation: Initialized for user 0 on display 0
+12-01 20:36:19.574  5656  5656 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-01 20:36:19.575   519  1997 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-01 20:36:19.575   519  1997 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-01 20:36:19.576   519  1997 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:36:19.577  5656  5670 V UiAutomation: Init UiAutomation@16d6612[id=30, displayId=0, flags=0]
+12-01 20:36:19.578   519   519 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-01 20:36:19.578  1640  3366 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:36:19.578  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:19.578  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:19.578  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:19.578  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:19.578  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:19.578  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:19.578  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:19.579  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:19.579  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:36:19.579  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:36:19.580  1678  2348 I A       : NGA disabled due to not being eligible.
+12-01 20:36:19.580   824   824 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:36:19.583   519  1995 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:36:19.584  1640  3366 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:36:19.584  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:19.585  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:19.585  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:19.585  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:19.585  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:19.585  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:19.585  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:19.585  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:19.585  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:36:19.585  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:36:19.585   824   824 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:36:19.608  4069  4122 D EGL_emulation: app_time_stats: avg=1437.79ms min=986.47ms max=1889.11ms count=2
+12-01 20:36:19.644  4069  4134 D EGL_emulation: app_time_stats: avg=1836.36ms min=1836.36ms max=1836.36ms count=1
+12-01 20:36:20.548  3087  4001 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor$WorkerThreadHandler.handleMessage:221 executing task com.android.voicemail.impl.ActivationTask@6f54dfe [CONTEXT enable_persistent_logger=true ]
+12-01 20:36:20.549  3087  3087 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_ACTIVATION_STARTED
+12-01 20:36:20.550  3087  4001 I DialerPreOMigrationHandler: com.android.voicemail.impl.PreOMigrationHandler.migrate:76 ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} already migrated [CONTEXT enable_persistent_logger=true ]
+12-01 20:36:20.553  3087  4001 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.isCarrierAppInstalled:637 carrier app not installed in this device [CONTEXT ratelimit_period="1 MINUTES [skipped: 4]" ]
+12-01 20:36:20.553  3087  4001 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-01 20:36:20.554  3087  4001 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-01 20:36:20.558  3087  5672 I DialerRestVoicemailEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVoicemailEnabledFn.isEnabled:51 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 23]" ]
+12-01 20:36:20.558  3087  5672 I DialerCvvmEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.omtp.protocol.cvvm.CvvmEnabledFn.isEnabled:37 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 11]" ]
+12-01 20:36:20.566  3087  5672 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-01 20:36:20.567  3087  5672 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600808d
+12-01 20:36:20.567  3087  4001 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:292 VVM content provider configured - vvm_type_cvvm PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-01 20:36:20.568  3087  4001 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.updateVoicemailsWithIccId:477 conversion disabled [CONTEXT enable_persistent_logger=true ]
+12-01 20:36:20.568  3087  4001 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_ACTIVATING PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-01 20:36:20.568  3087  4001 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-01 20:36:20.569  3087  4001 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-01 20:36:20.578  3087  5672 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-01 20:36:20.578  3087  5672 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600808d
+12-01 20:36:20.580  3087  4001 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:339 sending an activation request [CONTEXT enable_persistent_logger=true ]
+12-01 20:36:20.583  1035  1064 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-01 20:36:20.583  1035  1064 D SmsNumberUtils: destAddr is not formatted.
+12-01 20:36:20.583  1035  1064 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-01 20:36:20.588  3087  4001 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:46 Impression: CVVM_SEND_VVM_SMS
+12-01 20:36:20.610  5656  5656 W AccessibilityNodeInfoDumper: Fetch time: 1ms
+12-01 20:36:20.611   519   897 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:36:20.611   519   897 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-01 20:36:20.611  1640  3366 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:36:20.612  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:20.612  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:20.612  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:20.612  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:20.612  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:20.613  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:20.613  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:20.613  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:20.613  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:36:20.613  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:36:20.613  1678  2350 I A       : NGA disabled due to not being eligible.
+12-01 20:36:20.614  5656  5656 D AndroidRuntime: Shutting down VM
+12-01 20:36:20.618   824   824 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:36:20.619   519   519 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-01 20:36:20.829     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-01 20:36:20.649  4069  4122 D EGL_emulation: app_time_stats: avg=1040.79ms min=1040.79ms max=1040.79ms count=1
+12-01 20:36:20.701  4069  4134 D EGL_emulation: app_time_stats: avg=1056.57ms min=1056.57ms max=1056.57ms count=1
+12-01 20:36:21.011  5632  5632 I AidlLazyServiceRegistrar: Process has 1 (of 1 available) client(s) in use after notification android.hardware.drm.IDrmFactory/clearkey has clients: 1
+12-01 20:36:21.013  5632  5632 I AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification android.hardware.drm.IDrmFactory/clearkey has clients: 0
+12-01 20:36:21.013  5632  5632 I AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+12-01 20:36:21.183     0     0 I servicemanager: Notifying android.hardware.drm.IDrmFactory/clearkey they do (previously: don't) have clients when service is guaranteed to be in use
+12-01 20:36:21.185     0     0 I servicemanager: Notifying android.hardware.drm.IDrmFactory/clearkey they don't (previously: do) have clients when we now have no record of a client
+12-01 20:36:21.187     0     0 I servicemanager: Unregistering android.hardware.drm.IDrmFactory/clearkey
+12-01 20:36:21.015  5632  5632 I AidlLazyServiceRegistrar: Unregistered all clients and exiting
+12-01 20:36:21.188     0     0 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-01 20:36:21.190     0     0 I init    : Service 'vendor.drm-clearkey-service' (pid 5632) exited with status 0 oneshot service took 3.346000 seconds in background
+12-01 20:36:21.192     0     0 I init    : Sending signal 9 to service 'vendor.drm-clearkey-service' (pid 5632) process group...
+12-01 20:36:21.194     0     0 I libprocessgroup: Successfully killed process cgroup uid 1013 pid 5632 in 0ms
+12-01 20:36:21.090  3087  3087 I DialerStatusSmsFetcher: com.android.voicemail.impl.sms.StatusSmsFetcher.onReceive:106 Request SMS successfully sent [CONTEXT enable_persistent_logger=true ]
+12-01 20:36:21.518  1678  2851 W A       : [Download] response code: 400
+12-01 20:36:22.340  5676  5676 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 20:36:22.345  5676  5676 I AndroidRuntime: Using default boot image
+12-01 20:36:22.345  5676  5676 I AndroidRuntime: Leaving lock profiling enabled
+12-01 20:36:22.347  5676  5676 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 20:36:22.347  5676  5676 I app_process: Using CollectorTypeCC GC.
+12-01 20:36:22.415  5676  5676 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 20:36:22.425  5676  5676 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 20:36:22.425  5676  5676 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-01 20:36:22.430  5676  5676 W app_process: Unexpected CPU variant for x86: x86_64.
+12-01 20:36:22.430  5676  5676 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 20:36:22.432  5676  5676 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-01 20:36:22.433  5676  5676 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-01 20:36:22.446  5676  5676 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 20:36:22.448  5676  5676 D UiAutomationConnection: Created on user UserHandle{0}
+12-01 20:36:22.448  5676  5676 I UiAutomation: Initialized for user 0 on display 0
+12-01 20:36:22.448  5676  5676 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-01 20:36:22.449   519   897 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-01 20:36:22.449   519   897 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-01 20:36:22.465   519   897 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:36:22.466   519   519 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-01 20:36:22.467  1678  2349 I A       : NGA disabled due to not being eligible.
+12-01 20:36:22.467  1640  3366 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:36:22.471  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:22.471  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:22.471  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:22.471  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:22.471  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:22.471  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:22.471  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:22.484  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:22.496  5676  5690 V UiAutomation: Init UiAutomation@955354d[id=31, displayId=0, flags=0]
+12-01 20:36:22.497  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:36:22.514  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:36:22.517  4069  4122 D EGL_emulation: app_time_stats: avg=1867.25ms min=1867.25ms max=1867.25ms count=1
+12-01 20:36:22.518   519   809 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:36:22.552  4069  4134 D EGL_emulation: app_time_stats: avg=1851.22ms min=1851.22ms max=1851.22ms count=1
+12-01 20:36:22.556  1640  3366 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:36:22.557  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:22.557  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:22.557  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:22.557  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:22.557  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:22.557  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:22.557  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:22.557  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:22.561  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:36:22.561  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:36:22.570   824   824 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:36:22.570   824   824 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:36:23.209  1416  3797 E WakeLock: GCM_HB_ALARM release without a matched acquire!
+12-01 20:36:23.209  1416  3797 W WakeLock: GCM_HB_ALARM counter does not exist
+12-01 20:36:23.211  1416  3797 E WakeLock: GCM_HB_ALARM release without a matched acquire!
+12-01 20:36:23.211  1416  3797 W WakeLock: GCM_HB_ALARM counter does not exist
+12-01 20:36:23.211   519   754 D ConnectivityService: reportNetworkConnectivity(102, false) by 10131
+12-01 20:36:23.211   970  5609 D NetworkMonitor/102: Forcing reevaluation for UID 10131. Dns signal count: 0
+12-01 20:36:23.212  1416  3797 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_CONN_ALARM type: 2 triggerAtMillis: 203183]
+12-01 20:36:23.213   970  5693 D TrafficStats: tagSocket(75) with statsTag=0xffffff81, statsUid=-1
+12-01 20:36:23.213   970  5692 D TrafficStats: tagSocket(75) with statsTag=0xffffff81, statsUid=-1
+12-01 20:36:23.214   970  5693 D TrafficStats: tagSocket(89) with statsTag=0xffffff81, statsUid=-1
+12-01 20:36:23.214   970  5692 D TrafficStats: tagSocket(75) with statsTag=0xffffff81, statsUid=-1
+12-01 20:36:23.215   336  5694 I resolv  : ResNSendHandler::run: 0 / {102 983142 102 983142 1073 1}
+12-01 20:36:23.215   336  5695 I resolv  : ResNSendHandler::run: 0 / {102 983142 102 983142 1073 1}
+12-01 20:36:23.215   336  5694 I resolv  : res_nsend: used send_dg 75 terrno: 0
+12-01 20:36:23.216   336  5695 I resolv  : res_nsend: used send_dg 256 terrno: 0
+12-01 20:36:23.217   336  5696 I resolv  : ResNSendHandler::run: 0 / {102 983142 102 983142 1073 1}
+12-01 20:36:23.217   336  5696 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77455f2a4a90
+12-01 20:36:23.218   336  5697 I resolv  : ResNSendHandler::run: 0 / {102 983142 102 983142 1073 1}
+12-01 20:36:23.220   336  5697 I resolv  : res_nsend: used send_dg 160 terrno: 0
+12-01 20:36:23.221   970   970 D TrafficStats: tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:23.222   970   970 D TrafficStats: tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:23.222   970   970 D TrafficStats: tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:23.222   970  5693 D NetworkMonitor/102: PROBE_DNS connectivitycheck.gstatic.com 9ms OK 142.251.150.120,2001:4860:4826:7800::
+12-01 20:36:23.223   970   970 D TrafficStats: tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:23.223   970   970 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:23.224   336  5698 I resolv  : GetAddrInfoHandler::run: {102 983142 102 983142 1073 1}
+12-01 20:36:23.224   970   970 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:23.224   970   970 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:23.224   336  5699 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-01 20:36:23.224   970   970 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:23.225   336  5699 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77455f2a5510
+12-01 20:36:23.225   336  5699 I resolv  : doQuery: rcode=0, ancount=1, return value=75
+12-01 20:36:23.225   970   970 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:23.225   970   970 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:23.225   336  5700 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-01 20:36:23.225   336  5700 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77455f2a4a90
+12-01 20:36:23.225   970   970 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:23.225   336  5700 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-01 20:36:23.226   970  5693 D TrafficStats: tagSocket(75) with statsTag=0xffffff81, statsUid=-1
+12-01 20:36:23.227   970   970 D TrafficStats: tagSocket(90) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:23.227   970   970 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:23.228   970   970 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:23.228   970   970 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:23.228   970   970 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:23.229   970   970 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:23.229   970   970 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-01 20:36:23.230   970  5692 D NetworkMonitor/102: PROBE_DNS www.google.com 16ms OK 142.251.152.119,142.251.154.119,142.251.157.119,142.251.155.119,142.251.156.119,142.251.153.119,142.251.150.119,142.251.151.119,2001:4860:482c:7700::,2001:4860:4826:7700::,2001:4860:4828:7700::,2001:4860:482b:7700::,2001:4860:4827:7700::,2001:4860:482a:7700::,2001:4860:482d:7700::,2001:4860:4829:7700::
+12-01 20:36:23.230   336  5701 I resolv  : GetAddrInfoHandler::run: {102 983142 102 983142 1073 1}
+12-01 20:36:23.231   336  5702 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-01 20:36:23.231   336  5703 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-01 20:36:23.231   336  5703 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77447f2af490
+12-01 20:36:23.231   336  5703 I resolv  : doQuery: rcode=0, ancount=8, return value=160
+12-01 20:36:23.231   336  5702 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7743af2a5a10
+12-01 20:36:23.231   336  5702 I resolv  : doQuery: rcode=0, ancount=8, return value=256
+12-01 20:36:23.232   970  5692 D TrafficStats: tagSocket(89) with statsTag=0xffffff81, statsUid=-1
+12-01 20:36:23.238   970  5693 D NetworkMonitor/102: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=15ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Tue, 01 Dec 2026 20:36:23 GMT], X-Android-Received-Millis=[1796157383238], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796157383236]}
+12-01 20:36:23.246   970  5692 D NetworkMonitor/102: PROBE_HTTPS https://www.google.com/generate_204 time=16ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Tue, 01 Dec 2026 20:36:23 GMT], X-Android-Received-Millis=[1796157383246], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796157383243]}
+12-01 20:36:23.246   970  5691 D NetworkMonitor/102: isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=34ms
+12-01 20:36:23.247   519   754 D ConnectivityService: [102 CELLULAR] validation passed
+12-01 20:36:23.522  5676  5676 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-01 20:36:23.524  1640  3366 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:36:23.524  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:23.524  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:23.524  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:23.524  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:23.525  1640  1972 I AiAiEcho: Predicting[0]: 
+12-01 20:36:23.525  1640  1972 I AiAiEcho: EchoTargets: 
+12-01 20:36:23.525  1640  1972 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:36:23.525  1640  1972 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:36:23.525  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:36:23.527  1640  1972 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:36:23.527   519   897 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:36:23.527   824   824 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:36:23.527   519   897 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-01 20:36:23.529  5676  5676 D AndroidRuntime: Shutting down VM
+12-01 20:36:23.536  1678  2346 I A       : NGA disabled due to not being eligible.
+12-01 20:36:23.539   519   519 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-01 20:36:23.567  4069  4122 D EGL_emulation: app_time_stats: avg=1050.36ms min=1050.36ms max=1050.36ms count=1
+12-01 20:36:23.604  4069  4134 D EGL_emulation: app_time_stats: avg=525.76ms min=66.59ms max=984.92ms count=2
+12-01 20:36:24.019   519   897 D OomAdjuster: Not killing cached processes
+12-01 20:36:24.022  1416  3797 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.telephonyspam.sync.SpamListSyncTaskService started execution. cause:4 exec_start_elapsed_seconds: 193 [CONTEXT service_id=218 ]
+12-01 20:36:24.023  1473  4794 I TelephonySpamChimeraSer: Running Telephony Spam Chimera Service [CONTEXT service_id=150 ]
+12-01 20:36:24.028  1416  5486 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.telephonyspam.sync.SpamListSyncTaskService finished executing. cause:4 result: 2 elapsed_millis: 12 uptime_millis: 12 exec_start_elapsed_seconds: 193 [CONTEXT service_id=218 ]
+12-01 20:36:24.041  1416  3797 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.gcm.gmsproc.GcmInGmsTaskService started execution. cause:5 exec_start_elapsed_seconds: 193 [CONTEXT service_id=218 ]
+12-01 20:36:24.041  1473  4321 I GCM-GMS : Registering GMS for direct boot.
+12-01 20:36:24.053  1473  4321 W GCM-GMS : Failed to get direct boot token: java.io.IOException: AUTHENTICATION_FAILED
+12-01 20:36:24.054  1416  5486 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.gcm.gmsproc.GcmInGmsTaskService finished executing. cause:5 result: 3 elapsed_millis: 18 uptime_millis: 18 exec_start_elapsed_seconds: 193 [CONTEXT service_id=218 ]
+12-01 20:36:24.075  1416  3797 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService started execution. cause:5 exec_start_elapsed_seconds: 193 [CONTEXT service_id=218 ]
+12-01 20:36:24.081  1416  3797 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService finished executing. cause:5 result: 1 elapsed_millis: 17 uptime_millis: 17 exec_start_elapsed_seconds: 193 [CONTEXT service_id=218 ]
+12-01 20:36:24.570   824   824 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:36:25.372     0     0 I logd    : logdr: UID=0 GID=0 PID=5711 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
