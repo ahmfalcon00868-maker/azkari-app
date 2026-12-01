@@ -88,3 +88,9 @@
 - **F11** — `lib/screens/favorites_screen.dart` جديدة تُغذَّى من `azkarList` عبر `favoritesProvider`، ويستدعيها «المزيد ← المفضلة» ودرج «المزيد» معًا؛ حُذفت `_buildFavoritesTab` المكرّرة. الإزالة تضبط `favorite=false` وتُحفظ **فورًا** عبر `lib/services/favorites_store.dart` (`azkarState` نفسه، بانتظار اكتمال الكتابة) — لا حذف ذكر، لا إعادة تهيئة، ولا تأجيل 450ms.
 - **F12** — `lib/widgets/favorite_star_button.dart`: `Semantics(button, toggled, label, onTap)` + `Tooltip`، والوصف يتبدّل «إضافة إلى المفضلة» ⇄ «إزالة من المفضلة». اختبارات الويدجت تُثبت وجود عقدة وصول واحدة بوصف صحيح وحالة تبديل صحيحة. **بلا تغيير في الجولة الثانية** (لم تكشف الاختبارات مشكلة).
 - **F13** — `lib/services/daily_task_completion.dart` + `AppState.recordCategoryCompletion` يُستدعى من حدث اكتمال الفئة فقط (`justFinished && allDone`)، آمن التكرار لكل يوم، ويستخدم نفس مفاتيح `tasksDate`/`task*Done`. **إنجاز العادة منفصل عن المواظبة**: `recordDailyActivity` عاد بلا وسيط، و`currentStreak/bestStreak/lastActiveDate` لم تُمسّ من مسار الفئات إطلاقًا (لا استدعاء، لا `saveAllState`).
+
+**تصحيح ثالث (فشل الحفظ + الفئة بلا عادة):**
+
+- **F11** — `FavoritesStore.saveNow` لم تعد تتجاهل نتيجة `setString`: `false` (أو استثناء عبر `saveWith`) = فشل. `AppState.setFavoriteAndSave` تتراجع عن `favorite` في الذاكرة والواجهة عند الفشل، وشاشة المفضلة **لا تُخفي العنصر** عند الفشل وتُظهر تنبيه «تعذّر حفظ التغيير». نجاح/فشل الحفظ مُختبَران (9 اختبارات).
+- **F13** — `recordCategoryCompletion` تفحص `flagKeyFor(category)` **أولًا** وتعود قبل أي تعديل: فئة بلا عادة (صلاة/استيقاظ/يومية) لا تغيّر `tasksDate` ولا تصفّر أعلام المهام ولا تكتب شيئًا، حتى لو كان التاريخ قديمًا. `DailyTaskCompletion.plan` تُرجع خطة فارغة في هذه الحالة (مُختبَر).
+- **F12** — بلا أي تغيير (لم تُطلب).
