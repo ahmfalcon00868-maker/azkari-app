@@ -1,0 +1,953 @@
+12-01 20:53:50.935 12205 12205 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-01 20:53:50.936 12205 12205 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-01 20:53:50.941   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-01 20:53:50.941 12205 12206 I Gralloc4: mapper 4.x is not supported
+12-01 20:53:51.122     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-01 20:53:51.208   825   825 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:53:51.453  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=768705, downTime=768705, deviceId=-1, source=0x1002, displayId=0, eventId=-612774185 }
+12-01 20:53:51.544  4409  4468 D EGL_emulation: app_time_stats: avg=2662.64ms min=2662.64ms max=2662.64ms count=1
+12-01 20:53:52.606  4409  4468 D EGL_emulation: app_time_stats: avg=43.64ms min=17.06ms max=62.49ms count=23
+12-01 20:53:52.651  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=769905, downTime=768705, deviceId=-1, source=0x1002, displayId=0, eventId=-615190555 }
+12-01 20:53:53.876  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=771129, downTime=771129, deviceId=-1, source=0x1002, displayId=0, eventId=-7765016 }
+12-01 20:53:53.901  4409  4468 D EGL_emulation: app_time_stats: avg=321.97ms min=32.93ms max=1163.48ms count=4
+12-01 20:53:54.910  4409  4468 D EGL_emulation: app_time_stats: avg=41.14ms min=14.19ms max=64.94ms count=22
+12-01 20:53:55.075  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=772329, downTime=771129, deviceId=-1, source=0x1002, displayId=0, eventId=-245734533 }
+12-01 20:53:56.333  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=664.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=773586, downTime=773586, deviceId=-1, source=0x1002, displayId=0, eventId=-665303049 }
+12-01 20:53:56.334  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=664.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=773586, downTime=773586, deviceId=-1, source=0x1002, displayId=0, eventId=-451735896 }
+12-01 20:53:56.359  4409  4468 D EGL_emulation: app_time_stats: avg=205.01ms min=44.01ms max=1131.52ms count=7
+12-01 20:53:56.472  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=694.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=773725, downTime=773725, deviceId=-1, source=0x1002, displayId=0, eventId=-867521387 }
+12-01 20:53:56.473  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=694.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=773725, downTime=773725, deviceId=-1, source=0x1002, displayId=0, eventId=-576058924 }
+12-01 20:53:56.611  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=724.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=773864, downTime=773864, deviceId=-1, source=0x1002, displayId=0, eventId=-917081640 }
+12-01 20:53:56.612  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=724.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=773864, downTime=773864, deviceId=-1, source=0x1002, displayId=0, eventId=-454170918 }
+12-01 20:53:56.748  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=664.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=774001, downTime=774001, deviceId=-1, source=0x1002, displayId=0, eventId=-409306279 }
+12-01 20:53:56.749  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=664.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=774001, downTime=774001, deviceId=-1, source=0x1002, displayId=0, eventId=-320775806 }
+12-01 20:53:56.886  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=694.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=774139, downTime=774139, deviceId=-1, source=0x1002, displayId=0, eventId=-660942023 }
+12-01 20:53:56.886  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=694.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=774139, downTime=774139, deviceId=-1, source=0x1002, displayId=0, eventId=-185191421 }
+12-01 20:53:57.025  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=724.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=774278, downTime=774278, deviceId=-1, source=0x1002, displayId=0, eventId=-520840285 }
+12-01 20:53:57.025  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=724.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=774278, downTime=774278, deviceId=-1, source=0x1002, displayId=0, eventId=-379455250 }
+12-01 20:53:57.163  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=664.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=774416, downTime=774416, deviceId=-1, source=0x1002, displayId=0, eventId=-31821858 }
+12-01 20:53:57.164  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=664.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=774416, downTime=774416, deviceId=-1, source=0x1002, displayId=0, eventId=-849237612 }
+12-01 20:53:57.302  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=694.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=774555, downTime=774555, deviceId=-1, source=0x1002, displayId=0, eventId=-494574022 }
+12-01 20:53:57.302  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=694.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=774555, downTime=774555, deviceId=-1, source=0x1002, displayId=0, eventId=-548450930 }
+12-01 20:53:57.441  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=724.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=774694, downTime=774694, deviceId=-1, source=0x1002, displayId=0, eventId=-690495283 }
+12-01 20:53:57.442  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=724.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=774694, downTime=774694, deviceId=-1, source=0x1002, displayId=0, eventId=-176484896 }
+12-01 20:53:57.579  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=664.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=774832, downTime=774832, deviceId=-1, source=0x1002, displayId=0, eventId=-590445123 }
+12-01 20:53:57.580  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=664.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=774832, downTime=774832, deviceId=-1, source=0x1002, displayId=0, eventId=-536474235 }
+12-01 20:53:57.608  4409  4468 D EGL_emulation: app_time_stats: avg=208.27ms min=131.65ms max=284.51ms count=6
+12-01 20:53:57.719  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=694.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=774972, downTime=774972, deviceId=-1, source=0x1002, displayId=0, eventId=-517818276 }
+12-01 20:53:57.719  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=694.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=774972, downTime=774972, deviceId=-1, source=0x1002, displayId=0, eventId=-121677983 }
+12-01 20:53:57.856  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=724.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=775110, downTime=775110, deviceId=-1, source=0x1002, displayId=0, eventId=-415380198 }
+12-01 20:53:57.857  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=724.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=775110, downTime=775110, deviceId=-1, source=0x1002, displayId=0, eventId=-952109064 }
+12-01 20:53:57.994  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=664.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=775247, downTime=775247, deviceId=-1, source=0x1002, displayId=0, eventId=-1039790738 }
+12-01 20:53:57.995  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=664.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=775247, downTime=775247, deviceId=-1, source=0x1002, displayId=0, eventId=-209233013 }
+12-01 20:53:58.132  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=694.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=775385, downTime=775385, deviceId=-1, source=0x1002, displayId=0, eventId=-790911583 }
+12-01 20:53:58.132  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=694.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=775385, downTime=775385, deviceId=-1, source=0x1002, displayId=0, eventId=-842508968 }
+12-01 20:53:58.271  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=724.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=775524, downTime=775524, deviceId=-1, source=0x1002, displayId=0, eventId=-752071069 }
+12-01 20:53:58.272  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=724.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=775524, downTime=775524, deviceId=-1, source=0x1002, displayId=0, eventId=-666872411 }
+12-01 20:53:58.409  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=664.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=775662, downTime=775662, deviceId=-1, source=0x1002, displayId=0, eventId=-613478753 }
+12-01 20:53:58.410  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=664.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=775662, downTime=775662, deviceId=-1, source=0x1002, displayId=0, eventId=-982469367 }
+12-01 20:53:58.547  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=694.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=775800, downTime=775800, deviceId=-1, source=0x1002, displayId=0, eventId=-812969967 }
+12-01 20:53:58.548  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=694.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=775800, downTime=775800, deviceId=-1, source=0x1002, displayId=0, eventId=-217401988 }
+12-01 20:53:58.684  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=724.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=775937, downTime=775937, deviceId=-1, source=0x1002, displayId=0, eventId=-850557392 }
+12-01 20:53:58.685  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=724.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=775937, downTime=775937, deviceId=-1, source=0x1002, displayId=0, eventId=-115961272 }
+12-01 20:53:58.823  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=664.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=776076, downTime=776076, deviceId=-1, source=0x1002, displayId=0, eventId=-1001754583 }
+12-01 20:53:58.823  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=664.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=776076, downTime=776076, deviceId=-1, source=0x1002, displayId=0, eventId=-108891991 }
+12-01 20:53:58.840  4409  4468 D EGL_emulation: app_time_stats: avg=205.17ms min=132.73ms max=267.20ms count=6
+12-01 20:53:58.888  1712  2460 I WorkerManager: dispose()
+12-01 20:53:58.888  1712  2460 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-01 20:53:58.959  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=694.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=776213, downTime=776213, deviceId=-1, source=0x1002, displayId=0, eventId=-736033966 }
+12-01 20:53:58.960  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=694.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=776213, downTime=776213, deviceId=-1, source=0x1002, displayId=0, eventId=-359881221 }
+12-01 20:53:59.002   321   321 E dhcpclient: Unable to send message: Failed to send message: Network is down
+12-01 20:53:59.096  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=724.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=776349, downTime=776349, deviceId=-1, source=0x1002, displayId=0, eventId=-602767509 }
+12-01 20:53:59.096  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=724.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=776349, downTime=776349, deviceId=-1, source=0x1002, displayId=0, eventId=-691081020 }
+12-01 20:53:59.233  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=664.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=776486, downTime=776486, deviceId=-1, source=0x1002, displayId=0, eventId=-245392238 }
+12-01 20:53:59.233  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=664.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=776486, downTime=776486, deviceId=-1, source=0x1002, displayId=0, eventId=-387820922 }
+12-01 20:53:59.373  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=694.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=776626, downTime=776626, deviceId=-1, source=0x1002, displayId=0, eventId=-902809298 }
+12-01 20:53:59.374  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=694.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=776626, downTime=776626, deviceId=-1, source=0x1002, displayId=0, eventId=-970323917 }
+12-01 20:53:59.511  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=724.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=776764, downTime=776764, deviceId=-1, source=0x1002, displayId=0, eventId=-268046804 }
+12-01 20:53:59.511  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=724.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=776764, downTime=776764, deviceId=-1, source=0x1002, displayId=0, eventId=-292762436 }
+12-01 20:53:59.649  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=664.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=776901, downTime=776901, deviceId=-1, source=0x1002, displayId=0, eventId=-591502308 }
+12-01 20:53:59.649  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=664.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=776901, downTime=776901, deviceId=-1, source=0x1002, displayId=0, eventId=-849474346 }
+12-01 20:53:59.786  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=694.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=777039, downTime=777039, deviceId=-1, source=0x1002, displayId=0, eventId=-582051484 }
+12-01 20:53:59.786  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=694.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=777039, downTime=777039, deviceId=-1, source=0x1002, displayId=0, eventId=-242247670 }
+12-01 20:53:59.923  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=724.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=777176, downTime=777176, deviceId=-1, source=0x1002, displayId=0, eventId=-230712094 }
+12-01 20:53:59.924  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=724.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=777176, downTime=777176, deviceId=-1, source=0x1002, displayId=0, eventId=-256802417 }
+12-01 20:54:00.034  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:00.034  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:00.034  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:00.034  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:00.035  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:54:00.035   825   871 D EGL_emulation: app_time_stats: avg=59999.82ms min=59999.82ms max=59999.82ms count=1
+12-01 20:54:00.047   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:54:00.079  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=664.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=777332, downTime=777332, deviceId=-1, source=0x1002, displayId=0, eventId=-1029047497 }
+12-01 20:54:00.080  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=664.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=777332, downTime=777332, deviceId=-1, source=0x1002, displayId=0, eventId=-709185285 }
+12-01 20:54:00.090  4409  4468 D EGL_emulation: app_time_stats: avg=208.45ms min=132.68ms max=284.34ms count=6
+12-01 20:54:00.217  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=694.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=777470, downTime=777470, deviceId=-1, source=0x1002, displayId=0, eventId=-822333210 }
+12-01 20:54:00.217  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=694.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=777470, downTime=777470, deviceId=-1, source=0x1002, displayId=0, eventId=-782822170 }
+12-01 20:54:00.353  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=724.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=777606, downTime=777606, deviceId=-1, source=0x1002, displayId=0, eventId=-565498786 }
+12-01 20:54:00.354  1079  1079 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=724.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=777606, downTime=777606, deviceId=-1, source=0x1002, displayId=0, eventId=-884741257 }
+12-01 20:54:00.529 12381 12381 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 20:54:00.531 12381 12381 I AndroidRuntime: Using default boot image
+12-01 20:54:00.531 12381 12381 I AndroidRuntime: Leaving lock profiling enabled
+12-01 20:54:00.533 12381 12381 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 20:54:00.533 12381 12381 I app_process: Using CollectorTypeCC GC.
+12-01 20:54:00.576 12381 12381 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 20:54:00.583 12381 12381 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 20:54:00.583 12381 12381 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-01 20:54:00.587 12381 12381 W app_process: Unexpected CPU variant for x86: x86_64.
+12-01 20:54:00.587 12381 12381 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 20:54:00.588 12381 12381 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-01 20:54:00.588 12381 12381 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-01 20:54:00.599 12381 12381 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 20:54:00.601 12381 12381 D UiAutomationConnection: Created on user UserHandle{0}
+12-01 20:54:00.601 12381 12381 I UiAutomation: Initialized for user 0 on display 0
+12-01 20:54:00.601 12381 12381 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-01 20:54:00.602   521  1828 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-01 20:54:00.602   521  1828 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-01 20:54:00.603   521  1828 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:54:00.604   521   521 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-01 20:54:00.604  1633  2486 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:54:00.605  1712  2354 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-01 20:54:00.605  1712  2354 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-01 20:54:00.607  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:00.607  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:00.607  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:00.607  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:00.607  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:00.607  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:00.607  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:00.607  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:00.607  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:54:00.607  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:54:00.608  1662  5991 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-01 20:54:00.608  1662  5991 I A       : [Memory] eligibility: StashEligibility{4}
+12-01 20:54:00.609  1662  2137 I A       : Unsubscribed to apa or classic variant change.
+12-01 20:54:00.611 12381 12395 V UiAutomation: Init UiAutomation@d575b3f[id=175, displayId=0, flags=0]
+12-01 20:54:00.612   521   534 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:54:00.612  1633  2486 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:54:00.612  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:00.612  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:00.612  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:00.612  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:00.613  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:00.613  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:00.613  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:00.613   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:54:00.613  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:00.628  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:54:00.628  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:54:00.631  4409  4450 D EGL_emulation: app_time_stats: avg=11775.58ms min=11775.58ms max=11775.58ms count=1
+12-01 20:54:00.638   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:54:01.207   825   825 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:54:01.637 12381 12381 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-01 20:54:01.638   521   590 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:54:01.638  1633  2486 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:54:01.638   521   590 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-01 20:54:01.638  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:01.639 12381 12381 D AndroidRuntime: Shutting down VM
+12-01 20:54:01.641  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:01.641  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:01.641  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:01.641  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:01.641  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:01.641  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:01.641  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:01.641  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:54:01.641  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:54:01.642   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:54:01.642  1712  2336 I A       : NGA enabled in interactor.
+12-01 20:54:01.642  1712  2336 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+12-01 20:54:01.643  1662  5991 I A       : Initializing all components
+12-01 20:54:01.644  1662  2137 I A       : onIsEnabledChanged, isEnabled: false
+12-01 20:54:01.644  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.644  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.644  1662  2109 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+12-01 20:54:01.645  1662  2109 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+12-01 20:54:01.645  1662  2109 I A       : onActiveStateChangeEvent: IDLE => IDLE
+12-01 20:54:01.645  1662  2109 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+12-01 20:54:01.645  1662  5991 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-01 20:54:01.645  1662  5991 I A       : [Memory] eligibility: StashEligibility{6}
+12-01 20:54:01.645  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.645  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.645  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.645  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.645  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.646  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.646  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.646  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.646  1662  2137 I A       : onOpaVisibilityChanged: false
+12-01 20:54:01.646  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.646  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.646  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.646  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.646  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.646  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.646  1662  2137 I A       : Setting session to type: NO_SESSION
+12-01 20:54:01.646  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.646  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.646  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.646  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.646  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.646  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.646  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.646  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.646  1662  2137 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+12-01 20:54:01.646  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.682  4409  4468 D EGL_emulation: app_time_stats: avg=530.43ms min=152.02ms max=1013.60ms count=3
+12-01 20:54:01.688  1662  2109 I A       : Initialize
+12-01 20:54:01.693  4409  4450 D EGL_emulation: app_time_stats: avg=1061.17ms min=1061.17ms max=1061.17ms count=1
+12-01 20:54:01.694  1662  2109 I A       : on opa visibility changed false
+12-01 20:54:01.694  1662  2109 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-01 20:54:01.703   825   857 W Looper  : Slow dispatch took 61ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda1@73ba908 m=0
+12-01 20:54:01.704   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-01 20:54:01.709  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.709  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.709  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.709  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.709  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:01.709  1662  2137 I A       : onDisabled. Registered: false
+12-01 20:54:01.712  1662  2137 I A       : on opa visibility changed false
+12-01 20:54:01.712  1662  2137 I NgaEntryPointEventSendr: setupConnection
+12-01 20:54:01.713  1662  2109 I A       : Successfully initialized all components
+12-01 20:54:01.718   521  1829 W ProcessStats: Tracking association SourceState{ec03aea com.google.android.googlequicksearchbox:interactor/10132 BFgs #15026} whose proc state 4 is better than process ProcessState{2e5eead com.google.android.googlequicksearchbox:search/10132 pkg=com.google.android.googlequicksearchbox} proc state 14 (5 skipped)
+12-01 20:54:01.722  1662  2137 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+12-01 20:54:01.726  1712  1712 I A       : Creating pss binder().
+12-01 20:54:01.734  1662  2137 I NgaEntryPointEventSendr: onServiceConnected
+12-01 20:54:01.734  1712 11062 I A       : Calling beginBinderSession().
+12-01 20:54:01.734  1712 11062 I A       : beginBinderSession(): calling binder
+12-01 20:54:01.734  1662  2137 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.<init>(PG:5)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at com.google.android.apps.gsa.staticplugins.searchboxroot.features.n.a.c.<init>(PG:16)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at com.google.android.apps.gsa.staticplugins.searchboxroot.b.a(PG:14)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at com.google.android.apps.gsa.staticplugins.searchboxroot.x.<init>(PG:7)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at com.google.android.apps.gsa.binaries.velvet.app.akd.b(PG:15)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at dagger.a.e.b(PG:1)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at com.google.android.apps.gsa.staticplugins.searchboxroot.a.a.a(PG:3)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at com.google.android.apps.gsa.binaries.velvet.app.ok.f(Unknown Source:2541)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at com.google.android.apps.gsa.binaries.velvet.app.ok.b(PG:1)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.service.g.a.c.a(PG:2)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.k.a.f.a(PG:2)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at com.google.common.util.concurrent.dx.a(PG:1)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at com.google.common.util.concurrent.cv.run(PG:4)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at com.google.common.util.concurrent.dz.run(PG:1)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at com.google.android.libraries.i.k.run(PG:2)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at com.google.android.libraries.i.p.run(PG:4)
+12-01 20:54:01.746  1712  2397 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:1012)
+12-01 20:54:01.749  1712  2460 I A       : Using proto config with mendel
+12-01 20:54:01.749  1712  2460 I A       : Using proto config with mendel
+12-01 20:54:01.749  1712  2460 I A       : Using proto config with mendel
+12-01 20:54:01.749  1712  2460 I A       : Merging legacy hotword config map with new proto.
+12-01 20:54:01.749  1712  2460 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-01 20:54:01.749  1712  2460 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-01 20:54:01.749  1712  2460 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-01 20:54:01.750  1712  2460 I A       : Skipping. Expected model: 2 Found: 1
+12-01 20:54:01.750  1712  2460 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-01 20:54:01.750  1712  2460 I A       : Using proto config with mendel
+12-01 20:54:01.750  1712  2460 I A       : Using proto config with mendel
+12-01 20:54:01.750  1712  2460 I A       : Using proto config with mendel
+12-01 20:54:01.756   521   534 D ActivityManager: sync unfroze 5817 com.google.android.gms for 6
+12-01 20:54:01.761  1662  2109 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+12-01 20:54:01.762   521  1836 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-01 20:54:01.762  1712  2460 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 111] task was not run. Callback from Service received after client was disposed.
+12-01 20:54:01.762  1712  2460 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-01 20:54:01.762  1712  2460 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-01 20:54:01.762  1712  2460 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 105] task was not run. Callback from Service received after client was disposed.
+12-01 20:54:01.762  1712  2460 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 107] task was not run. Callback from Service received after client was disposed.
+12-01 20:54:01.763  1712  2460 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 107] task was not run. Callback from Service received after client was disposed.
+12-01 20:54:01.763  1712  2460 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 42] task was not run. Callback from Service received after client was disposed.
+12-01 20:54:01.769  1712  2460 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 67] task was not run. Callback from Service received after client was disposed.
+12-01 20:54:01.769  1712  2460 I MicroDetectionState: Should stop hotword detection immediately - true
+12-01 20:54:01.769  1712  2460 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 241] task was not run. Callback from Service received after client was disposed.
+12-01 20:54:01.769  1712  2460 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 241] task was not run. Callback from Service received after client was disposed.
+12-01 20:54:01.770  1712  2460 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-01 20:54:01.771  1712  2460 W SearchServiceCore: Abort, client detached.
+12-01 20:54:01.772  1712  2460 I MicroDetectionState: Should stop hotword detection immediately - true
+12-01 20:54:01.772  1712  2460 I A       : Using proto config with mendel
+12-01 20:54:01.772  1712  2460 I A       : Using proto config with mendel
+12-01 20:54:01.773  1712  6131 I PBSessionCacheImpl: Deleted sessionId[7531251784710018] from persistence.
+12-01 20:54:01.778  5817  5910 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=null serviceId=36
+12-01 20:54:01.791  5817  5910 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+12-01 20:54:01.793  5817  5942 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-01 20:54:01.800  5817  5942 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-01 20:54:03.321 12402 12402 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 20:54:03.323 12402 12402 I AndroidRuntime: Using default boot image
+12-01 20:54:03.324 12402 12402 I AndroidRuntime: Leaving lock profiling enabled
+12-01 20:54:03.325 12402 12402 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 20:54:03.325 12402 12402 I app_process: Using CollectorTypeCC GC.
+12-01 20:54:03.367 12402 12402 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 20:54:03.374 12402 12402 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 20:54:03.374 12402 12402 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-01 20:54:03.377 12402 12402 W app_process: Unexpected CPU variant for x86: x86_64.
+12-01 20:54:03.377 12402 12402 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 20:54:03.378 12402 12402 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-01 20:54:03.379 12402 12402 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-01 20:54:03.388 12402 12402 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 20:54:03.390 12402 12402 D UiAutomationConnection: Created on user UserHandle{0}
+12-01 20:54:03.390 12402 12402 I UiAutomation: Initialized for user 0 on display 0
+12-01 20:54:03.390 12402 12402 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-01 20:54:03.391   521   534 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-01 20:54:03.391   521   534 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-01 20:54:03.392   521   534 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:54:03.392  1633  2486 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:54:03.392   521   521 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-01 20:54:03.392  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:03.392  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:03.392  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:03.392  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:03.393  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:03.393  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:03.393  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:03.393  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:03.393  1712  2352 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-01 20:54:03.393  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:54:03.393  1712  2352 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-01 20:54:03.393  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:54:03.394   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:54:03.395 12402 12416 V UiAutomation: Init UiAutomation@53f2a7a[id=176, displayId=0, flags=0]
+12-01 20:54:03.396  1662  8467 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-01 20:54:03.396  1662  2137 I A       : Unsubscribed to apa or classic variant change.
+12-01 20:54:03.411  1662  8467 I A       : [Memory] eligibility: StashEligibility{4}
+12-01 20:54:03.412  4409  4450 D EGL_emulation: app_time_stats: avg=1717.10ms min=1717.10ms max=1717.10ms count=1
+12-01 20:54:03.445   521   879 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:54:03.445  1633  2486 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:54:03.456  4409  4468 D EGL_emulation: app_time_stats: avg=1770.72ms min=1770.72ms max=1770.72ms count=1
+12-01 20:54:03.459  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:03.460  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:03.460  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:03.460  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:03.461  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:03.461  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:03.461  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:03.461  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:03.462  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:54:03.462  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:54:03.463   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:54:03.535   825   836 I ndroid.systemui: Background concurrent copying GC freed 192857(8903KB) AllocSpace objects, 91(1820KB) LOS objects, 50% free, 17MB/35MB, paused 34us,31us total 130.695ms
+12-01 20:54:04.407 12402 12402 W AccessibilityNodeInfoDumper: Fetch time: 1ms
+12-01 20:54:04.408   521  1111 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:54:04.408   521  1111 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-01 20:54:04.409 12402 12402 D AndroidRuntime: Shutting down VM
+12-01 20:54:04.409  1633  2486 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:54:04.409  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:04.409  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:04.409  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:04.410  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:04.410  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:04.410  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:04.410  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:04.410  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:04.410  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:54:04.411  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:54:04.412  1712  2354 I A       : NGA enabled in interactor.
+12-01 20:54:04.412  1712  2354 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+12-01 20:54:04.413   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:54:04.413  1662  8467 I A       : Initializing all components
+12-01 20:54:04.414  1662  8467 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-01 20:54:04.414  1662  8467 I A       : [Memory] eligibility: StashEligibility{6}
+12-01 20:54:04.415  1662  2109 I A       : onIsEnabledChanged, isEnabled: false
+12-01 20:54:04.415  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.415  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.415  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.415  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.415  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.415  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.415  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.415  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.415  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.415  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.415  1662  2109 I A       : onOpaVisibilityChanged: false
+12-01 20:54:04.415  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.415  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.415  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.415  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.415  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.415  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.416  1662  2109 I A       : Setting session to type: NO_SESSION
+12-01 20:54:04.416  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.416  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.416  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.416  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.416  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.416  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.416  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.416  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.416  1662  2109 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+12-01 20:54:04.416  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.416  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.416  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.416  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.416  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.416  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:04.416  1662  2109 I A       : onDisabled. Registered: false
+12-01 20:54:04.419  1662  2137 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+12-01 20:54:04.419  1662  2137 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+12-01 20:54:04.419  1662  2137 I A       : onActiveStateChangeEvent: IDLE => IDLE
+12-01 20:54:04.419  1662  2137 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+12-01 20:54:04.420  1662  2109 I NgaEntryPointEventSendr: setupConnection
+12-01 20:54:04.426  1662  2109 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+12-01 20:54:04.427  1662  2109 I A       : Initialize
+12-01 20:54:04.428  1662  2109 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-01 20:54:04.460  1662  2137 I A       : on opa visibility changed false
+12-01 20:54:04.470  1662  2109 I A       : Successfully initialized all components
+12-01 20:54:04.473  1712  1712 I A       : Creating pss binder().
+12-01 20:54:04.474   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-01 20:54:04.474  4409  4450 D EGL_emulation: app_time_stats: avg=1062.05ms min=1062.05ms max=1062.05ms count=1
+12-01 20:54:04.474   825   857 W Looper  : Slow dispatch took 58ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda1@61798a1 m=0
+12-01 20:54:04.476  1662  2137 I A       : on opa visibility changed false
+12-01 20:54:04.477  1662  2137 I NgaEntryPointEventSendr: onServiceConnected
+12-01 20:54:04.477  1712  5761 I A       : Calling beginBinderSession().
+12-01 20:54:04.477  1712  5761 I A       : beginBinderSession(): calling binder
+12-01 20:54:04.478  1662  2137 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+12-01 20:54:04.487   521  1829 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-01 20:54:04.498  1662  2137 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+12-01 20:54:04.499  1712  2460 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-01 20:54:04.500  1712  2460 W SearchServiceCore: Abort, client detached.
+12-01 20:54:04.502  1712  2475 I PBSessionCacheImpl: Deleted sessionId[7531251784710021] from persistence.
+12-01 20:54:06.092 12420 12420 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 20:54:06.095 12420 12420 I AndroidRuntime: Using default boot image
+12-01 20:54:06.095 12420 12420 I AndroidRuntime: Leaving lock profiling enabled
+12-01 20:54:06.096 12420 12420 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 20:54:06.096 12420 12420 I app_process: Using CollectorTypeCC GC.
+12-01 20:54:06.140 12420 12420 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 20:54:06.146 12420 12420 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 20:54:06.146 12420 12420 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-01 20:54:06.150 12420 12420 W app_process: Unexpected CPU variant for x86: x86_64.
+12-01 20:54:06.150 12420 12420 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 20:54:06.151 12420 12420 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-01 20:54:06.151 12420 12420 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-01 20:54:06.161 12420 12420 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 20:54:06.163 12420 12420 D UiAutomationConnection: Created on user UserHandle{0}
+12-01 20:54:06.163 12420 12420 I UiAutomation: Initialized for user 0 on display 0
+12-01 20:54:06.163 12420 12420 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-01 20:54:06.164   521  1829 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-01 20:54:06.164   521  1829 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-01 20:54:06.165   521  1829 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:54:06.165 12420 12434 V UiAutomation: Init UiAutomation@d26f9b5[id=177, displayId=0, flags=0]
+12-01 20:54:06.166   521   521 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-01 20:54:06.166  1633  8477 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:54:06.166   521  1829 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:54:06.166  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:06.166  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:06.166  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:06.166  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:06.166  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:06.166  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:06.166  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:06.166  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:06.167  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:54:06.167  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:54:06.167  1712  2354 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-01 20:54:06.168  1712  2354 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-01 20:54:06.169  1633  8477 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:54:06.169  1662  9009 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-01 20:54:06.169  1662  9009 I A       : [Memory] eligibility: StashEligibility{4}
+12-01 20:54:06.169  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:06.169  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:06.169  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:06.169  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:06.169  1662  2137 I A       : Unsubscribed to apa or classic variant change.
+12-01 20:54:06.169  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:06.169  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:06.169  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:06.169  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:06.174   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:54:06.174  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:54:06.174  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:54:06.174   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:54:06.188  4409  4450 D EGL_emulation: app_time_stats: avg=1713.89ms min=1713.89ms max=1713.89ms count=1
+12-01 20:54:06.210  4409  4468 D EGL_emulation: app_time_stats: avg=1376.72ms min=994.51ms max=1758.93ms count=2
+12-01 20:54:07.188 12420 12420 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-01 20:54:07.189   521   879 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:54:07.189   521   879 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-01 20:54:07.190  1633  8477 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:54:07.190 12420 12420 D AndroidRuntime: Shutting down VM
+12-01 20:54:07.191  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:07.191  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:07.191  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:07.191  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:07.191  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:07.192  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:07.192  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:07.192  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:07.192  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:54:07.192  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:54:07.193   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:54:07.193  1712  2336 I A       : NGA enabled in interactor.
+12-01 20:54:07.193  1712  2336 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+12-01 20:54:07.195  1662  9009 I A       : Initializing all components
+12-01 20:54:07.195  1662  9009 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-01 20:54:07.195  1662  9009 I A       : [Memory] eligibility: StashEligibility{6}
+12-01 20:54:07.196  1662  2137 I A       : onIsEnabledChanged, isEnabled: false
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 I A       : onOpaVisibilityChanged: false
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 I A       : Setting session to type: NO_SESSION
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:07.196  1662  2137 I A       : onDisabled. Registered: false
+12-01 20:54:07.197  1662  2137 I A       : on opa visibility changed false
+12-01 20:54:07.197  1662  2109 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+12-01 20:54:07.197  1662  2109 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+12-01 20:54:07.200  1662  2109 I A       : onActiveStateChangeEvent: IDLE => IDLE
+12-01 20:54:07.200  1662  2109 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+12-01 20:54:07.201  1662  2109 I NgaEntryPointEventSendr: setupConnection
+12-01 20:54:07.201   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-01 20:54:07.208  1712  1712 I A       : Creating pss binder().
+12-01 20:54:07.209  1662  2109 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+12-01 20:54:07.209  1662  2109 I A       : on opa visibility changed false
+12-01 20:54:07.210  1662  2109 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-01 20:54:07.212  1662  2137 I A       : Initialize
+12-01 20:54:07.234  1662  2109 I NgaEntryPointEventSendr: onServiceConnected
+12-01 20:54:07.247  1712 11062 I A       : Calling beginBinderSession().
+12-01 20:54:07.247  1712 11062 I A       : beginBinderSession(): calling binder
+12-01 20:54:07.248  4409  4468 D EGL_emulation: app_time_stats: avg=1037.58ms min=1037.58ms max=1037.58ms count=1
+12-01 20:54:07.248  1662  2109 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+12-01 20:54:07.263  4409  4450 D EGL_emulation: app_time_stats: avg=1074.29ms min=1074.29ms max=1074.29ms count=1
+12-01 20:54:07.277   521   879 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-01 20:54:07.283  1662  2137 I A       : Successfully initialized all components
+12-01 20:54:07.297  1712  2460 W SearchServiceCore: Abort, client detached.
+12-01 20:54:07.300  1712  6131 I PBSessionCacheImpl: Deleted sessionId[7531251784710024] from persistence.
+12-01 20:54:07.304  1662  2109 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+12-01 20:54:07.338  1712  1782 I earchbox:search: JIT allocated 67KB for compiled code of java.lang.Object com.google.android.apps.gsa.binaries.velvet.app.ok.f()
+12-01 20:54:08.941 12439 12439 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 20:54:08.944 12439 12439 I AndroidRuntime: Using default boot image
+12-01 20:54:08.944 12439 12439 I AndroidRuntime: Leaving lock profiling enabled
+12-01 20:54:08.945 12439 12439 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 20:54:08.945 12439 12439 I app_process: Using CollectorTypeCC GC.
+12-01 20:54:08.986 12439 12439 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 20:54:08.992 12439 12439 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 20:54:08.992 12439 12439 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-01 20:54:08.996 12439 12439 W app_process: Unexpected CPU variant for x86: x86_64.
+12-01 20:54:08.996 12439 12439 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 20:54:08.997 12439 12439 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-01 20:54:08.997 12439 12439 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-01 20:54:09.007 12439 12439 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 20:54:09.008 12439 12439 D UiAutomationConnection: Created on user UserHandle{0}
+12-01 20:54:09.009 12439 12439 I UiAutomation: Initialized for user 0 on display 0
+12-01 20:54:09.009 12439 12439 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-01 20:54:09.009   521   879 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-01 20:54:09.009   521   879 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-01 20:54:09.010   521   879 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:54:09.011   521   521 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-01 20:54:09.011  1633  8477 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:54:09.011  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:09.012  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:09.012  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:09.012  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:09.012  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:09.012  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:09.012  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:09.012  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:09.012  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:54:09.012  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:54:09.012  1712  2336 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-01 20:54:09.013  1712  2336 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-01 20:54:09.013   521   879 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:54:09.012 12439 12453 V UiAutomation: Init UiAutomation@26c2e87[id=178, displayId=0, flags=0]
+12-01 20:54:09.014  1633  2486 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:54:09.017  1662  6814 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-01 20:54:09.017  1662  6814 I A       : [Memory] eligibility: StashEligibility{4}
+12-01 20:54:09.017  1662  2109 I A       : Unsubscribed to apa or classic variant change.
+12-01 20:54:09.019  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:09.019  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:09.019  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:09.019  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:09.019  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:09.019  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:09.019  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:09.019  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:09.019  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:54:09.020  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:54:09.022   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:54:09.022   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:54:09.059  4409  4468 D EGL_emulation: app_time_stats: avg=905.88ms min=44.79ms max=1766.97ms count=2
+12-01 20:54:09.060  4409  4450 D EGL_emulation: app_time_stats: avg=1797.29ms min=1797.29ms max=1797.29ms count=1
+12-01 20:54:10.029 12439 12439 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-01 20:54:10.030   521  1827 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:54:10.030   521  1827 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-01 20:54:10.030  1633  2486 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:54:10.031  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:10.031  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:10.031  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:10.031  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:10.031  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:10.031  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:10.031  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:10.031  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:10.031  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:54:10.031 12439 12439 D AndroidRuntime: Shutting down VM
+12-01 20:54:10.031  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:54:10.032   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:54:10.032  1712  2336 I A       : NGA enabled in interactor.
+12-01 20:54:10.032  1712  2336 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+12-01 20:54:10.035  1662  8467 I A       : Initializing all components
+12-01 20:54:10.036   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-01 20:54:10.038  1662  8467 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-01 20:54:10.038  1662  8467 I A       : [Memory] eligibility: StashEligibility{6}
+12-01 20:54:10.039  1662  2137 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+12-01 20:54:10.039  1662  2137 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+12-01 20:54:10.040  1662  2137 I A       : onActiveStateChangeEvent: IDLE => IDLE
+12-01 20:54:10.041  1662  2137 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+12-01 20:54:10.041  1662  2109 I A       : onIsEnabledChanged, isEnabled: false
+12-01 20:54:10.041  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.041  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.041  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.041  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.041  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.041  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.041  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.041  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.041  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.041  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.041  1662  2109 I A       : onOpaVisibilityChanged: false
+12-01 20:54:10.041  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.041  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.041  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.041  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.041  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.041  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.041  1662  2109 I A       : Setting session to type: NO_SESSION
+12-01 20:54:10.041  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.041  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.041  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.042  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.042  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.042  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.042  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.042  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.042  1662  2109 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+12-01 20:54:10.042  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.042  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.042  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.042  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.042  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.042  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:10.042  1662  2109 I A       : onDisabled. Registered: false
+12-01 20:54:10.043  1662  2109 I A       : on opa visibility changed false
+12-01 20:54:10.060  4409  4450 D EGL_emulation: app_time_stats: avg=1000.22ms min=1000.22ms max=1000.22ms count=1
+12-01 20:54:10.064  4409  4468 D EGL_emulation: app_time_stats: avg=1004.74ms min=1004.74ms max=1004.74ms count=1
+12-01 20:54:10.093  1662  2109 I A       : on opa visibility changed false
+12-01 20:54:10.093  1662  2109 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-01 20:54:10.098  1662  2137 I A       : Initialize
+12-01 20:54:10.100  1662  2137 I NgaEntryPointEventSendr: setupConnection
+12-01 20:54:10.105  1662  2137 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+12-01 20:54:10.108  1662  2109 I A       : Successfully initialized all components
+12-01 20:54:10.109  1712  1712 I A       : Creating pss binder().
+12-01 20:54:10.112  1662  2137 I NgaEntryPointEventSendr: onServiceConnected
+12-01 20:54:10.112  1712 11062 I A       : Calling beginBinderSession().
+12-01 20:54:10.112  1712 11062 I A       : beginBinderSession(): calling binder
+12-01 20:54:10.112  1662  2137 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+12-01 20:54:10.114   521  1827 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-01 20:54:10.121  1712  2460 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-01 20:54:10.122  1662  2137 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+12-01 20:54:10.122  1712  6131 I PBSessionCacheImpl: Deleted sessionId[7531251784710027] from persistence.
+12-01 20:54:10.122  1712  2460 W SearchServiceCore: Abort, client detached.
+12-01 20:54:11.206   825   825 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 20:54:11.718 12458 12458 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 20:54:11.721 12458 12458 I AndroidRuntime: Using default boot image
+12-01 20:54:11.721 12458 12458 I AndroidRuntime: Leaving lock profiling enabled
+12-01 20:54:11.722 12458 12458 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 20:54:11.722 12458 12458 I app_process: Using CollectorTypeCC GC.
+12-01 20:54:11.763 12458 12458 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 20:54:11.770 12458 12458 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 20:54:11.770 12458 12458 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-01 20:54:11.772   521  1836 W ProcessStats: Tracking association SourceState{aee087a com.google.android.gms.persistent/10131 BFgs #15068} whose proc state 4 is better than process ProcessState{6af389 com.google.android.gms/10131 pkg=com.google.android.gms} proc state 14 (112 skipped)
+12-01 20:54:11.774 12458 12458 W app_process: Unexpected CPU variant for x86: x86_64.
+12-01 20:54:11.774 12458 12458 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 20:54:11.775 12458 12458 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-01 20:54:11.776 12458 12458 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-01 20:54:11.785 12458 12458 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 20:54:11.787 12458 12458 D UiAutomationConnection: Created on user UserHandle{0}
+12-01 20:54:11.787 12458 12458 I UiAutomation: Initialized for user 0 on display 0
+12-01 20:54:11.787 12458 12458 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-01 20:54:11.788   521  1827 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-01 20:54:11.788   521  1827 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-01 20:54:11.790   521  1827 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:54:11.791   521   521 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-01 20:54:11.791  1633  2486 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:54:11.791  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:11.791  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:11.791  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:11.791  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:11.792  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:11.792  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:11.792  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:11.792  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:11.792  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:54:11.792  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:54:11.792 12458 12472 V UiAutomation: Init UiAutomation@a53fdc2[id=179, displayId=0, flags=0]
+12-01 20:54:11.793   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:54:11.793  1712  2353 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-01 20:54:11.793  1712  2353 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-01 20:54:11.795  1662  5991 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-01 20:54:11.795  1662  5991 I A       : [Memory] eligibility: StashEligibility{4}
+12-01 20:54:11.796  1662  2137 I A       : Unsubscribed to apa or classic variant change.
+12-01 20:54:11.809  4409  4450 D EGL_emulation: app_time_stats: avg=1748.21ms min=1748.21ms max=1748.21ms count=1
+12-01 20:54:11.835  4409  4468 D EGL_emulation: app_time_stats: avg=878.55ms min=30.08ms max=1727.02ms count=2
+12-01 20:54:11.839   521  2419 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:54:11.843  1633  2486 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:54:11.844  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:11.844  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:11.844  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:11.844  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:11.844  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:11.844  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:11.844  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:11.844  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:11.844  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:54:11.844  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:54:11.844   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:54:12.765     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-01 20:54:12.813 12458 12458 W AccessibilityNodeInfoDumper: Fetch time: 1ms
+12-01 20:54:12.814   521  1829 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:54:12.814   521  1829 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-01 20:54:12.814 12458 12458 D AndroidRuntime: Shutting down VM
+12-01 20:54:12.816  1633  2486 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:54:12.817  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:12.817  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:12.817  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:12.817  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:12.817  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:12.817  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:12.817  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:12.817  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:12.817  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:54:12.818  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:54:12.819   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:54:12.821  1712  2352 I A       : NGA enabled in interactor.
+12-01 20:54:12.821  1712  2352 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+12-01 20:54:12.822   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-01 20:54:12.826  1662  1686 I A       : Initializing all components
+12-01 20:54:12.826  1662  1686 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-01 20:54:12.826  1662  1686 I A       : [Memory] eligibility: StashEligibility{6}
+12-01 20:54:12.826  1662  2109 I A       : onIsEnabledChanged, isEnabled: false
+12-01 20:54:12.826  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.826  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.826  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.826  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.826  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.826  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.826  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.826  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.826  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 I A       : onOpaVisibilityChanged: false
+12-01 20:54:12.827  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 I A       : Setting session to type: NO_SESSION
+12-01 20:54:12.827  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+12-01 20:54:12.827  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:12.827  1662  2109 I A       : onDisabled. Registered: false
+12-01 20:54:12.827  1662  2137 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+12-01 20:54:12.828  1662  2137 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+12-01 20:54:12.828  1662  2137 I A       : onActiveStateChangeEvent: IDLE => IDLE
+12-01 20:54:12.828  1662  2137 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+12-01 20:54:12.830  1662  2137 I NgaEntryPointEventSendr: setupConnection
+12-01 20:54:12.832  1662  2109 I A       : Initialize
+12-01 20:54:12.832  1662  2109 I A       : on opa visibility changed false
+12-01 20:54:12.832  1662  2109 I A       : on opa visibility changed false
+12-01 20:54:12.832  1662  2109 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-01 20:54:12.837  1662  2137 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+12-01 20:54:12.844  1712  1712 I A       : Creating pss binder().
+12-01 20:54:12.856  4409  4450 D EGL_emulation: app_time_stats: avg=1047.43ms min=1047.43ms max=1047.43ms count=1
+12-01 20:54:12.880  4409  4468 D EGL_emulation: app_time_stats: avg=522.25ms min=54.85ms max=989.64ms count=2
+12-01 20:54:12.880  1662  2109 I NgaEntryPointEventSendr: onServiceConnected
+12-01 20:54:12.885  1662  2137 I A       : Successfully initialized all components
+12-01 20:54:12.888  1712  1821 I A       : Calling beginBinderSession().
+12-01 20:54:12.888  1712  1821 I A       : beginBinderSession(): calling binder
+12-01 20:54:12.888  1662  2109 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+12-01 20:54:12.891   521   590 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-01 20:54:12.904  1662  2109 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+12-01 20:54:12.905  1712  6131 I PBSessionCacheImpl: Deleted sessionId[7531251784710030] from persistence.
+12-01 20:54:12.906  1712  2460 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-01 20:54:12.907  1712  2460 W SearchServiceCore: Abort, client detached.
+12-01 20:54:14.516 12476 12476 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 20:54:14.519 12476 12476 I AndroidRuntime: Using default boot image
+12-01 20:54:14.519 12476 12476 I AndroidRuntime: Leaving lock profiling enabled
+12-01 20:54:14.520 12476 12476 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 20:54:14.521 12476 12476 I app_process: Using CollectorTypeCC GC.
+12-01 20:54:14.562 12476 12476 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 20:54:14.568 12476 12476 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 20:54:14.568 12476 12476 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-01 20:54:14.572 12476 12476 W app_process: Unexpected CPU variant for x86: x86_64.
+12-01 20:54:14.572 12476 12476 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 20:54:14.573 12476 12476 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-01 20:54:14.573 12476 12476 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-01 20:54:14.583 12476 12476 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 20:54:14.584 12476 12476 D UiAutomationConnection: Created on user UserHandle{0}
+12-01 20:54:14.584 12476 12476 I UiAutomation: Initialized for user 0 on display 0
+12-01 20:54:14.584 12476 12476 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-01 20:54:14.585   521   590 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-01 20:54:14.585   521   590 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-01 20:54:14.586   521   590 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:54:14.587 12476 12490 V UiAutomation: Init UiAutomation@23bccfd[id=180, displayId=0, flags=0]
+12-01 20:54:14.587  1633  2486 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:54:14.587   521   521 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-01 20:54:14.587  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:14.587  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:14.587  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:14.587  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:14.587  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:14.587  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:14.587  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:14.588  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:14.588  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:54:14.588   521   590 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:54:14.588  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:54:14.589  1712  2352 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-01 20:54:14.589  1712  2352 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-01 20:54:14.589  1633  8477 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:54:14.590  1662  9009 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-01 20:54:14.590  1662  9009 I A       : [Memory] eligibility: StashEligibility{4}
+12-01 20:54:14.590  1662  2109 I A       : Unsubscribed to apa or classic variant change.
+12-01 20:54:14.592  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:14.592  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:14.592  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:14.592  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:14.592  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:14.592  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:14.592  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:14.592  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:14.592  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:54:14.592  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:54:14.594   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:54:14.594   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:54:14.610  4409  4450 D EGL_emulation: app_time_stats: avg=1754.33ms min=1754.33ms max=1754.33ms count=1
+12-01 20:54:14.648  4409  4468 D EGL_emulation: app_time_stats: avg=1768.42ms min=1768.42ms max=1768.42ms count=1
+12-01 20:54:15.608 12476 12476 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-01 20:54:15.608   521  1829 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 20:54:15.608   521  1829 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-01 20:54:15.610 12476 12476 D AndroidRuntime: Shutting down VM
+12-01 20:54:15.610  1712  2352 I A       : NGA enabled in interactor.
+12-01 20:54:15.610  1712  2352 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+12-01 20:54:15.610   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-01 20:54:15.611  1633  3045 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 20:54:15.611  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:15.611  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:15.611  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:15.611  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:15.612  1633  1994 I AiAiEcho: Predicting[0]: 
+12-01 20:54:15.612  1633  1994 I AiAiEcho: EchoTargets: 
+12-01 20:54:15.612  1633  1994 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 20:54:15.612  1633  1994 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 20:54:15.612  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 20:54:15.612  1633  1994 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 20:54:15.616  1662  9009 I A       : Initializing all components
+12-01 20:54:15.616  1662  9009 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-01 20:54:15.617  1662  9009 I A       : [Memory] eligibility: StashEligibility{6}
+12-01 20:54:15.617  1662  2109 I A       : onIsEnabledChanged, isEnabled: false
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 I A       : onOpaVisibilityChanged: false
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 I A       : Setting session to type: NO_SESSION
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.617  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.618  1662  2109 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-01 20:54:15.618  1662  2109 I A       : onDisabled. Registered: false
+12-01 20:54:15.621  1662  2137 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+12-01 20:54:15.621  1662  2137 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+12-01 20:54:15.621  1662  2109 I NgaEntryPointEventSendr: setupConnection
+12-01 20:54:15.622   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 20:54:15.627  1662  2137 I A       : onActiveStateChangeEvent: IDLE => IDLE
+12-01 20:54:15.628  1662  2137 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+12-01 20:54:15.634  1662  2137 I A       : Initialize
+12-01 20:54:15.634  1662  2137 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-01 20:54:15.641  1712  1712 I A       : Creating pss binder().
+12-01 20:54:15.644  1662  2109 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+12-01 20:54:15.653   825   857 W Looper  : Slow dispatch took 41ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda1@6133ac6 m=0
+12-01 20:54:15.658  1662  2137 I A       : Successfully initialized all components
+12-01 20:54:15.659  1662  2109 I NgaEntryPointEventSendr: onServiceConnected
+12-01 20:54:15.659  1662  2137 I A       : on opa visibility changed false
+12-01 20:54:15.659  1712  5761 I A       : Calling beginBinderSession().
+12-01 20:54:15.659  1662  2137 I A       : on opa visibility changed false
+12-01 20:54:15.659  1712  5761 I A       : beginBinderSession(): calling binder
+12-01 20:54:15.660  1662  2109 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+12-01 20:54:15.665   521  1828 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-01 20:54:15.684  1712  2460 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-01 20:54:15.684  1662  2109 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+12-01 20:54:15.685  1712  6131 I PBSessionCacheImpl: Deleted sessionId[7531251784710033] from persistence.
+12-01 20:54:15.685  1712  2460 W SearchServiceCore: Abort, client detached.
+12-01 20:54:15.686  4409  4468 D EGL_emulation: app_time_stats: avg=1037.51ms min=1037.51ms max=1037.51ms count=1
+12-01 20:54:15.688  4409  4450 D EGL_emulation: app_time_stats: avg=1077.89ms min=1077.89ms max=1077.89ms count=1
+12-01 20:54:17.439     0     0 I logd    : logdr: UID=0 GID=0 PID=12499 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
