@@ -217,6 +217,36 @@ void main() {
       expect(store.contains("'azkarState'"), isTrue);
     });
 
+    test('النجمة في القارئ تُظهر رسالة خفيفة عند الفشل (بلا نافذة منبثقة)', () {
+      final int star = mainDart.indexOf('FavoriteStarButton(');
+      expect(star, greaterThan(0));
+      final String block = mainDart.substring(star, star + 1800);
+      expect(block.contains('ScaffoldMessenger.of(context)'), isTrue);
+      expect(block.contains('تعذّر حفظ التغيير، حاول مرة أخرى'), isTrue);
+      expect(block.contains('SnackBar('), isTrue);
+      // بلا نافذة منبثقة/حوار في مسار النجمة.
+      expect(block.contains('showDialog'), isFalse);
+      expect(block.contains('AlertDialog'), isFalse);
+      // التراجع قبل الرسالة: الحالة السابقة تُعاد ثم تُعرض الرسالة.
+      expect(block.contains('setFavoriteAndSave'), isTrue);
+      expect(block.contains('if (!ok)'), isTrue);
+    });
+
+    test('الحفظ المؤجّل يقرأ الحالة وقت المؤقّت (لا يكتب حالة قديمة)', () {
+      final int light = mainDart.indexOf('  void saveLightState() {');
+      expect(light, greaterThan(0));
+      final int end = mainDart.indexOf('  void saveAzkarEditsOnly()', light);
+      final String body = mainDart.substring(light, end);
+      final int timer = body.indexOf('Timer(const Duration(milliseconds: 450)');
+      final int encode = body.indexOf('jsonEncode(azkarList');
+      expect(timer, greaterThan(0));
+      expect(encode, greaterThan(timer),
+          reason: 'ترميز azkarState داخل رد نداء المؤقّت: يقرأ الذاكرة وقت التنفيذ');
+      // المسار المؤجّل لا يستدعي الحفظ الفوري ولا العكس.
+      expect(body.contains('saveFavoritesNow'), isFalse);
+      expect(body.contains('FavoritesStore'), isFalse);
+    });
+
     test('النجمة في القارئ تستخدم المسار الذي يتراجع عند فشل الحفظ', () {
       final int star = mainDart.indexOf('FavoriteStarButton(');
       final int call = mainDart.indexOf('s.setFavoriteAndSave(', star);

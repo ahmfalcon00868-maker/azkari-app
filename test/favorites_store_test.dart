@@ -236,4 +236,108 @@ void main() {
       expect(prefs.getString('azkarState'), isNotNull);
     });
   });
+
+  group('F11 — تعارض الحفظ المؤجّل (saveLightState / 450ms) مع الفوري', () {
+    // محاكاة ما يفعله saveLightState بعد 450ms: قراءة الحالة الحالية من الذاكرة
+    // وكتابتها عبر نفس الترميز (azkarList.map(toJson)).
+    Future<bool> deferredWrite(
+      SharedPreferences prefs,
+      List<ZikrItem> items,
+    ) async {
+      await Future<void>.delayed(const Duration(milliseconds: 460));
+      return FavoritesStore.saveWith(items, prefs.setString);
+    }
+
+    test('فشل الحفظ الفوري لا يُفسد الكتابة المؤجّلة اللاحقة (التخزين يبقى مطابقًا)',
+        () async {
+      final prefs = await SharedPreferences.getInstance();
+      final items = <ZikrItem>[
+        zikr(id: 11, count: 5, favorite: true),
+        zikr(id: 22, count: 2, favorite: true),
+        zikr(id: 33, count: 9, favorite: false),
+      ];
+      await FavoritesStore.saveNow(prefs, items); // حالة محفوظة سليمة
+      final String before = prefs.getString('azkarState')!;
+
+      // محاولة إزالة تفضيل تفشل (كتابة false).
+      final bool ok = await FavoritesStore.setFavoriteNow(
+        prefs,
+        items,
+        id: 11,
+        favorite: false,
+        write: (String key, String value) async => false,
+      );
+      expect(ok, isFalse);
+
+      // المؤقّت المؤجّل يعمل بعدها: يكتب الحالة الحالية (بعد التراجع).
+      final bool okDeferred = await deferredWrite(prefs, items);
+
+      expect(okDeferred, isTrue);
+      expect(prefs.getString('azkarState'), before,
+          reason: 'الكتابة المؤجّلة يجب أن تكتب نفس الحالة السليمة حرفيًا');
+      final saved = FavoritesStore.decode(prefs.getString('azkarState'));
+      expect(saved.map((e) => e['favorite']).toList(), <bool>[true, true, false]);
+      expect(saved.map((e) => e['count']).toList(), <int>[5, 2, 9]);
+    });
+
+    test('بعد نجاح الإزالة: الكتابة المؤجّلة لا تعيد التفضيل المحذوف', () async {
+      final prefs = await SharedPreferences.getInstance();
+      final items = <ZikrItem>[
+        zikr(id: 11, count: 5, favorite: true),
+        zikr(id: 22, count: 2, favorite: true),
+      ];
+      await FavoritesStore.saveNow(prefs, items);
+
+      final bool ok =
+          await FavoritesStore.setFavoriteNow(prefs, items, id: 11, favorite: false);
+      expect(ok, isTrue);
+      final String afterImmediate = prefs.getString('azkarState')!;
+
+      final bool okDeferred = await deferredWrite(prefs, items);
+
+      expect(okDeferred, isTrue);
+      expect(prefs.getString('azkarState'), afterImmediate);
+      final saved = FavoritesStore.decode(prefs.getString('azkarState'));
+      expect(saved.map((e) => e['favorite']).toList(), <bool>[false, true]);
+      expect(saved.map((e) => e['count']).toList(), <int>[5, 2]);
+    });
+
+    test('تقدّم العدادات أثناء الفشل يُحفظ كما هو (لا تراجع للعدادات)', () async {
+      final prefs = await SharedPreferences.getInstance();
+      final items = <ZikrItem>[
+        zikr(id: 11, count: 5, favorite: true),
+        zikr(id: 22, count: 2, favorite: true),
+      ];
+      await FavoritesStore.saveNow(prefs, items);
+
+      final bool ok = await FavoritesStore.setFavoriteNow(
+        prefs,
+        items,
+        id: 11,
+        favorite: false,
+        write: (String key, String value) async => false,
+      );
+      expect(ok, isFalse);
+
+      // القارئ يزيد عدّاد ذكر آخر أثناء نفس الجلسة.
+      items[1].count = 7;
+      await deferredWrite(prefs, items);
+
+      final saved = FavoritesStore.decode(prefs.getString('azkarState'));
+      expect(saved.map((e) => e['count']).toList(), <int>[5, 7],
+          reason: 'العدادات الحديثة تُحفظ، والتراجع لا يمسّها');
+      expect(saved.map((e) => e['favorite']).toList(), <bool>[true, true],
+          reason: 'الفشل يعيد التفضيل كما كان');
+    });
+
+    test('الحفظ المؤجّل لا يكتب مفاتيح أخرى (العدادات/التسبيح خارج هذا المسار)',
+        () async {
+      final prefs = await SharedPreferences.getInstance();
+      final items = <ZikrItem>[zikr(id: 11, count: 1, favorite: true)];
+      await FavoritesStore.saveNow(prefs, items);
+      await deferredWrite(prefs, items);
+
+      expect(prefs.getKeys(), <String>{'azkarState'});
+    });
+  });
 }

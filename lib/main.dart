@@ -6907,11 +6907,29 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
                                     color: AppColors.skyBlue,
                                     onPressed: () async {
                                       // F11: حفظ فوري + تراجع كامل عند الفشل.
-                                      await s.setFavoriteAndSave(item,
+                                      final bool ok = await s.setFavoriteAndSave(
+                                          item,
                                           value: !item.favorite);
-                                      // إعادة بناء القارئ لإظهار الحالة النهائية
-                                      // (بعد التراجع أيضًا).
-                                      if (mounted) setState(() {});
+                                      if (mounted) {
+                                        // إعادة بناء القارئ لإظهار الحالة النهائية
+                                        // (بعد التراجع أيضًا).
+                                        setState(() {});
+                                        if (!ok) {
+                                          // رسالة خفيفة فقط — بلا نافذة منبثقة.
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(
+                                            SnackBar(
+                                              duration:
+                                                  const Duration(seconds: 3),
+                                              content: Text(s.tr(
+                                                'تعذّر حفظ التغيير، حاول مرة أخرى',
+                                                'Could not save, please try again',
+                                                'Kaydedilemedi, tekrar deneyin',
+                                              )),
+                                            ),
+                                          );
+                                        }
+                                      }
                                       // بقية العدادات تبقى على مسارها المؤجّل.
                                       s.saveLightState();
                                     },
