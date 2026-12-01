@@ -383,32 +383,61 @@
    "ms": 800
   },
   {
-   "action": "back"
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
   },
   {
    "action": "sleep",
-   "ms": 1800
+   "ms": 250
   },
   {
-   "action": "tap_tab",
-   "text": "المهام اليومية",
-   "gate": true
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
   },
   {
    "action": "sleep",
-   "ms": 2500
+   "ms": 250
   },
   {
-   "action": "dump",
-   "name": "zz_home"
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
   },
   {
-   "action": "shot",
-   "name": "zz_home"
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
   },
   {
    "action": "dump_prefs",
-   "name": "after_home"
+   "name": "after_extra_taps"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "after_extra_taps"
   },
   {
    "action": "force_stop"
