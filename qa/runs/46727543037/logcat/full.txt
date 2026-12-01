@@ -1,0 +1,11 @@
+12-01 19:37:08.042  1459  3192 I GCM-GMS : Registering GMS for direct boot.
+12-01 19:37:08.043  1398  5301 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.gcm.gmsproc.GcmInGmsTaskService started execution. cause:5 exec_start_elapsed_seconds: 187 [CONTEXT service_id=218 ]
+12-01 19:37:08.047  1459  3192 W GCM-GMS : Failed to get direct boot token: java.io.IOException: AUTHENTICATION_FAILED
+12-01 19:37:08.048  1398  5302 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.gcm.gmsproc.GcmInGmsTaskService finished executing. cause:5 result: 3 elapsed_millis: 17 uptime_millis: 17 exec_start_elapsed_seconds: 187 [CONTEXT service_id=218 ]
+12-01 19:37:08.120  6069  6069 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-01 19:37:08.121  6069  6069 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-01 19:37:08.337     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-01 19:37:08.131   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-01 19:37:08.131  6069  6070 I Gralloc4: mapper 4.x is not supported
+12-01 19:37:08.841     0     0 I logd    : logdr: UID=0 GID=0 PID=6073 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+12-01 19:37:08.855     0     0 I logd    : logdr: UID=0 GID=0 PID=6077 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
