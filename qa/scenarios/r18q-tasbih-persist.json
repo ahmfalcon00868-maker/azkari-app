@@ -1,0 +1,225 @@
+{
+ "name": "r18q-tasbih-persist",
+ "package": "com.flc.azkari",
+ "continue_on_error": true,
+ "note": "السبحة: الضغط 5 مرات ثم إعادة تشغيل قسرية والتحقق من بقاء العدّاد عبر التفصيلات (tasbihCount).",
+ "steps": [
+  {
+   "action": "launch"
+  },
+  {
+   "action": "sleep",
+   "ms": 9000
+  },
+  {
+   "action": "tap_text",
+   "text": "متابعة",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 3000
+  },
+  {
+   "action": "tap_text",
+   "text": "مركز الإشعارات",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "tap_text",
+   "text": "متوازن",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "tap_text",
+   "text": "متابعة",
+   "optional": true
+  },
+  {
+   "action": "tap_text",
+   "text": "تم",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 4000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "assert_screen",
+   "any": [
+    "المهام اليومية"
+   ],
+   "gate": true
+  },
+  {
+   "action": "dump_prefs",
+   "name": "baseline"
+  },
+  {
+   "action": "tap_tab",
+   "text": "السبحة",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "dump",
+   "name": "s1_tasbih_screen"
+  },
+  {
+   "action": "shot",
+   "name": "s1_tasbih_screen"
+  },
+  {
+   "action": "dump_prefs",
+   "name": "before_taps"
+  },
+  {
+   "action": "probe_clickables",
+   "name": "s1_clickables"
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 900
+  },
+  {
+   "action": "sleep",
+   "ms": 700
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 900
+  },
+  {
+   "action": "sleep",
+   "ms": 700
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 900
+  },
+  {
+   "action": "sleep",
+   "ms": 700
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 900
+  },
+  {
+   "action": "sleep",
+   "ms": 700
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 900
+  },
+  {
+   "action": "sleep",
+   "ms": 700
+  },
+  {
+   "action": "dump",
+   "name": "s2_after_taps"
+  },
+  {
+   "action": "shot",
+   "name": "s2_after_taps"
+  },
+  {
+   "action": "dump_prefs",
+   "name": "after_taps"
+  },
+  {
+   "action": "force_stop"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "launch",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 9000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "dump_prefs",
+   "name": "after_restart_home"
+  },
+  {
+   "action": "tap_tab",
+   "text": "السبحة",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "dump",
+   "name": "s3_tasbih_after_restart"
+  },
+  {
+   "action": "shot",
+   "name": "s3_tasbih_after_restart"
+  },
+  {
+   "action": "dump_prefs",
+   "name": "after_restart"
+  },
+  {
+   "action": "assert_no_crash",
+   "gate": true
+  },
+  {
+   "action": "logcat_mark",
+   "name": "final"
+  }
+ ]
+}
