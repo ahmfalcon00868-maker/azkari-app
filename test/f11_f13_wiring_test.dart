@@ -23,6 +23,14 @@ void main() {
       expect(moreScreen.contains('favoritesProvider'), isTrue);
     });
 
+    test('مسارات المفضلة كلها تستخدم الشاشة واحدة (لا نسخة مكرّرة)', () {
+      // النسخة القديمة داخل main.dart حُذفت؛ الشاشة الموحّدة تُستدعى من درج
+      // «المزيد» ومن تبويب «المزيد» معًا.
+      expect(mainDart.contains('_buildFavoritesTab'), isFalse);
+      expect(RegExp(r'FavoritesScreen\(').allMatches(mainDart).length, 1);
+      expect(RegExp(r'FavoritesScreen\(').allMatches(moreScreen).length, 1);
+    });
+
     test('التطبيق يمرّر المفضلة الفعلية من حالة الأذكار (بلا نسخة مهيأة جديدة)',
         () {
       expect(mainDart.contains('favoritesProvider:'), isTrue);

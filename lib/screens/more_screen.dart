@@ -108,6 +108,8 @@ class MoreHubScreen extends StatefulWidget {
     required this.onOpenSettings,
     this.favoritesProvider,
     this.onRemoveFavorite,
+    this.fontScale = 1.0,
+    this.fontFamily,
   });
 
   final SharedPreferences prefs;
@@ -121,6 +123,10 @@ class MoreHubScreen extends StatefulWidget {
 
   /// إزالة تفضيل عنصر مع حفظ الحالة.
   final void Function(ZikrItem item)? onRemoveFavorite;
+
+  /// حجم الخط المختار في التطبيق + خط الأذكار (لشاشة المفضلة).
+  final double fontScale;
+  final String? fontFamily;
 
   @override
   State<MoreHubScreen> createState() => _MoreHubScreenState();
@@ -371,6 +377,8 @@ class _MoreHubScreenState extends State<MoreHubScreen> {
                 onRemoveFavorite: widget.onRemoveFavorite ?? (ZikrItem _) {},
                 lang: lang,
                 isDarkMode: dark,
+                fontScale: widget.fontScale,
+                fontFamily: widget.fontFamily,
               ),
             ));
           },

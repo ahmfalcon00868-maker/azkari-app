@@ -30,6 +30,7 @@ Widget harness({
       onRemoveFavorite: onRemove,
       lang: lang,
       isDarkMode: true,
+      fontScale: 1.0,
     ),
   );
 }

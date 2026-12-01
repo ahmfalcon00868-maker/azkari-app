@@ -21,6 +21,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'data/azkar_data.dart';
 import 'screens/explore_islamic_screen.dart';
+import 'screens/favorites_screen.dart';
 import 'screens/quran_screen.dart';
 import 'screens/more_screen.dart';
 import 'widgets/favorite_star_button.dart';
@@ -2428,6 +2429,8 @@ class _MainShellScreenState extends State<MainShellScreen> {
         // F11: شاشة المفضلة تقرأ نفس كائنات الحالة (بلا نسخ ولا إعادة تهيئة).
         favoritesProvider: () =>
             s.azkarList.where((ZikrItem z) => z.favorite).toList(),
+        fontScale: s.fontScale,
+        fontFamily: s.azkarFontFamily,
         onRemoveFavorite: (ZikrItem item) {
           item.favorite = false;
           s.saveLightState();
@@ -2912,16 +2915,20 @@ class _MainShellScreenState extends State<MainShellScreen> {
                 Navigator.pop(context);
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (_) => Scaffold(
-                      appBar: AppBar(title: Text(s.tr('المفضلة', 'Favorites'))),
-                      body: _buildFavoritesTab(
-                        context,
-                        cardColor,
-                        Colors.grey.withOpacity(0.2),
-                        primary,
-                        Colors.grey,
-                      ),
+                  MaterialPageRoute<void>(
+                    builder: (_) => FavoritesScreen(
+                      itemsProvider: () => s.azkarList
+                          .where((ZikrItem z) => z.favorite)
+                          .toList(),
+                      onRemoveFavorite: (ZikrItem item) {
+                        item.favorite = false;
+                        s.saveLightState();
+                        setState(() {});
+                      },
+                      lang: s.appLang,
+                      isDarkMode: s.isDarkMode,
+                      fontScale: s.fontScale,
+                      fontFamily: s.azkarFontFamily,
                     ),
                   ),
                 );
@@ -4312,73 +4319,6 @@ class _MainShellScreenState extends State<MainShellScreen> {
     );
   }
 
-  Widget _buildFavoritesTab(BuildContext context, Color cardColor,
-      Color borderColor, Color primary, Color textSecondary) {
-    final s = widget.appState;
-    final favs = s.azkarList.where((z) => z.favorite).toList();
-    if (favs.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.star_rounded, size: 48, color: AppColors.skyBlue),
-              const SizedBox(height: 12),
-              Text(s.tr('لا توجد أذكار مفضلة بعد', 'No favorites yet', 'Henüz favori yok')),
-            ],
-          ),
-        ),
-      );
-    }
-    return ListView.builder(
-      padding: const EdgeInsets.all(16),
-      itemCount: favs.length,
-      itemBuilder: (ctx, i) {
-        final item = favs[i];
-        return Container(
-          margin: const EdgeInsets.only(bottom: 12),
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: cardColor,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: borderColor),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(item.categoryForLang(s.appLang),
-                      style: TextStyle(color: primary, fontWeight: FontWeight.bold, fontSize: 12.5)),
-                  IconButton(
-                    visualDensity: VisualDensity.compact,
-                    onPressed: () {
-                      item.favorite = false;
-                      s.saveLightState();
-                      setState(() {});
-                    },
-                    icon: const Icon(Icons.star_rounded, color: AppColors.skyBlue),
-                  ),
-                ],
-              ),
-              Text(
-                s.isTurkish
-                    ? item.turkishText
-                    : (s.isEnglish ? item.englishText : item.text),
-                style: TextStyle(
-                  fontFamily: s.appLang == 'ar' ? s.azkarFontFamily : null,
-                  fontSize: 17 * s.fontScale,
-                  height: 1.8,
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
 
   Widget _buildSettingsTab(BuildContext context, Color cardColor,
       Color borderColor, Color primary, Color textSecondary) {

@@ -14,6 +14,8 @@ class FavoritesScreen extends StatefulWidget {
     required this.onRemoveFavorite,
     this.lang = 'ar',
     this.isDarkMode = true,
+    this.fontScale = 1.0,
+    this.fontFamily,
   });
 
   /// مصدر المفضلة الحالي (كائنات الحالة نفسها، ليست نسخة).
@@ -24,6 +26,8 @@ class FavoritesScreen extends StatefulWidget {
 
   final String lang;
   final bool isDarkMode;
+  final double fontScale;
+  final String? fontFamily;
 
   @override
   State<FavoritesScreen> createState() => _FavoritesScreenState();
@@ -39,6 +43,11 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
       default:
         return ar;
     }
+  }
+
+  void _remove(ZikrItem item) {
+    widget.onRemoveFavorite(item);
+    if (mounted) setState(() {});
   }
 
   @override
@@ -74,7 +83,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                       _t('لا توجد أذكار مفضلة بعد', 'No favorites yet',
                           'Henüz favori yok'),
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 15, color: text),
+                      style: TextStyle(
+                          fontSize: 15 * widget.fontScale, color: text),
                     ),
                     const SizedBox(height: 8),
                     Text(
@@ -82,7 +92,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                           'Tap the star next to any zikr to add it here.',
                           'Buraya eklemek için bir zikrin yanındaki yıldıza dokunun.'),
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 13, color: dim),
+                      style: TextStyle(
+                          fontSize: 13 * widget.fontScale, color: dim),
                     ),
                   ],
                 ),
@@ -93,53 +104,61 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               itemCount: favorites.length,
               itemBuilder: (BuildContext context, int index) {
                 final ZikrItem item = favorites[index];
+                final bool isArabic = widget.lang == 'ar';
+                final String body = widget.lang == 'tr'
+                    ? item.turkishText
+                    : (widget.lang == 'en' ? item.englishText : item.text);
                 return Container(
                   key: ValueKey<String>('favorite-${item.id}'),
                   margin: const EdgeInsets.only(bottom: 12),
-                  padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
+                  padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
                   decoration: BoxDecoration(
                     color: card,
                     borderRadius: BorderRadius.circular(18),
                     border: Border.all(color: border),
                   ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            Text(
-                              item.text,
-                              maxLines: 5,
-                              overflow: TextOverflow.ellipsis,
+                      Row(
+                        children: <Widget>[
+                          Expanded(
+                            child: Text(
+                              item.categoryForLang(widget.lang),
                               style: TextStyle(
-                                fontSize: 15,
-                                height: 1.7,
-                                color: text,
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.bold,
+                                color: accent,
                               ),
                             ),
-                            if (item.source.isNotEmpty) ...<Widget>[
-                              const SizedBox(height: 6),
-                              Text(
-                                item.source,
-                                style: TextStyle(fontSize: 12, color: dim),
-                              ),
-                            ],
-                          ],
+                          ),
+                          IconButton(
+                            visualDensity: VisualDensity.compact,
+                            tooltip: _t('إزالة من المفضلة',
+                                'Remove from favorites', 'Favorilerden çıkar'),
+                            onPressed: () => _remove(item),
+                            icon: const Icon(Icons.star_rounded,
+                                size: 22, color: accent),
+                          ),
+                        ],
+                      ),
+                      Text(
+                        body,
+                        style: TextStyle(
+                          fontFamily: isArabic ? widget.fontFamily : null,
+                          fontSize: 15 * widget.fontScale,
+                          height: 1.8,
+                          color: text,
                         ),
                       ),
-                      IconButton(
-                        visualDensity: VisualDensity.compact,
-                        tooltip: _t('إزالة من المفضلة', 'Remove from favorites',
-                            'Favorilerden çıkar'),
-                        onPressed: () {
-                          widget.onRemoveFavorite(item);
-                          setState(() {});
-                        },
-                        icon: const Icon(Icons.star_rounded,
-                            size: 22, color: accent),
-                      ),
+                      if (item.source.isNotEmpty) ...<Widget>[
+                        const SizedBox(height: 6),
+                        Text(
+                          item.source,
+                          style: TextStyle(
+                              fontSize: 12 * widget.fontScale, color: dim),
+                        ),
+                      ],
                     ],
                   ),
                 );
