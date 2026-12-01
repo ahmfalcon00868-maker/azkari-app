@@ -1,8 +1,8 @@
 {
- "name": "r18y-habits-sleep",
+ "name": "r18z-habits-sleep",
  "package": "com.flc.azkari",
  "continue_on_error": true,
- "note": "جولة5 تنفيذ: إكمال أذكار أذكار النوم بضغطات دقيقة على العدّاد (مواضع محسوبة من تفريغ التخطيط) والتحقق من العلم مرة واحدة.",
+ "note": "جولة5 تنفيذ: إكمال «أذكار النوم» بضغطات على عدّاد كل بطاقة (مواضع محسوبة من تفريغ التخطيط)، ثم تفريغ التفضيلات للتحقق من تسجيل العادة مرة واحدة.",
  "steps": [
   {
    "action": "launch"
@@ -152,9 +152,21 @@
    "ms": 120
   },
   {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
    "action": "tap_xy",
    "x": 360,
-   "y": 1468
+   "y": 1159
   },
   {
    "action": "sleep",
@@ -175,88 +187,7 @@
   {
    "action": "tap_xy",
    "x": 360,
-   "y": 1468
-  },
-  {
-   "action": "sleep",
-   "ms": 120
-  },
-  {
-   "action": "swipe",
-   "x1": 360,
-   "y1": 1300,
-   "x2": 360,
-   "y2": 900,
-   "ms": 200
-  },
-  {
-   "action": "sleep",
-   "ms": 350
-  },
-  {
-   "action": "tap_xy",
-   "x": 360,
-   "y": 1468
-  },
-  {
-   "action": "sleep",
-   "ms": 120
-  },
-  {
-   "action": "tap_xy",
-   "x": 360,
-   "y": 1468
-  },
-  {
-   "action": "sleep",
-   "ms": 120
-  },
-  {
-   "action": "tap_xy",
-   "x": 360,
-   "y": 1468
-  },
-  {
-   "action": "sleep",
-   "ms": 120
-  },
-  {
-   "action": "swipe",
-   "x1": 360,
-   "y1": 1300,
-   "x2": 360,
-   "y2": 900,
-   "ms": 200
-  },
-  {
-   "action": "sleep",
-   "ms": 350
-  },
-  {
-   "action": "tap_xy",
-   "x": 360,
-   "y": 1468
-  },
-  {
-   "action": "sleep",
-   "ms": 120
-  },
-  {
-   "action": "swipe",
-   "x1": 360,
-   "y1": 1300,
-   "x2": 360,
-   "y2": 900,
-   "ms": 200
-  },
-  {
-   "action": "sleep",
-   "ms": 350
-  },
-  {
-   "action": "tap_xy",
-   "x": 360,
-   "y": 1468
+   "y": 1405
   },
   {
    "action": "sleep",
@@ -289,7 +220,88 @@
   {
    "action": "tap_xy",
    "x": 360,
-   "y": 1468
+   "y": 1035
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1035
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1035
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1065
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 779
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
   },
   {
    "action": "sleep",
@@ -370,9 +382,153 @@
   {
    "action": "swipe",
    "x1": 360,
-   "y1": 1300,
+   "y1": 900,
    "x2": 360,
-   "y2": 900,
+   "y2": 1300,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 900,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 900,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 900,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 900,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 900,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 900,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 900,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 900,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 900,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 900,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 900,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 900,
+   "x2": 360,
+   "y2": 1300,
    "ms": 200
   },
   {
@@ -407,15 +563,19 @@
   },
   {
    "action": "dump",
-   "name": "zz_after"
+   "name": "zz_after_reader"
   },
   {
    "action": "shot",
-   "name": "zz_after"
+   "name": "zz_after_reader"
   },
   {
    "action": "assert_no_crash",
    "gate": true
+  },
+  {
+   "action": "logcat_mark",
+   "name": "final"
   }
  ]
 }
