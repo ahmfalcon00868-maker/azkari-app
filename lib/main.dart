@@ -2425,6 +2425,14 @@ class _MainShellScreenState extends State<MainShellScreen> {
         isDarkMode: s.isDarkMode,
         stats: _moreStats(),
         onOpenSettings: _openSettingsPage,
+        // F11: شاشة المفضلة تقرأ نفس كائنات الحالة (بلا نسخ ولا إعادة تهيئة).
+        favoritesProvider: () =>
+            s.azkarList.where((ZikrItem z) => z.favorite).toList(),
+        onRemoveFavorite: (ZikrItem item) {
+          item.favorite = false;
+          s.saveLightState();
+          setState(() {});
+        },
       ),
     ];
 

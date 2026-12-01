@@ -5,10 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../data/azkar_data.dart';
 import '../services/city_clock.dart';
 import '../services/khushu_service.dart';
 import '../services/sun_times.dart';
 import '../services/sunna_reminders.dart';
+import 'favorites_screen.dart';
 import 'tools_screen.dart' show kQiblaCities, QiblaCity;
 
 /// هوية أذكاري داخل تبويب «المزيد».
@@ -104,6 +106,8 @@ class MoreHubScreen extends StatefulWidget {
     required this.isDarkMode,
     required this.stats,
     required this.onOpenSettings,
+    this.favoritesProvider,
+    this.onRemoveFavorite,
   });
 
   final SharedPreferences prefs;
@@ -111,6 +115,12 @@ class MoreHubScreen extends StatefulWidget {
   final bool isDarkMode;
   final MoreStats stats;
   final VoidCallback onOpenSettings;
+
+  /// مصدر المفضلة الحقيقي من حالة التطبيق (F11). عند غيابه يبقى النص الإرشادي.
+  final List<ZikrItem> Function()? favoritesProvider;
+
+  /// إزالة تفضيل عنصر مع حفظ الحالة.
+  final void Function(ZikrItem item)? onRemoveFavorite;
 
   @override
   State<MoreHubScreen> createState() => _MoreHubScreenState();
@@ -344,12 +354,26 @@ class _MoreHubScreenState extends State<MoreHubScreen> {
           icon: Icons.favorite_rounded,
           title: _t(lang, 'المفضلة', 'Favorites', 'Favoriler'),
           subtitle: _t(lang, 'أذكارك المحفوظة', 'Your saved azkar', 'Kaydedilen zikirler'),
-          onTap: () => _showInfo(
-            _t(lang, 'المفضلة', 'Favorites', 'Favoriler'),
-            _t(lang, 'اضغط القلب بجانب أي ذكر لإضافته إلى المفضلة.',
-                'Tap the heart next to any zikr to add it to favorites.',
-                'Bir zikrin yanındaki kalbe dokunarak favorilere ekleyin.'),
-          ),
+          onTap: () {
+            final List<ZikrItem> Function()? provider = widget.favoritesProvider;
+            if (provider == null) {
+              _showInfo(
+                _t(lang, 'المفضلة', 'Favorites', 'Favoriler'),
+                _t(lang, 'اضغط النجمة بجانب أي ذكر لإضافته إلى المفضلة.',
+                    'Tap the star next to any zikr to add it to favorites.',
+                    'Bir zikrin yanındaki yıldıza dokunarak favorilere ekleyin.'),
+              );
+              return;
+            }
+            Navigator.of(context).push(MaterialPageRoute<void>(
+              builder: (_) => FavoritesScreen(
+                itemsProvider: provider,
+                onRemoveFavorite: widget.onRemoveFavorite ?? (ZikrItem _) {},
+                lang: lang,
+                isDarkMode: dark,
+              ),
+            ));
+          },
         ),
         const SizedBox(height: 18),
         _sectionTitle(_t(lang, 'القرآن والحديث', 'Quran & hadith', 'Kur’an ve hadis')),
