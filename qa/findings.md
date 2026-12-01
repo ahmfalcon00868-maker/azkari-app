@@ -76,3 +76,15 @@
 **F13 — العادات اليومية لا تُسجَّل أبدًا (سبب جذري).** `recordDailyActivity({completedCategory})` (`lib/main.dart:1138`) هو الوحيد الذي يضبط `taskMorningDone/Evening/Sleep` (1154–1156)، واستدعاؤه الوحيد في `lib/` بلا وسيط (`lib/main.dart:2301`) ⇒ لا مسار يجعل أي عادة مكتملة. التخزين: `flutter.tasksDate` فقط، ولا `flutter.taskMorningDone` قبل/بعد المحاولة (run `46525022874`, 39/39). صف المهمة مطابق بكسلًا قبل/بعد.
 
 **F14 — بديل قراءة للحالة (عند الإصلاح):** شاشة «الإنجازات والمواظبة» تعرض نصوصًا مقروءة: «المواظبة الحالية: N يوم»، «أفضل مواظبة»، «سجل النشاط (آخر 30 يوماً)».
+
+## 6) تصحيح وتنفيذ (جولة الإصلاحات — بلا جولة QA جديدة)
+
+**تصحيح F11:** الوصف السابق «شاشة بديلة غير مستخدمة في `lib/main.dart:4271`» **غير دقيق**. `_buildFavoritesTab` كانت **مستخدمة فعلًا** من درج «المزيد» (`lib/main.dart:2918`)، أي أن قائمة حقيقية للأذكار المفضلة كانت متاحة من الدرج. العيب الفعلي محصور في بطاقة «المزيد ← المفضلة» التي تعرض `_showInfo` بنص إرشادي فقط. أُصلح ذلك بتوحيد المسارين على شاشة واحدة.
+
+**تصحيح F13 (جزئيًا):** `taskMulkDone`/`taskKahfDone` **كانتا تُضبطان** عند ختم سورة الملك/الكهف (`lib/main.dart:2335-2338`) ثم يحفظهما `recordDailyActivity()` عبر `saveAllState()`. الفجوة الحقيقية هي أن عادات **أذكار** الصباح/المساء/النوم لم يكن لها مسار يضبط `taskMorningDone/taskEveningDone/taskSleepDone` إطلاقًا لأن `recordDailyActivity(completedCategory:)` لم يُستدعَ بوسيط قط.
+
+**حالة الإصلاح (كود + اختبارات آلية؛ إثبات الجهاز مؤجّل لجولة QA بعد موافقة):**
+
+- **F11** — `lib/screens/favorites_screen.dart` جديدة تُغذَّى من `azkarList` عبر `favoritesProvider`، ويستدعيها «المزيد ← المفضلة» ودرج «المزيد» معًا؛ حُذفت `_buildFavoritesTab` المكرّرة. الإزالة تضبط `favorite=false` وتستدعي `saveLightState()` (لا حذف ذكر، لا إعادة تهيئة).
+- **F12** — `lib/widgets/favorite_star_button.dart`: `Semantics(button, toggled, label, onTap)` + `Tooltip`، والوصف يتبدّل «إضافة إلى المفضلة» ⇄ «إزالة من المفضلة». اختبارات الويدجت تُثبت وجود عقدة وصول واحدة بوصف صحيح وحالة تبديل صحيحة.
+- **F13** — `lib/services/daily_task_completion.dart` + `AppState.recordCategoryCompletion` يُستدعى من حدث اكتمال الفئة فقط (`justFinished && allDone`)، آمن التكرار لكل يوم، ويستخدم نفس مفاتيح `tasksDate`/`task*Done` (لا مفاتيح ولا هيكل مزامنة جديد).
