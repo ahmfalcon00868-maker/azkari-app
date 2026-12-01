@@ -85,6 +85,6 @@
 
 **حالة الإصلاح (كود + اختبارات آلية؛ إثبات الجهاز مؤجّل لجولة QA بعد موافقة):**
 
-- **F11** — `lib/screens/favorites_screen.dart` جديدة تُغذَّى من `azkarList` عبر `favoritesProvider`، ويستدعيها «المزيد ← المفضلة» ودرج «المزيد» معًا؛ حُذفت `_buildFavoritesTab` المكرّرة. الإزالة تضبط `favorite=false` وتستدعي `saveLightState()` (لا حذف ذكر، لا إعادة تهيئة).
-- **F12** — `lib/widgets/favorite_star_button.dart`: `Semantics(button, toggled, label, onTap)` + `Tooltip`، والوصف يتبدّل «إضافة إلى المفضلة» ⇄ «إزالة من المفضلة». اختبارات الويدجت تُثبت وجود عقدة وصول واحدة بوصف صحيح وحالة تبديل صحيحة.
-- **F13** — `lib/services/daily_task_completion.dart` + `AppState.recordCategoryCompletion` يُستدعى من حدث اكتمال الفئة فقط (`justFinished && allDone`)، آمن التكرار لكل يوم، ويستخدم نفس مفاتيح `tasksDate`/`task*Done` (لا مفاتيح ولا هيكل مزامنة جديد).
+- **F11** — `lib/screens/favorites_screen.dart` جديدة تُغذَّى من `azkarList` عبر `favoritesProvider`، ويستدعيها «المزيد ← المفضلة» ودرج «المزيد» معًا؛ حُذفت `_buildFavoritesTab` المكرّرة. الإزالة تضبط `favorite=false` وتُحفظ **فورًا** عبر `lib/services/favorites_store.dart` (`azkarState` نفسه، بانتظار اكتمال الكتابة) — لا حذف ذكر، لا إعادة تهيئة، ولا تأجيل 450ms.
+- **F12** — `lib/widgets/favorite_star_button.dart`: `Semantics(button, toggled, label, onTap)` + `Tooltip`، والوصف يتبدّل «إضافة إلى المفضلة» ⇄ «إزالة من المفضلة». اختبارات الويدجت تُثبت وجود عقدة وصول واحدة بوصف صحيح وحالة تبديل صحيحة. **بلا تغيير في الجولة الثانية** (لم تكشف الاختبارات مشكلة).
+- **F13** — `lib/services/daily_task_completion.dart` + `AppState.recordCategoryCompletion` يُستدعى من حدث اكتمال الفئة فقط (`justFinished && allDone`)، آمن التكرار لكل يوم، ويستخدم نفس مفاتيح `tasksDate`/`task*Done`. **إنجاز العادة منفصل عن المواظبة**: `recordDailyActivity` عاد بلا وسيط، و`currentStreak/bestStreak/lastActiveDate` لم تُمسّ من مسار الفئات إطلاقًا (لا استدعاء، لا `saveAllState`).
