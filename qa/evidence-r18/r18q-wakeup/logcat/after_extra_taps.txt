@@ -1,0 +1,129 @@
+12-01 21:19:10.271  6195  6195 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 21:19:10.274  6195  6195 I AndroidRuntime: Using default boot image
+12-01 21:19:10.274  6195  6195 I AndroidRuntime: Leaving lock profiling enabled
+12-01 21:19:10.276  6195  6195 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 21:19:10.277  6195  6195 I app_process: Using CollectorTypeCC GC.
+12-01 21:19:10.329  6195  6195 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 21:19:10.338  6195  6195 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 21:19:10.338  6195  6195 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-01 21:19:10.342  6195  6195 W app_process: Unexpected CPU variant for x86: x86_64.
+12-01 21:19:10.342  6195  6195 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 21:19:10.344  6195  6195 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-01 21:19:10.344  6195  6195 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-01 21:19:10.357  6195  6195 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 21:19:10.359  6195  6195 D UiAutomationConnection: Created on user UserHandle{0}
+12-01 21:19:10.359  6195  6195 I UiAutomation: Initialized for user 0 on display 0
+12-01 21:19:10.359  6195  6195 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-01 21:19:10.360   522  1956 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-01 21:19:10.360   522  1956 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-01 21:19:10.361   522  1956 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 21:19:10.366  1625  1639 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 21:19:10.366  1625  1973 I AiAiEcho: Predicting[0]: 
+12-01 21:19:10.366  1625  1973 I AiAiEcho: EchoTargets: 
+12-01 21:19:10.366  1625  1973 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 21:19:10.366  1625  1973 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 21:19:10.366  1625  1973 I AiAiEcho: Predicting[0]: 
+12-01 21:19:10.366  1625  1973 I AiAiEcho: EchoTargets: 
+12-01 21:19:10.366  1625  1973 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 21:19:10.366  1625  1973 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 21:19:10.366  1625  1973 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 21:19:10.367  1625  1973 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 21:19:10.372  6195  6209 V UiAutomation: Init UiAutomation@8722295[id=38, displayId=0, flags=0]
+12-01 21:19:10.374   522   522 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-01 21:19:10.378   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 21:19:10.380  1695  2310 I A       : NGA disabled due to not being eligible.
+12-01 21:19:10.384   522   914 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 21:19:10.387  1625  1639 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 21:19:10.387  1625  1973 I AiAiEcho: Predicting[0]: 
+12-01 21:19:10.387  1625  1973 I AiAiEcho: EchoTargets: 
+12-01 21:19:10.387  1625  1973 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 21:19:10.388  1625  1973 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 21:19:10.388  1625  1973 I AiAiEcho: Predicting[0]: 
+12-01 21:19:10.388  1625  1973 I AiAiEcho: EchoTargets: 
+12-01 21:19:10.388  1625  1973 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 21:19:10.390  1625  1973 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 21:19:10.390  1625  1973 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 21:19:10.390  1625  1973 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 21:19:10.394   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 21:19:10.408  4058  4111 D EGL_emulation: app_time_stats: avg=4470.27ms min=4470.27ms max=4470.27ms count=1
+12-01 21:19:10.450  4058  4129 D EGL_emulation: app_time_stats: avg=4480.86ms min=4480.86ms max=4480.86ms count=1
+12-01 21:19:10.693   825   825 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 21:19:10.790  1695  2459 W A       : Batch timed out; batchId=2 taskId=-1000003
+12-01 21:19:10.792   522  1769 D OomAdjuster: Not killing cached processes
+12-01 21:19:10.793   522  1769 W ProcessStats: Tracking association SourceState{3d96de4 com.google.android.dialer/10128 ImpBg #5989} whose proc state 6 is better than process ProcessState{df6b379 com.google.android.gms/10131 pkg=com.google.android.gms} proc state 8 (43 skipped)
+12-01 21:19:10.793   522  1769 W JobScheduler: Job didn't exist in JobStore: 38ce132 #u0a132/-1000003 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-01 21:19:10.800  1695  5500 D t       : Starting download: https://www.gstatic.com/android-search/hotword/x_google/7db96c566dbd33b2218d5799ec330d22/hotword.data
+12-01 21:19:10.800  1695  5500 V t       : Is http uri, downloading (uri: https://www.gstatic.com/android-search/hotword/x_google/7db96c566dbd33b2218d5799ec330d22/hotword.data)
+12-01 21:19:10.840  1695  5500 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1796159873959
+12-01 21:19:10.898  1695  5528 E SingleDataFileGroupPop: Failed to add file group 
+12-01 21:19:10.898  1695  5528 I A       : Download file group for language pack: en-US
+12-01 21:19:10.898  1695  5528 W A       : Locale en-US is not compatible, please check manifest exists
+12-01 21:19:10.898  1695  5528 I A       : Using proto config with mendel
+12-01 21:19:10.898  1695  5528 I A       : Proto config empty. Exit merge.
+12-01 21:19:10.899  1695  5528 E HotwordModelPopulator: HotwordLocaleConfig does not have a valid URL for model en-US, type OK_GOOGLE: en-US/hotword.data! This model will not be downloaded or updated
+12-01 21:19:10.899  1695  5528 I A       : Using proto config with mendel
+12-01 21:19:10.899  1695  5528 I A       : Proto config empty. Exit merge.
+12-01 21:19:10.899  1695  5528 I HotwordModelPopulator: #updateHotwordFileGroup group name: hotword_model_en-US_okhey, raw locale: en-US, locale: en-US
+12-01 21:19:10.899  1695  5500 I A       : Starting new batch; batchId=3 corpus=1004
+12-01 21:19:10.901  1695  2309 I MicroModelsUtil: #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1796159873959]
+12-01 21:19:10.901  1695  2309 I HotwordModelPopulator: Updated file group for locale 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/7db96c566dbd33b2218d5799ec330d22/hotword.data. Download already finished.
+12-01 21:19:11.411  6195  6195 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-01 21:19:11.418  1625  1639 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-01 21:19:11.418   522  2245 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-01 21:19:11.418   522  2245 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-01 21:19:11.418  1625  1973 I AiAiEcho: Predicting[0]: 
+12-01 21:19:11.418  1625  1973 I AiAiEcho: EchoTargets: 
+12-01 21:19:11.418  1625  1973 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 21:19:11.418  1625  1973 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 21:19:11.419  1625  1973 I AiAiEcho: Predicting[0]: 
+12-01 21:19:11.419  1625  1973 I AiAiEcho: EchoTargets: 
+12-01 21:19:11.419  1625  1973 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 21:19:11.419  1625  1973 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 21:19:11.419   522   522 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-01 21:19:11.419  1625  1973 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 21:19:11.419  1625  1973 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-01 21:19:11.420  1695  2310 I A       : NGA disabled due to not being eligible.
+12-01 21:19:11.420   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 21:19:11.422  6195  6195 D AndroidRuntime: Shutting down VM
+12-01 21:19:11.440  4058  4111 D EGL_emulation: app_time_stats: avg=1032.32ms min=1032.32ms max=1032.32ms count=1
+12-01 21:19:11.486  4058  4129 D EGL_emulation: app_time_stats: avg=518.24ms min=60.03ms max=976.45ms count=2
+12-01 21:19:11.696  1037  1037 D TelephonyManager: requestModemActivityInfo: Sending result to app: ModemActivityInfo{ mTimestamp=227437 mSleepTimeMs=0 mIdleTimeMs=227432 mActivityStatsTechSpecificInfo=[{mRat=UNKNOWN,mFrequencyRange=UNKNOWN,mTxTimeMs[]=[0, 0, 0, 0, 0],mRxTimeMs=0}]}
+12-01 21:19:11.696   825   825 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 21:19:11.903  1695  5528 I A       : Scheduled one-off task for batch; batchId=3 taskId=-1000004 corpora=[1004]
+12-01 21:19:11.903  1695  5528 I A       : Pending callbacks: 1
+12-01 21:19:12.334  6215  6215 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-01 21:19:12.334  6215  6215 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-01 21:19:12.346   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-01 21:19:12.346  6215  6216 I Gralloc4: mapper 4.x is not supported
+12-01 21:19:12.552     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-01 21:19:12.469  1091  1091 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=120.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=228208, downTime=228208, deviceId=-1, source=0x1002, displayId=0, eventId=-627043439 }
+12-01 21:19:12.470  1091  1091 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=120.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=228208, downTime=228208, deviceId=-1, source=0x1002, displayId=0, eventId=-789036906 }
+12-01 21:19:12.472   396  4933 D audioserver: FGS Logger Transaction failed
+12-01 21:19:12.472   396  4933 D audioserver: -129
+12-01 21:19:12.494  4058  4129 D EGL_emulation: app_time_stats: avg=1006.81ms min=1006.81ms max=1006.81ms count=1
+12-01 21:19:12.568   825   825 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 21:19:12.636   396   499 D audioserver: FGS Logger Transaction failed
+12-01 21:19:12.636   396   499 D audioserver: -129
+12-01 21:19:12.695   825   825 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 21:19:13.095  1091  1091 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=120.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=228836, downTime=228836, deviceId=-1, source=0x1002, displayId=0, eventId=-401171567 }
+12-01 21:19:13.096  1091  1091 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=120.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=228836, downTime=228836, deviceId=-1, source=0x1002, displayId=0, eventId=-868871446 }
+12-01 21:19:13.097   396  4933 D audioserver: FGS Logger Transaction failed
+12-01 21:19:13.097   396  4933 D audioserver: -129
+12-01 21:19:13.109   396   499 D AudioFlinger: mixer(0x708a4ddfa930) throttle end: throttle time(35)
+12-01 21:19:13.314   396   499 D audioserver: FGS Logger Transaction failed
+12-01 21:19:13.314   396   499 D audioserver: -129
+12-01 21:19:13.920  1091  1091 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1148.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=229661, downTime=229661, deviceId=-1, source=0x1002, displayId=0, eventId=-327853640 }
+12-01 21:19:13.920  1091  1091 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1148.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=229661, downTime=229661, deviceId=-1, source=0x1002, displayId=0, eventId=-446337238 }
+12-01 21:19:13.940  4058  4129 D EGL_emulation: app_time_stats: avg=234.53ms min=17.75ms max=745.90ms count=6
+12-01 21:19:14.194  1091  1091 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1148.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=229935, downTime=229935, deviceId=-1, source=0x1002, displayId=0, eventId=-665765855 }
+12-01 21:19:14.195  1091  1091 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1148.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=229935, downTime=229935, deviceId=-1, source=0x1002, displayId=0, eventId=-69366015 }
+12-01 21:19:14.466  1091  1091 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1148.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=230208, downTime=230208, deviceId=-1, source=0x1002, displayId=0, eventId=-71854607 }
+12-01 21:19:14.467  1091  1091 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1148.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=230208, downTime=230208, deviceId=-1, source=0x1002, displayId=0, eventId=-809004251 }
+12-01 21:19:14.739  1091  1091 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1148.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=230480, downTime=230480, deviceId=-1, source=0x1002, displayId=0, eventId=-808105271 }
+12-01 21:19:14.740  1091  1091 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1148.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=230480, downTime=230480, deviceId=-1, source=0x1002, displayId=0, eventId=-529951784 }
+12-01 21:19:15.011  1091  1091 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1148.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=230752, downTime=230752, deviceId=-1, source=0x1002, displayId=0, eventId=-765784626 }
+12-01 21:19:15.012  1091  1091 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=1148.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=230752, downTime=230752, deviceId=-1, source=0x1002, displayId=0, eventId=-194120787 }
+12-01 21:19:15.040  4058  4129 D EGL_emulation: app_time_stats: avg=274.92ms min=266.19ms max=283.20ms count=4
+12-01 21:19:16.181   341  4248 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 1868096
+12-01 21:19:16.900     0     0 I logd    : logdr: UID=0 GID=0 PID=6297 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-01 21:19:16.702   825   825 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
