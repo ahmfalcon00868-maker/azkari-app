@@ -1,0 +1,385 @@
+{
+ "name": "r18a2-favorites-add-remove-f12",
+ "package": "com.flc.azkari",
+ "continue_on_error": true,
+ "note": "جولة5-أ2 (تصحيح افتراض السيناريو: التطبيق يبدأ بـ9 مفضلات): إضافة نجمة + وصف قبل/بعد (F12) + إعادة تشغيل + إزالة أول عنصر من شاشة المفضلة + إعادة تشغيل، مع dump_prefs قبل/بعد كل خطوة.",
+ "steps": [
+  {
+   "action": "launch"
+  },
+  {
+   "action": "sleep",
+   "ms": 9000
+  },
+  {
+   "action": "tap_text",
+   "text": "متابعة",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 3000
+  },
+  {
+   "action": "tap_text",
+   "text": "مركز الإشعارات",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "tap_text",
+   "text": "متوازن",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "tap_text",
+   "text": "متابعة",
+   "optional": true
+  },
+  {
+   "action": "tap_text",
+   "text": "تم",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 4000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "assert_screen",
+   "any": [
+    "المهام اليومية"
+   ],
+   "gate": true
+  },
+  {
+   "action": "dump_prefs",
+   "name": "baseline"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "baseline"
+  },
+  {
+   "action": "tap_tab",
+   "text": "الأذكار",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "tap_text",
+   "text": "أذكار الصباح",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 3000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "dump",
+   "name": "01_reader_before_star"
+  },
+  {
+   "action": "shot",
+   "name": "01_reader_before_star"
+  },
+  {
+   "action": "assert_text",
+   "text": "إضافة إلى المفضلة",
+   "gate": true
+  },
+  {
+   "action": "logcat_mark",
+   "name": "before_star"
+  },
+  {
+   "action": "tap_desc",
+   "desc": "إضافة إلى المفضلة",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "dump",
+   "name": "02_reader_after_star"
+  },
+  {
+   "action": "shot",
+   "name": "02_reader_after_star"
+  },
+  {
+   "action": "assert_text",
+   "text": "إزالة من المفضلة",
+   "gate": true
+  },
+  {
+   "action": "dump_prefs",
+   "name": "after_add"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "after_add"
+  },
+  {
+   "action": "force_stop"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "launch",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 9000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_tab",
+   "text": "الأذكار",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "tap_text",
+   "text": "أذكار الصباح",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 3000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "dump",
+   "name": "03_after_restart_reader"
+  },
+  {
+   "action": "shot",
+   "name": "03_after_restart_reader"
+  },
+  {
+   "action": "assert_text",
+   "text": "إزالة من المفضلة",
+   "gate": true
+  },
+  {
+   "action": "dump_prefs",
+   "name": "after_restart_reader"
+  },
+  {
+   "action": "tap_tab",
+   "text": "المزيد",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "tap_text",
+   "text": "المفضلة",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "dump",
+   "name": "04_favorites_list"
+  },
+  {
+   "action": "shot",
+   "name": "04_favorites_list"
+  },
+  {
+   "action": "assert_text",
+   "text": "أذكار الصباح",
+   "gate": true
+  },
+  {
+   "action": "dump_prefs",
+   "name": "before_remove"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "before_remove"
+  },
+  {
+   "action": "tap_desc",
+   "desc": "إزالة من المفضلة",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dump",
+   "name": "05_after_remove"
+  },
+  {
+   "action": "shot",
+   "name": "05_after_remove"
+  },
+  {
+   "action": "dump_prefs",
+   "name": "after_remove"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "after_remove"
+  },
+  {
+   "action": "force_stop"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "launch",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 9000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_tab",
+   "text": "المزيد",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "tap_text",
+   "text": "المفضلة",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "dump",
+   "name": "06_after_restart_removed"
+  },
+  {
+   "action": "shot",
+   "name": "06_after_restart_removed"
+  },
+  {
+   "action": "assert_text",
+   "text": "أذكار الصباح",
+   "gate": true
+  },
+  {
+   "action": "dump_prefs",
+   "name": "after_restart_removed"
+  },
+  {
+   "action": "assert_no_crash",
+   "gate": true
+  },
+  {
+   "action": "logcat_mark",
+   "name": "final"
+  }
+ ]
+}
