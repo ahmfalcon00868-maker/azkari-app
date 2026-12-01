@@ -92,4 +92,70 @@ void main() {
       );
     });
   });
+
+  group('F13 — خطة التحديث: علم العادة فقط، بلا مواظبة', () {
+    test('اكتمال الصباح في يوم جديد = تصفير اليوم + ضبط علم الصباح', () {
+      final plan = DailyTaskCompletion.plan(
+        category: 'morning',
+        tasksDate: '2026-11-25',
+        today: '2026-11-26',
+        alreadyRecorded: true, // من الأمس: يجب ألا يمنع تسجيل اليوم
+      );
+      expect(plan.newDay, isTrue);
+      expect(plan.dateToPersist, '2026-11-26');
+      expect(plan.flagKey, 'taskMorningDone');
+      expect(plan.writesFlag, isTrue);
+    });
+
+    test('اكتمال المساء أول مرة اليوم = ضبط العلم فقط', () {
+      final plan = DailyTaskCompletion.plan(
+        category: 'evening',
+        tasksDate: '2026-11-26',
+        today: '2026-11-26',
+        alreadyRecorded: false,
+      );
+      expect(plan.newDay, isFalse);
+      expect(plan.dateToPersist, isNull);
+      expect(plan.flagKey, 'taskEveningDone');
+    });
+
+    test('اكتمال النوم مرة ثانية في اليوم = لا كتابة', () {
+      final plan = DailyTaskCompletion.plan(
+        category: 'sleep',
+        tasksDate: '2026-11-26',
+        today: '2026-11-26',
+        alreadyRecorded: true,
+      );
+      expect(plan.writesFlag, isFalse);
+      expect(plan.flagKey, isNull);
+      expect(plan.newDay, isFalse);
+    });
+
+    test('فئة بلا عادة (صلاة/استيقاظ) = لا علم ولا تغيير في اليوم', () {
+      for (final cat in <String>['prayer', 'wakeup', 'daily', 'supplications']) {
+        final plan = DailyTaskCompletion.plan(
+          category: cat,
+          tasksDate: '2026-11-26',
+          today: '2026-11-26',
+          alreadyRecorded: false,
+        );
+        expect(plan.flagKey, isNull, reason: cat);
+        expect(plan.newDay, isFalse, reason: cat);
+      }
+    });
+
+    test('الخطة لا تحمل أي مفهوم للمواظبة (سلسلة/أفضل سلسلة/آخر نشاط)', () {
+      final plan = DailyTaskCompletion.plan(
+        category: 'morning',
+        tasksDate: '2026-11-26',
+        today: '2026-11-26',
+        alreadyRecorded: false,
+      );
+      // نوع الخطة يحمل مفاتيح المهام والتاريخ فقط؛ لا حقول مواظبة إطلاقًا.
+      expect(plan.toString(), isNotEmpty);
+      expect(plan.flagKey, 'taskMorningDone');
+      expect(plan.dateToPersist, isNull);
+      expect(plan.newDay, isFalse);
+    });
+  });
 }

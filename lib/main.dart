@@ -1138,7 +1138,9 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
     }
   }
 
-  void recordDailyActivity({String? completedCategory}) {
+  /// المواظبة اليومية — **بلا أي علاقة بإنجاز عادات الأذكار**.
+  /// السلوك كما كان قبل جولة الإصلاحات: سلسلة/أفضل سلسلة/آخر نشاط + حفظ شامل.
+  void recordDailyActivity() {
     final now = DateTime.now();
     final today = now.toIso8601String().split('T').first;
     final yesterday =
@@ -1154,44 +1156,56 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
       lastActiveDate = today;
     }
 
-    if (completedCategory == 'morning') taskMorningDone = true;
-    if (completedCategory == 'evening') taskEveningDone = true;
-    if (completedCategory == 'sleep') taskSleepDone = true;
     saveAllState();
   }
 
-  /// F13: تُسجَّل عادة اليوم عند **اكتمال** فئة الأذكار فقط (حدث الإنجاز)،
+  /// F13: تُضبط عادة اليوم عند **اكتمال** فئة الأذكار فقط (حدث الإنجاز)،
   /// لا عند فتح القارئ. آمنة للتكرار: العلامة اليومية تمنع التسجيل مرتين.
+  ///
+  /// **لا تمسّ المواظبة**: لا استدعاء لـ recordDailyActivity، ولا تغيير في
+  /// currentStreak / bestStreak / lastActiveDate. تكتب مفاتيح المهام فقط.
   void recordCategoryCompletion(String category) {
     final String today = DateTime.now().toIso8601String().split('T').first;
-    if (tasksDate != today) {
+    final String? currentKey = DailyTaskCompletion.flagKeyFor(category);
+    final bool alreadyRecorded = currentKey == 'taskMorningDone'
+        ? taskMorningDone
+        : currentKey == 'taskEveningDone'
+            ? taskEveningDone
+            : currentKey == 'taskSleepDone'
+                ? taskSleepDone
+                : false;
+
+    final DailyTaskUpdate update = DailyTaskCompletion.plan(
+      category: category,
+      tasksDate: tasksDate,
+      today: today,
+      alreadyRecorded: alreadyRecorded,
+    );
+
+    if (update.newDay) {
       // يوم جديد: صفّ المهام يبدأ فارغًا (نفس سلوك بدء التشغيل) دون أي مساس
-      // ببيانات أخرى أو بالمفضلة.
+      // ببيانات أخرى أو بالمفضلة أو بالمواظبة.
       tasksDate = today;
       taskMorningDone = false;
       taskEveningDone = false;
       taskSleepDone = false;
-      widget.prefs.setString('tasksDate', today);
+      final p = widget.prefs;
+      p.setString('tasksDate', today);
+      p.setBool('taskMorningDone', false);
+      p.setBool('taskEveningDone', false);
+      p.setBool('taskSleepDone', false);
     }
-    final String? key = DailyTaskCompletion.flagKeyFor(category);
+
+    final String? key = update.flagKey;
     if (key == null) {
-      // فئة بلا صف عادة: تُحدَّث المواظبة فقط، كما كان يحدث قبل الإصلاح.
-      recordDailyActivity();
+      // لا عادة لهذه الفئة، أو سُجّلت اليوم بالفعل ⇒ لا كتابة ولا تغيير.
       return;
     }
-    final bool alreadyRecorded = key == 'taskMorningDone'
-        ? taskMorningDone
-        : key == 'taskEveningDone'
-            ? taskEveningDone
-            : taskSleepDone;
-    if (DailyTaskCompletion.shouldRecord(
-      allDone: true,
-      alreadyRecorded: alreadyRecorded,
-    )) {
-      recordDailyActivity(completedCategory: category);
-    } else {
-      saveLightState();
-    }
+    if (key == 'taskMorningDone') taskMorningDone = true;
+    if (key == 'taskEveningDone') taskEveningDone = true;
+    if (key == 'taskSleepDone') taskSleepDone = true;
+    widget.prefs.setBool(key, true);
+    setState(() {});
   }
 
   bool isSecondDayOrLater() {

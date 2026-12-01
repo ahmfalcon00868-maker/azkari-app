@@ -36,4 +36,46 @@ class DailyTaskCompletion {
     required bool alreadyRecorded,
   }) =>
       allDone && !alreadyRecorded;
+
+  /// خطة تحديث «المهام اليومية» عند اكتمال فئة.
+  ///
+  /// **لا تحتوي أي حقل مواظبة** (سلسلة/أفضل سلسلة/آخر نشاط): إنجاز العادة
+  /// منفصل تمامًا عن المواظبة، ولا يغيّر أيًّا منها.
+  static DailyTaskUpdate plan({
+    required String category,
+    required String tasksDate,
+    required String today,
+    required bool alreadyRecorded,
+  }) {
+    final bool newDay = tasksDate != today;
+    final String? key = flagKeyFor(category);
+    final bool recordedToday = !newDay && alreadyRecorded;
+    final bool writesFlag =
+        key != null && shouldRecord(allDone: true, alreadyRecorded: recordedToday);
+    return DailyTaskUpdate(
+      flagKey: writesFlag ? key : null,
+      newDay: newDay,
+      dateToPersist: newDay ? today : null,
+    );
+  }
+}
+
+/// ما يجب كتابته في التخزين بعد اكتمال فئة — مفاتيح المهام فقط.
+class DailyTaskUpdate {
+  const DailyTaskUpdate({
+    this.flagKey,
+    this.newDay = false,
+    this.dateToPersist,
+  });
+
+  /// مفتاح العادة المراد ضبطه، أو `null` إن لم يكن هناك ما يُكتب.
+  final String? flagKey;
+
+  /// هل بدأ يوم جديد (يلزم تصفير صف المهام)؟
+  final bool newDay;
+
+  /// التاريخ الجديد الذي يُكتب في `tasksDate` (فقط عند تغيّر اليوم).
+  final String? dateToPersist;
+
+  bool get writesFlag => flagKey != null;
 }

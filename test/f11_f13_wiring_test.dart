@@ -118,15 +118,61 @@ void main() {
       );
     });
 
-    test('لا يستدعي التسجيل بالتصنيف إلا من المسار المُصلَح', () {
+    test('إنجاز العادة لا يستدعي المواظبة ولا يلمس حقولها', () {
+      final int start = mainDart
+          .indexOf('  void recordCategoryCompletion(String category) {');
+      expect(start, greaterThan(0));
+      final int end =
+          mainDart.indexOf('  Future<void> saveFavoritesNow()', start);
+      expect(end, greaterThan(start));
+      final String body = mainDart.substring(start, end);
+
+      expect(body.contains('recordDailyActivity'), isFalse,
+          reason: 'لا يجوز توسيع تعريف المواظبة من مسار إنجاز العادة');
+      expect(body.contains('currentStreak'), isFalse);
+      expect(body.contains('bestStreak'), isFalse);
+      expect(body.contains('lastActiveDate'), isFalse);
+      expect(body.contains('saveAllState'), isFalse,
+          reason: 'الحفظ الشامل يكتب المواظبة؛ يُكتب مفاتيح المهام فقط');
+      // يكتب مفاتيح المهام الموجودة فقط.
+      expect(body.contains("setBool('taskMorningDone'"), isTrue);
+      expect(body.contains("setBool('taskEveningDone'"), isTrue);
+      expect(body.contains("setBool('taskSleepDone'"), isTrue);
+      expect(body.contains("setString('tasksDate'"), isTrue);
+      // لا يوجد أي تمرير لتصنيف إلى المواظبة في التطبيق كله.
+      expect(mainDart.contains('completedCategory'), isFalse);
+    });
+
+    test('مسار المواظبة القديم (ختم السور) كما هو', () {
+      // سورة الملك/الكهف تضبط علمها ثم تُحدّث المواظبة بالطريقة القديمة.
+      final int surah =
+          mainDart.indexOf('if (surahNum == 67) s.taskMulkDone = true;');
+      expect(surah, greaterThan(0));
+      final String around = mainDart.substring(surah, surah + 320);
+      expect(around.contains('s.taskKahfDone = true;'), isTrue);
+      expect(around.contains('s.recordDailyActivity();'), isTrue);
+      // المواظبة نفسها بلا وسيط وبلا منطق عادات داخلها.
+      final int def = mainDart.indexOf('  void recordDailyActivity() {');
+      expect(def, greaterThan(0));
+      final String streakBody =
+          mainDart.substring(def, mainDart.indexOf('saveAllState();', def));
+      expect(streakBody.contains('currentStreak += 1'), isTrue);
+      expect(streakBody.contains('bestStreak = currentStreak'), isTrue);
+      expect(streakBody.contains('lastActiveDate = today'), isTrue);
+      expect(streakBody.contains('taskMorningDone'), isFalse);
+      expect(streakBody.contains('taskEveningDone'), isFalse);
+      expect(streakBody.contains('taskSleepDone'), isFalse);
+    });
+
+    test('المواظبة تُستدعى من مسار ختم السور فقط', () {
       expect(
-        RegExp(r'recordDailyActivity\(completedCategory:')
-            .allMatches(mainDart)
-            .length,
+        RegExp(r's\.recordDailyActivity\(').allMatches(mainDart).length,
         1,
-        reason: 'التمرير بالتصنيف يجب أن يكون من داخل recordCategoryCompletion فقط',
+        reason: 'لا مسار جديد يغيّر المواظبة',
       );
     });
+  });
+
   });
 
   group('F12 — لا زر نجمة بلا وصف دلالي', () {
