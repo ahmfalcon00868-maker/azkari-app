@@ -35,7 +35,7 @@
 
 لا يوجد Flutter SDK في بيئة العمل، لذلك التنفيذ تم عبر CI الفعلي للمستودع (`.github/workflows/ci_checks.yml`: `flutter pub get` → `tool/release_guard.py` → `flutter analyze` → `flutter test`).
 
-**أحدث تشغيل للرأس `fcc1e10`: run `46629017933` — SUCCESS**
+**أحدث تشغيل: run `46629396670` على الرأس `de259cc` (الكود + الوثائق) — SUCCESS، وقبله `46629017933` على الكود نفسه — SUCCESS**
 
 | الخطوة | النتيجة |
 |---|---|
