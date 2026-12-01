@@ -1,8 +1,8 @@
 {
- "name": "r18u-habits-sleep",
+ "name": "r18s-habits-sleep",
  "package": "com.flc.azkari",
  "continue_on_error": true,
- "note": "إكمال «أذكار النوم» بضغطات عدّاد محسوبة من تخطيط مستقر، ثم تحقق من تسجيل العادة مرة واحدة (ضغطات زائدة) + البقاء بعد إعادة التشغيل.",
+ "note": "إكمال «أذكار النوم» بضغطات عدّاد على مواضع موثوقة (غير مقصوصة، بعيدة عن زرّ الإضافة)، ثم تحقق من تسجيل العادة مرة واحدة والبقاء بعد إعادة التشغيل.",
  "steps": [
   {
    "action": "launch"
@@ -114,7 +114,7 @@
   },
   {
    "action": "sleep",
-   "ms": 800
+   "ms": 1200
   },
   {
    "action": "dump_prefs",
@@ -129,45 +129,6 @@
    "ms": 1200
   },
   {
-   "action": "tap_xy",
-   "x": 360,
-   "y": 978
-  },
-  {
-   "action": "sleep",
-   "ms": 150
-  },
-  {
-   "action": "tap_xy",
-   "x": 360,
-   "y": 978
-  },
-  {
-   "action": "sleep",
-   "ms": 150
-  },
-  {
-   "action": "tap_xy",
-   "x": 360,
-   "y": 978
-  },
-  {
-   "action": "sleep",
-   "ms": 150
-  },
-  {
-   "action": "swipe",
-   "x1": 360,
-   "y1": 1300,
-   "x2": 360,
-   "y2": 950,
-   "ms": 250
-  },
-  {
-   "action": "sleep",
-   "ms": 1200
-  },
-  {
    "action": "swipe",
    "x1": 360,
    "y1": 1300,
@@ -182,11 +143,38 @@
   {
    "action": "tap_xy",
    "x": 360,
-   "y": 1248
+   "y": 628
   },
   {
    "action": "sleep",
-   "ms": 150
+   "ms": 200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 628
+  },
+  {
+   "action": "sleep",
+   "ms": 200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 628
+  },
+  {
+   "action": "sleep",
+   "ms": 200
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
   },
   {
    "action": "swipe",
@@ -199,87 +187,6 @@
   {
    "action": "sleep",
    "ms": 1200
-  },
-  {
-   "action": "swipe",
-   "x1": 360,
-   "y1": 1300,
-   "x2": 360,
-   "y2": 950,
-   "ms": 250
-  },
-  {
-   "action": "sleep",
-   "ms": 1200
-  },
-  {
-   "action": "tap_xy",
-   "x": 360,
-   "y": 1194
-  },
-  {
-   "action": "sleep",
-   "ms": 150
-  },
-  {
-   "action": "swipe",
-   "x1": 360,
-   "y1": 1300,
-   "x2": 360,
-   "y2": 950,
-   "ms": 250
-  },
-  {
-   "action": "sleep",
-   "ms": 1200
-  },
-  {
-   "action": "tap_xy",
-   "x": 360,
-   "y": 1274
-  },
-  {
-   "action": "sleep",
-   "ms": 150
-  },
-  {
-   "action": "tap_xy",
-   "x": 360,
-   "y": 1274
-  },
-  {
-   "action": "sleep",
-   "ms": 150
-  },
-  {
-   "action": "tap_xy",
-   "x": 360,
-   "y": 1274
-  },
-  {
-   "action": "sleep",
-   "ms": 150
-  },
-  {
-   "action": "swipe",
-   "x1": 360,
-   "y1": 1300,
-   "x2": 360,
-   "y2": 950,
-   "ms": 250
-  },
-  {
-   "action": "sleep",
-   "ms": 1200
-  },
-  {
-   "action": "tap_xy",
-   "x": 360,
-   "y": 1354
-  },
-  {
-   "action": "sleep",
-   "ms": 150
   },
   {
    "action": "swipe",
@@ -308,11 +215,20 @@
   {
    "action": "tap_xy",
    "x": 360,
-   "y": 1173
+   "y": 548
   },
   {
    "action": "sleep",
-   "ms": 150
+   "ms": 200
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
   },
   {
    "action": "swipe",
@@ -341,11 +257,140 @@
   {
    "action": "tap_xy",
    "x": 360,
-   "y": 1263
+   "y": 494
   },
   {
    "action": "sleep",
-   "ms": 150
+   "ms": 200
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 950,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 591
+  },
+  {
+   "action": "sleep",
+   "ms": 200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 591
+  },
+  {
+   "action": "sleep",
+   "ms": 200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 591
+  },
+  {
+   "action": "sleep",
+   "ms": 200
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 950,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 671
+  },
+  {
+   "action": "sleep",
+   "ms": 200
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 950,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 950,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 473
+  },
+  {
+   "action": "sleep",
+   "ms": 200
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
   },
   {
    "action": "swipe",
@@ -382,6 +427,24 @@
   {
    "action": "sleep",
    "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 200
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
   },
   {
    "action": "sleep",
@@ -402,63 +465,6 @@
   {
    "action": "shot",
    "name": "zz_reader_done"
-  },
-  {
-   "action": "tap_xy",
-   "x": 360,
-   "y": 1263
-  },
-  {
-   "action": "sleep",
-   "ms": 250
-  },
-  {
-   "action": "tap_xy",
-   "x": 360,
-   "y": 1263
-  },
-  {
-   "action": "sleep",
-   "ms": 250
-  },
-  {
-   "action": "tap_xy",
-   "x": 360,
-   "y": 1263
-  },
-  {
-   "action": "sleep",
-   "ms": 250
-  },
-  {
-   "action": "tap_xy",
-   "x": 360,
-   "y": 1263
-  },
-  {
-   "action": "sleep",
-   "ms": 250
-  },
-  {
-   "action": "tap_xy",
-   "x": 360,
-   "y": 1263
-  },
-  {
-   "action": "sleep",
-   "ms": 250
-  },
-  {
-   "action": "sleep",
-   "ms": 1500
-  },
-  {
-   "action": "dump_prefs",
-   "name": "after_extra_taps"
-  },
-  {
-   "action": "logcat_mark",
-   "name": "after_extra_taps"
   },
   {
    "action": "tap_tab",
@@ -512,6 +518,10 @@
    "name": "zz_home_after_restart"
   },
   {
+   "action": "dump_prefs",
+   "name": "after_restart_home"
+  },
+  {
    "action": "tap_tab",
    "text": "الأذكار",
    "gate": true
@@ -541,7 +551,7 @@
   },
   {
    "action": "sleep",
-   "ms": 800
+   "ms": 1200
   },
   {
    "action": "dump",
