@@ -23,6 +23,7 @@ import 'data/azkar_data.dart';
 import 'screens/explore_islamic_screen.dart';
 import 'screens/quran_screen.dart';
 import 'screens/more_screen.dart';
+import 'widgets/favorite_star_button.dart';
 import 'widgets/tasbih_skins.dart';
 import 'services/daily_task_completion.dart';
 import 'services/volume_button_service.dart';
@@ -6910,20 +6911,18 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
                                     icon: const Icon(Icons.share_rounded,
                                         size: 20, color: AppColors.skyBlue),
                                   ),
-                                  IconButton(
-                                    visualDensity: VisualDensity.compact,
+                                  FavoriteStarButton(
+                                    isFavorite: item.favorite,
+                                    addLabel: s.tr('إضافة إلى المفضلة',
+                                        'Add to favorites'),
+                                    removeLabel: s.tr('إزالة من المفضلة',
+                                        'Remove from favorites'),
+                                    color: AppColors.skyBlue,
                                     onPressed: () {
                                       item.favorite = !item.favorite;
                                       s.saveLightState();
                                       setState(() {});
                                     },
-                                    icon: Icon(
-                                      item.favorite
-                                          ? Icons.star_rounded
-                                          : Icons.star_border_rounded,
-                                      size: 22,
-                                      color: AppColors.skyBlue,
-                                    ),
                                   ),
                                 ],
                               ),
