@@ -144,6 +144,23 @@ void main() {
       }
     });
 
+    test('فئة بلا عادة مع tasksDate مختلف: لا كتابة ولا تصفير ولا تاريخ', () {
+      for (final cat in <String>['prayer', 'wakeup', 'daily', 'supplications']) {
+        final plan = DailyTaskCompletion.plan(
+          category: cat,
+          tasksDate: '2026-01-01', // يوم قديم
+          today: '2026-11-26',
+          alreadyRecorded: true,
+        );
+        expect(plan.writesFlag, isFalse, reason: cat);
+        expect(plan.flagKey, isNull, reason: cat);
+        expect(plan.newDay, isFalse,
+            reason: '$cat: لا يجوز طلب تصفير يوم جديد لفئة بلا عادة');
+        expect(plan.dateToPersist, isNull,
+            reason: '$cat: لا يجوز تغيير tasksDate لفئة بلا عادة');
+      }
+    });
+
     test('الخطة لا تحمل أي مفهوم للمواظبة (سلسلة/أفضل سلسلة/آخر نشاط)', () {
       final plan = DailyTaskCompletion.plan(
         category: 'morning',

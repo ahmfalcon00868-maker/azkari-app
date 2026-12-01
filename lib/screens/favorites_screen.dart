@@ -22,7 +22,8 @@ class FavoritesScreen extends StatefulWidget {
   final List<ZikrItem> Function() itemsProvider;
 
   /// إزالة تفضيل عنصر + حفظ الحالة فورًا (ينفّذه التطبيق، وينتظر الكتابة).
-  final Future<void> Function(ZikrItem item) onRemoveFavorite;
+  /// `false` = فشل الحفظ: لا تُعتبر الإزالة ناجحة ويبقى العنصر ظاهرًا.
+  final Future<bool> Function(ZikrItem item) onRemoveFavorite;
 
   final String lang;
   final bool isDarkMode;
@@ -51,15 +52,32 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   Future<void> _remove(ZikrItem item) async {
     if (_savingIds.contains(item.id)) return;
     setState(() => _savingIds.add(item.id));
+
+    bool ok = false;
     try {
       // لا تُعتبر الإزالة منتهية قبل اكتمال الكتابة في التخزين.
-      await widget.onRemoveFavorite(item);
+      ok = await widget.onRemoveFavorite(item);
+    } catch (_) {
+      ok = false;
     } finally {
       if (mounted) {
         setState(() => _savingIds.remove(item.id));
       } else {
         _savingIds.remove(item.id);
       }
+    }
+
+    if (!ok && mounted) {
+      // فشل الحفظ: العنصر يبقى في القائمة، ونُبلغ المستخدم صراحةً.
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(_t(
+            'تعذّر حفظ التغيير — بقيت الذكر مفضلة. حاول مرة أخرى.',
+            'Could not save — the zikr stays a favorite. Please try again.',
+            'Kaydedilemedi — zikir favori olarak kaldı. Tekrar deneyin.',
+          )),
+        ),
+      );
     }
   }
 

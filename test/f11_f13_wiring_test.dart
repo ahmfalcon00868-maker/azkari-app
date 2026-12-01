@@ -124,7 +124,7 @@ void main() {
           .indexOf('  void recordCategoryCompletion(String category) {');
       expect(start, greaterThan(0));
       final int end =
-          mainDart.indexOf('  Future<void> saveFavoritesNow()', start);
+          mainDart.indexOf('  Future<bool> saveFavoritesNow()', start);
       expect(end, greaterThan(start));
       final String body = mainDart.substring(start, end);
 
@@ -142,6 +142,13 @@ void main() {
       expect(body.contains("setString('tasksDate'"), isTrue);
       // لا يوجد أي تمرير لتصنيف إلى المواظبة في التطبيق كله.
       expect(mainDart.contains('completedCategory'), isFalse);
+
+      // الفئة بلا عادة تُفحص **قبل** أي تعديل على tasksDate أو تصفير الأعلام.
+      final int guard = body.indexOf('if (currentKey == null) return;');
+      final int firstMutation = body.indexOf('tasksDate = today;');
+      expect(guard, greaterThan(0));
+      expect(firstMutation, greaterThan(guard),
+          reason: 'لا تغيير في tasksDate قبل التأكد أن للفئة عادة');
     });
 
     test('مسار المواظبة القديم (ختم السور) كما هو', () {
@@ -195,39 +202,51 @@ void main() {
   });
 
   group('F11 — الحفظ الفوري للمفضلة في الكود الفعلي', () {
-    test('التطبيق يوفّر حفظًا فوريًا بانتظار الكتابة', () {
-      expect(mainDart.contains('Future<void> saveFavoritesNow()'), isTrue);
-      expect(mainDart.contains('await FavoritesStore.saveNow('), isTrue);
+    test('التطبيق يوفّر حفظًا فوريًا بانتظار الكتابة ويعيد نجاحها', () {
+      expect(mainDart.contains('Future<bool> saveFavoritesNow()'), isTrue);
+      expect(mainDart.contains('FavoritesStore.saveNow(widget.prefs, azkarList)'),
+          isTrue);
+      expect(mainDart.contains('final bool ok = await saveFavoritesNow();'), isTrue);
       final store =
           File('lib/services/favorites_store.dart').readAsStringSync();
       expect(store.contains("prefs.setString(key,"), isTrue);
       expect(store.contains("'azkarState'"), isTrue);
     });
 
-    test('النجمة في القارئ تستخدم الحفظ الفوري', () {
+    test('النجمة في القارئ تستخدم المسار الذي يتراجع عند فشل الحفظ', () {
       final int star = mainDart.indexOf('FavoriteStarButton(');
-      final int save = mainDart.indexOf('await s.saveFavoritesNow()', star);
+      final int call = mainDart.indexOf('s.setFavoriteAndSave(', star);
       expect(star, greaterThan(0));
-      expect(save, greaterThan(star), reason: 'الحفظ الفوري يأتي من زر النجمة');
-      expect(save - star, lessThan(1200));
-      final String block = mainDart.substring(star, save);
-      expect(block.contains('item.favorite = !item.favorite'), isTrue);
-      expect(block.contains('setState'), isTrue);
+      expect(call, greaterThan(star));
+      expect(call - star, lessThan(1200));
+      // التراجع نفسه موجود في دالة الحالة.
+      final int setter = mainDart.indexOf(
+          'Future<bool> setFavoriteAndSave(ZikrItem item, {required bool value}) async {');
+      expect(setter, greaterThan(0));
+      final String body = mainDart.substring(
+          setter, mainDart.indexOf('return ok;', setter));
+      expect(body.contains('if (!ok)'), isTrue);
+      expect(body.contains('item.favorite = previous;'), isTrue);
+      expect(body.contains('setState'), isTrue);
     });
 
     test('إزالة المفضلة في الشاشة والدرج تستخدم الحفظ الفوري', () {
       expect(
-        RegExp(r'await s\.saveFavoritesNow\(\)').allMatches(mainDart).length,
-        greaterThanOrEqualTo(2),
+        RegExp(r'await s\.setFavoriteAndSave\(').allMatches(mainDart).length,
+        greaterThanOrEqualTo(3),
+        reason: 'النجمة + تبويب المزيد + الدرج',
       );
       final favorites =
           File('lib/screens/favorites_screen.dart').readAsStringSync();
       // الشاشة تنتظر انتهاء الحفظ قبل اعتبار الإزالة منتهية.
       expect(favorites.contains('await widget.onRemoveFavorite(item)'), isTrue);
       expect(
-        favorites.contains('Future<void> Function(ZikrItem item) onRemoveFavorite'),
+        favorites.contains('Future<bool> Function(ZikrItem item) onRemoveFavorite'),
         isTrue,
       );
+      // فشل الحفظ: لا إخفاء للعنصر + إبلاغ المستخدم.
+      expect(favorites.contains('if (!ok && mounted)'), isTrue);
+      expect(favorites.contains('تعذّر حفظ التغيير'), isTrue);
     });
 
     test('بقية الحفظ (العدادات/التسبيح) لم تصبح فورية', () {

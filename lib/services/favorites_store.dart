@@ -13,6 +13,10 @@ import '../data/azkar_data.dart';
 ///
 /// لا يغيّر صيغة التخزين ولا يمسّ أي مفتاح آخر، ولا يحذف عناصر: يكتب القائمة
 /// كاملة كما هي في الذاكرة.
+/// دالة كتابة واحدة (مفتاح/قيمة) تُرجع نجاح الكتابة.
+/// تُمرَّر في الاختبارات لمحاكاة فشل `SharedPreferences.setString`.
+typedef ZikrStateWriter = Future<bool> Function(String key, String value);
+
 class FavoritesStore {
   const FavoritesStore._();
 
@@ -23,26 +27,51 @@ class FavoritesStore {
   static String encode(Iterable<ZikrItem> items) =>
       jsonEncode(items.map((ZikrItem e) => e.toJson()).toList());
 
-  /// يكتب القائمة كاملة وينتظر اكتمال الكتابة.
+  /// يكتب القائمة كاملة عبر دالة كتابة معلنة وينتظر اكتمالها.
+  ///
+  /// **`false` = فشل** (كذلك أي استثناء)، وليس نجاحًا: لا نتجاهل القيمة
+  /// الراجعة من `SharedPreferences.setString`.
+  static Future<bool> saveWith(
+    Iterable<ZikrItem> items,
+    ZikrStateWriter write,
+  ) async {
+    try {
+      return await write(key, encode(items));
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// يكتب القائمة كاملة وينتظر اكتمال الكتابة؛ `false` تعني فشل الحفظ.
   static Future<bool> saveNow(
           SharedPreferences prefs, Iterable<ZikrItem> items) =>
-      prefs.setString(key, encode(items));
+      saveWith(items, prefs.setString);
 
-  /// تفضيل/إزالة تفضيل عنصر واحد فقط دون المساس بغيره،
-  /// ثم كتابة كاملة فورية. يعيد نتيجة الكتابة.
+  /// تفضيل/إزالة تفضيل عنصر واحد فقط دون المساس بغيره، ثم كتابة كاملة فورية
+  /// بانتظار النتيجة. عند فشل الحفظ يُعاد `favorite` إلى قيمته السابقة
+  /// (تراجع في الذاكرة) وتُعاد `false` — لا تُعتبر العملية ناجحة.
   static Future<bool> setFavoriteNow(
     SharedPreferences prefs,
     List<ZikrItem> items, {
     required int id,
     required bool favorite,
-  }) {
+    ZikrStateWriter? write,
+  }) async {
+    ZikrItem? target;
     for (final ZikrItem item in items) {
       if (item.id == id) {
-        item.favorite = favorite;
+        target = item;
         break;
       }
     }
-    return saveNow(prefs, items);
+    if (target == null) return false;
+    final bool previous = target.favorite;
+    target.favorite = favorite;
+    final bool ok = await saveWith(items, write ?? prefs.setString);
+    if (!ok) {
+      target.favorite = previous;
+    }
+    return ok;
   }
 
   /// يقرأ ما حُفظ فعليًا في التخزين (للاختبار والتحقق).

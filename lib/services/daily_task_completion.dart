@@ -47,11 +47,16 @@ class DailyTaskCompletion {
     required String today,
     required bool alreadyRecorded,
   }) {
-    final bool newDay = tasksDate != today;
     final String? key = flagKeyFor(category);
+    if (key == null) {
+      // فئة بلا عادة: لا كتابة، ولا تصفير، ولا تغيير في tasksDate
+      // حتى لو كان التاريخ مختلفًا عن اليوم.
+      return const DailyTaskUpdate();
+    }
+    final bool newDay = tasksDate != today;
     final bool recordedToday = !newDay && alreadyRecorded;
     final bool writesFlag =
-        key != null && shouldRecord(allDone: true, alreadyRecorded: recordedToday);
+        shouldRecord(allDone: true, alreadyRecorded: recordedToday);
     return DailyTaskUpdate(
       flagKey: writesFlag ? key : null,
       newDay: newDay,

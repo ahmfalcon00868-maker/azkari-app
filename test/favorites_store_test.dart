@@ -120,16 +120,120 @@ void main() {
       expect(FavoritesStore.decode('{}'), isEmpty);
     });
 
-    test('معرّف غير موجود لا يغيّر أي شيء ويحفظ كما هو', () async {
+    test('معرّف غير موجود: لا تغيير ولا كتابة، ويعيد false', () async {
       final prefs = await SharedPreferences.getInstance();
       final items = <ZikrItem>[zikr(id: 1, count: 4, favorite: true)];
 
-      await FavoritesStore.setFavoriteNow(prefs, items, id: 999, favorite: false);
+      final ok =
+          await FavoritesStore.setFavoriteNow(prefs, items, id: 999, favorite: false);
 
+      expect(ok, isFalse);
+      expect(items.single.favorite, isTrue);
+      expect(prefs.getString('azkarState'), isNull);
+    });
+
+    test('نجاح الكتابة يعيد true ويخزّن القائمة كاملة', () async {
+      final prefs = await SharedPreferences.getInstance();
+      final items = <ZikrItem>[
+        zikr(id: 1, count: 3, favorite: false),
+        zikr(id: 2, count: 8, favorite: true),
+      ];
+
+      final ok =
+          await FavoritesStore.setFavoriteNow(prefs, items, id: 1, favorite: true);
+
+      expect(ok, isTrue);
       final saved = FavoritesStore.decode(prefs.getString('azkarState'));
-      expect(saved.single['id'], 1);
-      expect(saved.single['count'], 4);
-      expect(saved.single['favorite'], isTrue);
+      expect(saved.map((e) => e['favorite']).toList(), <bool>[true, true]);
+      expect(saved.map((e) => e['count']).toList(), <int>[3, 8]);
+    });
+
+    test('فشل الكتابة (false) يُعامل كفشل: لا يُتجاهل ولا يُحفظ', () async {
+      final prefs = await SharedPreferences.getInstance();
+      final items = <ZikrItem>[zikr(id: 5, count: 2, favorite: true)];
+
+      final ok = await FavoritesStore.setFavoriteNow(
+        prefs,
+        items,
+        id: 5,
+        favorite: false,
+        write: (String key, String value) async => false,
+      );
+
+      expect(ok, isFalse);
+      // تراجع في الذاكرة: العنصر بقي مفضلًا.
+      expect(items.single.favorite, isTrue);
+      // لا شيء كُتب في التخزين: لا فقدان للتفضيل.
+      expect(prefs.getString('azkarState'), isNull);
+    });
+
+    test('فشل الكتابة لا يمسّ بقية القائمة ولا العدادات', () async {
+      final prefs = await SharedPreferences.getInstance();
+      final items = <ZikrItem>[
+        zikr(id: 1, count: 7, favorite: true),
+        zikr(id: 2, count: 4, favorite: true),
+        zikr(id: 3, count: 1, favorite: false),
+      ];
+      // حالة سابقة محفوظة بنجاح.
+      await FavoritesStore.saveNow(prefs, items);
+      final before = prefs.getString('azkarState');
+
+      final ok = await FavoritesStore.setFavoriteNow(
+        prefs,
+        items,
+        id: 1,
+        favorite: false,
+        write: (String key, String value) async => false,
+      );
+
+      expect(ok, isFalse);
+      expect(items.map((e) => e.favorite).toList(), <bool>[true, true, false]);
+      expect(items.map((e) => e.count).toList(), <int>[7, 4, 1]);
+      expect(items.map((e) => e.id).toList(), <int>[1, 2, 3]);
+      // التخزين كما هو تمامًا (لم تُكتب نسخة ناقصة).
+      expect(prefs.getString('azkarState'), before);
+    });
+
+    test('استثناء أثناء الكتابة يُعامل كفشل ولا يرمي للخارج', () async {
+      final prefs = await SharedPreferences.getInstance();
+      final items = <ZikrItem>[zikr(id: 9, count: 5, favorite: true)];
+
+      final ok = await FavoritesStore.setFavoriteNow(
+        prefs,
+        items,
+        id: 9,
+        favorite: false,
+        write: (String key, String value) async =>
+            throw StateError('disk full'),
+      );
+
+      expect(ok, isFalse);
+      expect(items.single.favorite, isTrue);
+      expect(prefs.getString('azkarState'), isNull);
+    });
+
+    test('saveWith: تُعيد ما ترجعه الكتابة بالضبط', () async {
+      final items = <ZikrItem>[zikr(id: 1)];
+      expect(
+        await FavoritesStore.saveWith(items, (k, v) async => true),
+        isTrue,
+      );
+      expect(
+        await FavoritesStore.saveWith(items, (k, v) async => false),
+        isFalse,
+      );
+      expect(
+        await FavoritesStore.saveWith(
+            items, (k, v) async => throw Exception('boom')),
+        isFalse,
+      );
+    });
+
+    test('saveNow تُعيد bool ولا تتجاهل نتيجة setString', () async {
+      final prefs = await SharedPreferences.getInstance();
+      final ok = await FavoritesStore.saveNow(prefs, <ZikrItem>[zikr(id: 2)]);
+      expect(ok, isTrue);
+      expect(prefs.getString('azkarState'), isNotNull);
     });
   });
 }

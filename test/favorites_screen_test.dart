@@ -23,7 +23,7 @@ ZikrItem zikr({
 
 Widget harness({
   required List<ZikrItem> Function() provider,
-  required Future<void> Function(ZikrItem) onRemove,
+  required Future<bool> Function(ZikrItem) onRemove,
   String lang = 'ar',
 }) {
   return MaterialApp(
@@ -45,7 +45,7 @@ void main() {
     ];
     await tester.pumpWidget(harness(
       provider: () => saved.where((z) => z.favorite).toList(),
-      onRemove: (_) async {},
+      onRemove: (_) async => true,
     ));
     await tester.pumpAndSettle();
 
@@ -60,7 +60,7 @@ void main() {
     final saved = <ZikrItem>[zikr(id: 33)]..first.favorite = false;
     await tester.pumpWidget(harness(
       provider: () => saved.where((z) => z.favorite).toList(),
-      onRemove: (_) async {},
+      onRemove: (_) async => true,
     ));
     await tester.pumpAndSettle();
 
@@ -83,6 +83,7 @@ void main() {
       onRemove: (item) async {
         removed.add(item);
         item.favorite = false; // نفس ما ينفّذه التطبيق (احتفاظ بالذكر)
+        return true;
       },
     ));
     await tester.pumpAndSettle();
@@ -110,7 +111,7 @@ void main() {
 
     await tester.pumpWidget(harness(
       provider: () => saved.where((z) => z.favorite).toList(),
-      onRemove: (_) async {},
+      onRemove: (_) async => true,
     ));
     await tester.pumpAndSettle();
     expect(find.text('ذكر أضيف لاحقًا'), findsNothing);
@@ -119,7 +120,7 @@ void main() {
     saved.first.favorite = true;
     await tester.pumpWidget(harness(
       provider: () => saved.where((z) => z.favorite).toList(),
-      onRemove: (_) async {},
+      onRemove: (_) async => true,
     ));
     await tester.pumpAndSettle();
     expect(find.text('ذكر أضيف لاحقًا'), findsOneWidget);
@@ -129,7 +130,7 @@ void main() {
     final saved = <ZikrItem>[zikr(id: 11)];
     await tester.pumpWidget(harness(
       provider: () => saved.where((z) => z.favorite).toList(),
-      onRemove: (_) async {},
+      onRemove: (_) async => true,
     ));
     await tester.pumpAndSettle();
 
@@ -140,7 +141,7 @@ void main() {
     final saved = <ZikrItem>[zikr(id: 11, text: 'Saved zikr')];
     await tester.pumpWidget(harness(
       provider: () => saved.where((z) => z.favorite).toList(),
-      onRemove: (_) async {},
+      onRemove: (_) async => true,
       lang: 'en',
     ));
     await tester.pumpAndSettle();
@@ -159,6 +160,7 @@ void main() {
       onRemove: (item) async {
         await saveFinished.future; // محاكاة كتابة بطيئة في التخزين
         item.favorite = false;
+        return true;
       },
     ));
     await tester.pumpAndSettle();
@@ -187,5 +189,61 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('ذكر محفوظ أول'), findsNothing);
     expect(find.text('لا توجد أذكار مفضلة بعد'), findsOneWidget);
+  });
+
+  testWidgets('F11 — فشل الحفظ: العنصر يبقى مفضلًا ولا يختفي', (tester) async {
+    final saved = <ZikrItem>[zikr(id: 11, text: 'ذكر محفوظ أول')];
+
+    await tester.pumpWidget(harness(
+      provider: () => saved.where((z) => z.favorite).toList(),
+      // فشل حفظ: الذاكرة تعود للحالة السابقة كما يفعل التطبيق.
+      onRemove: (item) async {
+        item.favorite = false;
+        final bool ok = false;
+        if (!ok) item.favorite = true; // تراجع
+        return ok;
+      },
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.descendant(
+      of: find.byKey(const ValueKey<String>('favorite-11')),
+      matching: find.byType(IconButton),
+    ));
+    await tester.pumpAndSettle();
+
+    // لم تُحذف ولم تختفِ: ما زالت مفضلة وظاهرة، ورسالة الخطأ ظاهرة.
+    expect(find.text('ذكر محفوظ أول'), findsOneWidget);
+    expect(saved.single.favorite, isTrue);
+    expect(find.textContaining('تعذّر حفظ التغيير'), findsOneWidget);
+    // الزر عاد قابلًا للضغط بعد انتهاء المحاولة.
+    final IconButton button = tester.widget<IconButton>(find.descendant(
+      of: find.byKey(const ValueKey<String>('favorite-11')),
+      matching: find.byType(IconButton),
+    ));
+    expect(button.onPressed, isNotNull);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+  });
+
+  testWidgets('F11 — نجاح الحفظ: العنصر يختفي بلا رسالة خطأ', (tester) async {
+    final saved = <ZikrItem>[zikr(id: 12, text: 'ذكر محفوظ ثانٍ')];
+
+    await tester.pumpWidget(harness(
+      provider: () => saved.where((z) => z.favorite).toList(),
+      onRemove: (item) async {
+        item.favorite = false;
+        return true;
+      },
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.descendant(
+      of: find.byKey(const ValueKey<String>('favorite-12')),
+      matching: find.byType(IconButton),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text('ذكر محفوظ ثانٍ'), findsNothing);
+    expect(find.textContaining('تعذّر حفظ التغيير'), findsNothing);
   });
 }

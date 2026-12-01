@@ -122,7 +122,8 @@ class MoreHubScreen extends StatefulWidget {
   final List<ZikrItem> Function()? favoritesProvider;
 
   /// إزالة تفضيل عنصر مع حفظ فوري (بانتظار اكتمال الكتابة).
-  final Future<void> Function(ZikrItem item)? onRemoveFavorite;
+  /// `false` = فشل الحفظ (يبقى العنصر مفضلًا).
+  final Future<bool> Function(ZikrItem item)? onRemoveFavorite;
 
   /// حجم الخط المختار في التطبيق + خط الأذكار (لشاشة المفضلة).
   final double fontScale;
@@ -375,7 +376,7 @@ class _MoreHubScreenState extends State<MoreHubScreen> {
               builder: (_) => FavoritesScreen(
                 itemsProvider: provider,
                 onRemoveFavorite: widget.onRemoveFavorite ??
-                    (ZikrItem _) async {},
+                    (ZikrItem _) async => false,
                 lang: lang,
                 isDarkMode: dark,
                 fontScale: widget.fontScale,

@@ -1166,15 +1166,17 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
   /// **لا تمسّ المواظبة**: لا استدعاء لـ recordDailyActivity، ولا تغيير في
   /// currentStreak / bestStreak / lastActiveDate. تكتب مفاتيح المهام فقط.
   void recordCategoryCompletion(String category) {
-    final String today = DateTime.now().toIso8601String().split('T').first;
+    // أولًا: هل لهذه الفئة عادة يومية فعلًا؟ إن لا، فلا مساس بـ tasksDate
+    // ولا بتصفير الأعلام ولا بأي كتابة — حتى لو اختلف التاريخ عن اليوم.
     final String? currentKey = DailyTaskCompletion.flagKeyFor(category);
+    if (currentKey == null) return;
+
+    final String today = DateTime.now().toIso8601String().split('T').first;
     final bool alreadyRecorded = currentKey == 'taskMorningDone'
         ? taskMorningDone
         : currentKey == 'taskEveningDone'
             ? taskEveningDone
-            : currentKey == 'taskSleepDone'
-                ? taskSleepDone
-                : false;
+            : taskSleepDone;
 
     final DailyTaskUpdate update = DailyTaskCompletion.plan(
       category: category,
@@ -1211,8 +1213,23 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
 
   /// حفظ المفضلة فورًا (F11): كتابة `azkarState` كاملة بانتظار اكتمال الكتابة،
   /// بدل تأجيل `saveLightState` 450ms. لا يغيّر توقيت بقية العدادات.
-  Future<void> saveFavoritesNow() async {
-    await FavoritesStore.saveNow(widget.prefs, azkarList);
+  /// `true` = كُتبت الحالة فعلًا في التخزين. `false` = فشل الحفظ
+  /// (قيمة `setString` الراجعة `false` أو استثناء) — لا يُتجاهل أبدًا.
+  Future<bool> saveFavoritesNow() =>
+      FavoritesStore.saveNow(widget.prefs, azkarList);
+
+  /// ضبط/إزالة تفضيل عنصر مع حفظ فوري، وتراجع كامل عند الفشل:
+  /// تُعاد `favorite` لقيمتها السابقة في الذاكرة والواجهة، وتُعاد `false`.
+  Future<bool> setFavoriteAndSave(ZikrItem item, {required bool value}) async {
+    final bool previous = item.favorite;
+    item.favorite = value;
+    setState(() {});
+    final bool ok = await saveFavoritesNow();
+    if (!ok) {
+      item.favorite = previous;
+      setState(() {});
+    }
+    return ok;
   }
 
   bool isSecondDayOrLater() {
@@ -2453,10 +2470,9 @@ class _MainShellScreenState extends State<MainShellScreen> {
         fontScale: s.fontScale,
         fontFamily: s.azkarFontFamily,
         onRemoveFavorite: (ZikrItem item) async {
-          item.favorite = false;
-          setState(() {});
-          await s.saveFavoritesNow();
+          final bool ok = await s.setFavoriteAndSave(item, value: false);
           s.saveLightState();
+          return ok;
         },
       ),
     ];
@@ -2943,10 +2959,10 @@ class _MainShellScreenState extends State<MainShellScreen> {
                           .where((ZikrItem z) => z.favorite)
                           .toList(),
                       onRemoveFavorite: (ZikrItem item) async {
-                        item.favorite = false;
-                        setState(() {});
-                        await s.saveFavoritesNow();
+                        final bool ok =
+                            await s.setFavoriteAndSave(item, value: false);
                         s.saveLightState();
+                        return ok;
                       },
                       lang: s.appLang,
                       isDarkMode: s.isDarkMode,
@@ -6890,10 +6906,12 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
                                         'Remove from favorites'),
                                     color: AppColors.skyBlue,
                                     onPressed: () async {
-                                      item.favorite = !item.favorite;
-                                      setState(() {});
-                                      // F11: حفظ فوري للمفضلة (بانتظار الكتابة).
-                                      await s.saveFavoritesNow();
+                                      // F11: حفظ فوري + تراجع كامل عند الفشل.
+                                      await s.setFavoriteAndSave(item,
+                                          value: !item.favorite);
+                                      // إعادة بناء القارئ لإظهار الحالة النهائية
+                                      // (بعد التراجع أيضًا).
+                                      if (mounted) setState(() {});
                                       // بقية العدادات تبقى على مسارها المؤجّل.
                                       s.saveLightState();
                                     },
