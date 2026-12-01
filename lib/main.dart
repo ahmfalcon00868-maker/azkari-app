@@ -27,6 +27,7 @@ import 'screens/more_screen.dart';
 import 'widgets/favorite_star_button.dart';
 import 'widgets/tasbih_skins.dart';
 import 'services/daily_task_completion.dart';
+import 'services/favorites_store.dart';
 import 'services/volume_button_service.dart';
 import 'services/reminder_bootstrap.dart';
 import 'services/widget_sync_logic.dart';
@@ -1206,6 +1207,12 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
     if (key == 'taskSleepDone') taskSleepDone = true;
     widget.prefs.setBool(key, true);
     setState(() {});
+  }
+
+  /// حفظ المفضلة فورًا (F11): كتابة `azkarState` كاملة بانتظار اكتمال الكتابة،
+  /// بدل تأجيل `saveLightState` 450ms. لا يغيّر توقيت بقية العدادات.
+  Future<void> saveFavoritesNow() async {
+    await FavoritesStore.saveNow(widget.prefs, azkarList);
   }
 
   bool isSecondDayOrLater() {
@@ -2445,10 +2452,11 @@ class _MainShellScreenState extends State<MainShellScreen> {
             s.azkarList.where((ZikrItem z) => z.favorite).toList(),
         fontScale: s.fontScale,
         fontFamily: s.azkarFontFamily,
-        onRemoveFavorite: (ZikrItem item) {
+        onRemoveFavorite: (ZikrItem item) async {
           item.favorite = false;
-          s.saveLightState();
           setState(() {});
+          await s.saveFavoritesNow();
+          s.saveLightState();
         },
       ),
     ];
@@ -2934,10 +2942,11 @@ class _MainShellScreenState extends State<MainShellScreen> {
                       itemsProvider: () => s.azkarList
                           .where((ZikrItem z) => z.favorite)
                           .toList(),
-                      onRemoveFavorite: (ZikrItem item) {
+                      onRemoveFavorite: (ZikrItem item) async {
                         item.favorite = false;
-                        s.saveLightState();
                         setState(() {});
+                        await s.saveFavoritesNow();
+                        s.saveLightState();
                       },
                       lang: s.appLang,
                       isDarkMode: s.isDarkMode,
@@ -6880,10 +6889,13 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
                                     removeLabel: s.tr('إزالة من المفضلة',
                                         'Remove from favorites'),
                                     color: AppColors.skyBlue,
-                                    onPressed: () {
+                                    onPressed: () async {
                                       item.favorite = !item.favorite;
-                                      s.saveLightState();
                                       setState(() {});
+                                      // F11: حفظ فوري للمفضلة (بانتظار الكتابة).
+                                      await s.saveFavoritesNow();
+                                      // بقية العدادات تبقى على مسارها المؤجّل.
+                                      s.saveLightState();
                                     },
                                   ),
                                 ],

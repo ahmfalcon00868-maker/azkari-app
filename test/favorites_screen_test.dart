@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -21,7 +23,7 @@ ZikrItem zikr({
 
 Widget harness({
   required List<ZikrItem> Function() provider,
-  required void Function(ZikrItem) onRemove,
+  required Future<void> Function(ZikrItem) onRemove,
   String lang = 'ar',
 }) {
   return MaterialApp(
@@ -43,7 +45,7 @@ void main() {
     ];
     await tester.pumpWidget(harness(
       provider: () => saved.where((z) => z.favorite).toList(),
-      onRemove: (_) {},
+      onRemove: (_) async {},
     ));
     await tester.pumpAndSettle();
 
@@ -58,7 +60,7 @@ void main() {
     final saved = <ZikrItem>[zikr(id: 33)]..first.favorite = false;
     await tester.pumpWidget(harness(
       provider: () => saved.where((z) => z.favorite).toList(),
-      onRemove: (_) {},
+      onRemove: (_) async {},
     ));
     await tester.pumpAndSettle();
 
@@ -78,7 +80,7 @@ void main() {
 
     await tester.pumpWidget(harness(
       provider: () => saved.where((z) => z.favorite).toList(),
-      onRemove: (item) {
+      onRemove: (item) async {
         removed.add(item);
         item.favorite = false; // نفس ما ينفّذه التطبيق (احتفاظ بالذكر)
       },
@@ -108,7 +110,7 @@ void main() {
 
     await tester.pumpWidget(harness(
       provider: () => saved.where((z) => z.favorite).toList(),
-      onRemove: (_) {},
+      onRemove: (_) async {},
     ));
     await tester.pumpAndSettle();
     expect(find.text('ذكر أضيف لاحقًا'), findsNothing);
@@ -117,7 +119,7 @@ void main() {
     saved.first.favorite = true;
     await tester.pumpWidget(harness(
       provider: () => saved.where((z) => z.favorite).toList(),
-      onRemove: (_) {},
+      onRemove: (_) async {},
     ));
     await tester.pumpAndSettle();
     expect(find.text('ذكر أضيف لاحقًا'), findsOneWidget);
@@ -127,7 +129,7 @@ void main() {
     final saved = <ZikrItem>[zikr(id: 11)];
     await tester.pumpWidget(harness(
       provider: () => saved.where((z) => z.favorite).toList(),
-      onRemove: (_) {},
+      onRemove: (_) async {},
     ));
     await tester.pumpAndSettle();
 
@@ -138,12 +140,52 @@ void main() {
     final saved = <ZikrItem>[zikr(id: 11, text: 'Saved zikr')];
     await tester.pumpWidget(harness(
       provider: () => saved.where((z) => z.favorite).toList(),
-      onRemove: (_) {},
+      onRemove: (_) async {},
       lang: 'en',
     ));
     await tester.pumpAndSettle();
 
     expect(find.text('Favorites'), findsOneWidget);
     expect(find.text('Saved zikr'), findsOneWidget);
+  });
+
+  testWidgets('F11 — الإزالة لا تُعتبر منتهية قبل اكتمال الحفظ',
+      (tester) async {
+    final saved = <ZikrItem>[zikr(id: 11, text: 'ذكر محفوظ أول')];
+    final Completer<void> saveFinished = Completer<void>();
+
+    await tester.pumpWidget(harness(
+      provider: () => saved.where((z) => z.favorite).toList(),
+      onRemove: (item) async {
+        await saveFinished.future; // محاكاة كتابة بطيئة في التخزين
+        item.favorite = false;
+      },
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.descendant(
+      of: find.byKey(const ValueKey<String>('favorite-11')),
+      matching: find.byType(IconButton),
+    ));
+    await tester.pump();
+
+    // أثناء الحفظ: العنصر ما زال ظاهرًا، والزر معطّل ومؤشّر تقدّم ظاهر.
+    expect(find.text('ذكر محفوظ أول'), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    final IconButton button = tester.widget<IconButton>(find.descendant(
+      of: find.byKey(const ValueKey<String>('favorite-11')),
+      matching: find.byType(IconButton),
+    ));
+    expect(button.onPressed, isNull);
+
+    // الضغط مرة أخرى أثناء الحفظ لا يُنفّذ إزالة ثانية.
+    await tester.tap(find.byType(IconButton), warnIfMissed: false);
+    await tester.pump();
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+
+    saveFinished.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('ذكر محفوظ أول'), findsNothing);
+    expect(find.text('لا توجد أذكار مفضلة بعد'), findsOneWidget);
   });
 }

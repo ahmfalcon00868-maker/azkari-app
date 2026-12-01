@@ -21,8 +21,8 @@ class FavoritesScreen extends StatefulWidget {
   /// مصدر المفضلة الحالي (كائنات الحالة نفسها، ليست نسخة).
   final List<ZikrItem> Function() itemsProvider;
 
-  /// إزالة تفضيل عنصر + حفظ الحالة (ينفّذه التطبيق).
-  final void Function(ZikrItem item) onRemoveFavorite;
+  /// إزالة تفضيل عنصر + حفظ الحالة فورًا (ينفّذه التطبيق، وينتظر الكتابة).
+  final Future<void> Function(ZikrItem item) onRemoveFavorite;
 
   final String lang;
   final bool isDarkMode;
@@ -34,6 +34,9 @@ class FavoritesScreen extends StatefulWidget {
 }
 
 class _FavoritesScreenState extends State<FavoritesScreen> {
+  /// عناصر جارٍ إزالتها وحفظها — تُعطَّل أزرارها حتى ينتهي الحفظ.
+  final Set<int> _savingIds = <int>{};
+
   String _t(String ar, String en, String tr) {
     switch (widget.lang) {
       case 'en':
@@ -45,9 +48,19 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
     }
   }
 
-  void _remove(ZikrItem item) {
-    widget.onRemoveFavorite(item);
-    if (mounted) setState(() {});
+  Future<void> _remove(ZikrItem item) async {
+    if (_savingIds.contains(item.id)) return;
+    setState(() => _savingIds.add(item.id));
+    try {
+      // لا تُعتبر الإزالة منتهية قبل اكتمال الكتابة في التخزين.
+      await widget.onRemoveFavorite(item);
+    } finally {
+      if (mounted) {
+        setState(() => _savingIds.remove(item.id));
+      } else {
+        _savingIds.remove(item.id);
+      }
+    }
   }
 
   @override
@@ -136,9 +149,18 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                             visualDensity: VisualDensity.compact,
                             tooltip: _t('إزالة من المفضلة',
                                 'Remove from favorites', 'Favorilerden çıkar'),
-                            onPressed: () => _remove(item),
-                            icon: const Icon(Icons.star_rounded,
-                                size: 22, color: accent),
+                            onPressed: _savingIds.contains(item.id)
+                                ? null
+                                : () => _remove(item),
+                            icon: _savingIds.contains(item.id)
+                                ? const SizedBox(
+                                    width: 18,
+                                    height: 18,
+                                    child: CircularProgressIndicator(
+                                        strokeWidth: 2),
+                                  )
+                                : const Icon(Icons.star_rounded,
+                                    size: 22, color: accent),
                           ),
                         ],
                       ),

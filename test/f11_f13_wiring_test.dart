@@ -58,7 +58,8 @@ void main() {
   group('F13 — تسجيل عادة اليوم من حدث الاكتمال فقط', () {
     test('التسجيل مربوط بمنطق خالص قابل للاختبار', () {
       expect(mainDart.contains('DailyTaskCompletion.isCategoryComplete'), isTrue);
-      expect(mainDart.contains('DailyTaskCompletion.shouldRecord'), isTrue);
+      expect(mainDart.contains('DailyTaskCompletion.plan'), isTrue);
+      expect(mainDart.contains('DailyTaskUpdate'), isTrue);
       expect(mainDart.contains('DailyTaskCompletion.flagKeyFor'), isTrue);
     });
 
@@ -173,8 +174,6 @@ void main() {
     });
   });
 
-  });
-
   group('F12 — لا زر نجمة بلا وصف دلالي', () {
     test('القارئ يستخدم الزر الموحّد ذا الوصف المتغيّر', () {
       expect(mainDart.contains('FavoriteStarButton('), isTrue);
@@ -192,6 +191,51 @@ void main() {
       expect(star.contains('label: label'), isTrue);
       expect(star.contains('tooltip:'), isTrue);
       expect(star.contains('currentLabel'), isTrue);
+    });
+  });
+
+  group('F11 — الحفظ الفوري للمفضلة في الكود الفعلي', () {
+    test('التطبيق يوفّر حفظًا فوريًا بانتظار الكتابة', () {
+      expect(mainDart.contains('Future<void> saveFavoritesNow()'), isTrue);
+      expect(mainDart.contains('await FavoritesStore.saveNow('), isTrue);
+      final store =
+          File('lib/services/favorites_store.dart').readAsStringSync();
+      expect(store.contains("prefs.setString(key,"), isTrue);
+      expect(store.contains("'azkarState'"), isTrue);
+    });
+
+    test('النجمة في القارئ تستخدم الحفظ الفوري', () {
+      final int star = mainDart.indexOf('FavoriteStarButton(');
+      final int save = mainDart.indexOf('await s.saveFavoritesNow()', star);
+      expect(star, greaterThan(0));
+      expect(save, greaterThan(star), reason: 'الحفظ الفوري يأتي من زر النجمة');
+      expect(save - star, lessThan(1200));
+      final String block = mainDart.substring(star, save);
+      expect(block.contains('item.favorite = !item.favorite'), isTrue);
+      expect(block.contains('setState'), isTrue);
+    });
+
+    test('إزالة المفضلة في الشاشة والدرج تستخدم الحفظ الفوري', () {
+      expect(
+        RegExp(r'await s\.saveFavoritesNow\(\)').allMatches(mainDart).length,
+        greaterThanOrEqualTo(2),
+      );
+      final favorites =
+          File('lib/screens/favorites_screen.dart').readAsStringSync();
+      // الشاشة تنتظر انتهاء الحفظ قبل اعتبار الإزالة منتهية.
+      expect(favorites.contains('await widget.onRemoveFavorite(item)'), isTrue);
+      expect(
+        favorites.contains('Future<void> Function(ZikrItem item) onRemoveFavorite'),
+        isTrue,
+      );
+    });
+
+    test('بقية الحفظ (العدادات/التسبيح) لم تصبح فورية', () {
+      final int light = mainDart.indexOf('  void saveLightState() {');
+      expect(light, greaterThan(0));
+      final String body = mainDart.substring(light, light + 700);
+      expect(body.contains('Timer(const Duration(milliseconds: 450)'), isTrue);
+      expect(body.contains('await'), isFalse);
     });
   });
 }

@@ -121,8 +121,8 @@ class MoreHubScreen extends StatefulWidget {
   /// مصدر المفضلة الحقيقي من حالة التطبيق (F11). عند غيابه يبقى النص الإرشادي.
   final List<ZikrItem> Function()? favoritesProvider;
 
-  /// إزالة تفضيل عنصر مع حفظ الحالة.
-  final void Function(ZikrItem item)? onRemoveFavorite;
+  /// إزالة تفضيل عنصر مع حفظ فوري (بانتظار اكتمال الكتابة).
+  final Future<void> Function(ZikrItem item)? onRemoveFavorite;
 
   /// حجم الخط المختار في التطبيق + خط الأذكار (لشاشة المفضلة).
   final double fontScale;
@@ -374,7 +374,8 @@ class _MoreHubScreenState extends State<MoreHubScreen> {
             Navigator.of(context).push(MaterialPageRoute<void>(
               builder: (_) => FavoritesScreen(
                 itemsProvider: provider,
-                onRemoveFavorite: widget.onRemoveFavorite ?? (ZikrItem _) {},
+                onRemoveFavorite: widget.onRemoveFavorite ??
+                    (ZikrItem _) async {},
                 lang: lang,
                 isDarkMode: dark,
                 fontScale: widget.fontScale,
