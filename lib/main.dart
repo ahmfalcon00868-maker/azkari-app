@@ -24,6 +24,7 @@ import 'screens/explore_islamic_screen.dart';
 import 'screens/quran_screen.dart';
 import 'screens/more_screen.dart';
 import 'widgets/tasbih_skins.dart';
+import 'services/daily_task_completion.dart';
 import 'services/volume_button_service.dart';
 import 'services/reminder_bootstrap.dart';
 import 'services/widget_sync_logic.dart';
@@ -1155,6 +1156,40 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
     if (completedCategory == 'evening') taskEveningDone = true;
     if (completedCategory == 'sleep') taskSleepDone = true;
     saveAllState();
+  }
+
+  /// F13: تُسجَّل عادة اليوم عند **اكتمال** فئة الأذكار فقط (حدث الإنجاز)،
+  /// لا عند فتح القارئ. آمنة للتكرار: العلامة اليومية تمنع التسجيل مرتين.
+  void recordCategoryCompletion(String category) {
+    final String today = DateTime.now().toIso8601String().split('T').first;
+    if (tasksDate != today) {
+      // يوم جديد: صفّ المهام يبدأ فارغًا (نفس سلوك بدء التشغيل) دون أي مساس
+      // ببيانات أخرى أو بالمفضلة.
+      tasksDate = today;
+      taskMorningDone = false;
+      taskEveningDone = false;
+      taskSleepDone = false;
+      widget.prefs.setString('tasksDate', today);
+    }
+    final String? key = DailyTaskCompletion.flagKeyFor(category);
+    if (key == null) {
+      // فئة بلا صف عادة: تُحدَّث المواظبة فقط، كما كان يحدث قبل الإصلاح.
+      recordDailyActivity();
+      return;
+    }
+    final bool alreadyRecorded = key == 'taskMorningDone'
+        ? taskMorningDone
+        : key == 'taskEveningDone'
+            ? taskEveningDone
+            : taskSleepDone;
+    if (DailyTaskCompletion.shouldRecord(
+      allDone: true,
+      alreadyRecorded: alreadyRecorded,
+    )) {
+      recordDailyActivity(completedCategory: category);
+    } else {
+      saveLightState();
+    }
   }
 
   bool isSecondDayOrLater() {
@@ -6976,9 +7011,14 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
                                 s.playTapFeedback(stronger: justFinished, silentChime: true);
                                 if (justFinished) {
                                   s.totalAzkarCompleted += 1;
-                                  final allDone =
-                                      items.every((z) => z.count >= z.target);
+                                  final bool allDone =
+                                      DailyTaskCompletion.isCategoryComplete(
+                                          items);
                                   if (allDone) {
+                                    // F13: الإنجاز يُسجَّل هنا فقط (اكتمال الفئة)،
+                                    // مرة واحدة في اليوم، وليس عند فتح القارئ.
+                                    s.recordCategoryCompletion(
+                                        widget.category);
                                     _showCompletionCelebration(catLabel);
                                   }
                                 }
