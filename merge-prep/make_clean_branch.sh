@@ -163,7 +163,8 @@ if [ "$APPLY" -eq 1 ]; then
      "$PREP/files.tsv" "$PREP/extra-files.txt" \
      "$PREP/make_clean_branch.sh" "$PREP/verify.sh" merge-prep/
   chmod +x merge-prep/make_clean_branch.sh merge-prep/verify.sh
-  ok "نُسخت 7 ملفات من حزمة merge-prep"
+  git add -A merge-prep
+  ok "نُسخت 7 ملفات من حزمة merge-prep (وأُضيفت للفهرسة)"
 else
   warn "معاينة: كانت ستُنسخ حزمة merge-prep (7 ملفات)"
 fi
