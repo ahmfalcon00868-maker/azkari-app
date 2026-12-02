@@ -130,7 +130,9 @@
 | CI على `05e4dae` — run [`46708489470`](https://github.com/ahmfalcon00868-maker/azkari-app/actions/runs/46708489470) | **SUCCESS** — Analyze & Test: `flutter analyze` بلا أخطاء · **285 اختبارًا ناجحًا** · Release Guard |
 | CI على رأس الوثائق — run `46708897900` | SUCCESS (نفس النتائج) |
 | بناء APK — run [`46714794768`](https://github.com/ahmfalcon00868-maker/azkari-app/actions/runs/46714794768) | SUCCESS — ملفات تطبيق مبنية مطابقة لـ`05e4dae` |
-| `flutter analyze` / `flutter test` محليًا | **غير ممكن**: لا Flutter/Dart/Java في الساندبوكس — البديل: تطابق بايتي مثبت + CI التاريخي + CI تلقائي بمجرد دفع الفرع |
+| CI على رأس فرع التطوير `a52bc8b` (2026-12-02) — run [`46884519834`](https://github.com/ahmfalcon00868-maker/azkari-app/actions/runs/46884519834) | ✅ **SUCCESS**: Release guard ✔ · Analyze ✔ · Run tests ✔ · Report test count ✔ (كود التطبيق في هذا الرأس = `05e4dae` حرفيًا) |
+| CI على `78413a4` — run `46884173277` | ✅ SUCCESS (نفس الخطوات) |
+| `flutter analyze` / `flutter test` محليًا | **غير ممكن**: لا Flutter/Dart/Java في الساندبوكس — البديل: تطابق بايتي مثبت + CI التاريخي + CI الجديد على رأس الفرع |
 
 **لماذا التطابق البايتي كافٍ:** فرع الدمج يُبنى بنسخ الملفات من `05e4dae` نفسها (`git checkout 05e4dae -- <paths>`)، والتحقق `git diff --stat 05e4dae HEAD -- lib test pubspec.yaml pubspec.lock android_custom .github tool` أعطى **0 سطر** في التجربة المعزولة.
 
