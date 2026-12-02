@@ -16,6 +16,16 @@
     swipe {x1,y1,x2,y2,ms} · scroll_up / scroll_down
     shot {name} · dump {name} · assert_text {text} · assert_no_text {text}
     assert_running {package} · assert_nodes {min} · logcat_mark {name}
+    shell {cmd, name} · assert_shell_contains {name, contains, absent}
+    prefs_snapshot {name} · assert_prefs_same {ref} · assert_prefs_differs {ref}
+
+`shell` ينفّذ أمرًا خامًا على الجهاز (جذر adbd عندما يكون `adb root` فعّالًا) ويحفظ
+مخرجاته في `shell/<name>.txt`؛ يقبل `{var:NAME}` لاستبدال قيم محفوظة (مثل صلاحيات
+أصلية أُخذت بـ`stat` لاستعادتها لاحقًا) و`allow_fail: true` لتجاهل رمز الخروج.
+
+`prefs_snapshot` و`assert_prefs_same/differs` تبني بصمة (SHA-256) لقيمة مفتاح
+`azkarState` المقروءة من القرص لحظة التنفيذ، لتُثبت أن كتابة معينة **حدثت فعلًا**
+أو **لم تحدث إطلاقًا** — لا مجرد أن صلاحيات ملف تغيّرت.
 
 كل خطوة تقبل `optional: true` (لا تُسقط التشغيل) و`shot: true` (صورة بعد التنفيذ).
 """
@@ -200,6 +210,82 @@ class Runner:
         with open(path, "w", encoding="utf-8") as handle:
             handle.write("\n".join(new) + ("\n" if new else ""))
         return os.path.relpath(path, self.out)
+
+
+    # ── أدوات حقن الفشل والتحقق من التخزين (QA فقط) ────────────────────────
+    def _prefs_file(self, pkg: str) -> str:
+        return f"/data/data/{pkg}/shared_prefs/FlutterSharedPreferences.xml"
+
+    def _azkar_snapshot(self, pkg: str, key: str = "azkarState") -> dict:
+        """بصمة قيمة المفتاح المقروءة من القرص الآن (وليس من ذاكرة التطبيق)."""
+        path = self._prefs_file(pkg)
+        content = self.dev.exec_out("cat", path)
+        text = content.decode("utf-8", "replace")
+        if "<map" not in text:
+            raise RuntimeError(f"تعذّر قراءة {path} (هل adb root ناجح؟): {text[:120]!r}")
+        match = re.search(
+            rf'<string name="flutter\.{re.escape(key)}">(.*?)</string>', text, re.S
+        )
+        raw = match.group(1) if match else ""
+        value = (
+            raw.replace("&quot;", '"')
+            .replace("&amp;", "&")
+            .replace("&lt;", "<")
+            .replace("&gt;", ">")
+            .replace("&#10;", "\n")
+        )
+        items = None
+        try:
+            decoded = json.loads(value)
+            if isinstance(decoded, list):
+                items = decoded
+        except Exception:  # noqa: BLE001 - قيمة غير قابلة للفك = بصمة فقط
+            items = None
+        stat = self.dev.shell("stat", "-c", "%a %s %y", path).stdout.decode(
+            "utf-8", "replace"
+        ).strip()
+        return {
+            "prefs_file": path,
+            "key": key,
+            "sha256": hashlib.sha256(value.encode("utf-8")).hexdigest(),
+            "file_sha256": hashlib.sha256(content).hexdigest(),
+            "value_len": len(value),
+            "items": len(items) if items is not None else None,
+            "favorites": (
+                sorted(int(e["id"]) for e in items if e.get("favorite"))
+                if items is not None
+                else None
+            ),
+            "counts_sum": (
+                sum(int(e.get("count") or 0) for e in items)
+                if items is not None
+                else None
+            ),
+            "file_stat": stat,
+        }
+
+    def _save_prefs_meta(self, name: str, meta: dict) -> str:
+        folder = os.path.join(self.out, "prefs-meta")
+        os.makedirs(folder, exist_ok=True)
+        path = os.path.join(folder, f"{_safe(name)}.json")
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(meta, handle, ensure_ascii=False, indent=2)
+        self.vars[f"prefs:{name}"] = json.dumps(meta, ensure_ascii=False)
+        self._save_vars()
+        return os.path.relpath(path, self.out)
+
+    def _load_prefs_meta(self, name: str) -> dict | None:
+        raw = self.vars.get(f"prefs:{name}")
+        if not raw:
+            path = os.path.join(self.out, "prefs-meta", f"{_safe(name)}.json")
+            if os.path.exists(path):
+                with open(path, encoding="utf-8") as handle:
+                    return json.load(handle)
+            return None
+        try:
+            return json.loads(raw)
+        except Exception:  # noqa: BLE001
+            return None
 
     # ── خطوات ──────────────────────────────────────────────────────────────
     def _tap(self, node: dict, label: str) -> str:
@@ -691,6 +777,74 @@ class Runner:
             if found != expected:
                 raise AssertionError(f"{var}: قبل={expected} بعد={found} (لم تُحفظ)")
             return f"{var}={found} محفوظة ✓"
+        if action == "shell":
+            cmd = _expand_vars(str(step["cmd"]), self.vars)
+            res = dev.shell("sh", "-c", cmd, timeout=int(step.get("timeout") or 90))
+            out = (res.stdout or b"").decode("utf-8", "replace") + (
+                res.stderr or b""
+            ).decode("utf-8", "replace")
+            name = step.get("name") or f"shell_{len(self.results)}"
+            folder = os.path.join(self.out, "shell")
+            os.makedirs(folder, exist_ok=True)
+            path = os.path.join(folder, f"{_safe(name)}.txt")
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(f"$ {cmd}\n--- rc={res.returncode} ---\n{out}\n")
+            self.vars[f"shell:{name}"] = out.strip()
+            self.vars[f"shellrc:{name}"] = str(res.returncode)
+            self._save_vars()
+            lines = [l for l in out.strip().splitlines() if l.strip()]
+            first = lines[0][:150] if lines else ""
+            if res.returncode != 0 and not step.get("allow_fail"):
+                raise RuntimeError(f"أمر shell فشل (rc={res.returncode}): {first}")
+            return f"[{name}] rc={res.returncode} {first}"
+        if action == "assert_shell_contains":
+            name = str(step.get("name") or step.get("var") or "")
+            out = self.vars.get(f"shell:{name}")
+            if out is None:
+                raise AssertionError(f"لا مخرجات محفوظة للأمر '{name}' (shell name= أولًا)")
+            needle = str(step["contains"])
+            present = needle in out
+            want_absent = bool(step.get("absent"))
+            if present == want_absent:
+                reason = (
+                    f"'{needle}' ظاهر في '{name}' (كان يجب ألا يظهر)"
+                    if want_absent
+                    else f"'{needle}' غير موجود في '{name}'"
+                )
+                raise AssertionError(f"{reason}: {out[:200]}")
+            return f"'{needle}' {'غائب' if want_absent else 'ظاهر'} ✓ في '{name}'"
+        if action == "prefs_snapshot":
+            pkg = step.get("package") or self.scenario.get("package") or "com.flc.azkari"
+            name = step.get("name") or f"snap_{len(self.results)}"
+            meta = self._azkar_snapshot(pkg, str(step.get("key") or "azkarState"))
+            self._save_prefs_meta(name, meta)
+            favs = meta["favorites"] or []
+            return (
+                f"snapshot {name}: sha={meta['sha256'][:12]} favorites={len(favs)} "
+                f"items={meta['items']} counts_sum={meta['counts_sum']} stat=({meta['file_stat']})"
+            )
+        if action in ("assert_prefs_same", "assert_prefs_differs"):
+            ref = str(step.get("ref") or "")
+            base = self._load_prefs_meta(ref)
+            if base is None:
+                raise AssertionError(f"لا بصمة محفوظة لـ'{ref}' (prefs_snapshot name={ref} أولًا)")
+            pkg = step.get("package") or self.scenario.get("package") or "com.flc.azkari"
+            name = step.get("name") or f"{ref}_{'same' if action.endswith('same') else 'diff'}"
+            meta = self._azkar_snapshot(pkg, str(step.get("key") or base.get("key") or "azkarState"))
+            self._save_prefs_meta(name, meta)
+            same = meta["sha256"] == base["sha256"]
+            summary = (
+                f"favorites={len(base['favorites'] or [])}->{len(meta['favorites'] or [])}, "
+                f"items={base['items']}->{meta['items']}, "
+                f"counts_sum={base['counts_sum']}->{meta['counts_sum']}, "
+                f"sha {base['sha256'][:10]}->{meta['sha256'][:10]}"
+            )
+            if action == "assert_prefs_same" and not same:
+                raise AssertionError(f"تغيّر المحفوظ على القرص (كان يجب ألا تُكتب أي قيمة) — {summary}")
+            if action == "assert_prefs_differs" and same:
+                raise AssertionError(f"لم يتغيّر المحفوظ على القرص (كان يجب أن تُكتب القيمة) — {summary}")
+            verdict = "المحفوظ لم يتغيّر ✓" if same else "المحفوظ تغيّر ✓"
+            return f"{verdict} [{ref}→{name}] {summary}"
         if action == "assert_no_crash":
             crash = self.dev.exec_out("logcat", "-d", "-b", "crash", "-v", "threadtime")
             text = crash.decode("utf-8", "replace")
@@ -774,6 +928,16 @@ class Runner:
 
 
 # ─────────────────────────────── أدوات ──────────────────────────────────────
+def _expand_vars(template: str, variables: dict) -> str:
+    """يستبدل `{var:NAME}` بقيم محفوظة (مثل صلاحية أصلية لاستعادتها)."""
+    def repl(match: re.Match) -> str:
+        key = match.group(1)
+        if key not in variables:
+            raise KeyError(f"متغير غير معروف في الأمر: '{key}'")
+        return variables[key]
+    return re.sub(r"\{var:([A-Za-z0-9_.:\-]+)\}", repl, template)
+
+
 def _safe(name: str) -> str:
     return re.sub(r"[^A-Za-z0-9_.-]+", "_", name)[:60] or "step"
 
