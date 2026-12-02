@@ -34,8 +34,8 @@ INC_N=$(awk -F'\t' '$3=="INCLUDE"' merge-prep/files.tsv | wc -l)
 EXC_N=$(awk -F'\t' '$3=="EXCLUDE"' merge-prep/files.tsv | wc -l)
 DEL_N=$(awk -F'\t' '$3=="DELETE"'  merge-prep/files.tsv | wc -l)
 REV_N=$(awk -F'\t' '$3=="REVIEW"'  merge-prep/files.tsv | wc -l)
-[ "$INC_N" -eq 149 ] && pass "INCLUDE = 149" || fail "INCLUDE = $INC_N (متوقع 149)"
-[ "$EXC_N" -eq 146 ] && pass "EXCLUDE = 146" || fail "EXCLUDE = $EXC_N (متوقع 146)"
+[ "$INC_N" -eq 131 ] && pass "INCLUDE = 131" || fail "INCLUDE = $INC_N (متوقع 131)"
+[ "$EXC_N" -eq 164 ] && pass "EXCLUDE = 164" || fail "EXCLUDE = $EXC_N (متوقع 164)"
 [ "$DEL_N" -eq 1 ]   && pass "DELETE = 1"    || fail "DELETE = $DEL_N (متوقع 1)"
 [ "$REV_N" -eq 0 ]   && pass "REVIEW = 0"    || fail "REVIEW = $REV_N (يجب أن يُحسم يدويًا)"
 
@@ -54,14 +54,14 @@ EXC_RUNS=$(grep -c "^A	qa/runs/" merge-prep/files.tsv || true)
 
 head_ "3) الإضافات (تقارير + ملخصات أدلة)"
 EXTRA_N=$(grep -vcE '^#|^$' merge-prep/extra-files.txt)
-[ "$EXTRA_N" -eq 45 ] && pass "قائمة الإضافات = 45 ملفًا (4 تقارير + 41 ملف دليل)" || fail "الإضافات = $EXTRA_N (متوقع 45)"
+[ "$EXTRA_N" -eq 83 ] && pass "قائمة الإضافات = 83 (4 تقارير + 41 دليلًا + 35 سيناريو + 3 أدوات QA)" || fail "الإضافات = $EXTRA_N (متوقع 83)"
 EMISS=0
 while IFS= read -r p; do
   case "$p" in ''|'#'*) continue;; esac
   git cat-file -e "$QA_SHA:$p" 2>/dev/null || { echo "    مفقود: $p"; EMISS=$((EMISS+1)); }
 done < merge-prep/extra-files.txt
 [ "$EMISS" -eq 0 ] && pass "كل ملفات الإضافات موجودة عند QA_SHA" || fail "$EMISS ملف إضافي مفقود"
-NOPKG=$(grep -vE '^#|^$' merge-prep/extra-files.txt | grep -vE '^qa/(reports|evidence-r1[89])/' | wc -l)
+NOPKG=$(grep -vE '^#|^$' merge-prep/extra-files.txt | grep -vE '^qa/(reports|evidence-r1[89]|scenarios)/|^tool/qa/' | wc -l)
 [ "$NOPKG" -eq 0 ] && pass "الإضافات كلها تحت qa/reports أو qa/evidence-r18|r19" || fail "$NOPKG ملفًا خارج المسارين"
 RAW=$(grep -vE '^#|^$' merge-prep/extra-files.txt | grep -E '/(ui|logcat|prefs|prefs-meta|shell)/' | wc -l)
 [ "$RAW" -eq 0 ] && pass "لا XML/logcat/prefs/shell خام في الإضافات" || fail "$RAW ملفًا خامًا في الإضافات"
@@ -94,7 +94,8 @@ printf '  INCLUDE=%s · EXCLUDE=%s · DELETE=%s · EXTRA=%s\n' "$INC_N" "$EXC_N"
 SZ=$(grep -vE '^#|^$' merge-prep/extra-files.txt | xargs -r du -cb 2>/dev/null | tail -1 | cut -f1)
 printf '  حجم الأدلة المضافة: %s MB\n' "$(python3 -c "print(round(${SZ:-0}/1048576,2))")"
 RAW_ALL=$(git ls-tree -r --name-only "$QA_SHA" qa/evidence-r18 qa/evidence-r19 2>/dev/null | wc -l)
-printf '  أدلة خام عند QA_SHA: %s ملفًا — منها %s منقول و%s مستبعد\n' "$RAW_ALL" "$EXTRA_N" "$((RAW_ALL-EXTRA_N))"
+EV_SEL=$(git ls-tree -r --name-only "$QA_SHA" qa/evidence-r18 qa/evidence-r19 2>/dev/null | grep -cxF -f <(grep -vE '^#|^$' merge-prep/extra-files.txt) || true)
+printf '  أدلة R18/R19 عند QA_SHA: %s ملفًا — منقول %s · مستبعد %s\n' "$RAW_ALL" "$EV_SEL" "$((RAW_ALL-EV_SEL))"
 
 printf '\n'
 if [ "$FAIL" -eq 0 ]; then
