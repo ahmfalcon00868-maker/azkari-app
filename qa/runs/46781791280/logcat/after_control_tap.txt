@@ -1,0 +1,626 @@
+12-02 00:50:10.248  5703  5703 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-02 00:50:10.251  5703  5703 I AndroidRuntime: Using default boot image
+12-02 00:50:10.251  5703  5703 I AndroidRuntime: Leaving lock profiling enabled
+12-02 00:50:10.252  5703  5703 I app_process: Core platform API reporting enabled, enforcing=false
+12-02 00:50:10.252  5703  5703 I app_process: Using CollectorTypeCC GC.
+12-02 00:50:10.289  5703  5703 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-02 00:50:10.295  5703  5703 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-02 00:50:10.295  5703  5703 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-02 00:50:10.298  5703  5703 W app_process: Unexpected CPU variant for x86: x86_64.
+12-02 00:50:10.298  5703  5703 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-02 00:50:10.299  5703  5703 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-02 00:50:10.299  5703  5703 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-02 00:50:10.308  5703  5703 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-02 00:50:10.309  5703  5703 D UiAutomationConnection: Created on user UserHandle{0}
+12-02 00:50:10.309  5703  5703 I UiAutomation: Initialized for user 0 on display 0
+12-02 00:50:10.309  5703  5703 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-02 00:50:10.310   521   905 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-02 00:50:10.310   521   905 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-02 00:50:10.311   521   905 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-02 00:50:10.312   521   521 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-02 00:50:10.312  1653  1699 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-02 00:50:10.312  1653  1976 I AiAiEcho: Predicting[0]: 
+12-02 00:50:10.312  1653  1976 I AiAiEcho: EchoTargets: 
+12-02 00:50:10.312  1653  1976 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 00:50:10.312  1653  1976 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-02 00:50:10.312  1653  1976 I AiAiEcho: Predicting[0]: 
+12-02 00:50:10.312  1653  1976 I AiAiEcho: EchoTargets: 
+12-02 00:50:10.312  1653  1976 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 00:50:10.312  1653  1976 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-02 00:50:10.312  1653  1976 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 00:50:10.313  1744  2369 I A       : NGA disabled due to not being eligible.
+12-02 00:50:10.313  1653  1976 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 00:50:10.313  5703  5717 V UiAutomation: Init UiAutomation@9ae3329[id=23, displayId=0, flags=0]
+12-02 00:50:10.314   521   905 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-02 00:50:10.315  1653  1699 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-02 00:50:10.315  1653  1976 I AiAiEcho: Predicting[0]: 
+12-02 00:50:10.315  1653  1976 I AiAiEcho: EchoTargets: 
+12-02 00:50:10.315  1653  1976 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 00:50:10.315  1653  1976 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-02 00:50:10.316  1653  1976 I AiAiEcho: Predicting[0]: 
+12-02 00:50:10.316  1653  1976 I AiAiEcho: EchoTargets: 
+12-02 00:50:10.316  1653  1976 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 00:50:10.316  1653  1976 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-02 00:50:10.316  1653  1976 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 00:50:10.316   830   830 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-02 00:50:10.316  1653  1976 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 00:50:10.316   830   830 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-02 00:50:10.331  4310  4401 D EGL_emulation: app_time_stats: avg=2949.19ms min=2949.19ms max=2949.19ms count=1
+12-02 00:50:10.350  4310  4421 D EGL_emulation: app_time_stats: avg=2947.39ms min=2947.39ms max=2947.39ms count=1
+12-02 00:50:11.335  5703  5703 W AccessibilityNodeInfoDumper: Fetch time: 1ms
+12-02 00:50:11.336   521  2442 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-02 00:50:11.336   521  2442 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-02 00:50:11.336  1653  1699 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-02 00:50:11.336   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-02 00:50:11.336  1744  2390 I A       : NGA disabled due to not being eligible.
+12-02 00:50:11.337  1653  1976 I AiAiEcho: Predicting[0]: 
+12-02 00:50:11.337  1653  1976 I AiAiEcho: EchoTargets: 
+12-02 00:50:11.337  1653  1976 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 00:50:11.337  1653  1976 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-02 00:50:11.337  1653  1976 I AiAiEcho: Predicting[0]: 
+12-02 00:50:11.337  5703  5703 D AndroidRuntime: Shutting down VM
+12-02 00:50:11.338  1653  1976 I AiAiEcho: EchoTargets: 
+12-02 00:50:11.338  1653  1976 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 00:50:11.338  1653  1976 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-02 00:50:11.338  1653  1976 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 00:50:11.338  1653  1976 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 00:50:11.338   830   830 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-02 00:50:11.368  4310  4401 D EGL_emulation: app_time_stats: avg=1036.61ms min=1036.61ms max=1036.61ms count=1
+12-02 00:50:11.379  4310  4421 D EGL_emulation: app_time_stats: avg=514.84ms min=30.87ms max=998.82ms count=2
+12-02 00:50:11.717   521   611 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.drive.ApiService.RESET_AFTER_BOOT flg=0x4 cmp=com.google.android.gms/.drive.api.ApiService (has extras) } U=0: not found
+12-02 00:50:11.719   521   600 W ProcessStats: Tracking association SourceState{b9f641e com.google.android.googlequicksearchbox:search/10132 ImpBg #5638} whose proc state 6 is better than process ProcessState{3b339dc com.google.android.gms/10131 pkg=com.google.android.gms} proc state 8 (19 skipped)
+12-02 00:50:11.722  1744  1744 I BgTaskExecutorImpl: Starting EXCLUSIVE background task INTERNAL_PERIODIC_TASK_SYNC.
+12-02 00:50:11.729  1744  2556 I A       : Using proto config with mendel
+12-02 00:50:11.729  1744  2556 I A       : Proto config empty. Exit merge.
+12-02 00:50:11.732  1437  3579 I GCM-GMS : Registering GMS for direct boot.
+12-02 00:50:11.734  1386  4511 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.gcm.gmsproc.GcmInGmsTaskService started execution. cause:4 exec_start_elapsed_seconds: 126 [CONTEXT service_id=218 ]
+12-02 00:50:11.735  2444  5720 W DiskBasedLogger: Disk-based log buffer doesn't exist, so there's nothing to clean up.
+12-02 00:50:11.747  1744  2556 I MicroDetectionState: Should stop hotword detection immediately - false
+12-02 00:50:11.749  1744  1744 I BgTaskExecutorImpl: Starting PERIODIC background task ACTIVITY_LEVEL_TASK.
+12-02 00:50:11.750  1744  1744 I BgTaskExecutorImpl: Starting PERIODIC background task AWARE_TIP_WORKER_PROCESS_TIPS.
+12-02 00:50:11.753  1744  1744 I BgTaskExecutorImpl: Starting PERIODIC background task CHROME_EXPERIMENT_SYNC.
+12-02 00:50:11.754  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.754  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.755  1744  1744 I BgTaskExecutorImpl: Starting PERIODIC background task CLEAR_DATA_DETECTOR.
+12-02 00:50:11.757  1744  2430 D StrictMode: StrictMode policy violation: android.os.strictmode.DiskReadViolation
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1666)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at android.app.ActivityThread$AndroidOs.access(ActivityThread.java:8054)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at java.io.UnixFileSystem.checkAccess(UnixFileSystem.java:313)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at java.io.File.exists(File.java:813)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at android.app.ContextImpl.getDataDir(ContextImpl.java:3196)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at android.app.ContextImpl.getDir(ContextImpl.java:3215)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at android.content.ContextWrapper.getDir(ContextWrapper.java:351)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.apps.gsa.staticplugins.ee.a.d.a(PG:2)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.amr.j(Unknown Source:3527)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.amr.b(PG:54)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at dagger.a.e.b(PG:1)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.ol.el(Unknown Source:6)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.ok.j(Unknown Source:4051)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.ok.b(PG:1)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.apps.gsa.search.core.service.g.a.c.a(PG:2)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.libraries.gsa.k.a.f.a(PG:2)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.common.util.concurrent.dx.a(PG:1)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.common.util.concurrent.cv.run(PG:4)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.common.util.concurrent.dz.run(PG:1)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.libraries.i.k.run(PG:2)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.libraries.i.p.run(PG:4)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-02 00:50:11.757  1744  2430 D StrictMode: StrictMode policy violation: android.os.strictmode.DiskReadViolation
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1666)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at android.app.ActivityThread$AndroidOs.access(ActivityThread.java:8054)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at java.io.UnixFileSystem.checkAccess(UnixFileSystem.java:313)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at java.io.File.exists(File.java:813)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at android.app.ContextImpl.getDir(ContextImpl.java:3216)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at android.content.ContextWrapper.getDir(ContextWrapper.java:351)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.apps.gsa.staticplugins.ee.a.d.a(PG:2)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.amr.j(Unknown Source:3527)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.amr.b(PG:54)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at dagger.a.e.b(PG:1)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.ol.el(Unknown Source:6)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.ok.j(Unknown Source:4051)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.ok.b(PG:1)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.apps.gsa.search.core.service.g.a.c.a(PG:2)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.libraries.gsa.k.a.f.a(PG:2)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.common.util.concurrent.dx.a(PG:1)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.common.util.concurrent.cv.run(PG:4)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.common.util.concurrent.dz.run(PG:1)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.libraries.i.k.run(PG:2)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at com.google.android.libraries.i.p.run(PG:4)
+12-02 00:50:11.757  1744  2430 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-02 00:50:11.758  1744  5730 I A       : load shared preferences: file not found
+12-02 00:50:11.760  1386  3416 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService started execution. cause:4 exec_start_elapsed_seconds: 126 [CONTEXT service_id=218 ]
+12-02 00:50:11.762  1437  3579 W GCM-GMS : Failed to get direct boot token: java.io.IOException: AUTHENTICATION_FAILED
+12-02 00:50:11.759  1744  2556 E A       : Failed to set up tips. Flag that holds aware tips is null.
+12-02 00:50:11.763  1744  5725 I FirstRunClassifier: First run of com.google.android.googlequicksearchbox on this device detected
+12-02 00:50:11.764   521  1887 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-02 00:50:11.764   521  1887 D PackageManager: Clear ephemeral installer activity
+12-02 00:50:11.766  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.766  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.766  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.766  1744  2556 E A       : Failed to set up tips. Flag that holds aware tips is null.
+12-02 00:50:11.768  1386  4511 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.gcm.gmsproc.GcmInGmsTaskService finished executing. cause:4 result: 3 elapsed_millis: 38 uptime_millis: 38 exec_start_elapsed_seconds: 126 [CONTEXT service_id=218 ]
+12-02 00:50:11.771  1744  1744 I BgTaskExecutorImpl: Starting PERIODIC background task CONTACT_AFFINITY_MODEL_CONTACTS_CHANGE_REFRESH.
+12-02 00:50:11.773   521  1896 D ActivityManager: sync unfroze 3074 com.google.android.gms.unstable for 6
+12-02 00:50:11.779  1744  1744 I BgTaskExecutorImpl: Starting PERIODIC background task CONTACT_AFFINITY_MODEL_PERIODIC_REFRESH.
+12-02 00:50:11.779  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.779  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.783  1744  1744 I BgTaskExecutorImpl: Starting PERIODIC background task FETCH_ADVERTISING_INFO.
+12-02 00:50:11.785  1744  1807 I earchbox:search: JIT allocated 76KB for compiled code of java.lang.Object com.google.android.apps.gsa.binaries.velvet.app.ok.d()
+12-02 00:50:11.787  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.787  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.790  1744  5725 W CAMPeriodicRefresh: Refreshing not complete, unable to upload top contacts.
+12-02 00:50:11.790  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.790  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.790  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.798  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.798  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.800  1744  1744 I BgTaskExecutorImpl: Starting PERIODIC background task GELLER_PKG_ENTITIES_REFRESH_TASK.
+12-02 00:50:11.802  3074  5732 W DG      : [flow devicekey] DroidGuardRunner.newVmProcessForFastSignalCollection(): Fast program not found [CONTEXT service_id=25 ]
+12-02 00:50:11.804  1744  1744 I BgTaskExecutorImpl: Starting PERIODIC background task MDD_CHARGING_TASK.
+12-02 00:50:11.806   335  5734 I resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10131 0}
+12-02 00:50:11.808  1744  1744 I BgTaskExecutorImpl: Starting PERIODIC background task MDD_MAINTENANCE_TASK.
+12-02 00:50:11.809  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.809  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.809  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.809  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.809  1744  5729 I A       : No accounts found for [PKG_ENTITIES], not syncing anything.
+12-02 00:50:11.813  1744  1744 I BgTaskExecutorImpl: Starting PERIODIC background task MDH_WIPEOUT.
+12-02 00:50:11.813  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.813  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.813  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.814   335  5738 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-02 00:50:11.814   335  5738 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-02 00:50:11.815   335  5738 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-02 00:50:11.815   335  5738 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-02 00:50:11.815   335  5738 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-02 00:50:11.818  3074  3595 I GMS_MM_Logger: Memory Metric Logging not allowed. Stopping.
+12-02 00:50:11.826  1386  5742 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService started execution. cause:5 exec_start_elapsed_seconds: 126 [CONTEXT service_id=218 ]
+12-02 00:50:11.826  1386  5742 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService finished executing. cause:5 result: 1 elapsed_millis: 34 uptime_millis: 34 exec_start_elapsed_seconds: 126 [CONTEXT service_id=218 ]
+12-02 00:50:11.830  1744  1744 I BgTaskExecutorImpl: Starting PERIODIC background task NGA_READ_ONLY_LOGS_BASED_TOP_CONTACTS_NGA_PUSH.
+12-02 00:50:11.836   521  1896 D ConnectivityService: requestNetwork for uid/pid:10132/1744 activeRequest: null callbackRequest: 126 [NetworkRequest [ REQUEST id=127, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-02 00:50:11.837   521   749 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=127, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]
+12-02 00:50:11.837   521   749 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=127, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]
+12-02 00:50:11.837   521   756 D ConnectivityService: NetReassign [127 : null → 101] [c 0] [a 0] [i 0]
+12-02 00:50:11.837   521   756 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 1]
+12-02 00:50:11.837   521   749 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=127, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]
+12-02 00:50:11.837   521   749 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=127, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]
+12-02 00:50:11.842  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.842  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.842  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.842  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.849  1744  5744 I MDH     : [Storage] Creating database v2
+12-02 00:50:11.849  1744  5744 I MDH     : Creating MDH subscription table.
+12-02 00:50:11.849  1744  5744 I MDH     : Creating MDH wipeout table.
+12-02 00:50:11.849  1744  1744 I BgTaskExecutorImpl: Starting PERIODIC background task SYNC_TAPAS_ZERO_PREFIX_CACHE.
+12-02 00:50:11.860  1744  5744 V MDH     : Opening MDH wipeout table.
+12-02 00:50:11.862  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.862  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.862  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.862  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.863  1386  2053 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.gcm.gmsproc.GcmInGmsTaskService started execution. cause:5 exec_start_elapsed_seconds: 126 [CONTEXT service_id=218 ]
+12-02 00:50:11.863  1437  3562 I GCM-GMS : Registering GMS 745476177629
+12-02 00:50:11.866  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.866  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.866  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.868  1744  1807 I earchbox:search: JIT allocated 69KB for compiled code of com.google.android.apps.gsa.s.h com.google.android.apps.gsa.s.h.a(int)
+12-02 00:50:11.870  1744  2390 I cr_CronetLibraryLoader: Cronet version: 102.0.4973.2, arch: x86_64
+12-02 00:50:11.872  1437  3562 W GCM-GMS : Failed to get registration: java.io.IOException: AUTHENTICATION_FAILED
+12-02 00:50:11.873  1386  5742 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.gcm.gmsproc.GcmInGmsTaskService finished executing. cause:5 result: 3 elapsed_millis: 18 uptime_millis: 18 exec_start_elapsed_seconds: 126 [CONTEXT service_id=218 ]
+12-02 00:50:11.887  1744  1744 I BgTaskExecutorImpl: Starting PERIODIC background task UPDATE_GSERVICES_CONFIG.
+12-02 00:50:11.889  1744  5750 I A       : Updating Gservices keys
+12-02 00:50:11.896  1744  1744 I BgTaskExecutorImpl: Starting PERIODIC background task UPDATE_LAUNCHER_SHORTCUT.
+12-02 00:50:11.900  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.900  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.900  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.900  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.912  1386  2053 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService started execution. cause:5 exec_start_elapsed_seconds: 126 [CONTEXT service_id=218 ]
+12-02 00:50:11.913  1744  5745 E SingleDataFileGroupPop: Failed to add file group 
+12-02 00:50:11.915  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.915  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.915  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.921  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.921  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.925   521   905 W JobScheduler: Job didn't exist in JobStore: 7edf570 #u0a132/-49 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-02 00:50:11.928  1744  5745 I A       : Download file group for language pack: en-US
+12-02 00:50:11.928  1744  5745 W A       : Locale en-US is not compatible, please check manifest exists
+12-02 00:50:11.928  1744  5745 I A       : Using proto config with mendel
+12-02 00:50:11.928  1744  5745 I A       : Proto config empty. Exit merge.
+12-02 00:50:11.928  1744  5745 E HotwordModelPopulator: HotwordLocaleConfig does not have a valid URL for model en-US, type OK_GOOGLE: en-US/hotword.data! This model will not be downloaded or updated
+12-02 00:50:11.929  1744  5745 I A       : New OK_HEY model config map hash: reinitializing config map.
+12-02 00:50:11.929  1744  5745 I A       : Using proto config with mendel
+12-02 00:50:11.929  1744  5745 I A       : Proto config empty. Exit merge.
+12-02 00:50:11.929  1744  5745 I HotwordModelPopulator: #updateHotwordFileGroup group name: hotword_model_en-US_okhey, raw locale: en-US, locale: en-US
+12-02 00:50:11.930  1744  5725 I A       : Starting new batch; batchId=1 corpus=1004
+12-02 00:50:11.945  1744  5722 W MDD     : MDDManager Failed to init shared file metadata.
+12-02 00:50:11.948   521  1887 I RemoteProvisionSysSvc: getRegistration(android.hardware.security.keymint.IRemotelyProvisionedComponent/default)
+12-02 00:50:11.954  1744  2428 I A       : NGA Sync: MDD Task: MDD.MAINTENANCE.PERIODIC.GCM.TASK done.
+12-02 00:50:11.954  1744  2428 I A       : NGA Sync: isNgaSyncEnabled: false; enableFileGroupPopulator: false; requiresMddAssets: false
+12-02 00:50:11.954  1744  2390 I A       : Refresh account policy.
+12-02 00:50:11.955  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:11.960  1744  2391 E HotwordModelPopulator: Failed to add hotword file group for 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/7db96c566dbd33b2218d5799ec330d22/hotword.data
+12-02 00:50:11.979   521  1887 D ActivityManager: sync unfroze 3664 com.google.android.rkpdapp for 6
+12-02 00:50:11.982   521   521 I RegistrationProxy: onServiceConnected: com.android.rkpdapp.service.RemoteProvisioningService
+12-02 00:50:11.985   521  1896 I RegistrationProxy: IGetRegistrationCallback.onSuccess
+12-02 00:50:11.986   521  1887 I RemoteProvisionSysSvc: Fetching key 10131 for client 93855015
+12-02 00:50:11.986   521  1887 I RegistrationProxy: getKeyAsync operation started with callback 231766996
+12-02 00:50:11.986  3664  3726 I RkpdRegistrationBinder: Key requested for : android.hardware.security.keymint.IRemotelyProvisionedComponent/default, clientUid: 1017, keyId: 10131, callback: 267124640
+12-02 00:50:12.145     0     0 I servicemanager: Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
+12-02 00:50:11.987  3664  3726 I RkpdRegistrationBinder: No key assigned, looking for an available key with expiry of 2026-12-05T00:50:11.987406Z
+12-02 00:50:11.987  3664  3726 I RkpdRegistrationBinder: No key assigned, looking for an available key with expiry of 2026-12-02T01:50:11.986932Z
+12-02 00:50:11.987  3664  3726 I RkpdRegistrationBinder: No keys are available, kicking off provisioning
+12-02 00:50:11.987   521   590 I RegistrationProxy: Provisioning required before keys are available for android.security.rkp.service.RegistrationProxy$2@dd07bd4
+12-02 00:50:11.987  3664  3726 V RkpdServerInterface: Requesting data from server. Attempt 1
+12-02 00:50:11.989   335  5774 I resolv  : GetAddrInfoHandler::run: {101 101 101 983141 10172 0}
+12-02 00:50:11.990  3664  3726 E RkpdServerInterface: Failed to complete request from server.Unable to resolve host "remoteprovisioning.googleapis.com": No address associated with hostname
+12-02 00:50:11.993   335  5775 I resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10131 0}
+12-02 00:50:11.993   335  5776 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-02 00:50:11.993   335  5776 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-02 00:50:11.993   335  5776 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-02 00:50:11.993   335  5776 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-02 00:50:11.993   335  5776 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-02 00:50:11.994   335  5777 I resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10131 0}
+12-02 00:50:11.994   335  5778 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-02 00:50:11.994   335  5778 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-02 00:50:11.994   335  5778 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-02 00:50:11.994   335  5778 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-02 00:50:11.994   335  5778 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-02 00:50:11.995  1386  3416 W CCTUploader: Clearcut transport failed to make network request after 6 milliseconds.
+12-02 00:50:11.995  1386  3416 W CCTUploader: java.io.IOException: avvw: Failed to process request
+12-02 00:50:11.995  1386  3416 W CCTUploader: 	at aakv.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):59)
+12-02 00:50:11.995  1386  3416 W CCTUploader: 	at aali.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):31)
+12-02 00:50:11.995  1386  3416 W CCTUploader: 	at com.google.android.gms.clearcut.uploader.QosUploaderChimeraService.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):103)
+12-02 00:50:11.995  1386  3416 W CCTUploader: 	at com.google.android.gms.clearcut.uploader.QosUploaderChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-02 00:50:11.995  1386  3416 W CCTUploader: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-02 00:50:11.995  1386  3416 W CCTUploader: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-02 00:50:11.995  1386  3416 W CCTUploader: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-02 00:50:11.995  1386  3416 W CCTUploader: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-02 00:50:11.995  1386  3416 W CCTUploader: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-02 00:50:11.995  1386  3416 W CCTUploader: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-02 00:50:11.995  1386  3416 W CCTUploader: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-02 00:50:11.995  1386  3416 W CCTUploader: 	at java.lang.Thread.run(Thread.java:1012)
+12-02 00:50:11.995  1386  3416 W CCTUploader: Caused by: avvw: Failed to process request
+12-02 00:50:11.995  1386  3416 W CCTUploader: 	at avxk.onFailed(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-02 00:50:11.995  1386  3416 W CCTUploader: 	at jf.onFailed(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)
+12-02 00:50:11.995  1386  3416 W CCTUploader: 	at ih.run(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):1)
+12-02 00:50:11.995  1386  3416 W CCTUploader: 	at dlpk.execute(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-02 00:50:11.995  1386  3416 W CCTUploader: 	at org.chromium.net.impl.CronetUrlRequest.onNativeAdapterDestroyed(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):4)
+12-02 00:50:11.995  1386  3416 W CCTUploader: Caused by: iq: Exception in CronetUrlRequest: net::ERR_NAME_NOT_RESOLVED, ErrorCode=1, InternalErrorCode=-105, Retryable=false
+12-02 00:50:11.995  1386  3416 W CCTUploader: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-02 00:50:12.003  1386  5780 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService finished executing. cause:5 result: 2 elapsed_millis: 108 uptime_millis: 108 exec_start_elapsed_seconds: 126 [CONTEXT service_id=218 ]
+12-02 00:50:12.011  1386  5780 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 126 [CONTEXT service_id=218 ]
+12-02 00:50:12.012  1386  5742 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:5 result: 2 elapsed_millis: 3 uptime_millis: 3 exec_start_elapsed_seconds: 126 [CONTEXT service_id=218 ]
+12-02 00:50:12.020  1386  5780 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.chimera.container.ConfigService started execution. cause:5 exec_start_elapsed_seconds: 126 [CONTEXT service_id=218 ]
+12-02 00:50:12.020  1437  3579 I ChimeraConfigurator: Starting update, reason: 1 urgentFeatures: 
+12-02 00:50:12.022  1437  3579 I GmsDebugLogger: [52] 
+12-02 00:50:12.025  1437  3579 I ChimeraConfigService: Scheduling checkin for one-off execution between [3300,43200] seconds from now (1796172612025) [CONTEXT service_id=264 ]
+12-02 00:50:12.026  1437  3579 I ChimeraConfigService: Scheduling checkin every 43200 seconds, with flex of 1800 seconds [CONTEXT service_id=264 ]
+12-02 00:50:12.028  1386  3416 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.chimera.container.ConfigService finished executing. cause:5 result: 2 elapsed_millis: 11 uptime_millis: 11 exec_start_elapsed_seconds: 126 [CONTEXT service_id=218 ]
+12-02 00:50:12.090  3664  3726 V RkpdServerInterface: Requesting data from server. Attempt 2
+12-02 00:50:12.090  3664  3726 E RkpdServerInterface: Failed to complete request from server.Unable to resolve host "remoteprovisioning.googleapis.com": No address associated with hostname
+12-02 00:50:12.182  1098  1098 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=106.0, y[0]=258.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=127100, downTime=127100, deviceId=-1, source=0x1002, displayId=0, eventId=-369702535 }
+12-02 00:50:12.183  1098  1098 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=106.0, y[0]=258.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=127100, downTime=127100, deviceId=-1, source=0x1002, displayId=0, eventId=-800766415 }
+12-02 00:50:12.185   397   410 D audioserver: FGS Logger Transaction failed
+12-02 00:50:12.185   397   410 D audioserver: -129
+12-02 00:50:12.290  3664  3726 V RkpdServerInterface: Requesting data from server. Attempt 3
+12-02 00:50:12.291  3664  3726 E RkpdServerInterface: Failed to complete request from server.Unable to resolve host "remoteprovisioning.googleapis.com": No address associated with hostname
+12-02 00:50:12.345   397   497 D audioserver: FGS Logger Transaction failed
+12-02 00:50:12.345   397   497 D audioserver: -129
+12-02 00:50:12.447   158  5769 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-02 00:50:12.447   158  5769 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-02 00:50:12.447   158  5769 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 1 records below.
+12-02 00:50:12.447   158  5769 W keystore2: system/security/keystore2/src/watchdog.rs:164 - ThreadId(1) Calling get_rkpd_attestation_key() Pending: 500.2858ms Overdue 285.93µs
+12-02 00:50:12.447   158  5769 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-02 00:50:12.691  3664  3726 V RkpdServerInterface: Requesting data from server. Attempt 4
+12-02 00:50:12.691  3664  3726 E RkpdServerInterface: Failed to complete request from server.Unable to resolve host "remoteprovisioning.googleapis.com": No address associated with hostname
+12-02 00:50:12.770  1039  1039 D CarrierSvcBindHelper: onPackageModified: com.google.android.googlequicksearchbox
+12-02 00:50:12.774  1039  1039 D CarrierSvcBindHelper: No carrier app for: 0
+12-02 00:50:12.774   521   619 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-02 00:50:12.775   521   608 I RoleService: Granting default roles...
+12-02 00:50:12.775   830   830 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-02 00:50:12.778   830   899 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-02 00:50:12.779   830   899 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-02 00:50:12.780   830   899 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-02 00:50:12.780   830   899 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-02 00:50:12.781   830   899 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-02 00:50:12.781   830   899 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-02 00:50:12.781   830   899 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-02 00:50:12.782   830   899 D StylusManager: Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-02 00:50:12.782   830   899 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-02 00:50:12.782  1039  1318 D ImsResolver: maybeAddedImsService, packageName: com.google.android.googlequicksearchbox
+12-02 00:50:12.782   830   899 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-02 00:50:12.782   830   899 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-02 00:50:12.791   521   814 D ActivityManager: sync unfroze 832 com.google.android.permissioncontroller for 6
+12-02 00:50:12.792   521   814 D OomAdjuster: Not killing cached processes
+12-02 00:50:12.795   521  2442 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-02 00:50:12.796   521  2808 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-02 00:50:12.797   832  4584 I PermissionControllerServiceImpl: Updating user sensitive for uid 10132
+12-02 00:50:12.797   521  2808 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-02 00:50:12.798   521  2808 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-02 00:50:12.798   521  2808 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-02 00:50:12.799   521  2808 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-02 00:50:12.799   521  2808 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-02 00:50:12.800   521  2808 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-02 00:50:12.800   521  2808 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-02 00:50:12.800   521  2808 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-02 00:50:12.803  1653  1653 I AiAiEcho: AppFetcherImpl onPackageChanged com.google.android.googlequicksearchbox.
+12-02 00:50:12.804   521   551 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchWidgetProvider} won't be persisted.
+12-02 00:50:12.804   521   551 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.apps.gsa.staticplugins.smartspace.widget.SmartspaceWidgetProvider} won't be persisted.
+12-02 00:50:12.809  1653  5796 I AiAiEcho: AppIndexer Package:[com.google.android.googlequicksearchbox] UserProfile:[0] Enabled:[true].
+12-02 00:50:12.809  1653  5796 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.android.googlequicksearchbox], userId:[0], reason:[package is updated.].
+12-02 00:50:12.828   832  5795 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-02 00:50:12.828   832  5795 I Role    : com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+12-02 00:50:12.828   832  5795 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-02 00:50:12.829   832  5795 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-02 00:50:12.933  1744  5722 I A       : Scheduled one-off task for batch; batchId=1 taskId=-1000002 corpora=[1004]
+12-02 00:50:12.933  1744  1744 I BgTaskExecutorImpl: Starting NONEXCLUSIVE background task MDD_CELLULAR_CHARGING_TASK.
+12-02 00:50:12.933  1744  5722 I A       : Pending callbacks: 1
+12-02 00:50:12.936  1744  2390 I A       : Starting batch sync for corpora: [1004]
+12-02 00:50:12.943  1744  2390 I A       : Setting isLegacySQLite mode to false.
+12-02 00:50:12.958  1744  5725 I DeviceCapHelper: Adding surface identity to the device capabilities for surface OPA_AGSA.
+12-02 00:50:12.963  1744  5725 I A       : The GellerConfig is not present, defaulting isUploadEnabled for corpus GDD_APA_BISTO to true.
+12-02 00:50:12.964  1744  2430 I A       : There are 0 elements to be updated on the server for corpus GDD_APA_BISTO.
+12-02 00:50:12.964  1744  2430 I A       : There are 0 elements to delete from the server for corpus GDD_APA_BISTO.
+12-02 00:50:12.964  1744  5725 I A       : No previous syncToken for corpus GDD_APA_BISTO found.
+12-02 00:50:12.965   335  5800 I resolv  : GetAddrInfoHandler::run: {101 262245 101 983141 10132 0}
+12-02 00:50:12.965  1744  5799 W io.grpc.e.gx: [{0}] Failed to resolve name. status={1}
+12-02 00:50:12.966  1744  2390 E MDD     : GddFileGroupPopulator: GDD Sync failed for corpus: GDD_APA_BISTO, configuration: GddAgsaApaBisto
+12-02 00:50:12.967  1744  2428 I A       : Batch succeeded; batchId=1 taskId=-1000002
+12-02 00:50:12.967  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:12.969   521  2442 W JobScheduler: Job didn't exist in JobStore: a2aee62 #u0a132/-1000002 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-02 00:50:12.969  1744  2428 I A       : NGA Sync: MDD Task: MDD.CHARGING.PERIODIC.TASK done.
+12-02 00:50:12.969  1744  2428 I A       : NGA Sync: isNgaSyncEnabled: false; enableFileGroupPopulator: false; requiresMddAssets: false
+12-02 00:50:12.969  1744  2391 I A       : Refresh account policy.
+12-02 00:50:13.276  1744  5725 I GsaConfigFlagsSyncer: Flags not sync'ed yet, syncing.
+12-02 00:50:13.281  1386  5805 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-02 00:50:13.282  1744  1744 I BgTaskExecutorImpl: Starting EXCLUSIVE background task SEND_GSA_HOME_REQUEST.
+12-02 00:50:13.289  1386  4842 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-02 00:50:13.293  1744  2369 E ApplicationPropertiesBu: Date 2021-02-04T00:00:00Z is out of expected range.
+12-02 00:50:13.293  1744  2369 E ApplicationPropertiesBu: Date 2021-12-06T00:00:00Z is out of expected range.
+12-02 00:50:13.293  1744  2369 E ApplicationPropertiesBu: Date 2021-12-09T00:00:00Z is out of expected range.
+12-02 00:50:13.293  1744  2369 E ApplicationPropertiesBu: Date 2022-02-03T00:00:00Z is out of expected range.
+12-02 00:50:13.293  1744  2369 E ApplicationPropertiesBu: Date 2022-02-15T00:00:00Z is out of expected range.
+12-02 00:50:13.293  1744  2369 E ApplicationPropertiesBu: Date 2022-02-22T00:00:00Z is out of expected range.
+12-02 00:50:13.293  1744  2369 E ApplicationPropertiesBu: Date 2022-03-23T00:00:00Z is out of expected range.
+12-02 00:50:13.293  1744  2369 E ApplicationPropertiesBu: Date 2022-03-25T00:00:00Z is out of expected range.
+12-02 00:50:13.293  1386  5804 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-02 00:50:13.294  1744  2369 W A       : Exception while fetching versionCode for package[com.google.android.apps.tv.dreamx].
+12-02 00:50:13.294  1744  2369 W A       : android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.dreamx
+12-02 00:50:13.294  1744  2369 W A       : 	at android.app.ApplicationPackageManager.getPackageInfoAsUser(ApplicationPackageManager.java:256)
+12-02 00:50:13.294  1744  2369 W A       : 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:216)
+12-02 00:50:13.294  1744  2369 W A       : 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:210)
+12-02 00:50:13.294  1744  2369 W A       : 	at com.google.android.apps.gsa.staticplugins.ad.h.d(PG:372)
+12-02 00:50:13.294  1744  2369 W A       : 	at com.google.android.apps.gsa.staticplugins.ad.h.a(PG:38)
+12-02 00:50:13.294  1744  2369 W A       : 	at com.google.android.apps.gsa.staticplugins.ad.p.a(PG:1)
+12-02 00:50:13.294  1744  2369 W A       : 	at com.google.android.libraries.gsa.k.a.f.a(PG:2)
+12-02 00:50:13.294  1744  2369 W A       : 	at com.google.common.util.concurrent.dx.a(PG:1)
+12-02 00:50:13.294  1744  2369 W A       : 	at com.google.common.util.concurrent.cv.run(PG:4)
+12-02 00:50:13.294  1744  2369 W A       : 	at com.google.common.util.concurrent.dz.run(PG:1)
+12-02 00:50:13.294  1744  2369 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-02 00:50:13.294  1744  2369 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-02 00:50:13.294  1744  2369 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-02 00:50:13.294  1744  2369 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+12-02 00:50:13.294  1744  2369 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-02 00:50:13.294  1744  2369 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-02 00:50:13.294  1744  2369 W A       : Failed to fetch versionCode for package[com.google.android.apps.tv.dreamx].
+12-02 00:50:13.294  1744  2369 W A       : Exception while fetching versionCode for package[com.google.android.apps.tv.launcherx].
+12-02 00:50:13.294  1744  2369 W A       : android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.launcherx
+12-02 00:50:13.294  1744  2369 W A       : 	at android.app.ApplicationPackageManager.getPackageInfoAsUser(ApplicationPackageManager.java:256)
+12-02 00:50:13.294  1744  2369 W A       : 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:216)
+12-02 00:50:13.294  1744  2369 W A       : 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:210)
+12-02 00:50:13.294  1744  2369 W A       : 	at com.google.android.apps.gsa.staticplugins.ad.h.d(PG:372)
+12-02 00:50:13.294  1744  2369 W A       : 	at com.google.android.apps.gsa.staticplugins.ad.h.a(PG:38)
+12-02 00:50:13.294  1744  2369 W A       : 	at com.google.android.apps.gsa.staticplugins.ad.p.a(PG:1)
+12-02 00:50:13.294  1744  2369 W A       : 	at com.google.android.libraries.gsa.k.a.f.a(PG:2)
+12-02 00:50:13.294  1744  2369 W A       : 	at com.google.common.util.concurrent.dx.a(PG:1)
+12-02 00:50:13.294  1744  2369 W A       : 	at com.google.common.util.concurrent.cv.run(PG:4)
+12-02 00:50:13.294  1744  2369 W A       : 	at com.google.common.util.concurrent.dz.run(PG:1)
+12-02 00:50:13.294  1744  2369 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-02 00:50:13.294  1744  2369 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-02 00:50:13.294  1744  2369 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-02 00:50:13.294  1744  2369 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+12-02 00:50:13.294  1744  2369 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-02 00:50:13.294  1744  2369 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-02 00:50:13.294  1744  2369 W A       : Failed to fetch versionCode for package[com.google.android.apps.tv.launcherx].
+12-02 00:50:13.297  1437  1472 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+12-02 00:50:13.299  1744  5725 I A       : getModuleProperties: device does not support SoundTrigger recognition
+12-02 00:50:13.303  1386  4842 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-02 00:50:13.306  1386  4842 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-02 00:50:13.309  1437  3562 W Icing   : No valid account for uploading user actions
+12-02 00:50:13.313  1437  3562 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-02 00:50:13.315  1386  4842 I HeterodyneSyncer: Removed 0 invalid users [CONTEXT service_id=51 ]
+12-02 00:50:13.316  1437  3471 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+12-02 00:50:13.316  1437  3579 W Icing   : No valid account for uploading user actions
+12-02 00:50:13.318  1437  3579 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-02 00:50:13.323   335  5815 I resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10131 0}
+12-02 00:50:13.324   335  5816 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-02 00:50:13.324   335  5816 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-02 00:50:13.324   335  5816 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-02 00:50:13.324   335  5816 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-02 00:50:13.324   335  5816 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: Sync failed [CONTEXT service_id=51 ]
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: bwdx: 29504: Network error
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at bwhy.D(:com.google.android.gms@231818047@23.18.18 (190800-535401451):210)
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at bwhy.p(:com.google.android.gms@231818047@23.18.18 (190800-535401451):61)
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at bwhy.w(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at bwhy.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at bwgn.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13)
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at java.lang.Thread.run(Thread.java:1012)
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: Caused by: java.io.IOException: request causes GmsNetworkException without UrlResponseInfo at execution
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at bwia.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):38)
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at bwhy.D(:com.google.android.gms@231818047@23.18.18 (190800-535401451):166)
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	... 15 more
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: Caused by: avvw: Failed to process request
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at avxk.onFailed(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at jf.onFailed(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at ih.run(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):1)
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	... 6 more
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: Caused by: iq: Exception in CronetUrlRequest: net::ERR_NAME_NOT_RESOLVED, ErrorCode=1, InternalErrorCode=-105, Retryable=false
+12-02 00:50:13.324  1386  4842 W HeterodyneSyncer: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-02 00:50:13.327  1386  4842 E bwfc    : Phenotype API error. Event # edax@36df181f, EventCode: 17 [CONTEXT service_id=51 ]
+12-02 00:50:13.327  1386  4842 E bwfc    : bwdx: 29504: Network error
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at bwhy.D(:com.google.android.gms@231818047@23.18.18 (190800-535401451):210)
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at bwhy.p(:com.google.android.gms@231818047@23.18.18 (190800-535401451):61)
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at bwhy.w(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at bwhy.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at bwgn.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13)
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at java.lang.Thread.run(Thread.java:1012)
+12-02 00:50:13.327  1386  4842 E bwfc    : Caused by: java.io.IOException: request causes GmsNetworkException without UrlResponseInfo at execution
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at bwia.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):38)
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at bwhy.D(:com.google.android.gms@231818047@23.18.18 (190800-535401451):166)
+12-02 00:50:13.327  1386  4842 E bwfc    : 	... 15 more
+12-02 00:50:13.327  1386  4842 E bwfc    : Caused by: avvw: Failed to process request
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at avxk.onFailed(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at jf.onFailed(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at ih.run(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):1)
+12-02 00:50:13.327  1386  4842 E bwfc    : 	... 6 more
+12-02 00:50:13.327  1386  4842 E bwfc    : Caused by: iq: Exception in CronetUrlRequest: net::ERR_NAME_NOT_RESOLVED, ErrorCode=1, InternalErrorCode=-105, Retryable=false
+12-02 00:50:13.327  1386  4842 E bwfc    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-02 00:50:13.327  1386  4842 W AsyncOperation: operation=RegisterSyncOperationCall, opStatusCode=29504 [CONTEXT service_id=51 ]
+12-02 00:50:13.327  1386  4842 W AsyncOperation: OperationException[Status{statusCode=Network error, resolution=null}]
+12-02 00:50:13.327  1386  4842 W AsyncOperation: 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-02 00:50:13.327  1386  4842 W AsyncOperation: 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-02 00:50:13.327  1386  4842 W AsyncOperation: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-02 00:50:13.327  1386  4842 W AsyncOperation: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-02 00:50:13.327  1386  4842 W AsyncOperation: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-02 00:50:13.327  1386  4842 W AsyncOperation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-02 00:50:13.327  1386  4842 W AsyncOperation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-02 00:50:13.327  1386  4842 W AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-02 00:50:13.327  1386  4842 W AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-02 00:50:13.327  1386  4842 W AsyncOperation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-02 00:50:13.327  1386  4842 W AsyncOperation: 	at java.lang.Thread.run(Thread.java:1012)
+12-02 00:50:13.327  1744  5722 W A       : Calling registerSyncInternal api failed.
+12-02 00:50:13.328  1744  2556 W SearchServiceCore: Abort, client detached.
+12-02 00:50:13.328   521   537 W JobScheduler: Job didn't exist in JobStore: c63c5e0 #u0a132/-151 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-02 00:50:13.447   158  5769 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-02 00:50:13.447   158  5769 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-02 00:50:13.447   158  5769 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 1 records below.
+12-02 00:50:13.447   158  5769 W keystore2: system/security/keystore2/src/watchdog.rs:164 - ThreadId(1) Calling get_rkpd_attestation_key() Pending: 1.50045785s Overdue 1.00045797s
+12-02 00:50:13.447   158  5769 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-02 00:50:13.492  3664  3726 V RkpdServerInterface: Requesting data from server. Attempt 5
+12-02 00:50:13.492  3664  3726 E RkpdServerInterface: Failed to complete request from server.Unable to resolve host "remoteprovisioning.googleapis.com": No address associated with hostname
+12-02 00:50:13.591   830   830 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-02 00:50:13.736  5817  5817 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-02 00:50:13.738  5817  5817 I AndroidRuntime: Using default boot image
+12-02 00:50:13.738  5817  5817 I AndroidRuntime: Leaving lock profiling enabled
+12-02 00:50:13.739  5817  5817 I app_process: Core platform API reporting enabled, enforcing=false
+12-02 00:50:13.740  5817  5817 I app_process: Using CollectorTypeCC GC.
+12-02 00:50:13.903     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-02 00:50:13.777  5817  5817 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-02 00:50:13.783  5817  5817 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-02 00:50:13.783  5817  5817 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-02 00:50:13.786  5817  5817 W app_process: Unexpected CPU variant for x86: x86_64.
+12-02 00:50:13.786  5817  5817 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-02 00:50:13.787  5817  5817 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-02 00:50:13.788  5817  5817 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-02 00:50:13.796  5817  5817 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-02 00:50:13.797  5817  5817 D UiAutomationConnection: Created on user UserHandle{0}
+12-02 00:50:13.797  5817  5817 I UiAutomation: Initialized for user 0 on display 0
+12-02 00:50:13.797  5817  5817 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-02 00:50:13.798   521   537 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-02 00:50:13.798   521   537 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-02 00:50:13.799   521   537 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-02 00:50:13.800  1653  1699 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-02 00:50:13.800   521   521 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-02 00:50:13.800  1653  1976 I AiAiEcho: Predicting[0]: 
+12-02 00:50:13.800  1653  1976 I AiAiEcho: EchoTargets: 
+12-02 00:50:13.800  1653  1976 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 00:50:13.800  1653  1976 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-02 00:50:13.801  1744  2389 I A       : NGA disabled due to not being eligible.
+12-02 00:50:13.801  1653  1976 I AiAiEcho: Predicting[0]: 
+12-02 00:50:13.801  1653  1976 I AiAiEcho: EchoTargets: 
+12-02 00:50:13.801  1653  1976 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 00:50:13.801  1653  1976 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-02 00:50:13.804  5817  5831 V UiAutomation: Init UiAutomation@1960264[id=24, displayId=0, flags=0]
+12-02 00:50:13.804  1653  1976 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 00:50:13.804  1653  1976 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 00:50:13.809   830   830 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-02 00:50:13.811   521   590 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-02 00:50:13.822  4310  4401 D EGL_emulation: app_time_stats: avg=2454.81ms min=2454.81ms max=2454.81ms count=1
+12-02 00:50:13.830  4310  4421 D EGL_emulation: app_time_stats: avg=816.95ms min=25.87ms max=1607.86ms count=3
+12-02 00:50:13.831  1653  1699 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-02 00:50:13.831  1653  1976 I AiAiEcho: Predicting[0]: 
+12-02 00:50:13.831  1653  1976 I AiAiEcho: EchoTargets: 
+12-02 00:50:13.831  1653  1976 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 00:50:13.831  1653  1976 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-02 00:50:13.832  1653  1976 I AiAiEcho: Predicting[0]: 
+12-02 00:50:13.832  1653  1976 I AiAiEcho: EchoTargets: 
+12-02 00:50:13.832  1653  1976 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 00:50:13.832  1653  1976 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-02 00:50:13.832  1653  1976 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 00:50:13.832  1653  1976 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 00:50:13.836   830   830 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-02 00:50:13.836   521   590 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-02 00:50:14.314  1437  3579 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-02 00:50:14.316  1437  3579 I Icing   : Indexing done com.google.android.gms-apps
+12-02 00:50:14.318  1437  3579 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-02 00:50:14.319  1437  3579 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-02 00:50:14.447   158  5769 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-02 00:50:14.447   158  5769 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-02 00:50:14.447   158  5769 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 1 records below.
+12-02 00:50:14.447   158  5769 W keystore2: system/security/keystore2/src/watchdog.rs:164 - ThreadId(1) Calling get_rkpd_attestation_key() Pending: 2.50067427s Overdue 2.00067439s
+12-02 00:50:14.447   158  5769 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-02 00:50:14.822  5817  5817 W AccessibilityNodeInfoDumper: Fetch time: 1ms
+12-02 00:50:14.823   521   590 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-02 00:50:14.823   521   590 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-02 00:50:14.823  5817  5817 D AndroidRuntime: Shutting down VM
+12-02 00:50:14.824   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-02 00:50:14.825  1653  1699 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-02 00:50:14.825  1744  2369 I A       : NGA disabled due to not being eligible.
+12-02 00:50:14.826  1653  1976 I AiAiEcho: Predicting[0]: 
+12-02 00:50:14.826  1653  1976 I AiAiEcho: EchoTargets: 
+12-02 00:50:14.826  1653  1976 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 00:50:14.826  1653  1976 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-02 00:50:14.826  1653  1976 I AiAiEcho: Predicting[0]: 
+12-02 00:50:14.826  1653  1976 I AiAiEcho: EchoTargets: 
+12-02 00:50:14.826  1653  1976 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 00:50:14.826  1653  1976 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-02 00:50:14.827  1653  1976 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 00:50:14.827  1653  1976 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 00:50:14.827   830   830 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-02 00:50:14.849  4310  4401 D EGL_emulation: app_time_stats: avg=1025.97ms min=1025.97ms max=1025.97ms count=1
+12-02 00:50:14.867  4310  4421 D EGL_emulation: app_time_stats: avg=1036.40ms min=1036.40ms max=1036.40ms count=1
+12-02 00:50:15.092  3664  3726 V RkpdServerInterface: Requesting data from server. Attempt 6
+12-02 00:50:15.093   335  5832 I resolv  : GetAddrInfoHandler::run: {101 101 101 983141 10172 0}
+12-02 00:50:15.093  3664  3726 E RkpdServerInterface: Failed to complete request from server.Unable to resolve host "remoteprovisioning.googleapis.com": No address associated with hostname
+12-02 00:50:15.235   341  4551 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 1973632
+12-02 00:50:15.447   158  5769 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-02 00:50:15.447   158  5769 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-02 00:50:15.447   158  5769 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 1 records below.
+12-02 00:50:15.447   158  5769 W keystore2: system/security/keystore2/src/watchdog.rs:164 - ThreadId(1) Calling get_rkpd_attestation_key() Pending: 3.500874908s Overdue 3.000875018s
+12-02 00:50:15.447   158  5769 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-02 00:50:15.694  5838  5838 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-02 00:50:15.694  5838  5838 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-02 00:50:15.701   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-02 00:50:15.702  5838  5839 I Gralloc4: mapper 4.x is not supported
+12-02 00:50:15.862     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-02 00:50:16.102     0     0 I logd    : logdr: UID=0 GID=0 PID=5888 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
