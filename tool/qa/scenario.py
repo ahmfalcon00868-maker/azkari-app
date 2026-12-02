@@ -779,7 +779,9 @@ class Runner:
             return f"{var}={found} محفوظة ✓"
         if action == "shell":
             cmd = _expand_vars(str(step["cmd"]), self.vars)
-            res = dev.shell("sh", "-c", cmd, timeout=int(step.get("timeout") or 90))
+            # نمرّر الأمر كسلسلة واحدة إلى adb shell كي تُفسَّر الرموز (&&, $(...))
+            # على الجهاز نفسه؛ تمريره كوسائط منفصلة يُفكَّك `sh -c` بسبب إعادة الربط.
+            res = dev.shell(cmd, timeout=int(step.get("timeout") or 90))
             out = (res.stdout or b"").decode("utf-8", "replace") + (
                 res.stderr or b""
             ).decode("utf-8", "replace")
