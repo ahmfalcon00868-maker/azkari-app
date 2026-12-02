@@ -50,8 +50,10 @@ ok()  { printf '  \033[32m✔\033[0m %s\n' "$*"; }
 warn(){ printf '  \033[33m!\033[0m %s\n' "$*"; }
 die() { printf '\n\033[31m✘ توقّف: %s\033[0m\n' "$*" >&2; exit 1; }
 
-[ -f merge-prep/files.tsv ]      || die "شغّل السكربت من جذر المستودع (merge-prep/files.tsv مفقود)"
-[ -f merge-prep/extra-files.txt ]|| die "merge-prep/extra-files.txt مفقود"
+SRC_ROOT="$(git rev-parse --show-toplevel)"
+PREP="$SRC_ROOT/merge-prep"
+[ -f "$PREP/files.tsv" ]       || die "شغّل السكربت من جذر المستودع (merge-prep/files.tsv مفقود)"
+[ -f "$PREP/extra-files.txt" ] || die "merge-prep/extra-files.txt مفقود"
 
 QA_SHA="${QA_SHA:-$(git rev-parse HEAD)}"
 
@@ -107,7 +109,7 @@ fi
 
 # ------------------------------------------------------- 3) كود CODE_SHA
 say "3/7 نقل ملفات الكود المشمولة من $CODE_SHA"
-mapfile -t INC < <(awk -F'\t' '$3=="INCLUDE"{print $2}' merge-prep/files.tsv)
+mapfile -t INC < <(awk -F'\t' '$3=="INCLUDE"{print $2}' "$PREP/files.tsv")
 [ "${#INC[@]}" -gt 0 ] || die "قائمة INCLUDE فارغة"
 INCLUDE_SUMMARY=1
 if [ "$WITH_SUMMARY" -eq 0 ]; then
@@ -131,7 +133,7 @@ fi
 
 # ------------------------------------------- 5) تقارير وأدلة من QA_SHA
 say "5/7 نقل التقارير وملخصات الأدلة من $QA_SHA"
-mapfile -t EXTRA < <(grep -vE '^#|^$' merge-prep/extra-files.txt)
+mapfile -t EXTRA < <(grep -vE '^#|^$' "$PREP/extra-files.txt")
 if [ "$WITH_SUMMARY" -eq 0 ]; then
   mapfile -t EXTRA < <(printf '%s\n' "${EXTRA[@]}" | grep -v '/summary\.json$')
   warn "--no-summary: استُبعدت ملفات summary.json (تقليل الحجم)"
@@ -146,6 +148,18 @@ if [ "$APPLY" -eq 1 ]; then
   ok "نُقلت ${#EXTRA[@]} وثيقة/ملف دليل"
 else
   warn "معاينة: كان سيُنقل ${#EXTRA[@]} ملفًا"
+fi
+
+say "5ب/7 نسخ حزمة التجهيز نفسها إلى الفرع (توثيق الدمج)"
+if [ "$APPLY" -eq 1 ]; then
+  mkdir -p merge-prep
+  cp "$PREP/README.md" "$PREP/MERGE_REPORT.md" "$PREP/PR_BODY.md" \
+     "$PREP/files.tsv" "$PREP/extra-files.txt" \
+     "$PREP/make_clean_branch.sh" "$PREP/verify.sh" merge-prep/
+  chmod +x merge-prep/make_clean_branch.sh merge-prep/verify.sh
+  ok "نُسخت 7 ملفات من حزمة merge-prep"
+else
+  warn "معاينة: كانت ستُنسخ حزمة merge-prep (7 ملفات)"
 fi
 
 # ------------------------------------------------------ 6) تحقّق نهائي
