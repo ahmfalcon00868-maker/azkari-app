@@ -1,0 +1,248 @@
+name: QA · Emulator scenario
+
+# حلقة QA التفاعلية: سيناريو (JSON) يُنفَّذ على محاكي أندرويد حقيقي، يُثبَّت عليه
+# نفس APK المُسلَّم، ويُجمَع الدليل (صور + شجرة الواجهة + logcat) ويُودَع في
+# qa/runs/<run_id>/ داخل المستودع ليكون مقروءًا برابط مباشر.
+#
+# ⚠️ لماذا push لا workflow_dispatch؟ GitHub لا يسمح بتشغيل workflow جديد
+# (غير موجود على الفرع الافتراضي) عبر dispatch، ولا يجوز لنا الدفع إلى main.
+# لذلك طلب التشغيل = تعديل qa/trigger/request.json في هذا الفرع.
+#
+# لا يبني APK ولا ينشره ولا يمسّ المزامنة أو أي إعداد آخر.
+
+on:
+  push:
+    paths:
+      - 'qa/trigger/**'
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: 'اسم السيناريو داخل qa/scenarios (بلا .json)'
+        type: string
+        default: 'smoke'
+      source_run:
+        description: 'معرّف تشغيل build_apk لاستخدام APK منه (فارغ = آخر ناجح)'
+        type: string
+        default: ''
+      api_level:
+        description: 'مستوى Android للمحاكي'
+        type: string
+        default: '34'
+
+permissions:
+  contents: write   # لإيداع الدليل في الفرع فقط
+  actions: read     # لتنزيل أرتيفاكت الـAPK من تشغيل سابق
+
+concurrency:
+  group: qa-emulator-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  scenario:
+    name: Run scenario on emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+
+    steps:
+      - name: Checkout branch (for evidence commit)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Resolve request (trigger file or dispatch inputs)
+        env:
+          EVENT: ${{ github.event_name }}
+          IN_SCENARIO: ${{ inputs.scenario }}
+          IN_SOURCE_RUN: ${{ inputs.source_run }}
+          IN_API: ${{ inputs.api_level }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "push" ]; then
+            python3 tool/qa/request.py qa/trigger/request.json >> "$GITHUB_ENV"
+          else
+            python3 tool/qa/request.py --scenario "$IN_SCENARIO" --api "$IN_API" \
+              --source-run "$IN_SOURCE_RUN" >> "$GITHUB_ENV"
+          fi
+          echo "::notice::request scenario=$(grep ^SCENARIO= "$GITHUB_ENV" | cut -d= -f2) api=$(grep ^API= "$GITHUB_ENV" | cut -d= -f2)"
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Resolve and download the shipped APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          RUN="$SOURCE_RUN"
+          if [ -z "$RUN" ]; then
+            RUN=$(gh run list --workflow=build_apk.yml --branch "$GITHUB_REF_NAME" \
+                    --status success --limit 1 --json databaseId -q '.[0].databaseId')
+          fi
+          echo "::notice::source build_apk run = $RUN"
+          echo "SOURCE_RUN=$RUN" >> "$GITHUB_ENV"
+          NAME=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts" \
+                  -q '.artifacts[] | select(.name|startswith("Azkari-1.1.0")) | .name')
+          echo "::notice::artifact = $NAME"
+          mkdir -p incoming
+          gh run download "$RUN" -n "$NAME" -D incoming
+          APK=$(find incoming -type f -name '*.apk' | head -1)
+          if [ -z "$APK" ]; then
+            for f in incoming/*; do
+              [ -f "$f" ] || continue
+              if unzip -l "$f" 2>/dev/null | grep -q '\.apk$'; then unzip -o "$f" -d incoming; fi
+            done
+            APK=$(find incoming -type f -name '*.apk' | head -1)
+          fi
+          test -n "$APK"
+          cp "$APK" qa_under_test.apk
+          SHA=$(sha256sum qa_under_test.apk | cut -d' ' -f1)
+          echo "apk sha256: $SHA"
+          echo "APK_SHA=$SHA" >> "$GITHUB_ENV"
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - name: Boot emulator, install APK, run scenario
+        shell: bash
+        run: |
+          set -uo pipefail
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          SDKM=$(ls "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1)
+          AVDM=$(ls "$SDK"/cmdline-tools/*/bin/avdmanager 2>/dev/null | head -1)
+          echo "::notice::sdk=$SDK sdkmanager=${SDKM:-none} avdmanager=${AVDM:-none}"
+          IMG="system-images;android-${API};google_apis;x86_64"
+          "$SDKM" --install "$IMG" "platforms;android-${API}" emulator platform-tools \
+            > sdkmanager.txt 2>&1 || { echo "::error::sdkmanager failed"; tail -30 sdkmanager.txt; exit 1; }
+          export PATH="$SDK/platform-tools:$SDK/emulator:$PATH"
+          adb version
+
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "no" | "$AVDM" create avd -n "qa${API}" -k "$IMG" --device pixel_6 --force \
+            > avdmanager.txt 2>&1 || { echo "::error::avdmanager failed"; tail -20 avdmanager.txt; exit 1; }
+
+          nohup emulator -avd "qa${API}" -no-window -no-snapshot -noaudio -no-boot-anim \
+            -gpu swiftshader_indirect -camera-back none -camera-front none \
+            -memory 3072 -port 5554 > emulator.log 2>&1 &
+          EMU_PID=$!
+
+          SERIAL=""
+          for i in $(seq 1 60); do
+            SERIAL=$(adb devices | awk 'NR>1 && $2=="device" {print $1; exit}')
+            [ -n "$SERIAL" ] && break
+            sleep 3
+          done
+          if [ -z "$SERIAL" ]; then echo "::error::no adb device"; tail -40 emulator.log; exit 1; fi
+          echo "QA_SERIAL=$SERIAL" >> "$GITHUB_ENV"
+
+          booted=0
+          for i in $(seq 1 120); do
+            kill -0 "$EMU_PID" 2>/dev/null || { echo "::error::emulator died"; tail -40 emulator.log; exit 1; }
+            [ "$(adb -s "$SERIAL" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] \
+              && { booted=1; echo "booted after $((i*5))s"; break; }
+            sleep 5
+          done
+          [ "$booted" = "1" ] || { echo "::error::boot timeout"; tail -40 emulator.log; exit 1; }
+          adb -s "$SERIAL" shell input keyevent KEYCODE_WAKEUP || true
+          adb -s "$SERIAL" shell wm dismiss-keyguard || true
+          if [ "${SCREEN:-small}" = "small" ]; then
+            # شاشة أصغر = دليل أخف في المستودع (360x800dp — مقاس هاتف شائع).
+            adb -s "$SERIAL" shell wm size 720x1600 || true
+            adb -s "$SERIAL" shell wm density 320 || true
+            sleep 2
+          else
+            echo "::notice::screen: native (دقة الجهاز الأصلية)"
+          fi
+
+          OUT="qa/runs/${GITHUB_RUN_ID}"
+          mkdir -p "$OUT"
+          cp emulator.log "$OUT/emulator.log"
+
+          if [ "${NETWORK:-off}" = "off" ]; then
+            # عزل الشبكة **قبل** التثبيت والتشغيل: لا هويات ولا بيانات على Supabase.
+            # فشل العزل = إيقاف التشغيل (fail-closed) وليس متابعة.
+            adb -s "$SERIAL" root > "$OUT/net-root.txt" 2>&1 || true
+            sleep 5
+            adb -s "$SERIAL" wait-for-device || true
+            adb -s "$SERIAL" shell id >> "$OUT/net-root.txt" 2>&1 || true
+            for dev in eth0 wlan0 radio0; do
+              adb -s "$SERIAL" shell ip link set "$dev" down >> "$OUT/net-root.txt" 2>&1 || true
+            done
+            adb -s "$SERIAL" shell settings put global airplane_mode_on 1 >> "$OUT/net-root.txt" 2>&1 || true
+            sleep 3
+            {
+              echo "== uid =="; adb -s "$SERIAL" shell id
+              echo "== links =="; adb -s "$SERIAL" shell ip -o link show 2>&1 | head -10
+              echo "== ping =="; adb -s "$SERIAL" shell ping -c 1 -W 3 1.1.1.1 2>&1 | tail -3
+            } > "$OUT/net-check.txt" 2>&1 || true
+            cat "$OUT/net-check.txt"
+            if grep -qaE "1 (packets )?received| 1 received" "$OUT/net-check.txt"; then
+              echo "::error::network isolation FAILED (الجهاز ما زال يصل للإنترنت) — أُوقف التشغيل قبل التثبيت حمايةً لبيانات Supabase"
+              exit 1
+            fi
+            echo "::notice::network isolation: OFF ✓ (لا اتصال — تحقّق فعلي بالـping)"
+          else
+            echo "::notice::network isolation: ON (الشبكة متاحة داخل المحاكي)"
+          fi
+          python3 tool/qa/scenario.py \
+            --apk qa_under_test.apk \
+            --scenario "qa/scenarios/${SCENARIO}.json" \
+            --out "$OUT" \
+            --serial "$SERIAL" \
+            --api "$API" 2>&1 | tee "$OUT/runner.log"
+          RC=${PIPESTATUS[0]}
+          echo "::notice::scenario rc=$RC"
+          exit 0
+
+      - name: Summarise evidence
+        if: always()
+        run: |
+          set -uo pipefail
+          OUT="qa/runs/${GITHUB_RUN_ID}"
+          mkdir -p "$OUT"
+          python3 tool/qa/summarise.py "$OUT" || true
+          echo "--- crash buffer ---"
+          grep -aE "FATAL EXCEPTION|beginning of crash" -A6 "$OUT/logcat/crash_buffer.txt" 2>/dev/null | head -40 || true
+          if grep -qaE "FATAL EXCEPTION" "$OUT/logcat/crash_buffer.txt" 2>/dev/null; then
+            echo "::error::crash captured - see $OUT/logcat/crash_buffer.txt"
+          fi
+          ls -R "$OUT" | head -60
+
+      - name: Commit evidence to this branch (never to main)
+        if: always() && env.COMMIT_EVIDENCE == 'true'
+        run: |
+          set -uo pipefail
+          # نبقي آخر 3 تشغيلات فقط لتقليل حجم المستودع.
+          ls -1d qa/runs/*/ 2>/dev/null | sort | head -n -3 | xargs -r rm -rf
+          git config user.name "qa-emulator-bot"
+          git config user.email "qa-bot@users.noreply.github.com"
+          git add -A qa/runs
+          git diff --cached --quiet && { echo "no evidence to commit"; exit 0; }
+          git commit -q -m "qa: evidence run ${GITHUB_RUN_ID} (${SCENARIO}, api ${API}) [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "::notice::evidence pushed: qa/runs/${GITHUB_RUN_ID}"
+              exit 0
+            fi
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            sleep 5
+          done
+          echo "::error::could not push evidence"
+          exit 1
+
+      - name: Upload evidence artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-evidence-${{ github.run_id }}
+          path: qa/runs/${{ github.run_id }}
+          if-no-files-found: warn

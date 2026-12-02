@@ -1,0 +1,297 @@
+status	path	decision	reason
+M	.github/workflows/build_apk.yml	INCLUDE	CI/بناء (أرتيفاكت فقط، بلا نشر)
+A	.github/workflows/ci_checks.yml	INCLUDE	CI/بناء (أرتيفاكت فقط، بلا نشر)
+A	.github/workflows/qa_scenario.yml	INCLUDE	CI/بناء (أرتيفاكت فقط، بلا نشر)
+A	.github/workflows/release_guard.yml	INCLUDE	CI/بناء (أرتيفاكت فقط، بلا نشر)
+M	README.md	INCLUDE	وثيقة المشروع
+A	android_custom/app/src/main/kotlin/com/flc/azkari/AyahWidgetProvider.kt	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	android_custom/app/src/main/kotlin/com/flc/azkari/MainActivity.kt	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	android_custom/app/src/main/kotlin/com/flc/azkari/TasbihPressLog.kt	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	android_custom/app/src/main/kotlin/com/flc/azkari/TasbihWidgetProvider.kt	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	android_custom/app/src/main/kotlin/com/flc/azkari/WidgetPrefs.kt	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	android_custom/app/src/main/res/drawable/widget_bg.xml	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	android_custom/app/src/main/res/drawable/widget_bg_soft.xml	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	android_custom/app/src/main/res/layout/widget_ayah.xml	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	android_custom/app/src/main/res/layout/widget_tasbih.xml	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	android_custom/app/src/main/res/xml/backup_rules.xml	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	android_custom/app/src/main/res/xml/data_extraction_rules.xml	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	android_custom/app/src/main/res/xml/widget_ayah_info.xml	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	android_custom/app/src/main/res/xml/widget_tasbih_info.xml	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	android_custom/app/src/test/kotlin/com/flc/azkari/TasbihPressLogTest.kt	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	android_custom/app/src/test/kotlin/com/flc/azkari/WidgetPrefsStorageTest.kt	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	docs/backup/README.md	EXCLUDE	نسخ احتياطية خام (SQL/TS) — تحتوي مواد حسّاسة، لا تُنقل لفرع الدمج
+A	docs/backup/phase0_restore_20261129.sql	EXCLUDE	نسخ احتياطية خام (SQL/TS) — تحتوي مواد حسّاسة، لا تُنقل لفرع الدمج
+A	docs/backup/verify-bybit-v3.recovered.ts	EXCLUDE	نسخ احتياطية خام (SQL/TS) — تحتوي مواد حسّاسة، لا تُنقل لفرع الدمج
+A	docs/handoff_next_session.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/main_protection.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/phase1_audit.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/startup_crash_diagnosis.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/startup_crash_report.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/supabase_anonymous_auth_diagnosis.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/supabase_audit_report.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/supabase_phase0_phase1_report.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/supabase_phase1_isolation_test_report.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/supabase_phase1_real_test_report.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/supabase_setup.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/sync_layer_design.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/sync_s1_report.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/sync_s2_plan.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/sync_s2_report.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/sync_s2_review.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/sync_s3_backup_hardening.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/sync_s3_report.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/sync_s3_s4_plan.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/sync_s4_cas_proof_and_plan.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/sync_s4_conflict_design.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/sync_s4_preflight.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/sync_s4_report.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/update_freeze.md	INCLUDE	وثائق التصميم/التقارير التقنية
+A	docs/wave2_report.md	INCLUDE	وثائق التصميم/التقارير التقنية
+M	lib/main.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+M	lib/screens/explore_islamic_screen.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/screens/favorites_screen.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/screens/more_screen.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+M	lib/screens/quran_screen.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+M	lib/screens/sha7nawy_payment_screen.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+M	lib/screens/tools_screen.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/auth/auth_session_manager.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/auth/secure_session_store.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/auth/supabase_auth_port.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/city_clock.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+M	lib/services/cloud_sync_service.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/daily_task_completion.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/favorites_store.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/khushu_service.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+M	lib/services/notification_service.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/reminder_bootstrap.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/reminder_schedule.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/startup_diagnostics.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/sun_times.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/sunna_reminders.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/supabase_bootstrap.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/sync/sync_doc.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/sync/sync_engine.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/sync/sync_identity.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/sync/sync_keys.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/sync/sync_model.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/sync/sync_pending.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/sync/sync_remote.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/sync/sync_rename.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/sync/sync_triggers.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+M	lib/services/update_service.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/volume_button_service.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/widget_service.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/widget_sync_logic.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/services/widget_sync_store.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/widgets/favorite_star_button.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/widgets/startup_failure_screen.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	lib/widgets/tasbih_skins.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+M	pubspec.lock	INCLUDE	تبعيات البناء — لازمة لتطابق الحزمة المختبَرة
+M	pubspec.yaml	INCLUDE	تبعيات البناء — لازمة لتطابق الحزمة المختبَرة
+A	qa/README.md	INCLUDE	مرجع QA الأساسي
+A	qa/findings.md	INCLUDE	مرجع QA الأساسي
+A	qa/reports/r10-r11-core-navigation-and-persistence.md	INCLUDE	تقرير جولة (وثيقة إغلاق)
+A	qa/reports/r12-r13-favorites-and-habits.md	INCLUDE	تقرير جولة (وثيقة إغلاق)
+A	qa/reports/r14-f11-f12-f13-implementation.md	INCLUDE	تقرير جولة (وثيقة إغلاق)
+A	qa/reports/r15-f13-separation-and-favorites-fast-save.md	INCLUDE	تقرير جولة (وثيقة إغلاق)
+A	qa/reports/r16-save-failure-and-habitless-category.md	INCLUDE	تقرير جولة (وثيقة إغلاق)
+A	qa/runs/.gitkeep	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46522924079/device.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46522924079/logcat/crash_buffer.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46522924079/logcat/fail_47_tap_text.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46522924079/logcat/favorited.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46522924079/logcat/favorites_after_favorite.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46522924079/logcat/final.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46522924079/logcat/full.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46522924079/net-check.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46522924079/net-root.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46522924079/results.md	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46522924079/shots/01_star_empty.png	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46522924079/shots/02_star_filled.png	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46522924079/shots/03_favorites_screen.png	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46522924079/shots/47_tap_text_FAIL.png	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46522924079/summary.json	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46522924079/ui/01_star_empty.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46522924079/ui/02_star_filled.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46522924079/ui/03_favorites_screen.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46522924079/vars.json	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/device.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/logcat/crash_buffer.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/logcat/favorited.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/logcat/final.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/logcat/full.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/logcat/unstarred.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/net-check.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/net-root.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_favorite_FlutterSecureKeyStorage.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_favorite_FlutterSecureStorage.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_favorite_FlutterSecureStorageConfiguration:FlutterSecureStorage.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_favorite_FlutterSharedPreferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_favorite_HomeWidgetPreferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_favorite_audio_service_preferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_favorite_com.facebook.internal.preferences.APP_GATEKEEPERS.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_favorite_com.facebook.internal.preferences.APP_SETTINGS.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_favorite_com.facebook.sdk.USER_SETTINGS.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_favorite_com.facebook.sdk.appEventPreferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_favorite_com.flc.azkari_preferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_favorite_notification_plugin_cache.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_favorite_scheduled_notifications.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_FlutterSecureKeyStorage.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_FlutterSecureStorage.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_FlutterSecureStorageConfiguration:FlutterSecureStorage.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_FlutterSharedPreferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_HomeWidgetPreferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_audio_service_preferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_com.facebook.internal.preferences.APP_GATEKEEPERS.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_com.facebook.internal.preferences.APP_SETTINGS.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_com.facebook.sdk.USER_SETTINGS.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_com.facebook.sdk.appEventPreferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_com.flc.azkari_preferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_notification_plugin_cache.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_scheduled_notifications.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_unstar_FlutterSecureKeyStorage.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_unstar_FlutterSecureStorage.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_unstar_FlutterSecureStorageConfiguration:FlutterSecureStorage.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_unstar_FlutterSharedPreferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_unstar_HomeWidgetPreferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_unstar_audio_service_preferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_unstar_com.facebook.internal.preferences.APP_GATEKEEPERS.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_unstar_com.facebook.internal.preferences.APP_SETTINGS.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_unstar_com.facebook.sdk.USER_SETTINGS.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_unstar_com.facebook.sdk.appEventPreferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_unstar_com.flc.azkari_preferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_unstar_notification_plugin_cache.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_restart_unstar_scheduled_notifications.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_unstar_FlutterSecureKeyStorage.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_unstar_FlutterSecureStorage.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_unstar_FlutterSecureStorageConfiguration:FlutterSecureStorage.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_unstar_FlutterSharedPreferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_unstar_HomeWidgetPreferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_unstar_audio_service_preferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_unstar_com.facebook.internal.preferences.APP_GATEKEEPERS.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_unstar_com.facebook.internal.preferences.APP_SETTINGS.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_unstar_com.facebook.sdk.USER_SETTINGS.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_unstar_com.facebook.sdk.appEventPreferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_unstar_com.flc.azkari_preferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_unstar_notification_plugin_cache.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/prefs/after_unstar_scheduled_notifications.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/results.md	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/shots/01_star_empty.png	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/shots/02_star_filled.png	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/shots/03_after_restart_star.png	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/shots/04_after_unstar.png	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/shots/05_after_restart_unstar.png	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/shots/06_favorites_screen.png	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/summary.json	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/ui/01_star_empty.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/ui/02_star_filled.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/ui/03_after_restart_star.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/ui/04_after_unstar.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/ui/05_after_restart_unstar.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/ui/06_favorites_screen.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46523904673/vars.json	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/device.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/logcat/after_visit.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/logcat/baseline.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/logcat/crash_buffer.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/logcat/final.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/logcat/full.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/net-check.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/net-root.txt	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/after_visit_FlutterSecureKeyStorage.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/after_visit_FlutterSecureStorage.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/after_visit_FlutterSecureStorageConfiguration:FlutterSecureStorage.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/after_visit_FlutterSharedPreferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/after_visit_HomeWidgetPreferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/after_visit_audio_service_preferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/after_visit_com.facebook.internal.preferences.APP_GATEKEEPERS.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/after_visit_com.facebook.internal.preferences.APP_SETTINGS.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/after_visit_com.facebook.sdk.USER_SETTINGS.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/after_visit_com.facebook.sdk.appEventPreferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/after_visit_com.flc.azkari_preferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/after_visit_notification_plugin_cache.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/after_visit_scheduled_notifications.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/baseline_FlutterSecureKeyStorage.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/baseline_FlutterSecureStorage.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/baseline_FlutterSecureStorageConfiguration:FlutterSecureStorage.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/baseline_FlutterSharedPreferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/baseline_HomeWidgetPreferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/baseline_audio_service_preferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/baseline_com.facebook.internal.preferences.APP_GATEKEEPERS.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/baseline_com.facebook.internal.preferences.APP_SETTINGS.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/baseline_com.facebook.sdk.USER_SETTINGS.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/baseline_com.facebook.sdk.appEventPreferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/baseline_com.flc.azkari_preferences.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/baseline_notification_plugin_cache.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/prefs/baseline_scheduled_notifications.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/results.md	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/shots/01_home_tiles.png	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/shots/02_morning_reader.png	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/shots/03_after_one_tap.png	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/shots/04_home_after_visit.png	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/shots/05_achievements.png	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/summary.json	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/ui/01_home_tiles.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/ui/02_morning_reader.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/ui/03_after_one_tap.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/ui/04_home_after_visit.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/ui/05_achievements.xml	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/runs/46525022874/vars.json	EXCLUDE	مخرجات تشغيل خام (142 ملفًا) — تُستبدل بملخصات الأدلة المختارة
+A	qa/scenarios/onboarding.json	EXCLUDE	تُؤخذ من رأس الفرع (QA_SHA) لتطابق سيناريوهات/أدوات أدلة R18-R19 — نسخة 05e4dae تفتقد 20 سيناريوًا و166 سطرًا في scenario.py
+A	qa/scenarios/onboarding2.json	EXCLUDE	تُؤخذ من رأس الفرع (QA_SHA) لتطابق سيناريوهات/أدوات أدلة R18-R19 — نسخة 05e4dae تفتقد 20 سيناريوًا و166 سطرًا في scenario.py
+A	qa/scenarios/onboarding3.json	EXCLUDE	تُؤخذ من رأس الفرع (QA_SHA) لتطابق سيناريوهات/أدوات أدلة R18-R19 — نسخة 05e4dae تفتقد 20 سيناريوًا و166 سطرًا في scenario.py
+A	qa/scenarios/onboarding4.json	EXCLUDE	تُؤخذ من رأس الفرع (QA_SHA) لتطابق سيناريوهات/أدوات أدلة R18-R19 — نسخة 05e4dae تفتقد 20 سيناريوًا و166 سطرًا في scenario.py
+A	qa/scenarios/r10-core-navigation.json	EXCLUDE	تُؤخذ من رأس الفرع (QA_SHA) لتطابق سيناريوهات/أدوات أدلة R18-R19 — نسخة 05e4dae تفتقد 20 سيناريوًا و166 سطرًا في scenario.py
+A	qa/scenarios/r10b-core-navigation.json	EXCLUDE	تُؤخذ من رأس الفرع (QA_SHA) لتطابق سيناريوهات/أدوات أدلة R18-R19 — نسخة 05e4dae تفتقد 20 سيناريوًا و166 سطرًا في scenario.py
+A	qa/scenarios/r10c-core-navigation.json	EXCLUDE	تُؤخذ من رأس الفرع (QA_SHA) لتطابق سيناريوهات/أدوات أدلة R18-R19 — نسخة 05e4dae تفتقد 20 سيناريوًا و166 سطرًا في scenario.py
+A	qa/scenarios/r11-persistence.json	EXCLUDE	تُؤخذ من رأس الفرع (QA_SHA) لتطابق سيناريوهات/أدوات أدلة R18-R19 — نسخة 05e4dae تفتقد 20 سيناريوًا و166 سطرًا في scenario.py
+A	qa/scenarios/r11b-persistence.json	EXCLUDE	تُؤخذ من رأس الفرع (QA_SHA) لتطابق سيناريوهات/أدوات أدلة R18-R19 — نسخة 05e4dae تفتقد 20 سيناريوًا و166 سطرًا في scenario.py
+A	qa/scenarios/r12a-favorites-discover.json	EXCLUDE	تُؤخذ من رأس الفرع (QA_SHA) لتطابق سيناريوهات/أدوات أدلة R18-R19 — نسخة 05e4dae تفتقد 20 سيناريوًا و166 سطرًا في scenario.py
+A	qa/scenarios/r12b-favorites-add.json	EXCLUDE	تُؤخذ من رأس الفرع (QA_SHA) لتطابق سيناريوهات/أدوات أدلة R18-R19 — نسخة 05e4dae تفتقد 20 سيناريوًا و166 سطرًا في scenario.py
+A	qa/scenarios/r12c-favorites-persistence.json	EXCLUDE	تُؤخذ من رأس الفرع (QA_SHA) لتطابق سيناريوهات/أدوات أدلة R18-R19 — نسخة 05e4dae تفتقد 20 سيناريوًا و166 سطرًا في scenario.py
+A	qa/scenarios/r12d-favorites-persistence.json	EXCLUDE	تُؤخذ من رأس الفرع (QA_SHA) لتطابق سيناريوهات/أدوات أدلة R18-R19 — نسخة 05e4dae تفتقد 20 سيناريوًا و166 سطرًا في scenario.py
+A	qa/scenarios/r13a-habits-discover.json	EXCLUDE	تُؤخذ من رأس الفرع (QA_SHA) لتطابق سيناريوهات/أدوات أدلة R18-R19 — نسخة 05e4dae تفتقد 20 سيناريوًا و166 سطرًا في scenario.py
+A	qa/scenarios/smoke.json	EXCLUDE	تُؤخذ من رأس الفرع (QA_SHA) لتطابق سيناريوهات/أدوات أدلة R18-R19 — نسخة 05e4dae تفتقد 20 سيناريوًا و166 سطرًا في scenario.py
+A	qa/trigger/request.json	EXCLUDE	ملف تشغيل QA: دفعه يُطلق محاكيًا — يُستبعد لتجنّب تشغيل غير مقصود
+A	test/app_core_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/auth_session_manager_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/daily_task_completion_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/f11_f13_wiring_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/favorite_star_button_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/favorites_screen_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/favorites_store_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/friday_window_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/reminder_bootstrap_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/scheduling_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/secure_session_store_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/startup_resilience_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/sun_day_of_year_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/supabase_bootstrap_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/sync_apply_guard_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/sync_cas_proof_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/sync_device_loss_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/sync_engine_network_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/sync_engine_two_devices_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/sync_fakes.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/sync_identity_gate_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/sync_merge_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/sync_remote_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/sync_rename_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/sync_roundtrip_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/tasbih_widget_sync_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+A	test/widget_sync_state_test.dart	INCLUDE	كود التطبيق/اختباراته/طبقة Android
+D	test/widget_test.dart	DELETE	محذوف على الفرع: اختبار widget قديم أُعيدت كتابة تغطيته في app_core_test.dart وغيره
+A	tool/analyze_summary.py	INCLUDE	سكربتات يستدعيها CI (analyze/test/release guard/بناء)
+A	tool/android_test_stats.py	INCLUDE	سكربتات يستدعيها CI (analyze/test/release guard/بناء)
+A	tool/gradle_failure_summary.py	INCLUDE	سكربتات يستدعيها CI (analyze/test/release guard/بناء)
+A	tool/kotlin_tests/build.gradle.kts	INCLUDE	سكربتات يستدعيها CI (analyze/test/release guard/بناء)
+A	tool/kotlin_tests/settings.gradle.kts	INCLUDE	سكربتات يستدعيها CI (analyze/test/release guard/بناء)
+A	tool/patch_android_gradle.py	INCLUDE	سكربتات يستدعيها CI (analyze/test/release guard/بناء)
+A	tool/qa/request.py	EXCLUDE	تُؤخذ من رأس الفرع (QA_SHA) لتطابق سيناريوهات/أدوات أدلة R18-R19 — نسخة 05e4dae تفتقد 20 سيناريوًا و166 سطرًا في scenario.py
+A	tool/qa/scenario.py	EXCLUDE	تُؤخذ من رأس الفرع (QA_SHA) لتطابق سيناريوهات/أدوات أدلة R18-R19 — نسخة 05e4dae تفتقد 20 سيناريوًا و166 سطرًا في scenario.py
+A	tool/qa/summarise.py	EXCLUDE	تُؤخذ من رأس الفرع (QA_SHA) لتطابق سيناريوهات/أدوات أدلة R18-R19 — نسخة 05e4dae تفتقد 20 سيناريوًا و166 سطرًا في scenario.py
+A	tool/release_guard.py	INCLUDE	سكربتات يستدعيها CI (analyze/test/release guard/بناء)
+A	tool/screen_health.py	INCLUDE	سكربتات يستدعيها CI (analyze/test/release guard/بناء)
+A	tool/setup_main_protection.sh	INCLUDE	سكربتات يستدعيها CI (analyze/test/release guard/بناء)
+A	tool/supabase_isolation_check.sh	INCLUDE	سكربتات يستدعيها CI (analyze/test/release guard/بناء)
+A	tool/test_stats.py	INCLUDE	سكربتات يستدعيها CI (analyze/test/release guard/بناء)

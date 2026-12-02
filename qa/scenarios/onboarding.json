@@ -1,0 +1,28 @@
+{
+  "name": "onboarding",
+  "package": "com.flc.azkari",
+  "continue_on_error": true,
+  "steps": [
+    { "action": "launch" },
+    { "action": "sleep", "ms": 7000 },
+    { "action": "dump", "name": "01_welcome", "shot": true },
+    { "action": "tap_text", "text": "متابعة" },
+    { "action": "sleep", "ms": 3000 },
+    { "action": "dump", "name": "02_step2", "shot": true },
+    { "action": "assert_nodes", "min": 5 },
+    { "action": "tap_text", "text": "متابعة", "optional": true },
+    { "action": "tap_text", "text": "تمكين", "optional": true },
+    { "action": "tap_text", "text": "السماح", "optional": true },
+    { "action": "tap_text", "text": "لاحقًا", "optional": true },
+    { "action": "tap_text", "text": "تخطي", "optional": true },
+    { "action": "sleep", "ms": 2500 },
+    { "action": "dump", "name": "03_after_taps", "shot": true },
+    { "action": "scroll_down" },
+    { "action": "sleep", "ms": 1500 },
+    { "action": "dump", "name": "04_after_scroll", "shot": true },
+    { "action": "swipe", "x1": 360, "y1": 600, "x2": 360, "y2": 1400, "ms": 400 },
+    { "action": "sleep", "ms": 1500 },
+    { "action": "dump", "name": "05_after_swipe_back", "shot": true },
+    { "action": "logcat_mark", "name": "onboarding" }
+  ]
+}

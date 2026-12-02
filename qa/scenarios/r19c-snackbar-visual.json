@@ -1,0 +1,296 @@
+{
+ "name": "r19c-snackbar-visual",
+ "package": "com.flc.azkari",
+ "continue_on_error": true,
+ "note": "التقاط بصري لرسالتي الفشل العربيتين تحت حقن فشل الكتابة: لقطة فورية بعد الضغط مباشرة (قبل اختفاء SnackBar) في شاشة المفضلة والقارئ، مع تأكيد عدم تغيّر المحفوظ.",
+ "steps": [
+  {
+   "action": "launch"
+  },
+  {
+   "action": "sleep",
+   "ms": 9000
+  },
+  {
+   "action": "tap_text",
+   "text": "متابعة",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 3000
+  },
+  {
+   "action": "tap_text",
+   "text": "مركز الإشعارات",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "tap_text",
+   "text": "متوازن",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "tap_text",
+   "text": "متابعة",
+   "optional": true
+  },
+  {
+   "action": "tap_text",
+   "text": "تم",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 4000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "assert_screen",
+   "any": [
+    "المهام اليومية"
+   ],
+   "gate": true
+  },
+  {
+   "action": "shell",
+   "name": "id",
+   "cmd": "id"
+  },
+  {
+   "action": "assert_shell_contains",
+   "name": "id",
+   "contains": "uid=0",
+   "gate": true
+  },
+  {
+   "action": "tap_tab",
+   "text": "المزيد",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "tap_text",
+   "text": "المفضلة",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "prefs_snapshot",
+   "name": "before_a"
+  },
+  {
+   "action": "shell",
+   "name": "mode0",
+   "cmd": "stat -c '%a' /data/data/com.flc.azkari/shared_prefs"
+  },
+  {
+   "action": "shell",
+   "name": "inject",
+   "cmd": "chmod 0555 /data/data/com.flc.azkari/shared_prefs && ls -ld /data/data/com.flc.azkari/shared_prefs"
+  },
+  {
+   "action": "assert_shell_contains",
+   "name": "inject",
+   "contains": "dr-xr-xr-x",
+   "gate": true
+  },
+  {
+   "action": "tap_desc",
+   "desc": "إزالة من المفضلة",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "shot",
+   "name": "c1_snackbar_favorites"
+  },
+  {
+   "action": "dump",
+   "name": "c2_snackbar_favorites"
+  },
+  {
+   "action": "assert_text",
+   "text": "بقيت الذكر مفضلة"
+  },
+  {
+   "action": "assert_prefs_same",
+   "ref": "before_a",
+   "gate": true
+  },
+  {
+   "action": "shell",
+   "name": "restore",
+   "cmd": "chmod {var:shell:mode0} /data/data/com.flc.azkari/shared_prefs && ls -ld /data/data/com.flc.azkari/shared_prefs"
+  },
+  {
+   "action": "assert_shell_contains",
+   "name": "restore",
+   "contains": "drwx",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "back"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "tap_tab",
+   "text": "الأذكار",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "scroll_up"
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "scroll_up"
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "tap_text",
+   "text": "أذكار الصباح",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "prefs_snapshot",
+   "name": "before_b"
+  },
+  {
+   "action": "shell",
+   "name": "mode0",
+   "cmd": "stat -c '%a' /data/data/com.flc.azkari/shared_prefs"
+  },
+  {
+   "action": "shell",
+   "name": "inject",
+   "cmd": "chmod 0555 /data/data/com.flc.azkari/shared_prefs && ls -ld /data/data/com.flc.azkari/shared_prefs"
+  },
+  {
+   "action": "assert_shell_contains",
+   "name": "inject",
+   "contains": "dr-xr-xr-x",
+   "gate": true
+  },
+  {
+   "action": "tap_desc",
+   "desc": "إزالة من المفضلة",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "shot",
+   "name": "c3_snackbar_reader"
+  },
+  {
+   "action": "dump",
+   "name": "c4_snackbar_reader"
+  },
+  {
+   "action": "assert_text",
+   "text": "تعذّر حفظ التغيير"
+  },
+  {
+   "action": "assert_prefs_same",
+   "ref": "before_b",
+   "gate": true
+  },
+  {
+   "action": "shell",
+   "name": "restore",
+   "cmd": "chmod {var:shell:mode0} /data/data/com.flc.azkari/shared_prefs && ls -ld /data/data/com.flc.azkari/shared_prefs"
+  },
+  {
+   "action": "assert_shell_contains",
+   "name": "restore",
+   "contains": "drwx",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "assert_no_crash",
+   "gate": true
+  },
+  {
+   "action": "logcat_mark",
+   "name": "final"
+  }
+ ]
+}
