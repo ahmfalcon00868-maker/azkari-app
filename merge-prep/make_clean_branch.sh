@@ -55,6 +55,12 @@ PREP="$SRC_ROOT/merge-prep"
 [ -f "$PREP/files.tsv" ]       || die "شغّل السكربت من جذر المستودع (merge-prep/files.tsv مفقود)"
 [ -f "$PREP/extra-files.txt" ] || die "merge-prep/extra-files.txt مفقود"
 
+# تُمحى ملفات الحزمة من القرص عند تبديل الفرع (ليست في main) — فتُنسخ أولًا خارج المستودع
+TMPPREP="$(mktemp -d)"
+trap 'rm -rf "$TMPPREP"' EXIT
+cp -a "$PREP"/. "$TMPPREP"/
+PREP="$TMPPREP"
+
 QA_SHA="${QA_SHA:-$(git rev-parse HEAD)}"
 
 # ---------------------------------------------------------------- 1) فحوصات
