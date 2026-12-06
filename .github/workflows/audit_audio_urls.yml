@@ -1,0 +1,64 @@
+name: Audit · Quran audio URLs
+# أداة تحقق للفحص فقط (المرحلة 0): تختبر كل رابط قارئ على EveryAyah
+# وترشّح بدائل للمجلدات المعطلة. لا تبني ولا تنشر ولا تلمس التطبيق.
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract reciter folders from source
+        run: |
+          python3 - <<'PY' > reciters.txt
+          import re, pathlib
+          src = pathlib.Path('lib/screens/quran_screen.dart').read_text(encoding='utf-8')
+          for m in re.finditer(r"QuranReciter\(\s*'([^']*)',\s*'([^']*)',\s*'([^']*)',\s*'([^']*)'", src):
+              print('\t'.join([m.group(1), m.group(2), m.group(4)]))
+          PY
+          echo "عدد القراء: $(wc -l < reciters.txt)"; cat reciters.txt
+
+      - name: Probe everyayah.com per reciter (3 ayahs)
+        run: |
+          echo "### فحص روابط القراء" >> $GITHUB_STEP_SUMMARY
+          echo "| القارئ | المجلد | 001001 | 002255 | 036001 | الحكم |" >> $GITHUB_STEP_SUMMARY
+          echo "|---|---|---|---|---|---|" >> $GITHUB_STEP_SUMMARY
+          while IFS=$'\t' read -r id name folder; do
+            row=""
+            ok=0
+            for a in 001001 002255 036001; do
+              code=$(curl -sIL --max-time 20 -o /dev/null -w '%{http_code}' \
+                "https://everyayah.com/data/$folder/$a.mp3" || echo 000)
+              row="$row $code |"
+              [ "$code" = "200" ] && ok=$((ok+1))
+            done
+            if [ "$ok" = "3" ]; then verdict="✅ يعمل"; else verdict="❌ معطّل ($ok/3)"; fi
+            echo "| $name | \`$folder\` |$row $verdict |" >> $GITHUB_STEP_SUMMARY
+            echo "$id|$folder|$ok"
+          done < reciters.txt | tee probe.tsv
+
+      - name: Find alternative folders for broken reciters
+        run: |
+          echo "### بدائل مرشّحة" >> $GITHUB_STEP_SUMMARY
+          echo "| مجلد مرشّح | 001001 | الحكم |" >> $GITHUB_STEP_SUMMARY
+          echo "|---|---|---|" >> $GITHUB_STEP_SUMMARY
+          for f in \
+            Abu_Bakr_Ash-Shaatree_128kbps Abu_Bakr_Ash-Shatri_128kbps \
+            Abdul_Muhsin_Al_Qasim_192kbps AbdulMuhsinAlQasim_128kbps \
+            Yassin_Al-Jazaery_64kbps Yassin_AlJazaery_64kbps Yassin_Al_Jazaery_128kbps \
+            Hudhaify_128kbps Alafasy_128kbps ; do
+            code=$(curl -sIL --max-time 20 -o /dev/null -w '%{http_code}' \
+              "https://everyayah.com/data/$f/001001.mp3" || echo 000)
+            [ "$code" = "200" ] && v="✅" || v="❌"
+            echo "| \`$f\` | $code | $v |" >> $GITHUB_STEP_SUMMARY
+          done
+
+      - name: Probe external timing API used by the player
+        run: |
+          echo "### اعتماديات الشبكة في المشغل" >> $GITHUB_STEP_SUMMARY
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 \
+            "https://api.quran.com/api/v4/recitations/7/by_chapter/1?per_page=300" || echo 000)
+          echo "- api.quran.com (توقيت الكلمات): **$code**" >> $GITHUB_STEP_SUMMARY
