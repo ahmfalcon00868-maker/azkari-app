@@ -80,7 +80,10 @@ const List<QuranReciter> kReciters = [
   QuranReciter('ar.nasseralqatami', 'ناصر القطامي', 'Nasser Al-Qatami', 'Nasser_Alqatami_128kbps', 0),
   QuranReciter('ar.haniarrifai', 'هاني الرفاعي', 'Hani Ar-Rifai', 'Hani_Rifai_192kbps', 5),
   QuranReciter('ar.yasseraldossari', 'ياسر الدوسري', 'Yasser Al-Dosari', 'Yasser_Ad-Dussary_128kbps', 0),
-  QuranReciter('ar.yassinaljazaery', 'ياسين الجزائري', 'Yassin Al-Jazaery', 'Yassin_Al_Jazaery_64kbps', 0),
+  // فحص آلي (CI): 9 إملاءات للمجلد × 3 آيات × 3 تشغيلات = 404 في كلها
+  // (docs/audit/reciter_deep_probe.json) ⇒ «غير متاح مؤقتًا» بلا استبدال.
+  QuranReciter('ar.yassinaljazaery', 'ياسين الجزائري', 'Yassin Al-Jazaery', 'Yassin_Al_Jazaery_64kbps', 0,
+      temporarilyUnavailable: true),
 ];
 
 
@@ -607,6 +610,8 @@ class _QuranHomeScreenState extends State<QuranHomeScreen> {
   bool _loading = true;
   String _search = '';
   String _ayahSearch = '';
+  final TextEditingController _surahSearchCtrl = TextEditingController();
+  final TextEditingController _ayahSearchCtrl = TextEditingController();
   bool _downloadingAll = false;
   int _downloadDoneCount = 0;
   final GlobalKey _surahsTabKey = GlobalKey();
@@ -730,7 +735,22 @@ class _QuranHomeScreenState extends State<QuranHomeScreen> {
     });
   }
 
+  /// إغلاق البحث وتصفير حالته تمامًا.
+  void _closeQuranSearch() {
+    FocusScope.of(context).unfocus();
+    if (_surahSearchCtrl.text.isNotEmpty) _surahSearchCtrl.clear();
+    if (_ayahSearchCtrl.text.isNotEmpty) _ayahSearchCtrl.clear();
+    if (_search.isNotEmpty || _ayahSearch.isNotEmpty) {
+      setState(() {
+        _search = '';
+        _ayahSearch = '';
+      });
+    }
+  }
+
   void _openSurah(int surahNumber, {int? jumpToAyah}) {
+    // اختيار نتيجة يُغلق طبقة النتائج، فلا تبقى عالقة عند العودة.
+    _closeQuranSearch();
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -746,6 +766,13 @@ class _QuranHomeScreenState extends State<QuranHomeScreen> {
         ),
       ),
     ).then((_) => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _surahSearchCtrl.dispose();
+    _ayahSearchCtrl.dispose();
+    super.dispose();
   }
 
   @override
@@ -918,10 +945,18 @@ class _QuranHomeScreenState extends State<QuranHomeScreen> {
                             Padding(
                               padding: const EdgeInsets.all(14),
                               child: TextField(
+                                controller: _surahSearchCtrl,
                                 onChanged: (v) => setState(() => _search = v),
                                 decoration: InputDecoration(
                                   hintText: tr('ابحث باسم السورة (بدون تشكيل)...', 'Search Surah...', 'Sure ara...'),
                                   prefixIcon: const Icon(Icons.search_rounded),
+                                  suffixIcon: _search.isEmpty
+                                      ? null
+                                      : IconButton(
+                                          tooltip: tr('إغلاق البحث', 'Close search', 'Aramayı kapat'),
+                                          icon: const Icon(Icons.close_rounded),
+                                          onPressed: _closeQuranSearch,
+                                        ),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(16),
                                   ),
@@ -1032,11 +1067,19 @@ class _QuranHomeScreenState extends State<QuranHomeScreen> {
 'Search Ayah (e.g. Arabic word or 2:255)...',
 'Ayet ara (ör. Arapça kelime veya 2:255)...',
                                   ),
+                                  suffixIcon: _ayahSearch.isEmpty
+                                      ? null
+                                      : IconButton(
+                                          tooltip: tr('إغلاق البحث', 'Close search', 'Aramayı kapat'),
+                                          icon: const Icon(Icons.close_rounded),
+                                          onPressed: _closeQuranSearch,
+                                        ),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(18),
                                   ),
                                   isDense: true,
                                 ),
+                                controller: _ayahSearchCtrl,
                                 onChanged: (v) => setState(() => _ayahSearch = v),
                               ),
                             ),

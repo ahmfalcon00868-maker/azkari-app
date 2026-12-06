@@ -5,16 +5,20 @@ import 'package:azkari/screens/quran_screen.dart';
 /// في القائمة بوسم «غير متاح مؤقتًا»، ولا يُستبدل صوتهم بقارئ آخر.
 /// المصدر: docs/audit/RECITER_ALQASIM.md و docs/audit/RECITER_MUSTAFA_ISMAIL.md
 void main() {
-  test('القارئان غير المتاحين مؤقتًا فقط هما القاسم ومصطفى إسماعيل', () {
+  test('القراء غير المتاحين مؤقتًا هم القاسم ومصطفى إسماعيل والجزائري فقط', () {
     final unavailable =
         kReciters.where((r) => r.temporarilyUnavailable).map((r) => r.id).toSet();
-    expect(unavailable, {'ar.abdulmuhsinalqasim', 'ar.mustafaismail'});
+    expect(unavailable, {
+      'ar.abdulmuhsinalqasim',
+      'ar.mustafaismail',
+      'ar.yassinaljazaery',
+    });
   });
 
   test('بقية القراء متاحون ولا يتأثرون', () {
     final available = kReciters.where((r) => !r.temporarilyUnavailable);
-    expect(available.length, kReciters.length - 2);
-    for (final id in ['ar.hudhaify', 'ar.alafasy', 'ar.abubakrshatri', 'ar.yassinaljazaery']) {
+    expect(available.length, kReciters.length - 3);
+    for (final id in ['ar.hudhaify', 'ar.alafasy', 'ar.abubakrshatri', 'ar.husary']) {
       expect(available.any((r) => r.id == id), isTrue, reason: id);
     }
   });
@@ -74,7 +78,7 @@ void _shatriPathTests() {
       'ar.husary': 'Husary_128kbps',
       'ar.abdulbasitmurattal': 'Abdul_Basit_Murattal_192kbps',
       'ar.minshawi': 'Minshawy_Murattal_128kbps',
-      'ar.yassinaljazaery': 'Yassin_Al_Jazaery_64kbps',
+      'ar.yassinaljazaery': 'Yassin_Al_Jazaery_64kbps', // موسوم لكن المجلد مُبقى للأرشيف
       'ar.abdulmuhsinalqasim': 'Abdul_Muhsin_Al_Qasim_192kbps',
       'ar.mustafaismail': 'Mustafa_Ismail_48kbps',
     };

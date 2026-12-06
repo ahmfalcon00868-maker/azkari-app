@@ -28,6 +28,8 @@ import 'widgets/favorite_star_button.dart';
 import 'widgets/tasbih_skins.dart';
 import 'services/daily_task_completion.dart';
 import 'services/favorites_store.dart';
+import 'services/search_policy.dart';
+import 'services/volume_button_policy.dart';
 import 'services/volume_button_service.dart';
 import 'services/reminder_bootstrap.dart';
 import 'services/widget_sync_logic.dart';
@@ -1693,6 +1695,7 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
       child: MaterialApp(
       title: tr('أذكاري', 'Azkari', 'Zikirlerim'),
       debugShowCheckedModeBanner: false,
+      navigatorObservers: [appRouteObserver],
       locale: Locale(appLang),
       supportedLocales: const [Locale('ar'), Locale('en'), Locale('tr')],
       localizationsDelegates: const [
@@ -1843,6 +1846,11 @@ class _SplashWrapperScreenState extends State<SplashWrapperScreen>
   }
 }
 
+/// مراقب مسارات عام: يُستخدم لإلغاء اعتراض أزرار الصوت عند فتح شاشة فرعية
+/// وإعادته عند الرجوع (كان سابقًا يبقى فعّالًا في كل الشاشات).
+final RouteObserver<ModalRoute<dynamic>> appRouteObserver =
+    RouteObserver<ModalRoute<dynamic>>();
+
 class MainShellScreen extends StatefulWidget {
   final _AzkariAppState appState;
   const MainShellScreen({super.key, required this.appState});
@@ -1851,7 +1859,8 @@ class MainShellScreen extends StatefulWidget {
   State<MainShellScreen> createState() => _MainShellScreenState();
 }
 
-class _MainShellScreenState extends State<MainShellScreen> {
+class _MainShellScreenState extends State<MainShellScreen>
+    with WidgetsBindingObserver, RouteAware {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   late final PageController _pageController = PageController(initialPage: 0);
   final GlobalKey _navHomeKey = GlobalKey();
@@ -1869,13 +1878,27 @@ class _MainShellScreenState extends State<MainShellScreen> {
   final GlobalKey _settingsFeedbackKey = GlobalKey();
   int _currentIndex = 0;
   String _searchQuery = '';
+  final TextEditingController _homeSearchCtrl = TextEditingController();
   bool _showSearch = false;
   StreamSubscription<int>? _volumeSub;
   bool _volumeHintShown = false;
 
+  /// حالة الاعتراض الفعلية (لمنع استدعاءات القناة المتكررة بلا داعٍ).
+  bool _captureActive = false;
+
+  /// هل شاشة الشل هي الظاهرة الآن (لا توجد شاشة فرعية فوقها)؟
+  bool _routeIsCurrent = true;
+
+  /// هل التطبيق في المقدمة؟
+  bool _appResumed = true;
+
   @override
   void dispose() {
+    _homeSearchCtrl.dispose();
     _volumeSub?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    appRouteObserver.unsubscribe(this);
+    _applyVolumeCapture(false);
     VolumeButtonService.instance.setCapture(false);
     KhushuService.active.removeListener(_onKhushuChanged);
     KhushuService.disable();
@@ -1905,20 +1928,120 @@ class _MainShellScreenState extends State<MainShellScreen> {
     _syncVolumeCapture();
   }
 
+  /// إغلاق البحث وتصفير حالته (يمنع بقاء طبقة النتائج بعد اختيار نتيجة).
+  void _closeHomeSearch() {
+    if (!mounted) return;
+    FocusScope.of(context).unfocus();
+    if (_homeSearchCtrl.text.isNotEmpty) _homeSearchCtrl.clear();
+    if (_searchQuery.isNotEmpty) setState(() => _searchQuery = '');
+  }
+
+  Widget _searchSectionLabel(String text) => Padding(
+        padding: const EdgeInsets.only(top: 8, bottom: 2),
+        child: Text(
+          text,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.bold,
+            letterSpacing: 0.2,
+            color: Theme.of(context).textTheme.bodySmall?.color,
+          ),
+        ),
+      );
+
+  Widget _zikrSearchTile(ZikrItem z) {
+    final s = widget.appState;
+    final isDua = searchSectionForCategory(z.category) == SearchSection.duas;
+    return ListTile(
+      dense: true,
+      leading: Icon(
+        isDua ? Icons.volunteer_activism_rounded : Icons.auto_awesome_rounded,
+        color: isDua ? const Color(0xFF10B981) : AppColors.skyBlue,
+        size: 19,
+      ),
+      title: buildHighlightedSearchText(
+        s.isTurkish ? z.turkishText : (s.isEnglish ? z.englishText : z.text),
+        _searchQuery,
+        textDirection: s.appLang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+        baseStyle: TextStyle(
+          color: Theme.of(context).textTheme.bodyLarge?.color,
+          fontSize: 14.5,
+        ),
+      ),
+      subtitle: Text(z.categoryForLang(s.appLang)),
+      onTap: () {
+        final category = z.category;
+        final id = z.id;
+        _closeHomeSearch();
+        _openCategoryReader(category, highlightZikrId: id);
+      },
+    );
+  }
+
   void _onKhushuChanged() {
     if (mounted) setState(() {});
   }
 
-  /// يُفعّل اعتراض أزرار الصوت فقط داخل صفحة السبحة (إذا لم يوقفه المستخدم).
+  /// يُفعّل اعتراض أزرار الصوت فقط داخل صفحة السبحة، وأثناء بقاء الشل ظاهرًا،
+  /// وأثناء وجود التطبيق في المقدمة. القرار محسوب في دالة خالصة قابلة للاختبار
+  /// (`shouldCaptureVolumeButtons`).
   void _syncVolumeCapture() {
     final prefs = widget.appState.widget.prefs;
-    final enabled = (prefs.getBool('volumeButtonsEnabled') ?? true) &&
-        _currentIndex == 3;
+    final enabled = shouldCaptureVolumeButtons(
+      prefEnabled: prefs.getBool('volumeButtonsEnabled') ?? true,
+      tabIndex: _currentIndex,
+      routeIsCurrent: _routeIsCurrent,
+      appResumed: _appResumed,
+    );
+    _applyVolumeCapture(enabled);
+  }
+
+  /// يطبّق الحالة على الجانب الأصلي بشكل متكرر-آمن (idempotent).
+  void _applyVolumeCapture(bool enabled) {
+    if (_captureActive == enabled) return;
+    _captureActive = enabled;
     VolumeButtonService.instance.setCapture(enabled);
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route is PageRoute) {
+      appRouteObserver.subscribe(this, route);
+    }
+  }
+
+  /// فُتحت شاشة فوق الشل (قارئ سورة، أدوات، مفضلة…) ⇒ أعِد الصوت الطبيعي.
+  @override
+  void didPushNext() {
+    _routeIsCurrent = false;
+    _syncVolumeCapture();
+  }
+
+  /// رجع المستخدم إلى الشل ⇒ أعِد تفعيل الاعتراض إن كان على تبويب السبحة.
+  @override
+  void didPopNext() {
+    _routeIsCurrent = true;
+    _syncVolumeCapture();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.resumed:
+        _appResumed = true;
+      case AppLifecycleState.inactive:
+      case AppLifecycleState.paused:
+      case AppLifecycleState.hidden:
+      case AppLifecycleState.detached:
+        _appResumed = false;
+    }
+    _syncVolumeCapture();
+  }
+
   void _onVolumePressed() {
-    if (_currentIndex != 3) return;
+    if (_currentIndex != kTasbihTabIndex) return;
     final s = widget.appState;
     if (!(s.widget.prefs.getBool('volumeButtonsEnabled') ?? true)) return;
     final target = s.tasbihTarget;
@@ -1940,8 +2063,10 @@ class _MainShellScreenState extends State<MainShellScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     KhushuService.active.addListener(_onKhushuChanged);
     VolumeButtonService.instance.init();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _syncVolumeCapture());
     _volumeSub = VolumeButtonService.instance.presses.listen((_) => _onVolumePressed());
     _initWidgetLaunch();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -2492,6 +2617,8 @@ class _MainShellScreenState extends State<MainShellScreen> {
                 onPageChanged: (idx) {
                   if (_currentIndex != idx) {
                     setState(() => _currentIndex = idx);
+                    // العطل الأصلي: الاعتراض لم يكن يُزامَن عند التمرير بين التبويبات.
+                    _syncVolumeCapture();
                     Future.delayed(const Duration(milliseconds: 420), () {
                       if (mounted && _currentIndex == idx && !isSpotlightTourActive) {
                         _checkTabSpotlightTour(idx);
@@ -3198,6 +3325,58 @@ class _MainShellScreenState extends State<MainShellScreen> {
     final isFriday = now.weekday == DateTime.friday;
     final normQuery = normalizeArabicForSearch(_searchQuery);
 
+    // نتائج البحث تُحسب مرة واحدة ومرتبة: أذكار ← أدعية ← قرآن (سور ثم آيات).
+    final azkarHits = <ZikrItem>[];
+    final duaHits = <ZikrItem>[];
+    final surahHits = <Map<String, dynamic>>[];
+    final ayahHits = <Map<String, dynamic>>[];
+    if (normQuery.isNotEmpty) {
+      final lowerQuery = _searchQuery.trim().toLowerCase();
+      for (final z in s.azkarList) {
+        final hit = normalizeArabicForSearch(z.text).contains(normQuery) ||
+            z.englishText.toLowerCase().contains(lowerQuery) ||
+            z.turkishText.toLowerCase().contains(lowerQuery);
+        if (!hit) continue;
+        if (searchSectionForCategory(z.category) == SearchSection.duas) {
+          duaHits.add(z);
+        } else {
+          azkarHits.add(z);
+        }
+      }
+      final normLat = normalizeLatinForSearch(_searchQuery);
+      for (final sr in QuranDataRepository.surahs) {
+        if (surahHits.length >= 4) break;
+        final nameHit =
+            normalizeArabicForSearch((sr['name'] ?? '').toString()).contains(normQuery);
+        final latinHit = normLat.isNotEmpty &&
+            (normalizeLatinForSearch((sr['englishName'] ?? '').toString())
+                    .contains(normLat) ||
+                normalizeLatinForSearch(
+                        (sr['englishNameTranslation'] ?? '').toString())
+                    .contains(normLat));
+        if (nameHit || latinHit || sr['number'].toString() == _searchQuery.trim()) {
+          surahHits.add(sr);
+        }
+      }
+      if (normQuery.length >= 2) {
+        for (final sr in QuranDataRepository.surahs) {
+          if (ayahHits.length >= 4) break;
+          for (final ay in (sr['ayahs'] as List<dynamic>)) {
+            final aTxt = (ay['text'] ?? '').toString();
+            if (normalizeArabicForSearch(aTxt).contains(normQuery)) {
+              ayahHits.add({
+                'sNum': sr['number'],
+                'sName': s.appLang == 'ar' ? sr['name'] : sr['englishName'],
+                'aNum': ay['numberInSurah'],
+                'text': aTxt,
+              });
+              if (ayahHits.length >= 4) break;
+            }
+          }
+        }
+      }
+    }
+
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -3280,10 +3459,18 @@ class _MainShellScreenState extends State<MainShellScreen> {
         if (_showSearch) ...[
           const SizedBox(height: 12),
           TextField(
+            controller: _homeSearchCtrl,
             onChanged: (v) => setState(() => _searchQuery = v),
             decoration: InputDecoration(
-              hintText: s.tr('ابحث في الأذكار، السور، أو الآيات...', 'Search Azkar, Surahs, or Ayahs...', 'Zikir, Sure veya Ayet ara...'),
+              hintText: s.tr('ابحث في الأذكار، الأدعية، السور، أو الآيات...', 'Search Azkar, Duas, Surahs, or Ayahs...', 'Zikir, Dua, Sure veya Ayet ara...'),
               prefixIcon: const Icon(Icons.search),
+              suffixIcon: _searchQuery.isEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: s.tr('إغلاق البحث', 'Close search', 'Aramayı kapat'),
+                      icon: const Icon(Icons.close_rounded),
+                      onPressed: _closeHomeSearch,
+                    ),
               filled: true,
               fillColor: cardColor,
               border: OutlineInputBorder(
@@ -3294,100 +3481,84 @@ class _MainShellScreenState extends State<MainShellScreen> {
           ),
           if (normQuery.isNotEmpty) ...[
             const SizedBox(height: 10),
-            ...QuranDataRepository.surahs
-                .where((sr) =>
-                    normalizeArabicForSearch((sr['name'] ?? '').toString()).contains(normQuery) ||
-                    normalizeLatinForSearch((sr['englishName'] ?? '').toString()).contains(normalizeLatinForSearch(_searchQuery)))
-                .take(4)
-                .map((sr) => ListTile(
-                      dense: true,
-                      leading: const Icon(Icons.menu_book_rounded, color: AppColors.skyBlue, size: 20),
-                      title: buildHighlightedSearchText(
-                        s.appLang == 'ar' ? (sr['name'] ?? '').toString() : (sr['englishName'] ?? '').toString(),
-                        _searchQuery,
-                        baseStyle: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Theme.of(context).textTheme.bodyLarge?.color,
-                        ),
+            // 1) الأذكار
+            if (azkarHits.isNotEmpty) ...[
+              _searchSectionLabel(s.tr('الأذكار', 'Azkar', 'Zikirler')),
+              ...azkarHits.take(5).map(_zikrSearchTile),
+            ],
+            // 2) الأدعية
+            if (duaHits.isNotEmpty) ...[
+              _searchSectionLabel(s.tr('الأدعية', 'Duas', 'Dualar')),
+              ...duaHits.take(3).map(_zikrSearchTile),
+            ],
+            // 3) القرآن الكريم: السور ثم الآيات
+            if (surahHits.isNotEmpty || ayahHits.isNotEmpty)
+              _searchSectionLabel(
+                  s.tr('القرآن الكريم', 'The Quran', 'Kur’an-ı Kerim')),
+            ...surahHits.map((sr) => ListTile(
+                  dense: true,
+                  leading: const Icon(Icons.menu_book_rounded,
+                      color: AppColors.skyBlue, size: 20),
+                  title: buildHighlightedSearchText(
+                    s.appLang == 'ar'
+                        ? (sr['name'] ?? '').toString()
+                        : (sr['englishName'] ?? '').toString(),
+                    _searchQuery,
+                    baseStyle: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Theme.of(context).textTheme.bodyLarge?.color,
+                    ),
+                  ),
+                  subtitle: Text(s.tr('سورة من القرآن الكريم', 'Quran Surah',
+                      'Kur’an Suresi')),
+                  onTap: () {
+                    final surahNumber = sr['number'] as int;
+                    _closeHomeSearch();
+                    Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => SurahReaderScreen(
+                        prefs: s.widget.prefs,
+                        initialSurahNumber: surahNumber,
+                        flashSurahHeader: true,
+                        isEnglish: s.isEnglish,
+                        appLang: s.appLang,
+                        isDarkMode: s.isDarkMode,
+                        initialFontScale: s.fontScale,
                       ),
-                      subtitle: Text(s.tr('سورة من القرآن الكريم', 'Quran Surah', 'Kur’an Suresi')),
-                      onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                        builder: (_) => SurahReaderScreen(
-                          prefs: s.widget.prefs,
-                          initialSurahNumber: sr['number'] as int,
-                          flashSurahHeader: true,
-                          isEnglish: s.isEnglish,
-                          appLang: s.appLang,
-                          isDarkMode: s.isDarkMode,
-                          initialFontScale: s.fontScale,
-                        ),
-                      )),
-                    )),
-            if (normQuery.length >= 2)
-              ...(() {
-                final ayahHits = <Map<String, dynamic>>[];
-                for (final sr in QuranDataRepository.surahs) {
-                  for (final ay in (sr['ayahs'] as List<dynamic>)) {
-                    final aTxt = (ay['text'] ?? '').toString();
-                    if (normalizeArabicForSearch(aTxt).contains(normQuery)) {
-                      ayahHits.add({
-'sNum': sr['number'],
-'sName': s.appLang == 'ar' ? sr['name'] : sr['englishName'],
-'aNum': ay['numberInSurah'],
-'text': aTxt,
-                      });
-                      if (ayahHits.length >= 4) break;
-                    }
-                  }
-                  if (ayahHits.length >= 4) break;
-                }
-                return ayahHits.map((ah) => ListTile(
-                      dense: true,
-                      leading: const Icon(Icons.auto_stories_rounded, color: Colors.amber, size: 20),
-                      title: buildHighlightedSearchText(
-                        (ah['text'] ?? '').toString(),
-                        _searchQuery,
-                        textDirection: TextDirection.rtl,
-                        baseStyle: TextStyle(
-                          color: Theme.of(context).textTheme.bodyLarge?.color,
-                          fontSize: 15,
-                        ),
-                      ),
-                      subtitle: Text('${ah['sName']} • ${s.tr('الآية', 'Ayah', 'Ayet')} ${ah['aNum']}'),
-                      onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                        builder: (_) => SurahReaderScreen(
-                          prefs: s.widget.prefs,
-                          initialSurahNumber: ah['sNum'] as int,
-                          jumpToAyah: ah['aNum'] as int,
-                          isEnglish: s.isEnglish,
-                          appLang: s.appLang,
-                          isDarkMode: s.isDarkMode,
-                          initialFontScale: s.fontScale,
-                        ),
-                      )),
                     ));
-              })(),
-            ...s.azkarList
-                .where((z) =>
-                    normalizeArabicForSearch(z.text).contains(normQuery) ||
-                    z.englishText.toLowerCase().contains(_searchQuery.trim().toLowerCase()) ||
-                    z.turkishText.toLowerCase().contains(_searchQuery.trim().toLowerCase()))
-                .take(5)
-                .map((z) => ListTile(
-                      dense: true,
-                      leading: const Icon(Icons.auto_awesome_rounded, color: AppColors.skyBlue, size: 19),
-                      title: buildHighlightedSearchText(
-                        s.isTurkish ? z.turkishText : (s.isEnglish ? z.englishText : z.text),
-                        _searchQuery,
-                        textDirection: s.appLang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
-                        baseStyle: TextStyle(
-                          color: Theme.of(context).textTheme.bodyLarge?.color,
-                          fontSize: 14.5,
-                        ),
+                  },
+                )),
+            ...ayahHits.map((ah) => ListTile(
+                  dense: true,
+                  leading: const Icon(Icons.auto_stories_rounded,
+                      color: Colors.amber, size: 20),
+                  title: buildHighlightedSearchText(
+                    (ah['text'] ?? '').toString(),
+                    _searchQuery,
+                    textDirection: TextDirection.rtl,
+                    baseStyle: TextStyle(
+                      color: Theme.of(context).textTheme.bodyLarge?.color,
+                      fontSize: 15,
+                    ),
+                  ),
+                  subtitle: Text(
+                      '${ah['sName']} • ${s.tr('الآية', 'Ayah', 'Ayet')} ${ah['aNum']}'),
+                  onTap: () {
+                    final sNum = ah['sNum'] as int;
+                    final aNum = ah['aNum'] as int;
+                    _closeHomeSearch();
+                    Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => SurahReaderScreen(
+                        prefs: s.widget.prefs,
+                        initialSurahNumber: sNum,
+                        jumpToAyah: aNum,
+                        isEnglish: s.isEnglish,
+                        appLang: s.appLang,
+                        isDarkMode: s.isDarkMode,
+                        initialFontScale: s.fontScale,
                       ),
-                      subtitle: Text(z.categoryForLang(s.appLang)),
-                      onTap: () => _openCategoryReader(z.category, highlightZikrId: z.id),
-                    )),
+                    ));
+                  },
+                )),
           ],
         ],
         const SizedBox(height: 16),
