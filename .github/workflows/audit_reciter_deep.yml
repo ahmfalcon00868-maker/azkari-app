@@ -31,6 +31,21 @@ jobs:
           curl -sS --max-time 60 "https://mp3quran.net/api/v3/reciters?language=ar" -o mp3q.json
           curl -sS --max-time 60 "https://api.quranicaudio.com/quran" -o qa.json
           ls -la mp3q.json qa.json | awk '{print $9, $5}'
+      - name: Validate Mustafa Ismail audio files (decode, not just HTTP)
+        run: |
+          set +e
+          command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          : > files.tsv
+          for a in 001001 002255 055001 112004; do
+            f="/tmp/mi_$a.mp3"
+            meta=$(curl -sSL --max-time 90 -o "$f" -w '%{http_code}|%{content_type}|%{size_download}' \
+              "https://everyayah.com/data/Mustafa_Ismail_48kbps/$a.mp3")
+            dur=$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$f" 2>/dev/null)
+            codec=$(ffprobe -v error -show_entries stream=codec_name,sample_rate,channels -of csv=p=0 "$f" 2>/dev/null | head -1)
+            sha=$(sha256sum "$f" 2>/dev/null | cut -c1-16)
+            echo "$a|$meta|$dur|$codec|$sha" | tee -a files.tsv
+          done
+
       - name: Analyse third-party sources and publish
         run: |
           set +e
@@ -70,6 +85,16 @@ jobs:
               if r[0] == 'mustafa': res['everyayah']['mustafa'].append({'ayah': r[1], 'code': r[2]})
               else: res['everyayah']['qasim_attempts'].append({'folder': r[1], 'code': r[2]})
           pathlib.Path('docs/audit').mkdir(parents=True, exist_ok=True)
+          fp = pathlib.Path('files.tsv')
+          files = []
+          if fp.exists():
+              for line in fp.read_text(encoding='utf-8').splitlines():
+                  parts = line.split('|')
+                  if len(parts) >= 6:
+                      files.append({'ayah': parts[0], 'http': parts[1], 'content_type': parts[2],
+                                    'bytes': int(parts[3] or 0), 'duration_s': parts[4],
+                                    'codec': parts[5], 'sha16': parts[6] if len(parts) > 6 else None})
+          res['mustafa_file_validation'] = files
           pathlib.Path('docs/audit/reciter_deep_probe.json').write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding='utf-8')
           print(json.dumps(res, ensure_ascii=False, indent=2)[:3000])
           PY
