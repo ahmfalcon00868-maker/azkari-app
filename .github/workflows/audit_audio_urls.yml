@@ -2,6 +2,11 @@ name: Audit · Quran audio URLs
 # أداة تحقق للفحص فقط (المرحلة 0): تختبر كل رابط قارئ على EveryAyah
 # وترشّح بدائل للمجلدات المعطلة. لا تبني ولا تنشر ولا تلمس التطبيق.
 on:
+  # push يُستخدم مرة واحدة لتسجيل الـworkflow في المستودع (GitHub لا يسمح
+  # بالتشغيل اليدوي قبل أن يُسجَّل). بعد أول تشغيل يمكن الاعتماد على workflow_dispatch.
+  push:
+    paths:
+      - '.github/workflows/audit_audio_urls.yml'
   workflow_dispatch:
 
 jobs:
