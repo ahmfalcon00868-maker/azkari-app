@@ -118,21 +118,24 @@ jobs:
 
       - name: Publish results into the repository
         run: |
-          python3 - <<'PY'
+          set +e
+          python3 - > publish.log 2>&1 <<'PY'
           import json, pathlib, datetime
           rec = []
           for line in pathlib.Path('probe.tsv').read_text(encoding='utf-8').splitlines():
+              if not line.strip():
+                  continue
               rid, folder, codes = line.split('|')
               cs = [c for c in codes.split() if c]
               rec.append({'id': rid, 'folder': folder, 'codes': cs,
                           'ok': sum(1 for c in cs if c == '200')})
           alt = []
-          p = pathlib.Path('alt.tsv')
-          if p.exists():
-              for line in p.read_text(encoding='utf-8').splitlines():
-                  if not line.strip():
+          ap = pathlib.Path('alt.tsv')
+          if ap.exists():
+              for line in ap.read_text(encoding='utf-8').splitlines():
+                  if not line.strip() or '|' not in line:
                       continue
-                  folder, codes = line.split('|')
+                  folder, codes = line.split('|', 1)
                   cs = [c for c in codes.split() if c]
                   alt.append({'folder': folder, 'codes': cs,
                               'ok': sum(1 for c in cs if c == '200')})
@@ -140,14 +143,14 @@ jobs:
           cp = pathlib.Path('cdn.tsv')
           if cp.exists():
               for line in cp.read_text(encoding='utf-8').splitlines():
-                  if not line.strip():
+                  if not line.strip() or line.count('|') != 2:
                       continue
-                  src, rec, codes = line.split('|')
+                  src, rc, codes = line.split('|')
                   cs = [c for c in codes.split() if c]
-                  cdn.append({'source': src, 'reciter': rec, 'codes': cs,
+                  cdn.append({'source': src, 'reciter': rc, 'codes': cs,
                               'ok': sum(1 for c in cs if c == '200')})
-          out = {'generated_at_utc': datetime.datetime.utcnow().isoformat() + 'Z',
-                 'run_id': '${{ github.run_id }}', 'sha': '${{ github.sha }}',
+          out = {'generated_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                 'run_id': '__RUN__', 'sha': '__SHA__',
                  'ayahs': ['001001', '002255', '036001'],
                  'reciters': rec, 'alternatives': alt, 'alternative_cdns': cdn}
           pathlib.Path('docs/audit').mkdir(parents=True, exist_ok=True)
@@ -156,20 +159,30 @@ jobs:
           bad = [r for r in rec if r['ok'] < 3]
           good_alt = [a for a in alt if a['ok'] == 3]
           md = ['# نتيجة فحص روابط القراء (CI)', '',
-                f"التشغيل `${{ github.run_id }}` · الالتزام `${{ github.sha }}` · الآيات: 001001 · 002255 · 036001", '',
+                'التشغيل __RUN__ · الالتزام __SHA__ · الآيات: 001001 · 002255 · 036001', '',
                 '| القارئ | المجلد الحالي | الأكواد | الحكم |', '|---|---|---|---|']
           for r in rec:
-              md.append(f"| `{r['id']}` | `{r['folder']}` | {', '.join(r['codes'])} | {'✅' if r['ok']==3 else '❌'} |")
-          md += ['', f"**المعطّل: {len(bad)} من {len(rec)}**", '',
+              md.append('| `%s` | `%s` | %s | %s |' % (r['id'], r['folder'], ', '.join(r['codes']),
+                                                        'OK' if r['ok'] == 3 else 'FAIL'))
+          md += ['', 'المعطّل: %d من %d' % (len(bad), len(rec)), '',
                  '## مجلدات بديلة تعمل (3/3)', '', '| المجلد | الأكواد |', '|---|---|']
           for a in good_alt:
-              md.append(f"| `{a['folder']}` | {', '.join(a['codes'])} |")
+              md.append('| `%s` | %s |' % (a['folder'], ', '.join(a['codes'])))
+          md += ['', '## مصادر صوت بديلة', '', '| المصدر | القارئ | الأكواد |', '|---|---|---|']
+          for c in cdn:
+              md.append('| `%s` | `%s` | %s |' % (c['source'], c['reciter'], ', '.join(c['codes'])))
           pathlib.Path('docs/audit/AUDIO_PROBE.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
           print('broken:', [(r['id'], r['codes']) for r in bad])
           print('working alternatives:', [a['folder'] for a in good_alt])
+          print('cdn:', [(c['source'], c['reciter'], c['codes']) for c in cdn])
           PY
+          echo "python exit=$?"
+          tail -c 4000 publish.log
+          sed -i "s/__RUN__/${{ github.run_id }}/g; s/__SHA__/${{ github.sha }}/g" docs/audit/AUDIO_PROBE.md 2>/dev/null
+          cp publish.log docs/audit/publish.log || true
           git config user.name "audit-bot"
           git config user.email "audit-bot@users.noreply.github.com"
-          git add docs/audit/audio_probe.json docs/audit/AUDIO_PROBE.md
+          git add docs/audit || true
           git commit -m "audit(ci): تحديث نتيجة فحص روابط القراء [skip ci]" || echo "لا تغيير"
-          git push origin HEAD:dev/azkari-fixes
+          git push origin HEAD:dev/azkari-fixes || echo "push failed"
+          exit 0
