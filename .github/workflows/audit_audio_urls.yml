@@ -26,7 +26,8 @@ jobs:
           rows = []
           for m in re.finditer(r"QuranReciter\(\s*'([^']*)',\s*'([^']*)',\s*'([^']*)',\s*'([^']*)'", src):
               rows.append((m.group(1), m.group(2), m.group(4)))
-          pathlib.Path('reciters.tsv').write_text('\n'.join('\t'.join(r) for r in rows), encoding='utf-8')
+          # سطر جديد في النهاية ضروري: حلقة read في bash تُسقط السطر الأخير بدونه
+          pathlib.Path('reciters.tsv').write_text('\n'.join('\t'.join(r) for r in rows) + '\n', encoding='utf-8')
           print('عدد القراء:', len(rows))
           PY
 

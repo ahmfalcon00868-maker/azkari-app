@@ -2003,17 +2003,28 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
   void _openDisplaySettings() {
     showModalBottomSheet(
       context: context,
+      // isScrollControlled ضروري: بدونه يُقصّ الشيت عند ≈56% من ارتفاع الشاشة
+      // (سبب عطل «آخر عنصر ظاهر هو اختر القارئ ويظهر نصفه»).
+      isScrollControlled: true,
+      useSafeArea: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setSheetState) => SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+        builder: (ctx, setSheetState) => DraggableScrollableSheet(
+          expand: false,
+          initialChildSize: 0.85,
+          minChildSize: 0.45,
+          maxChildSize: 0.95,
+          builder: (sheetCtx, scrollCtrl) => ListView(
+            controller: scrollCtrl,
+            padding: EdgeInsets.fromLTRB(
+              20,
+              16,
+              20,
+              20 + MediaQuery.of(sheetCtx).viewInsets.bottom,
+            ),
+            children: [
                 Text(tr('إعدادات المصحف والقراءة ', 'Quran Settings '),
                     style: const TextStyle(
                         fontSize: 18, fontWeight: FontWeight.bold)),
@@ -2103,8 +2114,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                     await _openReciterPicker();
                   },
                 ),
-              ],
-            ),
+            ],
           ),
         ),
       ),
