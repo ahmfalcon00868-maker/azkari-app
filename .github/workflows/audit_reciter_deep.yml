@@ -46,6 +46,22 @@ jobs:
             echo "$a|$meta|$dur|$codec|$sha" | tee -a files.tsv
           done
 
+      - name: Probe Yassin Al-Jazaery folder variants
+        run: |
+          set +e
+          : > jazaery.tsv
+          for f in Yassin_Al_Jazaery_64kbps Yassin_Al-Jazaery_64kbps Yassin_AlJazaery_64kbps \
+                   Yassin_Al_Jazaery_128kbps Yassin_Al_Jazaery_32kbps Yassin_Aljazaery_64kbps \
+                   Yassin_Al_Jazairi_64kbps Yassin_Al-Jazairi_64kbps Yassin_Aljazaery_128kbps; do
+            codes=""
+            for a in 001001 002255 036001; do
+              c=$(curl -sIL --max-time 20 -o /dev/null -w '%{http_code}' \
+                "https://everyayah.com/data/$f/$a.mp3" || echo 000)
+              codes="$codes $c"
+            done
+            echo "$f|$codes" | tee -a jazaery.tsv
+          done
+
       - name: Analyse third-party sources and publish
         run: |
           set +e
@@ -95,6 +111,17 @@ jobs:
                                     'bytes': int(parts[3] or 0), 'duration_s': parts[4],
                                     'codec': parts[5], 'sha16': parts[6] if len(parts) > 6 else None})
           res['mustafa_file_validation'] = files
+          jp = pathlib.Path('jazaery.tsv')
+          jz = []
+          if jp.exists():
+              for line in jp.read_text(encoding='utf-8').splitlines():
+                  if '|' not in line:
+                      continue
+                  folder, codes = line.split('|', 1)
+                  cs = [c for c in codes.split() if c]
+                  jz.append({'folder': folder, 'codes': cs,
+                             'ok': sum(1 for c in cs if c == '200')})
+          res['jazaery_variants'] = jz
           pathlib.Path('docs/audit/reciter_deep_probe.json').write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding='utf-8')
           print(json.dumps(res, ensure_ascii=False, indent=2)[:3000])
           PY
