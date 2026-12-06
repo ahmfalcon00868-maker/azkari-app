@@ -19,6 +19,43 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Diagnostics (publish raw API response)
+        run: |
+          set +e
+          {
+            echo "# تشخيص واجهة quran.com"
+            echo
+            for u in \
+              "https://api.quran.com/api/v4/resources/recitations?language=ar" \
+              "https://api.quran.com/api/v4/resources/recitations" \
+              "https://api.qurancdn.com/api/qdc/resources/recitations?language=ar" ; do
+              code=$(curl -sS -o /tmp/raw.json -w '%{http_code}' --max-time 45 -H 'Accept: application/json' "$u")
+              size=$(wc -c < /tmp/raw.json)
+              echo "- \`$u\` → **$code** · $size بايت"
+              echo '```json'
+              head -c 300 /tmp/raw.json
+              echo
+              echo '```'
+              python3 - <<'PY2'
+          import json
+          try:
+              d = json.load(open('/tmp/raw.json'))
+              r = d.get('recitations') or d.get('data') or []
+              print(f'- عدد العناصر: **{len(r)}**')
+              for x in r[:3]:
+                  print('- نموذج:', json.dumps(x, ensure_ascii=False)[:200])
+          except Exception as e:
+              print('- تعذّر تحليل JSON:', e)
+          PY2
+            done
+          } > docs/audit/fallback_diag.md 2>&1
+          cat docs/audit/fallback_diag.md
+          git config user.name "audit-bot"; git config user.email "audit-bot@users.noreply.github.com"
+          git add docs/audit/fallback_diag.md
+          git commit -m "audit(ci): تشخيص واجهة quran.com [skip ci]" || echo "لا تغيير"
+          git push origin HEAD:dev/azkari-fixes || echo "push failed"
+          exit 0
+
       - name: Discover quran.com recitation editions
         run: |
           set -o pipefail
