@@ -1,11 +1,11 @@
 # نتيجة فحص روابط القراء (CI)
 
-التشغيل 47586987262 · الالتزام 90c0d2329e4eb0d828af677e874ef8fac8e59052 · الآيات: 001001 · 002255 · 036001
+التشغيل 47653962903 · الالتزام b2e87be89dd5bfdf6bba7868666e7e2f25f25d5d · الآيات: 001001 · 002255 · 036001
 
 | القارئ | المجلد الحالي | الأكواد | الحكم |
 |---|---|---|---|
 | `ar.ibrahimakhdar` | `Ibrahim_Akhdar_32kbps` | 200, 200, 200 | OK |
-| `ar.abubakrshatri` | `Abu_Bakr_Ash-Shatri_128kbps` | 404, 404, 404 | FAIL |
+| `ar.abubakrshatri` | `Abu_Bakr_Ash-Shaatree_128kbps` | 200, 200, 200 | OK |
 | `ar.ahmedajamy` | `Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net` | 200, 200, 200 | OK |
 | `ar.akramalaqimy` | `Akram_AlAlaqimy_128kbps` | 200, 200, 200 | OK |
 | `ar.aymansowaid` | `Ayman_Sowaid_64kbps` | 200, 200, 200 | OK |
@@ -37,13 +37,12 @@
 | `ar.haniarrifai` | `Hani_Rifai_192kbps` | 200, 200, 200 | OK |
 | `ar.yasseraldossari` | `Yasser_Ad-Dussary_128kbps` | 200, 200, 200 | OK |
 
-المعطّل: 3 من 32
+المعطّل: 2 من 32
 
 ## مجلدات بديلة تعمل (3/3)
 
 | المجلد | الأكواد |
 |---|---|
-| `Abu_Bakr_Ash-Shaatree_128kbps` | 200, 200, 200 |
 
 ## مصادر صوت بديلة
 
