@@ -1,0 +1,211 @@
+name: Audit · Fallback reciters (quran.com)
+# فحص موسّع لمصدر صوت بديل للقاسم ومصطفى إسماعيل عبر quran.com:
+# نسبة التسجيل للقارئ الصحيح · اكتمال الآيات وترتيبها · HTTP + صلاحية الملف + المدة
+# · عدم تطابق الملفات مع قراء آخرين · توفّر نمط رابط ثابت لكل آية.
+# لا يبني التطبيق ولا ينشر شيئًا للمستخدم.
+on:
+  push:
+    paths:
+      - '.github/workflows/audit_fallback_reciters.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Discover quran.com recitation editions
+        run: |
+          set -o pipefail
+          curl -sS --max-time 60 -H 'Accept: application/json' \
+            "https://api.quran.com/api/v4/resources/recitations?language=ar" -o recitations.json
+          python3 - <<'PY'
+          import json, pathlib
+          d = json.loads(pathlib.Path('recitations.json').read_text(encoding='utf-8'))
+          recs = d.get('recitations', [])
+          print('عدد الإصدارات:', len(recs))
+          wanted = ('قاسم', 'إسماعيل', 'اسماعيل', 'مصطفى', 'qasim', 'ismail')
+          hits = [r for r in recs
+                  if any(w in (r.get('reciter_name') or '') for w in wanted)
+                  or any(w in (r.get('name') or '').lower() for w in ('qasim', 'ismail'))]
+          pathlib.Path('matches.json').write_text(json.dumps(hits, ensure_ascii=False, indent=2), encoding='utf-8')
+          for r in hits:
+              print('  مرشح:', r.get('id'), '|', r.get('reciter_name'), '|', r.get('style'), '|', r.get('name'))
+          PY
+
+      - name: Verify chapter completeness and ordering
+        run: |
+          python3 - <<'PY' > verify_cmds.sh
+          import json, pathlib
+          hits = json.loads(pathlib.Path('matches.json').read_text(encoding='utf-8'))
+          for r in hits:
+              for ch in (1, 2, 18, 36, 55, 67, 112, 114):
+                  print(f"curl -sS --max-time 60 'https://api.quran.com/api/v4/recitations/{r['id']}/by_chapter/{ch}?per_page=300' -o api_{r['id']}_{ch}.json")
+          PY
+          bash verify_cmds.sh || true
+          ls api_*.json 2>/dev/null | wc -l
+
+      - name: Analyse availability / ordering / URL pattern
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re, collections
+          quran = json.loads(pathlib.Path('assets/data/quran_uthmani.json').read_text(encoding='utf-8'))['data']['surahs']
+          counts = {int(s['number']): len(s['ayahs']) for s in quran}
+          hits = json.loads(pathlib.Path('matches.json').read_text(encoding='utf-8'))
+          report = {}
+          for r in hits:
+              rid = r['id']
+              entry = {'id': rid, 'reciter_name': r.get('reciter_name'),
+                       'style': r.get('style'), 'chapters': {}, 'problems': []}
+              prefixes = collections.Counter()
+              for ch in (1, 2, 18, 36, 55, 67, 112, 114):
+                  f = pathlib.Path(f'api_{rid}_{ch}.json')
+                  if not f.exists():
+                      entry['chapters'][ch] = {'error': 'no-api-file'}
+                      entry['problems'].append(f'ch{ch}: لا استجابة من الواجهة')
+                      continue
+                  try:
+                      d = json.loads(f.read_text(encoding='utf-8'))
+                  except Exception as e:
+                      entry['chapters'][ch] = {'error': str(e)[:80]}
+                      entry['problems'].append(f'ch{ch}: JSON تالف')
+                      continue
+                  files = d.get('audio_files') or []
+                  keys = []
+                  for af in files:
+                      vk = af.get('verse_key') or ''
+                      keys.append(vk)
+                      u = af.get('url') or ''
+                      prefixes[re.sub(r'\d+\.mp3$', '', u)] += 1
+                  nums = []
+                  for k in keys:
+                      try: nums.append(int(k.split(':')[1]))
+                      except Exception: pass
+                  expected = counts.get(ch)
+                  ok_count = len(files) == expected
+                  ok_order = nums == list(range(1, len(nums) + 1))
+                  entry['chapters'][ch] = {'audio_files': len(files), 'expected_ayahs': expected,
+                                           'count_ok': ok_count, 'order_ok': ok_order,
+                                           'first_url': (files[0].get('url') if files else None)}
+                  if not ok_count: entry['problems'].append(f'ch{ch}: عدد {len(files)} ≠ {expected}')
+                  if not ok_order: entry['problems'].append(f'ch{ch}: ترتيب الآيات غير متسلسل')
+              entry['url_prefixes'] = prefixes.most_common(3)
+              entry['uniform_prefix'] = len(prefixes) == 1
+              report[rid] = entry
+              print(f"== {rid} {r.get('reciter_name')}")
+              for ch, v in entry['chapters'].items():
+                  print('   ch', ch, v)
+              print('   بادئات الروابط:', prefixes.most_common(3), 'موحّدة:', entry['uniform_prefix'])
+              print('   مشاكل:', entry['problems'] or 'لا شيء')
+          pathlib.Path('analysis.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+          PY
+
+      - name: Download and validate sample audio files
+        run: |
+          command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          ffprobe -version | head -1
+          python3 - <<'PY' > samples.sh
+          import json, pathlib, re
+          rep = json.loads(pathlib.Path('analysis.json').read_text(encoding='utf-8'))
+          # آيات متنوعة: بداية سورة، وسطها، نهايتها
+          targets = [(1, '1:1'), (1, '1:7'), (2, '2:1'), (2, '2:143'), (2, '2:286'),
+                     (18, '18:60'), (36, '36:1'), (36, '36:83'), (55, '55:1'),
+                     (67, '67:30'), (112, '112:4'), (114, '114:6')]
+          for rid, info in rep.items():
+              for ch, vk in targets:
+                  chd = info['chapters'].get(str(ch)) or info['chapters'].get(ch) or {}
+                  fu = chd.get('first_url')
+                  if not fu:
+                      continue
+                  prefix = re.sub(r'\d+\.mp3$', '', fu)
+                  url = f"https://verses.quran.com/{prefix}{vk.split(':')[0].zfill(3)}{vk.split(':')[1].zfill(3)}.mp3"
+                  name = f"s{rid}_{vk.replace(':','_')}.mp3"
+                  print(f"curl -sSL --max-time 90 -o '{name}' -w '{rid}|{vk}|%{{http_code}}|%{{content_type}}|%{{size_download}}' '{url}' > 'meta_{rid}_{vk.replace(':','_')}.txt' || true")
+          PY
+          bash samples.sh || true
+          for f in meta_*.txt; do echo "$(cat "$f")"; done | sort | head -40
+          for f in s*.mp3; do
+            [ -s "$f" ] || { echo "$f|EMPTY"; continue; }
+            dur=$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$f" 2>/dev/null)
+            codec=$(ffprobe -v error -show_entries stream=codec_name,sample_rate -of csv=p=0 "$f" 2>/dev/null | head -1)
+            echo "$f|$dur|$codec|$(sha256sum "$f" | cut -c1-16)"
+          done > probe_files.txt
+          cat probe_files.txt
+
+      - name: Misattribution guard (same ayah across reciters must differ)
+        run: |
+          : > guard.txt
+          for vk in 001001 002255 036001; do
+            c=$(curl -sSL --max-time 60 -o /dev/null -w '%{http_code}' "https://everyayah.com/data/Abu_Bakr_Ash-Shaatree_128kbps/$vk.mp3" || echo 000)
+            echo "sha_fallback=$vk|$c" >> guard.txt
+          done
+          python3 - <<'PY'
+          import json, pathlib, hashlib, subprocess
+          rep = json.loads(pathlib.Path('analysis.json').read_text(encoding='utf-8'))
+          rows = []
+          for rid, info in rep.items():
+              for f in sorted(pathlib.Path('.').glob(f's{rid}_*.mp3')):
+                  if f.stat().st_size > 0:
+                      rows.append((rid, f.name, hashlib.sha256(f.read_bytes()).hexdigest()[:16]))
+          # مقارنة نفس الآية بين القارئين: يجب أن تختلف البصمات
+          same_ayah = {}
+          for rid, name, h in rows:
+              vk = name.split('_', 1)[1].replace('.mp3', '')
+              same_ayah.setdefault(vk, []).append((rid, h))
+          verdict = []
+          for vk, items in same_ayah.items():
+              if len(items) > 1:
+                  hashes = {h for _, h in items}
+                  verdict.append((vk, len(hashes) == len(items)))
+          print('مقارنة نفس الآية بين القارئين (يجب أن تكون كل البصمات مختلفة):')
+          for vk, ok in verdict:
+              print('  ', vk, 'مختلفة' if ok else '⚠️ متطابقة!')
+          pathlib.Path('guard_result.txt').write_text('\n'.join(f'{vk}|{ok}' for vk, ok in verdict), encoding='utf-8')
+          PY
+
+      - name: Publish report into the repository
+        run: |
+          set +e
+          python3 - > publish.log 2>&1 <<'PY'
+          import json, pathlib, datetime
+          rep = json.loads(pathlib.Path('analysis.json').read_text(encoding='utf-8'))
+          metas = {}
+          for f in pathlib.Path('.').glob('meta_*.txt'):
+              txt = f.read_text(encoding='utf-8').strip()
+              if not txt: continue
+              parts = txt.split('|')
+              if len(parts) >= 5:
+                  metas[f'{parts[0]}|{parts[1]}'] = {'http': parts[2], 'type': parts[3], 'bytes': int(parts[4] or 0)}
+          files = {}
+          for line in pathlib.Path('probe_files.txt').read_text(encoding='utf-8').splitlines():
+              p = line.split('|')
+              if len(p) >= 4:
+                  files[p[0]] = {'duration': p[1], 'codec': p[2], 'sha16': p[3]}
+          guard = {}
+          gp = pathlib.Path('guard_result.txt')
+          if gp.exists():
+              for line in gp.read_text(encoding='utf-8').splitlines():
+                  if '|' in line:
+                      vk, ok = line.split('|')
+                      guard[vk] = ok == 'True'
+          out = {'generated_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                 'run_id': '__RUN__', 'sha': '__SHA__',
+                 'analysis': rep, 'http_samples': metas, 'files': files,
+                 'misattribution_guard': guard}
+          pathlib.Path('docs/audit').mkdir(parents=True, exist_ok=True)
+          pathlib.Path('docs/audit/fallback_probe.json').write_text(
+              json.dumps(out, ensure_ascii=False, indent=2), encoding='utf-8')
+          print('done', len(rep))
+          PY
+          echo "python exit=$?"; tail -c 3000 publish.log
+          cp publish.log docs/audit/fallback_publish.log 2>/dev/null
+          git config user.name "audit-bot"; git config user.email "audit-bot@users.noreply.github.com"
+          git add docs/audit || true
+          git commit -m "audit(ci): فحص مصدر بديل للقاسم ومصطفى إسماعيل [skip ci]" || echo "لا تغيير"
+          git push origin HEAD:dev/azkari-fixes || echo "push failed"
+          exit 0
