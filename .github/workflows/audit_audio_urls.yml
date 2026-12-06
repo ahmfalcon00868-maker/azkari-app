@@ -30,14 +30,22 @@ jobs:
           print('عدد القراء:', len(rows))
           PY
 
-      - name: Probe everyayah.com per reciter
+      - name: Probe everyayah.com per reciter (with retries)
         run: |
+          probe() {
+            # 3 محاولات: بعض الفشل في الفحص الأول كان عابرًا (429/timeout)
+            for attempt in 1 2 3; do
+              c=$(curl -sIL --max-time 25 -o /dev/null -w '%{http_code}' "$1" || echo 000)
+              [ "$c" = "200" ] && { echo "$c"; return; }
+              sleep 2
+            done
+            echo "$c"
+          }
           : > probe.tsv
           while IFS=$'\t' read -r id name folder; do
             codes=""
             for a in 001001 002255 036001; do
-              c=$(curl -sIL --max-time 20 -o /dev/null -w '%{http_code}' \
-                "https://everyayah.com/data/$folder/$a.mp3" || echo 000)
+              c=$(probe "https://everyayah.com/data/$folder/$a.mp3")
               codes="$codes $c"
             done
             echo "$id|$folder|$codes" | tee -a probe.tsv
@@ -85,6 +93,29 @@ jobs:
             echo "$f|$codes" | tee -a alt.tsv
           done
 
+      - name: Probe alternative audio CDNs (islamic.network)
+        run: |
+          : > cdn.tsv
+          # أرقام الآيات العالمية: 1:1 = 1 · 2:255 = 262 · 36:1 = 3705
+          for rec in ar.abdulmuhsinalqasim ar.mustafaismail ar.abubakrshatri ar.alafasy; do
+            codes=""
+            for g in 1 262 3705; do
+              c=$(curl -sIL --max-time 25 -o /dev/null -w '%{http_code}' \
+                "https://cdn.islamic.network/quran/audio/128/$rec/$g.mp3" || echo 000)
+              codes="$codes $c"
+            done
+            echo "islamic.network|$rec|$codes" | tee -a cdn.tsv
+          done
+          for rec in ar.abdulmuhsinalqasim ar.mustafaismail; do
+            codes=""
+            for g in 1 262 3705; do
+              c=$(curl -sIL --max-time 25 -o /dev/null -w '%{http_code}' \
+                "https://verses.quran.com/AbdulMuhsinAlQasim/$g.mp3" || echo 000)
+              codes="$codes $c"
+            done
+            echo "verses.quran.com|$rec|$codes" | tee -a cdn.tsv
+          done
+
       - name: Publish results into the repository
         run: |
           python3 - <<'PY'
@@ -105,10 +136,20 @@ jobs:
                   cs = [c for c in codes.split() if c]
                   alt.append({'folder': folder, 'codes': cs,
                               'ok': sum(1 for c in cs if c == '200')})
+          cdn = []
+          cp = pathlib.Path('cdn.tsv')
+          if cp.exists():
+              for line in cp.read_text(encoding='utf-8').splitlines():
+                  if not line.strip():
+                      continue
+                  src, rec, codes = line.split('|')
+                  cs = [c for c in codes.split() if c]
+                  cdn.append({'source': src, 'reciter': rec, 'codes': cs,
+                              'ok': sum(1 for c in cs if c == '200')})
           out = {'generated_at_utc': datetime.datetime.utcnow().isoformat() + 'Z',
                  'run_id': '${{ github.run_id }}', 'sha': '${{ github.sha }}',
                  'ayahs': ['001001', '002255', '036001'],
-                 'reciters': rec, 'alternatives': alt}
+                 'reciters': rec, 'alternatives': alt, 'alternative_cdns': cdn}
           pathlib.Path('docs/audit').mkdir(parents=True, exist_ok=True)
           pathlib.Path('docs/audit/audio_probe.json').write_text(
               json.dumps(out, ensure_ascii=False, indent=2), encoding='utf-8')
