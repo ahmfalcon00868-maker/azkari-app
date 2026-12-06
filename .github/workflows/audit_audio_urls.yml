@@ -9,6 +9,9 @@ on:
       - '.github/workflows/audit_audio_urls.yml'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -67,3 +70,37 @@ jobs:
           code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 \
             "https://api.quran.com/api/v4/recitations/7/by_chapter/1?per_page=300" || echo 000)
           echo "- api.quran.com (توقيت الكلمات): **$code**" >> $GITHUB_STEP_SUMMARY
+
+      - name: Publish results into the repo (so they survive sandbox log restrictions)
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, datetime
+          rows = []
+          for line in pathlib.Path('probe.tsv').read_text(encoding='utf-8').splitlines():
+              rid, folder, ok = line.split('|')
+              rows.append({'id': rid, 'folder': folder, 'ok': int(ok)})
+          out = {
+              'generated_at_utc': datetime.datetime.utcnow().isoformat() + 'Z',
+              'commit': '${{ github.sha }}',
+              'ayed_probed': ['001001', '002255', '036001'],
+              'reciters': rows,
+          }
+          pathlib.Path('docs/audit').mkdir(parents=True, exist_ok=True)
+          pathlib.Path('docs/audit/audio_probe.json').write_text(
+              json.dumps(out, ensure_ascii=False, indent=2), encoding='utf-8')
+          bad = [r for r in rows if r['ok'] < 3]
+          md = ['# نتيجة فحص روابط القراء (CI)', '',
+                f"التشغيل: `${{ github.run_id }}` · الالتزام: `${{ github.sha }}`", '',
+                '| القارئ (id) | المجلد | آيات ناجحة من 3 | الحكم |', '|---|---|---|---|']
+          for r in rows:
+              md.append(f"| `{r['id']}` | `{r['folder']}` | {r['ok']}/3 | {'✅' if r['ok']==3 else '❌'} |")
+          md += ['', f"**المعطّل: {len(bad)} من {len(rows)}**", '']
+          pathlib.Path('docs/audit/AUDIO_PROBE.md').write_text('\n'.join(md), encoding='utf-8')
+          print('broken reciters:', len(bad))
+          for r in bad: print('  -', r['id'], r['folder'], r['ok'])
+          PY
+          git config user.name "audit-bot"
+          git config user.email "audit-bot@users.noreply.github.com"
+          git add docs/audit/audio_probe.json docs/audit/AUDIO_PROBE.md
+          git commit -m "audit(ci): نتيجة فحص روابط القراء [skip ci]" || echo "لا تغيير"
+          git push origin HEAD:dev/azkari-fixes
