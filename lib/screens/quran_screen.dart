@@ -31,9 +31,19 @@ class QuranReciter {
       {this.temporarilyUnavailable = false});
 }
 
+/// يبني رابط آية واحدة من EveryAyah لقارئ معيّن.
+/// مصدر واحد للحقيقة يستخدمه التشغيل والتنزيل والاختبارات، بصيغة `SSSAAA.mp3`.
+String everyAyahAyahUrl(QuranReciter reciter, int surahNumber, int ayahNumber) {
+  final sStr = surahNumber.toString().padLeft(3, '0');
+  final aStr = ayahNumber.toString().padLeft(3, '0');
+  return 'https://everyayah.com/data/${reciter.everyAyahFolder}/$sStr$aStr.mp3';
+}
+
 const List<QuranReciter> kReciters = [
   QuranReciter('ar.ibrahimakhdar', 'إبراهيم الأخضر', 'Ibrahim Al-Akhdar', 'Ibrahim_Akhdar_32kbps', 0),
-  QuranReciter('ar.abubakrshatri', 'أبو بكر الشاطري', 'Abu Bakr Ash-Shatri', 'Abu_Bakr_Ash-Shatri_128kbps', 4),
+  // فحص CI (docs/audit/AUDIO_PROBE.md): الإملاء الصحيح على EveryAyah هو
+  // «Shaatree» لا «Shatri» — الأول 3/3 والثاني 404×3.
+  QuranReciter('ar.abubakrshatri', 'أبو بكر الشاطري', 'Abu Bakr Ash-Shatri', 'Abu_Bakr_Ash-Shaatree_128kbps', 4),
   QuranReciter('ar.ahmedajamy', 'أحمد العجمي', 'Ahmed Al-Ajamy', 'Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net', 0),
   QuranReciter('ar.akramalaqimy', 'أكرم العلاقمي', 'Akram Al-Alaqimy', 'Akram_AlAlaqimy_128kbps', 0),
   QuranReciter('ar.aymansowaid', 'أيمن سويد', 'Ayman Sowaid', 'Ayman_Sowaid_64kbps', 0),
@@ -669,7 +679,6 @@ class _QuranHomeScreenState extends State<QuranHomeScreen> {
       final surahMap = QuranDataRepository.surahs.firstWhere((e) => e['number'] == s, orElse: () => null);
       if (surahMap != null) {
         final ayahs = (surahMap['ayahs'] as List<dynamic>?) ?? [];
-        final sStr = s.toString().padLeft(3, '0');
         final docDir = await getApplicationDocumentsDirectory();
         for (final a in ayahs) {
           if (!_downloadingAll || !mounted) break;
@@ -677,8 +686,7 @@ class _QuranHomeScreenState extends State<QuranHomeScreen> {
           final f = File('${docDir.path}/azkari_ayah_${reciterId}_s${s}_a$aNum.mp3');
           if (!await f.exists()) {
             try {
-              final aStr = aNum.toString().padLeft(3, '0');
-              final url = 'https://everyayah.com/data/${reciter.everyAyahFolder}/$sStr$aStr.mp3';
+              final url = everyAyahAyahUrl(reciter, s, aNum);
               final res = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 25));
               if (res.statusCode == 200 && res.bodyBytes.isNotEmpty) {
                 await f.writeAsBytes(res.bodyBytes);
@@ -1455,9 +1463,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
       );
 
   String _ayahAudioUrl(int ayahNumInSurah) {
-    final sStr = _surahNumber.toString().padLeft(3, '0');
-    final aStr = ayahNumInSurah.toString().padLeft(3, '0');
-    return 'https://everyayah.com/data/${_currentReciter.everyAyahFolder}/$sStr$aStr.mp3';
+    return everyAyahAyahUrl(_currentReciter, _surahNumber, ayahNumInSurah);
   }
 
   Future<void> _ensureMediaArtUri() async {
