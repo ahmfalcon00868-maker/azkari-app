@@ -1883,6 +1883,9 @@ class _MainShellScreenState extends State<MainShellScreen>
   StreamSubscription<int>? _volumeSub;
   bool _volumeHintShown = false;
 
+  /// آخر نتيجة تشخيص لأزرار الصوت (تُعرض في إعدادات السبحة).
+  String? _volumeDiagText;
+
   /// حالة الاعتراض الفعلية (لمنع استدعاءات القناة المتكررة بلا داعٍ).
   bool _captureActive = false;
 
@@ -4140,6 +4143,7 @@ class _MainShellScreenState extends State<MainShellScreen>
 
   /// إعدادات صفحة السبحة: الشكل (5 أشكال) وأزرار الصوت.
   Future<void> _openTasbihSettings(SharedPreferences prefs) async {
+    _volumeDiagText = null;
     final lang = widget.appState.appLang;
     final dark = widget.appState.isDarkMode;
     await showModalBottomSheet(
@@ -4217,6 +4221,52 @@ class _MainShellScreenState extends State<MainShellScreen>
 'Tesbih sayfasında ses tuşları sayar, sesi değiştirmez.',
                       ),
                       style: const TextStyle(fontSize: 11),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  // تشخيص حي: يكشف فورًا إن كانت قناة الأزرار غير مسجّلة أصلًا.
+                  Card(
+                    elevation: 0,
+                    color: const Color(0xFF0288D1).withOpacity(0.08),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      side: BorderSide(
+                          color: const Color(0xFF38BDF8).withOpacity(0.35)),
+                    ),
+                    child: ListTile(
+                      dense: true,
+                      leading: const Icon(Icons.troubleshoot_rounded,
+                          color: Color(0xFF38BDF8), size: 20),
+                      title: Text(
+                        widget.appState.tr('فحص أزرار الصوت', 'Volume keys check',
+                            'Ses tuşları denetimi'),
+                        style: const TextStyle(
+                            fontSize: 12.5, fontWeight: FontWeight.bold),
+                      ),
+                      subtitle: Text(
+                        _volumeDiagText ??
+                            widget.appState.tr('اضغط «فحص» لعرض الحالة',
+                                'Tap check to see status', 'Durumu görmek için dokun'),
+                        style: const TextStyle(fontSize: 11),
+                      ),
+                      trailing: IconButton(
+                        icon: const Icon(Icons.refresh_rounded, size: 20),
+                        tooltip: widget.appState.tr('فحص', 'Check', 'Denetle'),
+                        onPressed: () async {
+                          final d = await VolumeButtonService.instance.diagnostics();
+                          setSheet(() {
+                            _volumeDiagText = d == null
+                                ? widget.appState.tr(
+                                    'قناة الأزرار غير مسجّلة (المشكلة في النشاط الأصلي)',
+                                    'Volume channel is not registered (native activity issue)',
+                                    'Ses kanalı kayıtlı değil (yerel aktivite sorunu)')
+                                : widget.appState.tr(
+                                    'الاعتراض: ${d['capturing'] == true ? 'مفعّل ✅' : 'معطّل ✘'} · ضغطات وصلت: ${VolumeButtonService.instance.receivedPresses}',
+                                    'Capture: ${d['capturing'] == true ? 'on' : 'off'} · presses: ${VolumeButtonService.instance.receivedPresses}',
+                                    'Yakalama: ${d['capturing'] == true ? 'açık' : 'kapalı'} · basış: ${VolumeButtonService.instance.receivedPresses}');
+                          });
+                        },
+                      ),
                     ),
                   ),
                 ],

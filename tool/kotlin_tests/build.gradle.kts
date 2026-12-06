@@ -26,10 +26,12 @@ sourceSets {
     main {
         kotlin.setSrcDirs(listOf("../../android_custom/app/src/main/kotlin"))
         kotlin.include("com/flc/azkari/TasbihPressLog.kt")
+        kotlin.include("com/flc/azkari/VolumeKeyPolicy.kt")
     }
     test {
         kotlin.setSrcDirs(listOf("../../android_custom/app/src/test/kotlin"))
         kotlin.include("com/flc/azkari/TasbihPressLogTest.kt")
+        kotlin.include("com/flc/azkari/VolumeKeyPolicyTest.kt")
     }
 }
 
