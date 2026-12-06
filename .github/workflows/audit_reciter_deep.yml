@@ -1,0 +1,81 @@
+name: Audit · Reciter availability deep probe
+on:
+  push:
+    paths:
+      - '.github/workflows/audit_reciter_deep.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe Mustafa Ismail coverage and Qasim alternatives
+        run: |
+          set +e
+          : > deep.tsv
+          # 1) مدى تغطية مجلد مصطفى إسماعيل: عيّنات من يس والفاتحة والبقرة والكهف
+          for a in 036001 036002 036005 036010 036083 001001 002255 018060 055001 112004; do
+            c=$(curl -sIL --max-time 25 -o /dev/null -w '%{http_code}' "https://everyayah.com/data/Mustafa_Ismail_48kbps/$a.mp3" || echo 000)
+            echo "mustafa|$a|$c" | tee -a deep.tsv
+          done
+          # 2) محاولات إملاء إضافية لمجلد القاسم
+          for f in Abdul_Muhsin_AlQasim_128kbps AbdulMuhsinAlQasim_128kbps Abdul_Muhsin_Qasim_128kbps \
+                   Abdul_Muhsin_Al_Qasim_64kbps Abdul_Muhsin_Al-Qasim_128kbps AbdulMuhsinAlQasim_192kbps; do
+            c=$(curl -sIL --max-time 25 -o /dev/null -w '%{http_code}' "https://everyayah.com/data/$f/001001.mp3" || echo 000)
+            echo "qasim_ea|$f|$c" | tee -a deep.tsv
+          done
+          # 3) مصادر أخرى: mp3quran و quranicaudio (وجود القارئ، ومستوى التسجيل)
+          curl -sS --max-time 60 "https://mp3quran.net/api/v3/reciters?language=ar" -o mp3q.json
+          curl -sS --max-time 60 "https://api.quranicaudio.com/quran" -o qa.json
+          ls -la mp3q.json qa.json | awk '{print $9, $5}'
+      - name: Analyse third-party sources and publish
+        run: |
+          set +e
+          python3 - <<'PY' > pub.log 2>&1
+          import json, pathlib
+          def load(p):
+              try: return json.loads(pathlib.Path(p).read_text(encoding='utf-8'))
+              except Exception: return {}
+          mp3q = load('mp3q.json'); qa = load('qa.json')
+          rows = [l.split('|') for l in pathlib.Path('deep.tsv').read_text(encoding='utf-8').splitlines() if l.strip()]
+
+          reciters = (mp3q.get('reciters') or [])
+          def hit(name_keys):
+              out = []
+              for r in reciters:
+                  n = (r.get('name') or '')
+                  if any(k in n for k in name_keys):
+                      out.append({'name': n, 'server': r.get('moshaf', [{}])[0].get('server') if r.get('moshaf') else None,
+                                  'surah_total': len(r.get('moshaf', [{}])[0].get('surah_list', '').split(',')) if r.get('moshaf') else 0,
+                                  'moshafs': len(r.get('moshaf') or [])})
+              return out
+          qa_reciters = qa if isinstance(qa, list) else (qa.get('qaris') or qa.get('data') or [])
+          def qa_hit(name_keys):
+              out = []
+              for r in qa_reciters:
+                  n = (r.get('name') or r.get('arabic_name') or '')
+                  if any(k in n for k in name_keys):
+                      out.append({'name': n, 'relative_path': r.get('relative_path'), 'id': r.get('id')})
+              return out
+          res = {
+              'everyayah': {'mustafa': [], 'qasim_attempts': []},
+              'mp3quran': {'total': len(reciters), 'qasim': hit(['القاسم']), 'ismail': hit(['إسماعيل', 'اسماعيل'])},
+              'quranicaudio': {'total': len(qa_reciters), 'qasim': qa_hit(['Qasim', 'قاسم']), 'ismail': qa_hit(['Ismail', 'إسماعيل'])},
+          }
+          for r in rows:
+              if len(r) < 3: continue
+              if r[0] == 'mustafa': res['everyayah']['mustafa'].append({'ayah': r[1], 'code': r[2]})
+              else: res['everyayah']['qasim_attempts'].append({'folder': r[1], 'code': r[2]})
+          pathlib.Path('docs/audit').mkdir(parents=True, exist_ok=True)
+          pathlib.Path('docs/audit/reciter_deep_probe.json').write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding='utf-8')
+          print(json.dumps(res, ensure_ascii=False, indent=2)[:3000])
+          PY
+          tail -c 3000 pub.log
+          git config user.name "audit-bot"; git config user.email "audit-bot@users.noreply.github.com"
+          git add docs/audit || true
+          git commit -m "audit(ci): فحص عميق لتغطية مصطفى إسماعيل ومصادر القاسم [skip ci]" || echo "nochange"
+          git push origin HEAD:dev/azkari-fixes || echo "pushfail"
+          exit 0
