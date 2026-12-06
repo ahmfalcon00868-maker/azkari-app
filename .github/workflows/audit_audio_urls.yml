@@ -1,9 +1,8 @@
 name: Audit · Quran audio URLs
-# أداة تحقق للفحص فقط (المرحلة 0): تختبر كل رابط قارئ على EveryAyah
-# وترشّح بدائل للمجلدات المعطلة. لا تبني ولا تنشر ولا تلمس التطبيق.
+# أداة فحص (المرحلة 0): تختبر روابط كل قارئ على EveryAyah، وتحاول إيجاد
+# مجلدات بديلة للمعطّلة، وتنشر النتيجة داخل المستودع (docs/audit/).
+# لا تبني التطبيق ولا تنشر شيئًا للمستخدم.
 on:
-  # push يُستخدم مرة واحدة لتسجيل الـworkflow في المستودع (GitHub لا يسمح
-  # بالتشغيل اليدوي قبل أن يُسجَّل). بعد أول تشغيل يمكن الاعتماد على workflow_dispatch.
   push:
     paths:
       - '.github/workflows/audit_audio_urls.yml'
@@ -15,92 +14,121 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
       - name: Extract reciter folders from source
         run: |
-          python3 - <<'PY' > reciters.txt
+          python3 - <<'PY'
           import re, pathlib
           src = pathlib.Path('lib/screens/quran_screen.dart').read_text(encoding='utf-8')
+          rows = []
           for m in re.finditer(r"QuranReciter\(\s*'([^']*)',\s*'([^']*)',\s*'([^']*)',\s*'([^']*)'", src):
-              print('\t'.join([m.group(1), m.group(2), m.group(4)]))
+              rows.append((m.group(1), m.group(2), m.group(4)))
+          pathlib.Path('reciters.tsv').write_text('\n'.join('\t'.join(r) for r in rows), encoding='utf-8')
+          print('عدد القراء:', len(rows))
           PY
-          echo "عدد القراء: $(wc -l < reciters.txt)"; cat reciters.txt
 
-      - name: Probe everyayah.com per reciter (3 ayahs)
+      - name: Probe everyayah.com per reciter
         run: |
-          echo "### فحص روابط القراء" >> $GITHUB_STEP_SUMMARY
-          echo "| القارئ | المجلد | 001001 | 002255 | 036001 | الحكم |" >> $GITHUB_STEP_SUMMARY
-          echo "|---|---|---|---|---|---|" >> $GITHUB_STEP_SUMMARY
+          : > probe.tsv
           while IFS=$'\t' read -r id name folder; do
-            row=""
-            ok=0
+            codes=""
             for a in 001001 002255 036001; do
-              code=$(curl -sIL --max-time 20 -o /dev/null -w '%{http_code}' \
+              c=$(curl -sIL --max-time 20 -o /dev/null -w '%{http_code}' \
                 "https://everyayah.com/data/$folder/$a.mp3" || echo 000)
-              row="$row $code |"
-              [ "$code" = "200" ] && ok=$((ok+1))
+              codes="$codes $c"
             done
-            if [ "$ok" = "3" ]; then verdict="✅ يعمل"; else verdict="❌ معطّل ($ok/3)"; fi
-            echo "| $name | \`$folder\` |$row $verdict |" >> $GITHUB_STEP_SUMMARY
-            echo "$id|$folder|$ok"
-          done < reciters.txt | tee probe.tsv
+            echo "$id|$folder|$codes" | tee -a probe.tsv
+          done < reciters.tsv
 
-      - name: Find alternative folders for broken reciters
+      - name: Discover real folder names on everyayah
         run: |
-          echo "### بدائل مرشّحة" >> $GITHUB_STEP_SUMMARY
-          echo "| مجلد مرشّح | 001001 | الحكم |" >> $GITHUB_STEP_SUMMARY
-          echo "|---|---|---|" >> $GITHUB_STEP_SUMMARY
-          for f in \
-            Abu_Bakr_Ash-Shaatree_128kbps Abu_Bakr_Ash-Shatri_128kbps \
-            Abdul_Muhsin_Al_Qasim_192kbps AbdulMuhsinAlQasim_128kbps \
-            Yassin_Al-Jazaery_64kbps Yassin_AlJazaery_64kbps Yassin_Al_Jazaery_128kbps \
-            Hudhaify_128kbps Alafasy_128kbps ; do
-            code=$(curl -sIL --max-time 20 -o /dev/null -w '%{http_code}' \
-              "https://everyayah.com/data/$f/001001.mp3" || echo 000)
-            [ "$code" = "200" ] && v="✅" || v="❌"
-            echo "| \`$f\` | $code | $v |" >> $GITHUB_STEP_SUMMARY
+          curl -sL --max-time 60 "https://everyayah.com/data/" -o listing.html || true
+          python3 - <<'PY'
+          import re, pathlib, urllib.parse
+          html = pathlib.Path('listing.html').read_text(encoding='utf-8', errors='ignore')
+          names = sorted(set(re.findall(r'href="([^"/]+)/"', html)))
+          pathlib.Path('folders.txt').write_text('\n'.join(names), encoding='utf-8')
+          print('عدد المجلدات على الموقع:', len(names))
+          keys = ('shat','qasim','jaza','jazai','ismail','mustafa','shaatre')
+          for n in names:
+              if any(k in n.lower() for k in keys):
+                  print('  candidate:', n)
+          PY
+
+      - name: Probe candidate folders for the broken reciters
+        run: |
+          : > alt.tsv
+          python3 - <<'PY' > cands.txt
+          import pathlib, re
+          try:
+              names = pathlib.Path('folders.txt').read_text(encoding='utf-8').splitlines()
+          except FileNotFoundError:
+              names = []
+          keys = ('shat', 'qasim', 'jaza', 'ismail', 'mustafa')
+          hits = [n for n in names if any(k in n.lower() for k in keys)]
+          extra = ['Abu_Bakr_Ash-Shaatree_128kbps', 'Abdul_Muhsin_Al_Qasim_128kbps',
+                   'Yassin_Al-Jazaery_128kbps', 'Mustafa_Ismail_48kbps']
+          for n in hits + extra:
+              print(n)
+          PY
+          sort -u cands.txt | while read -r f; do
+            [ -z "$f" ] && continue
+            codes=""
+            for a in 001001 002255 036001; do
+              c=$(curl -sIL --max-time 20 -o /dev/null -w '%{http_code}' \
+                "https://everyayah.com/data/$f/$a.mp3" || echo 000)
+              codes="$codes $c"
+            done
+            echo "$f|$codes" | tee -a alt.tsv
           done
 
-      - name: Probe external timing API used by the player
-        run: |
-          echo "### اعتماديات الشبكة في المشغل" >> $GITHUB_STEP_SUMMARY
-          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 \
-            "https://api.quran.com/api/v4/recitations/7/by_chapter/1?per_page=300" || echo 000)
-          echo "- api.quran.com (توقيت الكلمات): **$code**" >> $GITHUB_STEP_SUMMARY
-
-      - name: Publish results into the repo (so they survive sandbox log restrictions)
+      - name: Publish results into the repository
         run: |
           python3 - <<'PY'
           import json, pathlib, datetime
-          rows = []
+          rec = []
           for line in pathlib.Path('probe.tsv').read_text(encoding='utf-8').splitlines():
-              rid, folder, ok = line.split('|')
-              rows.append({'id': rid, 'folder': folder, 'ok': int(ok)})
-          out = {
-              'generated_at_utc': datetime.datetime.utcnow().isoformat() + 'Z',
-              'commit': '${{ github.sha }}',
-              'ayed_probed': ['001001', '002255', '036001'],
-              'reciters': rows,
-          }
+              rid, folder, codes = line.split('|')
+              cs = [c for c in codes.split() if c]
+              rec.append({'id': rid, 'folder': folder, 'codes': cs,
+                          'ok': sum(1 for c in cs if c == '200')})
+          alt = []
+          p = pathlib.Path('alt.tsv')
+          if p.exists():
+              for line in p.read_text(encoding='utf-8').splitlines():
+                  if not line.strip():
+                      continue
+                  folder, codes = line.split('|')
+                  cs = [c for c in codes.split() if c]
+                  alt.append({'folder': folder, 'codes': cs,
+                              'ok': sum(1 for c in cs if c == '200')})
+          out = {'generated_at_utc': datetime.datetime.utcnow().isoformat() + 'Z',
+                 'run_id': '${{ github.run_id }}', 'sha': '${{ github.sha }}',
+                 'ayahs': ['001001', '002255', '036001'],
+                 'reciters': rec, 'alternatives': alt}
           pathlib.Path('docs/audit').mkdir(parents=True, exist_ok=True)
           pathlib.Path('docs/audit/audio_probe.json').write_text(
               json.dumps(out, ensure_ascii=False, indent=2), encoding='utf-8')
-          bad = [r for r in rows if r['ok'] < 3]
+          bad = [r for r in rec if r['ok'] < 3]
+          good_alt = [a for a in alt if a['ok'] == 3]
           md = ['# نتيجة فحص روابط القراء (CI)', '',
-                f"التشغيل: `${{ github.run_id }}` · الالتزام: `${{ github.sha }}`", '',
-                '| القارئ (id) | المجلد | آيات ناجحة من 3 | الحكم |', '|---|---|---|---|']
-          for r in rows:
-              md.append(f"| `{r['id']}` | `{r['folder']}` | {r['ok']}/3 | {'✅' if r['ok']==3 else '❌'} |")
-          md += ['', f"**المعطّل: {len(bad)} من {len(rows)}**", '']
-          pathlib.Path('docs/audit/AUDIO_PROBE.md').write_text('\n'.join(md), encoding='utf-8')
-          print('broken reciters:', len(bad))
-          for r in bad: print('  -', r['id'], r['folder'], r['ok'])
+                f"التشغيل `${{ github.run_id }}` · الالتزام `${{ github.sha }}` · الآيات: 001001 · 002255 · 036001", '',
+                '| القارئ | المجلد الحالي | الأكواد | الحكم |', '|---|---|---|---|']
+          for r in rec:
+              md.append(f"| `{r['id']}` | `{r['folder']}` | {', '.join(r['codes'])} | {'✅' if r['ok']==3 else '❌'} |")
+          md += ['', f"**المعطّل: {len(bad)} من {len(rec)}**", '',
+                 '## مجلدات بديلة تعمل (3/3)', '', '| المجلد | الأكواد |', '|---|---|']
+          for a in good_alt:
+              md.append(f"| `{a['folder']}` | {', '.join(a['codes'])} |")
+          pathlib.Path('docs/audit/AUDIO_PROBE.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
+          print('broken:', [(r['id'], r['codes']) for r in bad])
+          print('working alternatives:', [a['folder'] for a in good_alt])
           PY
           git config user.name "audit-bot"
           git config user.email "audit-bot@users.noreply.github.com"
           git add docs/audit/audio_probe.json docs/audit/AUDIO_PROBE.md
-          git commit -m "audit(ci): نتيجة فحص روابط القراء [skip ci]" || echo "لا تغيير"
+          git commit -m "audit(ci): تحديث نتيجة فحص روابط القراء [skip ci]" || echo "لا تغيير"
           git push origin HEAD:dev/azkari-fixes
