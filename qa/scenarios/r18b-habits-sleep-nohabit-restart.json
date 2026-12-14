@@ -1,0 +1,787 @@
+{
+ "name": "r18b-habits-sleep-nohabit-restart",
+ "package": "com.flc.azkari",
+ "continue_on_error": true,
+ "note": "جولة5-ب: إكمال أذكار النوم (7 أذكار/11 ضغطة) ⇒ taskSleepDone مرة واحدة + تكرار لا يغيّر شيئًا + أذكار الاستيقاظ (بلا عادة) لا تغيّر tasksDate + كونتر التسبيح + إعادة تشغيل.",
+ "steps": [
+  {
+   "action": "launch"
+  },
+  {
+   "action": "sleep",
+   "ms": 9000
+  },
+  {
+   "action": "tap_text",
+   "text": "متابعة",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 3000
+  },
+  {
+   "action": "tap_text",
+   "text": "مركز الإشعارات",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "tap_text",
+   "text": "متوازن",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "tap_text",
+   "text": "متابعة",
+   "optional": true
+  },
+  {
+   "action": "tap_text",
+   "text": "تم",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 4000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "assert_screen",
+   "any": [
+    "المهام اليومية"
+   ],
+   "gate": true
+  },
+  {
+   "action": "dump_prefs",
+   "name": "baseline"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "baseline"
+  },
+  {
+   "action": "tap_tab",
+   "text": "الأذكار",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "tap_text",
+   "text": "أذكار النوم",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 3000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "dump",
+   "name": "01_sleep_reader"
+  },
+  {
+   "action": "shot",
+   "name": "01_sleep_reader"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "sleep_reader_open"
+  },
+  {
+   "action": "dump_prefs",
+   "name": "sleep_before"
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 120
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 120
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "dump",
+   "name": "02_sleep_after_completion"
+  },
+  {
+   "action": "shot",
+   "name": "02_sleep_after_completion"
+  },
+  {
+   "action": "dump_prefs",
+   "name": "sleep_complete"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "sleep_complete"
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 120
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 120
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "dump_prefs",
+   "name": "sleep_repeat"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "sleep_repeat"
+  },
+  {
+   "action": "tap_tab",
+   "text": "الأذكار",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "tap_text",
+   "text": "أذكار الاستيقاظ",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 3000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "dump",
+   "name": "03_wakeup_reader"
+  },
+  {
+   "action": "dump_prefs",
+   "name": "wakeup_before"
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 120
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 120
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "dump_prefs",
+   "name": "wakeup_after"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "wakeup_after"
+  },
+  {
+   "action": "tap_tab",
+   "text": "التسبيح",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "dump",
+   "name": "04_tasbih_tab"
+  },
+  {
+   "action": "shot",
+   "name": "04_tasbih_tab"
+  },
+  {
+   "action": "probe_clickables"
+  },
+  {
+   "action": "dump_prefs",
+   "name": "tasbih_before"
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 900,
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 500
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 900,
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 500
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 900,
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "dump",
+   "name": "05_tasbih_tapped"
+  },
+  {
+   "action": "dump_prefs",
+   "name": "tasbih_after"
+  },
+  {
+   "action": "force_stop"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "launch",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 9000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_tab",
+   "text": "الأذكار",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "tap_text",
+   "text": "أذكار النوم",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 3000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "dump",
+   "name": "06_after_restart_sleep"
+  },
+  {
+   "action": "shot",
+   "name": "06_after_restart_sleep"
+  },
+  {
+   "action": "dump_prefs",
+   "name": "after_restart"
+  },
+  {
+   "action": "assert_no_crash",
+   "gate": true
+  },
+  {
+   "action": "logcat_mark",
+   "name": "final"
+  }
+ ]
+}

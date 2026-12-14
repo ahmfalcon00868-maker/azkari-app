@@ -1,0 +1,359 @@
+{
+ "name": "r19a-f11-remove-fail-closed",
+ "package": "com.flc.azkari",
+ "continue_on_error": true,
+ "note": "F11 عند فشل كتابة فعلي: منع الكتابة على shared_prefs (chmod 0555) ثم إزالة ذكر من شاشة المفضلة — يجب أن تظهر رسالة الفشل ويبقى الذكر مفضلًا وأن لا يتغيّر المحفوظ (بصمة SHA-256)، ثم استعادة الصلاحيات وإثبات أن نفس الضغطة تنجح (ضبط)، ثم إعادة تشغيل والتحقق من ثبات البيانات.",
+ "steps": [
+  {
+   "action": "launch"
+  },
+  {
+   "action": "sleep",
+   "ms": 9000
+  },
+  {
+   "action": "tap_text",
+   "text": "متابعة",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 3000
+  },
+  {
+   "action": "tap_text",
+   "text": "مركز الإشعارات",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "tap_text",
+   "text": "متوازن",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "tap_text",
+   "text": "متابعة",
+   "optional": true
+  },
+  {
+   "action": "tap_text",
+   "text": "تم",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 4000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "assert_screen",
+   "any": [
+    "المهام اليومية"
+   ],
+   "gate": true
+  },
+  {
+   "action": "dump_prefs",
+   "name": "baseline"
+  },
+  {
+   "action": "shell",
+   "name": "id",
+   "cmd": "id"
+  },
+  {
+   "action": "assert_shell_contains",
+   "name": "id",
+   "contains": "uid=0",
+   "gate": true
+  },
+  {
+   "action": "shell",
+   "name": "appuid",
+   "allow_fail": true,
+   "cmd": "ps -o USER,PID,ARGS -p $(pidof com.flc.azkari) || echo NO_PID"
+  },
+  {
+   "action": "tap_tab",
+   "text": "المزيد",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "tap_text",
+   "text": "المفضلة",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "dump",
+   "name": "a1_favorites_before"
+  },
+  {
+   "action": "shot",
+   "name": "a1_favorites_before"
+  },
+  {
+   "action": "capture_longest",
+   "var": "first_card",
+   "min_len": 40
+  },
+  {
+   "action": "prefs_snapshot",
+   "name": "before"
+  },
+  {
+   "action": "dump_prefs",
+   "name": "before_fail"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "before_fail_tap"
+  },
+  {
+   "action": "shell",
+   "name": "mode0",
+   "cmd": "stat -c '%a' /data/data/com.flc.azkari/shared_prefs"
+  },
+  {
+   "action": "shell",
+   "name": "inject",
+   "cmd": "chmod 0555 /data/data/com.flc.azkari/shared_prefs && ls -ld /data/data/com.flc.azkari/shared_prefs && ls -l /data/data/com.flc.azkari/shared_prefs/FlutterSharedPreferences.xml && echo INJECTED_AT=$(date +%s)"
+  },
+  {
+   "action": "assert_shell_contains",
+   "name": "inject",
+   "contains": "dr-xr-xr-x",
+   "gate": true
+  },
+  {
+   "action": "shell",
+   "name": "inject_stat",
+   "cmd": "stat -c '%a %U %G %n' /data/data/com.flc.azkari/shared_prefs /data/data/com.flc.azkari/shared_prefs/FlutterSharedPreferences.xml"
+  },
+  {
+   "action": "dump",
+   "name": "xx_after_injection"
+  },
+  {
+   "action": "tap_desc",
+   "desc": "إزالة من المفضلة",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 500
+  },
+  {
+   "action": "assert_text",
+   "text": "بقيت الذكر مفضلة",
+   "gate": true
+  },
+  {
+   "action": "dump",
+   "name": "a2_after_fail_tap"
+  },
+  {
+   "action": "shot",
+   "name": "a2_after_fail_tap"
+  },
+  {
+   "action": "assert_var_text",
+   "var": "first_card"
+  },
+  {
+   "action": "assert_prefs_same",
+   "ref": "before",
+   "gate": true
+  },
+  {
+   "action": "dump_prefs",
+   "name": "after_fail"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "after_fail_tap"
+  },
+  {
+   "action": "shell",
+   "name": "restore",
+   "cmd": "chmod {var:shell:mode0} /data/data/com.flc.azkari/shared_prefs && ls -ld /data/data/com.flc.azkari/shared_prefs && echo RESTORED_AT=$(date +%s)"
+  },
+  {
+   "action": "assert_shell_contains",
+   "name": "restore",
+   "contains": "drwx",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "prefs_snapshot",
+   "name": "post_restore"
+  },
+  {
+   "action": "dump_prefs",
+   "name": "post_restore"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "before_control_tap"
+  },
+  {
+   "action": "tap_desc",
+   "desc": "إزالة من المفضلة"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "dump",
+   "name": "a3_after_control_tap"
+  },
+  {
+   "action": "shot",
+   "name": "a3_after_control_tap"
+  },
+  {
+   "action": "assert_prefs_differs",
+   "ref": "post_restore",
+   "gate": true
+  },
+  {
+   "action": "prefs_snapshot",
+   "name": "after_control"
+  },
+  {
+   "action": "dump_prefs",
+   "name": "after_control"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "after_control_tap"
+  },
+  {
+   "action": "force_stop"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "launch",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 9000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "dump_prefs",
+   "name": "after_restart_home"
+  },
+  {
+   "action": "tap_tab",
+   "text": "المزيد",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "tap_text",
+   "text": "المفضلة",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "dump",
+   "name": "a4_favorites_after_restart"
+  },
+  {
+   "action": "shot",
+   "name": "a4_favorites_after_restart"
+  },
+  {
+   "action": "prefs_snapshot",
+   "name": "after_restart"
+  },
+  {
+   "action": "assert_prefs_same",
+   "ref": "after_control",
+   "gate": true
+  },
+  {
+   "action": "dump_prefs",
+   "name": "after_restart"
+  },
+  {
+   "action": "assert_no_crash",
+   "gate": true
+  },
+  {
+   "action": "logcat_mark",
+   "name": "final"
+  }
+ ]
+}

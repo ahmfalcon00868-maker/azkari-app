@@ -1,0 +1,529 @@
+{
+ "name": "r18q-wakeup-nohabit",
+ "package": "com.flc.azkari",
+ "continue_on_error": true,
+ "note": "إكمال «أذكار الاستيقاظ» بضغطات عدّاد على مواضع من تخطيط مستقر، ثم تحقق من العلم والبقاء بعد إعادة التشغيل.",
+ "steps": [
+  {
+   "action": "launch"
+  },
+  {
+   "action": "sleep",
+   "ms": 9000
+  },
+  {
+   "action": "tap_text",
+   "text": "متابعة",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 3000
+  },
+  {
+   "action": "tap_text",
+   "text": "مركز الإشعارات",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "tap_text",
+   "text": "متوازن",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "tap_text",
+   "text": "متابعة",
+   "optional": true
+  },
+  {
+   "action": "tap_text",
+   "text": "تم",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 4000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "assert_screen",
+   "any": [
+    "المهام اليومية"
+   ],
+   "gate": true
+  },
+  {
+   "action": "dump_prefs",
+   "name": "baseline"
+  },
+  {
+   "action": "tap_tab",
+   "text": "الأذكار",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "scroll_up"
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "scroll_up"
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "tap_text",
+   "text": "أذكار الاستيقاظ",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "dump_prefs",
+   "name": "before_reader"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "reader_open"
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 660
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 690
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 720
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 562
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 592
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 622
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 1000,
+   "ms": 1200
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1118
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1178
+  },
+  {
+   "action": "sleep",
+   "ms": 120
+  },
+  {
+   "action": "tap_text",
+   "text": "إلغاء",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "dump_prefs",
+   "name": "after_complete"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "after_complete"
+  },
+  {
+   "action": "dump",
+   "name": "zz_reader_done"
+  },
+  {
+   "action": "shot",
+   "name": "zz_reader_done"
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 120
+  },
+  {
+   "action": "sleep",
+   "ms": 600
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 120
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1148
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "dump_prefs",
+   "name": "after_extra_taps"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "after_extra_taps"
+  },
+  {
+   "action": "force_stop"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "launch",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 9000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "dump",
+   "name": "zz_home_after_restart"
+  },
+  {
+   "action": "shot",
+   "name": "zz_home_after_restart"
+  },
+  {
+   "action": "dump_prefs",
+   "name": "after_restart_home"
+  },
+  {
+   "action": "tap_tab",
+   "text": "الأذكار",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 600
+  },
+  {
+   "action": "tap_text",
+   "text": "أذكار الاستيقاظ",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "dump",
+   "name": "zz_reader_after_restart"
+  },
+  {
+   "action": "shot",
+   "name": "zz_reader_after_restart"
+  },
+  {
+   "action": "dump_prefs",
+   "name": "after_restart"
+  },
+  {
+   "action": "assert_no_crash",
+   "gate": true
+  },
+  {
+   "action": "logcat_mark",
+   "name": "final"
+  }
+ ]
+}
