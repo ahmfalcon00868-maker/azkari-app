@@ -1,66 +1,116 @@
 package com.flc.azkari
 
+import android.content.Context
+import android.util.Log
 import android.view.KeyEvent
-import io.flutter.embedding.android.FlutterActivity
+import com.ryanheise.audioservice.AudioServiceActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 /**
- * يعترض زرّي رفع/خفض الصوت أثناء صفحة السبحة فيمنع تغيير صوت الجهاز
- * ويرسل الحدث إلى Dart عبر القناة com.flc.azkari/volume.
+ * النشاط الرئيسي للتطبيق.
+ *
+ * ⚠️ سبب جذري سابق (أُصلح هنا): كان سكربت البناء يضع في المانيفست
+ * `com.ryanheise.audioservice.AudioServiceActivity` بدلًا من هذا النشاط، فلم يكن
+ * `configureFlutterEngine` هنا يُنفَّذ أصلًا، وبالتالي لم تُسجَّل قناة
+ * `com.flc.azkari/volume` ولم يُستدعَ `dispatchKeyEvent` — فبقيت أزرار الصوت
+ * تغيّر صوت الهاتف. الحل: نورث من AudioServiceActivity (لازم لمشغل الصوت في
+ * الخلفية) ونشير إليه صريحًا في المانيفست.
  */
-class MainActivity : FlutterActivity() {
+class MainActivity : AudioServiceActivity() {
+
     private var captureVolume: Boolean = false
     private var channel: MethodChannel? = null
+    private var pressedCount: Int = 0
+    private var lastVolumeEventAt: Long = 0L
+    private var lastVolumeDirection: Int = 0
+
+    private fun prefs() = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // استعادة الحالة بعد إعادة إنشاء النشاط (تدوير الشاشة/العودة من الخلفية).
+        captureVolume = prefs().getBoolean(KEY_CAPTURE, false)
         channel = MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
-            "com.flc.azkari/volume"
+            CHANNEL_NAME
         ).also { ch ->
             ch.setMethodCallHandler { call, result ->
                 when (call.method) {
                     "setCapture" -> {
-                        captureVolume = call.arguments as? Boolean ?: false
-                        result.success(captureVolume)
+                        val enabled = call.arguments as? Boolean ?: false
+                        captureVolume = enabled
+                        prefs().edit().putBoolean(KEY_CAPTURE, enabled).apply()
+                        Log.i(TAG, "setCapture=$enabled")
+                        result.success(enabled)
                     }
                     "isCapturing" -> result.success(captureVolume)
+                    "diagnostics" -> result.success(
+                        mapOf(
+                            "capturing" to captureVolume,
+                            "presses" to pressedCount,
+                            "lastEventAt" to lastVolumeEventAt,
+                            "activity" to javaClass.name,
+                        )
+                    )
                     else -> result.notImplemented()
                 }
             }
         }
+        Log.i(TAG, "volume channel ready · capture=$captureVolume")
     }
 
-    private var lastVolumeEventAt: Long = 0L
-    private var lastVolumeDirection: Int = 0
-
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        val code = event.keyCode
-        val isVolume = code == KeyEvent.KEYCODE_VOLUME_UP ||
-            code == KeyEvent.KEYCODE_VOLUME_DOWN
-        if (isVolume && captureVolume) {
-            val dir = if (code == KeyEvent.KEYCODE_VOLUME_UP) 1 else -1
-            // الضغط المستمر يولّد أحداث ACTION_DOWN متكررة بنفس النوع؛ تُحتسب
-            // تسبيحة واحدة فقط عند أول ضغطة، وأي حدث تكرار يُبتلع بلا عدّ.
-            val isRepeat = event.repeatCount > 0 ||
-                event.action == KeyEvent.ACTION_MULTIPLE
-            val now = System.currentTimeMillis()
-            val tooSoon = dir == lastVolumeDirection &&
-                now - lastVolumeEventAt < MIN_PRESS_GAP_MS
-            if (!isRepeat && event.action == KeyEvent.ACTION_DOWN && !tooSoon) {
-                lastVolumeEventAt = now
-                lastVolumeDirection = dir
-                channel?.invokeMethod("volumeKey", dir)
-            }
-            // منع تغيير صوت الهاتف تماماً (سواء ضغطة أصلية أو تكراراً)
+        val isVolume = event.keyCode == KeyEvent.KEYCODE_VOLUME_UP ||
+            event.keyCode == KeyEvent.KEYCODE_VOLUME_DOWN
+        val direction = if (event.keyCode == KeyEvent.KEYCODE_VOLUME_UP) 1 else -1
+        val now = System.currentTimeMillis()
+        val decision = VolumeKeyPolicy.decide(
+            captureEnabled = captureVolume,
+            isVolumeKey = isVolume,
+            action = event.action,
+            repeatCount = event.repeatCount,
+            direction = direction,
+            now = now,
+            lastDirection = lastVolumeDirection,
+            lastEventAt = lastVolumeEventAt,
+        )
+        if (!decision.swallow) {
+            return super.dispatchKeyEvent(event)
+        }
+        if (decision.count) {
+            pressedCount += 1
+            lastVolumeEventAt = now
+            lastVolumeDirection = direction
+            channel?.invokeMethod("volumeKey", direction)
+            Log.i(TAG, "volumeKey direction=$direction presses=$pressedCount")
+        }
+        return true
+    }
+
+    /** احتياط إضافي: بعض الأجهزة تمرّر المفتاح عبر onKeyDown قبل dispatchKeyEvent. */
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        if (captureVolume &&
+            (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)
+        ) {
             return true
         }
-        return super.dispatchKeyEvent(event)
+        return super.onKeyDown(keyCode, event)
+    }
+
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
+        if (captureVolume &&
+            (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)
+        ) {
+            return true
+        }
+        return super.onKeyUp(keyCode, event)
     }
 
     private companion object {
-        /** أقل فاصل بين ضغطتين منفصلتين على نفس الزر (مللي ثانية). */
-        const val MIN_PRESS_GAP_MS = 150L
+        const val CHANNEL_NAME = "com.flc.azkari/volume"
+        const val PREFS_NAME = "azkari_native"
+        const val KEY_CAPTURE = "volume_capture_enabled"
+        const val TAG = "AzkariVolume"
     }
 }

@@ -22,13 +22,28 @@ class QuranReciter {
   final String nameEn;
   final String everyAyahFolder;
   final int quranComId;
+  /// «غير متاح مؤقتًا»: لا يوجد مصدر صوت موثوق لهذا القارئ (تحقق موثّق في
+  /// docs/audit/). يبقى ظاهرًا في القائمة بوضوح ولا يُستبدل صوته بقارئ آخر.
+  final bool temporarilyUnavailable;
+
   const QuranReciter(
-      this.id, this.nameAr, this.nameEn, this.everyAyahFolder, this.quranComId);
+      this.id, this.nameAr, this.nameEn, this.everyAyahFolder, this.quranComId,
+      {this.temporarilyUnavailable = false});
+}
+
+/// يبني رابط آية واحدة من EveryAyah لقارئ معيّن.
+/// مصدر واحد للحقيقة يستخدمه التشغيل والتنزيل والاختبارات، بصيغة `SSSAAA.mp3`.
+String everyAyahAyahUrl(QuranReciter reciter, int surahNumber, int ayahNumber) {
+  final sStr = surahNumber.toString().padLeft(3, '0');
+  final aStr = ayahNumber.toString().padLeft(3, '0');
+  return 'https://everyayah.com/data/${reciter.everyAyahFolder}/$sStr$aStr.mp3';
 }
 
 const List<QuranReciter> kReciters = [
   QuranReciter('ar.ibrahimakhdar', 'إبراهيم الأخضر', 'Ibrahim Al-Akhdar', 'Ibrahim_Akhdar_32kbps', 0),
-  QuranReciter('ar.abubakrshatri', 'أبو بكر الشاطري', 'Abu Bakr Ash-Shatri', 'Abu_Bakr_Ash-Shatri_128kbps', 4),
+  // فحص CI (docs/audit/AUDIO_PROBE.md): الإملاء الصحيح على EveryAyah هو
+  // «Shaatree» لا «Shatri» — الأول 3/3 والثاني 404×3.
+  QuranReciter('ar.abubakrshatri', 'أبو بكر الشاطري', 'Abu Bakr Ash-Shatri', 'Abu_Bakr_Ash-Shaatree_128kbps', 4),
   QuranReciter('ar.ahmedajamy', 'أحمد العجمي', 'Ahmed Al-Ajamy', 'Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net', 0),
   QuranReciter('ar.akramalaqimy', 'أكرم العلاقمي', 'Akram Al-Alaqimy', 'Akram_AlAlaqimy_128kbps', 0),
   QuranReciter('ar.aymansowaid', 'أيمن سويد', 'Ayman Sowaid', 'Ayman_Sowaid_64kbps', 0),
@@ -43,7 +58,10 @@ const List<QuranReciter> kReciters = [
   QuranReciter('ar.abdullahbasfar', 'عبد الله بصفر', 'Abdullah Basfar', 'Abdullah_Basfar_192kbps', 0),
   QuranReciter('ar.abdullahjuhany', 'عبد الله عواد الجهني', 'Abdullah Al-Juhany', 'Abdullaah_3awwaad_Al-Juhaynee_128kbps', 0),
   QuranReciter('ar.abdullahmatroud', 'عبد الله مطرود', 'Abdullah Matroud', 'Abdullah_Matroud_128kbps', 0),
-  QuranReciter('ar.abdulmuhsinalqasim', 'عبد المحسن القاسم', 'Abdul Muhsin Al-Qasim', 'Abdul_Muhsin_Al_Qasim_192kbps', 0),
+  // فحص آلي (CI): مجلد EveryAyah غير موجود بست إملاءات مختلفة، وquran.com لا
+  // يحوي تسجيلًا منسوبًا لهذا القارئ ⇒ «غير متاح مؤقتًا» بلا استبدال صوته.
+  QuranReciter('ar.abdulmuhsinalqasim', 'عبد المحسن القاسم', 'Abdul Muhsin Al-Qasim', 'Abdul_Muhsin_Al_Qasim_192kbps', 0,
+      temporarilyUnavailable: true),
   QuranReciter('ar.hudhaify', 'علي الحذيفي', 'Ali Al-Hudhaify', 'Hudhaify_128kbps', 0),
   QuranReciter('ar.alijaber', 'علي جابر', 'Ali Jaber', 'Ali_Jaber_64kbps', 0),
   QuranReciter('ar.faresabbad', 'فارس عباد', 'Fares Abbad', 'Fares_Abbad_64kbps', 0),
@@ -55,11 +73,17 @@ const List<QuranReciter> kReciters = [
   QuranReciter('ar.husary', 'محمود خليل الحصري', 'Mahmoud Al-Husary', 'Husary_128kbps', 6),
   QuranReciter('ar.mahmoudbanna', 'محمود علي البنا', 'Mahmoud Ali Al-Banna', 'mahmoud_ali_al_banna_32kbps', 0),
   QuranReciter('ar.alafasy', 'مشاري راشد العفاسي', 'Mishary Alafasy', 'Alafasy_128kbps', 7),
-  QuranReciter('ar.mustafaismail', 'مصطفى إسماعيل', 'Mustafa Ismail', 'Mustafa_Ismail_48kbps', 0),
+  // فحص آلي (CI): المجلد موجود لكنه ناقص (سورة يس والكهف: 404)، وquran.com لا
+  // يحوي تسجيلًا منسوبًا له ⇒ «غير متاح مؤقتًا» حفاظًا على دقة النسبة.
+  QuranReciter('ar.mustafaismail', 'مصطفى إسماعيل', 'Mustafa Ismail', 'Mustafa_Ismail_48kbps', 0,
+      temporarilyUnavailable: true),
   QuranReciter('ar.nasseralqatami', 'ناصر القطامي', 'Nasser Al-Qatami', 'Nasser_Alqatami_128kbps', 0),
   QuranReciter('ar.haniarrifai', 'هاني الرفاعي', 'Hani Ar-Rifai', 'Hani_Rifai_192kbps', 5),
   QuranReciter('ar.yasseraldossari', 'ياسر الدوسري', 'Yasser Al-Dosari', 'Yasser_Ad-Dussary_128kbps', 0),
-  QuranReciter('ar.yassinaljazaery', 'ياسين الجزائري', 'Yassin Al-Jazaery', 'Yassin_Al_Jazaery_64kbps', 0),
+  // فحص آلي (CI): 9 إملاءات للمجلد × 3 آيات × 3 تشغيلات = 404 في كلها
+  // (docs/audit/reciter_deep_probe.json) ⇒ «غير متاح مؤقتًا» بلا استبدال.
+  QuranReciter('ar.yassinaljazaery', 'ياسين الجزائري', 'Yassin Al-Jazaery', 'Yassin_Al_Jazaery_64kbps', 0,
+      temporarilyUnavailable: true),
 ];
 
 
@@ -586,6 +610,8 @@ class _QuranHomeScreenState extends State<QuranHomeScreen> {
   bool _loading = true;
   String _search = '';
   String _ayahSearch = '';
+  final TextEditingController _surahSearchCtrl = TextEditingController();
+  final TextEditingController _ayahSearchCtrl = TextEditingController();
   bool _downloadingAll = false;
   int _downloadDoneCount = 0;
   final GlobalKey _surahsTabKey = GlobalKey();
@@ -658,7 +684,6 @@ class _QuranHomeScreenState extends State<QuranHomeScreen> {
       final surahMap = QuranDataRepository.surahs.firstWhere((e) => e['number'] == s, orElse: () => null);
       if (surahMap != null) {
         final ayahs = (surahMap['ayahs'] as List<dynamic>?) ?? [];
-        final sStr = s.toString().padLeft(3, '0');
         final docDir = await getApplicationDocumentsDirectory();
         for (final a in ayahs) {
           if (!_downloadingAll || !mounted) break;
@@ -666,8 +691,7 @@ class _QuranHomeScreenState extends State<QuranHomeScreen> {
           final f = File('${docDir.path}/azkari_ayah_${reciterId}_s${s}_a$aNum.mp3');
           if (!await f.exists()) {
             try {
-              final aStr = aNum.toString().padLeft(3, '0');
-              final url = 'https://everyayah.com/data/${reciter.everyAyahFolder}/$sStr$aStr.mp3';
+              final url = everyAyahAyahUrl(reciter, s, aNum);
               final res = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 25));
               if (res.statusCode == 200 && res.bodyBytes.isNotEmpty) {
                 await f.writeAsBytes(res.bodyBytes);
@@ -711,7 +735,22 @@ class _QuranHomeScreenState extends State<QuranHomeScreen> {
     });
   }
 
+  /// إغلاق البحث وتصفير حالته تمامًا.
+  void _closeQuranSearch() {
+    FocusScope.of(context).unfocus();
+    if (_surahSearchCtrl.text.isNotEmpty) _surahSearchCtrl.clear();
+    if (_ayahSearchCtrl.text.isNotEmpty) _ayahSearchCtrl.clear();
+    if (_search.isNotEmpty || _ayahSearch.isNotEmpty) {
+      setState(() {
+        _search = '';
+        _ayahSearch = '';
+      });
+    }
+  }
+
   void _openSurah(int surahNumber, {int? jumpToAyah}) {
+    // اختيار نتيجة يُغلق طبقة النتائج، فلا تبقى عالقة عند العودة.
+    _closeQuranSearch();
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -727,6 +766,13 @@ class _QuranHomeScreenState extends State<QuranHomeScreen> {
         ),
       ),
     ).then((_) => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _surahSearchCtrl.dispose();
+    _ayahSearchCtrl.dispose();
+    super.dispose();
   }
 
   @override
@@ -899,10 +945,18 @@ class _QuranHomeScreenState extends State<QuranHomeScreen> {
                             Padding(
                               padding: const EdgeInsets.all(14),
                               child: TextField(
+                                controller: _surahSearchCtrl,
                                 onChanged: (v) => setState(() => _search = v),
                                 decoration: InputDecoration(
                                   hintText: tr('ابحث باسم السورة (بدون تشكيل)...', 'Search Surah...', 'Sure ara...'),
                                   prefixIcon: const Icon(Icons.search_rounded),
+                                  suffixIcon: _search.isEmpty
+                                      ? null
+                                      : IconButton(
+                                          tooltip: tr('إغلاق البحث', 'Close search', 'Aramayı kapat'),
+                                          icon: const Icon(Icons.close_rounded),
+                                          onPressed: _closeQuranSearch,
+                                        ),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(16),
                                   ),
@@ -1013,11 +1067,19 @@ class _QuranHomeScreenState extends State<QuranHomeScreen> {
 'Search Ayah (e.g. Arabic word or 2:255)...',
 'Ayet ara (ör. Arapça kelime veya 2:255)...',
                                   ),
+                                  suffixIcon: _ayahSearch.isEmpty
+                                      ? null
+                                      : IconButton(
+                                          tooltip: tr('إغلاق البحث', 'Close search', 'Aramayı kapat'),
+                                          icon: const Icon(Icons.close_rounded),
+                                          onPressed: _closeQuranSearch,
+                                        ),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(18),
                                   ),
                                   isDense: true,
                                 ),
+                                controller: _ayahSearchCtrl,
                                 onChanged: (v) => setState(() => _ayahSearch = v),
                               ),
                             ),
@@ -1444,9 +1506,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
       );
 
   String _ayahAudioUrl(int ayahNumInSurah) {
-    final sStr = _surahNumber.toString().padLeft(3, '0');
-    final aStr = ayahNumInSurah.toString().padLeft(3, '0');
-    return 'https://everyayah.com/data/${_currentReciter.everyAyahFolder}/$sStr$aStr.mp3';
+    return everyAyahAyahUrl(_currentReciter, _surahNumber, ayahNumInSurah);
   }
 
   Future<void> _ensureMediaArtUri() async {
@@ -1485,9 +1545,17 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
       await _playFromAyah(0);
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(tr('تعذر تشغيل التلاوة، تأكد من الإنترنت أو حمّل السورة', 'Audio failed'))),
-        );
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(tr(
+            'تعذر تشغيل التلاوة، تأكد من الإنترنت أو حمّل السورة',
+            'Audio failed — check your connection or download the surah',
+            'Ses çalınamadı — bağlantıyı kontrol edin veya sureyi indirin',
+          )),
+          action: SnackBarAction(
+            label: tr('إعادة المحاولة', 'Retry', 'Tekrar dene'),
+            onPressed: () => _playFullSurah(),
+          ),
+        ));
       }
     }
   }
@@ -1534,7 +1602,37 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
     } catch (_) {}
   }
 
+  /// رسالة واضحة عند اختيار قارئ غير متاح مؤقتًا (لا استبدال صوته بقارئ آخر).
+  void _showReciterUnavailable() {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr(
+      'هذا القارئ غير متاح مؤقتًا (لا يوجد مصدر موثوق). اختر قارئًا آخر من إعدادات المصحف.',
+      'This reciter is temporarily unavailable (no verified source). Pick another reciter from Quran settings.',
+      'Bu kari geçici olarak kullanılamıyor (doğrulanmış kaynak yok). Kur’an ayarlarından başka bir kari seçin.',
+    ))));
+  }
+
+  /// فشل الشبكة/الرابط: رسالة + زر إعادة محاولة (لا حالة «تحميل» لا تنتهي).
+  void _showAudioFailure(VoidCallback retry) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(tr(
+        'تعذر تشغيل التلاوة (شبكة أو رابط غير متاح).',
+        'Audio failed (network or unavailable link).',
+        'Ses çalınamadı (ağ veya kullanılamayan bağlantı).',
+      )),
+      action: SnackBarAction(
+        label: tr('إعادة المحاولة', 'Retry', 'Tekrar dene'),
+        onPressed: retry,
+      ),
+    ));
+  }
+
   Future<void> _playSingleAyah(int ayahIndex, {bool repeat = false}) async {
+    if (_currentReciter.temporarilyUnavailable) {
+      _showReciterUnavailable();
+      return;
+    }
     try {
       await _fetchWordTimingsIfNeeded();
       await _player.stop();
@@ -1562,14 +1660,22 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
         final exactUrl = QuranAudioManager.instance.exactAudioUrls[
 '${_currentReciter.quranComId}_$_surahNumber:$numInSurah'];
         final url = exactUrl ?? _ayahAudioUrl(numInSurah);
-        await _player.setAudioSource(
-            AudioSource.uri(Uri.parse(url), tag: _surahMediaItem(ayahNum: numInSurah)));
+        await _player
+            .setAudioSource(AudioSource.uri(Uri.parse(url),
+                tag: _surahMediaItem(ayahNum: numInSurah)))
+            .timeout(const Duration(seconds: 25));
       }
       await _player.play();
-    } catch (_) {}
+    } catch (_) {
+      _showAudioFailure(() => _playSingleAyah(ayahIndex, repeat: repeat));
+    }
   }
 
   Future<void> _playFromAyah(int startIndex) async {
+    if (_currentReciter.temporarilyUnavailable) {
+      _showReciterUnavailable();
+      return;
+    }
     try {
       await _fetchWordTimingsIfNeeded();
       await _player.stop();
@@ -1606,9 +1712,14 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
           ));
         }
       }
-      await _player.setAudioSource(ConcatenatingAudioSource(useLazyPreparation: true, children: sources));
+      await _player
+          .setAudioSource(ConcatenatingAudioSource(
+              useLazyPreparation: true, children: sources))
+          .timeout(const Duration(seconds: 40));
       await _player.play();
-    } catch (_) {}
+    } catch (_) {
+      _showAudioFailure(() => _playFromAyah(startIndex));
+    }
   }
 
   Future<void> _toggleAudio() async {
@@ -1822,10 +1933,18 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                     itemBuilder: (_, idx) {
                       final r = list[idx];
                       final isSel = r.id == _reciterId;
+                      final unavailable = r.temporarilyUnavailable;
                       return ListTile(
+                        enabled: !unavailable,
                         leading: Icon(
-                          isSel ? Icons.check_circle_rounded : Icons.person_rounded,
-                          color: isSel ? const Color(0xFF38BDF8) : Colors.grey,
+                          unavailable
+                              ? Icons.cloud_off_rounded
+                              : (isSel
+                                  ? Icons.check_circle_rounded
+                                  : Icons.person_rounded),
+                          color: unavailable
+                              ? Colors.orangeAccent
+                              : (isSel ? const Color(0xFF38BDF8) : Colors.grey),
                         ),
                         title: Text(
                           widget.appLang == 'ar' ? r.nameAr : r.nameEn,
@@ -1834,8 +1953,50 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                             color: isSel ? const Color(0xFF38BDF8) : null,
                           ),
                         ),
-                        subtitle: widget.appLang == 'ar' ? Text(r.nameEn, style: const TextStyle(fontSize: 11.5, color: Colors.grey)) : null,
-                        onTap: () async {
+                        subtitle: Text(
+                          unavailable
+                              ? '${widget.appLang == 'ar' ? r.nameEn : r.nameAr} • ${tr("غير متاح مؤقتًا", "Temporarily unavailable", "Geçici olarak kullanılamıyor")}'
+                              : (widget.appLang == 'ar' ? r.nameEn : ''),
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            color: unavailable ? Colors.orangeAccent : Colors.grey,
+                          ),
+                        ),
+                        trailing: unavailable
+                            ? Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: Colors.orangeAccent.withOpacity(0.18),
+                                  borderRadius: BorderRadius.circular(999),
+                                  border: Border.all(
+                                      color:
+                                          Colors.orangeAccent.withOpacity(0.5)),
+                                ),
+                                child: Text(
+                                  tr('غير متاح مؤقتًا', 'Unavailable',
+                                      'Kullanılamıyor'),
+                                  style: const TextStyle(
+                                    fontSize: 10.5,
+                                    color: Colors.orangeAccent,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              )
+                            : null,
+                        onTap: unavailable
+                            ? () {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(tr(
+                                      'تسجيلات هذا القارئ غير متاحة من مصدر موثوق حاليًا. لن نستبدل صوته بقارئ آخر.',
+                                      'This reciter’s recordings are not available from a verified source. We will not substitute another reciter.',
+                                      'Bu karinin kayıtları doğrulanmış bir kaynaktan sağlanamıyor. Başka bir kariyle değiştirmiyoruz.',
+                                    )),
+                                  ),
+                                );
+                              }
+                            : () async {
                           Navigator.pop(bCtx);
                           if (r.id == _reciterId) return;
                           final wasPlaying = _isPlaying;
@@ -1885,17 +2046,28 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
   void _openDisplaySettings() {
     showModalBottomSheet(
       context: context,
+      // isScrollControlled ضروري: بدونه يُقصّ الشيت عند ≈56% من ارتفاع الشاشة
+      // (سبب عطل «آخر عنصر ظاهر هو اختر القارئ ويظهر نصفه»).
+      isScrollControlled: true,
+      useSafeArea: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setSheetState) => SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+        builder: (ctx, setSheetState) => DraggableScrollableSheet(
+          expand: false,
+          initialChildSize: 0.85,
+          minChildSize: 0.45,
+          maxChildSize: 0.95,
+          builder: (sheetCtx, scrollCtrl) => ListView(
+            controller: scrollCtrl,
+            padding: EdgeInsets.fromLTRB(
+              20,
+              16,
+              20,
+              20 + MediaQuery.of(sheetCtx).viewInsets.bottom,
+            ),
+            children: [
                 Text(tr('إعدادات المصحف والقراءة ', 'Quran Settings '),
                     style: const TextStyle(
                         fontSize: 18, fontWeight: FontWeight.bold)),
@@ -1985,8 +2157,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                     await _openReciterPicker();
                   },
                 ),
-              ],
-            ),
+            ],
           ),
         ),
       ),

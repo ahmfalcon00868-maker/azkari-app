@@ -21,6 +21,19 @@ class VolumeButtonService {
   /// بثّ الضغطات: 1 لرفع الصوت، -1 لخفضه.
   Stream<int> get presses => _controller.stream;
 
+  /// عدد الضغطات التي وصلت من الجانب الأصلي في هذه الجلسة (للتشخيص).
+  int receivedPresses = 0;
+
+  /// تشخيص حي من Android: هل الاعتراض مفعّل؟ كم ضغطة وصلت؟ ما اسم النشاط؟
+  /// يعيد `null` إذا كانت القناة غير مسجّلة (وهي علامة على عطل في المانيفست).
+  Future<Map<String, dynamic>?> diagnostics() async {
+    try {
+      return await _channel.invokeMapMethod<String, dynamic>('diagnostics');
+    } catch (_) {
+      return null;
+    }
+  }
+
   void init() {
     if (_initialized) return;
     _initialized = true;
@@ -31,6 +44,7 @@ class VolumeButtonService {
         if (now.difference(_lastPressAt) < _minGap) return null;
         _lastPressAt = now;
         final dir = (call.arguments as num?)?.toInt() ?? 1;
+        receivedPresses += 1;
         _controller.add(dir);
       }
       return null;

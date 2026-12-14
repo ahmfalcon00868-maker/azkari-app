@@ -100,7 +100,11 @@ jobs:
           mp = "android/app/src/main/AndroidManifest.xml"
           m = open(mp, encoding="utf-8").read()
           m = re.sub("android:label=\"[^\"]*\"", "android:label=\"أذكاري\"", m, count=1)
-          m = m.replace("android:name=\".MainActivity\"", "android:name=\"com.ryanheise.audioservice.AudioServiceActivity\"", 1)
+          # ⚠️ النشاط يجب أن يكون نشاطنا المخصّص (يرث AudioServiceActivity) وإلا
+          # لم تُسجَّل قناة com.flc.azkari/volume ولم يُعترض أي زر صوت إطلاقًا.
+          m = m.replace("android:name=\".MainActivity\"", "android:name=\"com.flc.azkari.MainActivity\"", 1)
+          if "com.flc.azkari.MainActivity" not in m:
+              raise SystemExit("manifest: launcher activity is not com.flc.azkari.MainActivity")
           # كل الاتصالات في التطبيق HTTPS (تم التحقق: لا يوجد أي http:// في lib أو assets)
           # لذلك نزيل أي سماح عام بـ HTTP بدل تفعيله.
           m = re.sub(r"\s*android:usesCleartextTraffic=\"[^\"]*\"", "", m)
@@ -357,6 +361,10 @@ jobs:
           "$AAPT" dump xmltree --file AndroidManifest.xml "$APK" > manifest.txt
           echo "--- permissions ---"; cat perms.txt
           fail=0
+          if ! grep -q 'com.flc.azkari.MainActivity' manifest.txt; then
+            echo '::error::launcher activity in APK is not com.flc.azkari.MainActivity (volume keys would not be captured)'
+            fail=1
+          fi
           if grep -Eq "uses-permission: name='(com\\.google\\.android\\.gms\\.permission\\.AD_ID|android\\.permission\\.ACCESS_ADSERVICES_[A-Z_]+)'" perms.txt; then
             echo "::error::advertising-ID permissions are shipped in the APK"
             grep -E "AD_ID|ACCESS_ADSERVICES" perms.txt
