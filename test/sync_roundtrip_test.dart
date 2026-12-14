@@ -27,7 +27,7 @@ void main() {
         'qada_days_done': 7,
         'qada_days_total': 30,
         'tasbihPhrase': 'سبحان الله',
-        'volumeButtonsEnabled': true,
+        'quranTajweedColors': true,
         'firstInstallDate': '2025-03-01',
         SyncKeys.bookmarkedSurahs: <String>['2', '18'],
         SyncKeys.deletedAzkarIds: <String>['1359'],
@@ -42,7 +42,7 @@ void main() {
       expect(target.getInt('qada_days_done'), 7);
       expect(target.getInt('qada_days_total'), 30);
       expect(target.getString('tasbihPhrase'), 'سبحان الله');
-      expect(target.getBool('volumeButtonsEnabled'), isTrue);
+      expect(target.getBool('quranTajweedColors'), isTrue);
       expect(target.getString('firstInstallDate'), '2025-03-01');
       expect(target.getStringList(SyncKeys.bookmarkedSurahs),
           <String>['2', '18']);

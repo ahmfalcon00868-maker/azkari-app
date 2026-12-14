@@ -52,7 +52,7 @@ jobs:
           # يختبر تطبيقاً غير تطبيقنا، فيُحذف حتى لا يُسقط فحص الاختبارات.
           rm -f test/widget_test.dart
 
-      - name: Apply custom Android sources (home widgets & volume keys)
+      - name: Apply custom Android sources (home widgets & audio service activity)
         run: |
           if [ -d android_custom ]; then
             cp -R android_custom/. android/
@@ -101,7 +101,7 @@ jobs:
           m = open(mp, encoding="utf-8").read()
           m = re.sub("android:label=\"[^\"]*\"", "android:label=\"أذكاري\"", m, count=1)
           # ⚠️ النشاط يجب أن يكون نشاطنا المخصّص (يرث AudioServiceActivity) وإلا
-          # لم تُسجَّل قناة com.flc.azkari/volume ولم يُعترض أي زر صوت إطلاقًا.
+          # يُنسخ النشاط المخصّص (وراثة AudioServiceActivity) بدل النشاط الافتراضي.
           m = m.replace("android:name=\".MainActivity\"", "android:name=\"com.flc.azkari.MainActivity\"", 1)
           if "com.flc.azkari.MainActivity" not in m:
               raise SystemExit("manifest: launcher activity is not com.flc.azkari.MainActivity")
@@ -362,7 +362,7 @@ jobs:
           echo "--- permissions ---"; cat perms.txt
           fail=0
           if ! grep -q 'com.flc.azkari.MainActivity' manifest.txt; then
-            echo '::error::launcher activity in APK is not com.flc.azkari.MainActivity (volume keys would not be captured)'
+            echo '::error::launcher activity in APK is not com.flc.azkari.MainActivity (audio service activity missing)'
             fail=1
           fi
           if grep -Eq "uses-permission: name='(com\\.google\\.android\\.gms\\.permission\\.AD_ID|android\\.permission\\.ACCESS_ADSERVICES_[A-Z_]+)'" perms.txt; then

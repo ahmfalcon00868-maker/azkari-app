@@ -87,13 +87,16 @@ void main() {
     expect(src.contains('if (!mounted || epoch != _scrollEpoch) return;'), isTrue);
   });
 
-  test('إصلاحات سابقة لم تُدهس: أزرار الصوت والشاطري وتعطيل التحديثات', () {
+  test('إصلاحات سابقة لم تُدهس: الشاطري وتعطيل التحديثات', () {
     final activity = File(
       'android_custom/app/src/main/kotlin/com/flc/azkari/MainActivity.kt',
     ).readAsStringSync();
     expect(activity.contains('class MainActivity : AudioServiceActivity()'),
         isTrue);
-    expect(activity.contains('com.flc.azkari/volume'), isTrue);
+    // أزيلت ميزة أزرار الصوت نهائيًا: لا قناة ولا اعتراض، والنشاط باقٍ كما هو.
+    expect(activity.contains('MethodChannel'), isFalse);
+    expect(activity.contains('dispatchKeyEvent'), isFalse);
+    expect(activity.contains('com.flc.azkari/volume'), isFalse);
     expect(src.contains('Abu_Bakr_Ash-Shaatree_128kbps'), isTrue);
     final updates = File('lib/services/update_service.dart').readAsStringSync();
     expect(updates.contains('kUpdatesEnabled = false'), isTrue);

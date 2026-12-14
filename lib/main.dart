@@ -23,6 +23,7 @@ import 'data/azkar_data.dart';
 import 'screens/explore_islamic_screen.dart';
 import 'screens/favorites_screen.dart';
 import 'screens/quran_screen.dart';
+import 'services/quran_download_engine.dart';
 import 'services/quran_playback_gate.dart';
 import 'screens/more_screen.dart';
 import 'widgets/favorite_star_button.dart';
@@ -30,8 +31,6 @@ import 'widgets/tasbih_skins.dart';
 import 'services/daily_task_completion.dart';
 import 'services/favorites_store.dart';
 import 'services/search_policy.dart';
-import 'services/volume_button_policy.dart';
-import 'services/volume_button_service.dart';
 import 'services/reminder_bootstrap.dart';
 import 'services/widget_sync_logic.dart';
 import 'services/widget_service.dart';
@@ -923,6 +922,15 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
     // (وتستمر في الخلفية بعد إغلاق شاشة القرآن).
     QuranPlaybackGate.probe =
         () => QuranAudioManager.instance.player.playing;
+    // تنظيف مفتاح ميزة «التسبيح بأزرار الصوت» التي أُزيلت نهائيًا.
+    // حذف مفتاح واحد فقط؛ لا يمسّ أي إعداد آخر للمستخدم.
+    widget.prefs.remove('volumeButtonsEnabled');
+    // مدير التنزيلات: لقطة حالة لحفظ ما كان جاريًا (للاستئناف بعد الإغلاق)،
+    // وليست دليلًا على الاكتمال — الملفات تبقى المرجع.
+    QuranDownloadEngine.instance.persist =
+        (json) => widget.prefs.setString('quranDownloadTasksV1', json);
+    QuranDownloadEngine.instance
+        .restoreFromJson(widget.prefs.getString('quranDownloadTasksV1'));
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       // كل ما هنا اختياري: فشله أو تعليقه لا يجوز أن يمنع الواجهة (ظهرت أصلًا).
       await guardedStartup(
@@ -1857,8 +1865,7 @@ class _SplashWrapperScreenState extends State<SplashWrapperScreen>
   }
 }
 
-/// مراقب مسارات عام: يُستخدم لإلغاء اعتراض أزرار الصوت عند فتح شاشة فرعية
-/// وإعادته عند الرجوع (كان سابقًا يبقى فعّالًا في كل الشاشات).
+/// مراقب مسارات عام للتطبيق (يُمرَّر إلى `navigatorObservers`).
 final RouteObserver<ModalRoute<dynamic>> appRouteObserver =
     RouteObserver<ModalRoute<dynamic>>();
 
@@ -1871,7 +1878,7 @@ class MainShellScreen extends StatefulWidget {
 }
 
 class _MainShellScreenState extends State<MainShellScreen>
-    with WidgetsBindingObserver, RouteAware {
+    with WidgetsBindingObserver {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   late final PageController _pageController = PageController(initialPage: 0);
   final GlobalKey _navHomeKey = GlobalKey();
@@ -1891,29 +1898,11 @@ class _MainShellScreenState extends State<MainShellScreen>
   String _searchQuery = '';
   final TextEditingController _homeSearchCtrl = TextEditingController();
   bool _showSearch = false;
-  StreamSubscription<int>? _volumeSub;
-  bool _volumeHintShown = false;
-
-  /// آخر نتيجة تشخيص لأزرار الصوت (تُعرض في إعدادات السبحة).
-  String? _volumeDiagText;
-
-  /// حالة الاعتراض الفعلية (لمنع استدعاءات القناة المتكررة بلا داعٍ).
-  bool _captureActive = false;
-
-  /// هل شاشة الشل هي الظاهرة الآن (لا توجد شاشة فرعية فوقها)؟
-  bool _routeIsCurrent = true;
-
-  /// هل التطبيق في المقدمة؟
-  bool _appResumed = true;
 
   @override
   void dispose() {
     _homeSearchCtrl.dispose();
-    _volumeSub?.cancel();
     WidgetsBinding.instance.removeObserver(this);
-    appRouteObserver.unsubscribe(this);
-    _applyVolumeCapture(false);
-    VolumeButtonService.instance.setCapture(false);
     KhushuService.active.removeListener(_onKhushuChanged);
     KhushuService.disable();
     _pageController.dispose();
@@ -1939,7 +1928,6 @@ class _MainShellScreenState extends State<MainShellScreen>
     final idx = host.contains('tasbih') ? 3 : (host.contains('azkar') ? 2 : 0);
     setState(() => _currentIndex = idx);
     if (_pageController.hasClients) _pageController.jumpToPage(idx);
-    _syncVolumeCapture();
   }
 
   /// إغلاق البحث وتصفير حالته (يمنع بقاء طبقة النتائج بعد اختيار نتيجة).
@@ -1996,92 +1984,11 @@ class _MainShellScreenState extends State<MainShellScreen>
     if (mounted) setState(() {});
   }
 
-  /// يُفعّل اعتراض أزرار الصوت فقط داخل صفحة السبحة، وأثناء بقاء الشل ظاهرًا،
-  /// وأثناء وجود التطبيق في المقدمة. القرار محسوب في دالة خالصة قابلة للاختبار
-  /// (`shouldCaptureVolumeButtons`).
-  void _syncVolumeCapture() {
-    final prefs = widget.appState.widget.prefs;
-    final enabled = shouldCaptureVolumeButtons(
-      prefEnabled: prefs.getBool('volumeButtonsEnabled') ?? true,
-      tabIndex: _currentIndex,
-      routeIsCurrent: _routeIsCurrent,
-      appResumed: _appResumed,
-    );
-    _applyVolumeCapture(enabled);
-  }
-
-  /// يطبّق الحالة على الجانب الأصلي بشكل متكرر-آمن (idempotent).
-  void _applyVolumeCapture(bool enabled) {
-    if (_captureActive == enabled) return;
-    _captureActive = enabled;
-    VolumeButtonService.instance.setCapture(enabled);
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final route = ModalRoute.of(context);
-    if (route is PageRoute) {
-      appRouteObserver.subscribe(this, route);
-    }
-  }
-
-  /// فُتحت شاشة فوق الشل (قارئ سورة، أدوات، مفضلة…) ⇒ أعِد الصوت الطبيعي.
-  @override
-  void didPushNext() {
-    _routeIsCurrent = false;
-    _syncVolumeCapture();
-  }
-
-  /// رجع المستخدم إلى الشل ⇒ أعِد تفعيل الاعتراض إن كان على تبويب السبحة.
-  @override
-  void didPopNext() {
-    _routeIsCurrent = true;
-    _syncVolumeCapture();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    switch (state) {
-      case AppLifecycleState.resumed:
-        _appResumed = true;
-      case AppLifecycleState.inactive:
-      case AppLifecycleState.paused:
-      case AppLifecycleState.hidden:
-      case AppLifecycleState.detached:
-        _appResumed = false;
-    }
-    _syncVolumeCapture();
-  }
-
-  void _onVolumePressed() {
-    if (_currentIndex != kTasbihTabIndex) return;
-    final s = widget.appState;
-    if (!(s.widget.prefs.getBool('volumeButtonsEnabled') ?? true)) return;
-    final target = s.tasbihTarget;
-    _tasbihTap(s, target <= 0, target);
-    if (!_volumeHintShown) {
-      _volumeHintShown = true;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(s.tr(
-'إذا أردت التحكم في الصوت اخرج من صفحة السبحة',
-'To control the volume, leave the Tasbih page',
-'Sesi kontrol etmek için Tesbih sayfasından çıkın',
-          )),
-        ),
-      );
-    }
-  }
-
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     KhushuService.active.addListener(_onKhushuChanged);
-    VolumeButtonService.instance.init();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _syncVolumeCapture());
-    _volumeSub = VolumeButtonService.instance.presses.listen((_) => _onVolumePressed());
     _initWidgetLaunch();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       UpdateService.checkForUpdate(
@@ -2631,8 +2538,6 @@ class _MainShellScreenState extends State<MainShellScreen>
                 onPageChanged: (idx) {
                   if (_currentIndex != idx) {
                     setState(() => _currentIndex = idx);
-                    // العطل الأصلي: الاعتراض لم يكن يُزامَن عند التمرير بين التبويبات.
-                    _syncVolumeCapture();
                     Future.delayed(const Duration(milliseconds: 420), () {
                       if (mounted && _currentIndex == idx && !isSpotlightTourActive) {
                         _checkTabSpotlightTour(idx);
@@ -2785,7 +2690,6 @@ class _MainShellScreenState extends State<MainShellScreen>
               selectedIndex: _currentIndex,
               onDestinationSelected: (idx) {
                 setState(() => _currentIndex = idx);
-                _syncVolumeCapture();
                 if (_pageController.hasClients) {
                   _pageController.animateToPage(
                     idx,
@@ -4140,7 +4044,7 @@ class _MainShellScreenState extends State<MainShellScreen>
     );
   }
 
-  /// تنفيذ تسبيحة واحدة (من اللمس أو أزرار الصوت) مع مزامنة الويدجت.
+  /// تنفيذ تسبيحة واحدة (من اللمس) مع مزامنة الويدجت.
   void _tasbihTap(_AzkariAppState s, bool isOpenEnded, int target) {
     s.tasbihCount += 1;
     s.tasbihLifetime += 1;
@@ -4152,9 +4056,8 @@ class _MainShellScreenState extends State<MainShellScreen>
     setState(() {});
   }
 
-  /// إعدادات صفحة السبحة: الشكل (5 أشكال) وأزرار الصوت.
+  /// إعدادات صفحة السبحة: الشكل فقط (أزرار الصوت أُزيلت من التطبيق).
   Future<void> _openTasbihSettings(SharedPreferences prefs) async {
-    _volumeDiagText = null;
     final lang = widget.appState.appLang;
     final dark = widget.appState.isDarkMode;
     await showModalBottomSheet(
@@ -4167,7 +4070,6 @@ class _MainShellScreenState extends State<MainShellScreen>
       builder: (sheetCtx) => StatefulBuilder(
         builder: (sheetCtx, setSheet) {
           final skin = prefs.getInt('sabhaSkin') ?? 0;
-          final volumeOn = prefs.getBool('volumeButtonsEnabled') ?? true;
           const skinMeta = <List<String>>[
             ['الزر الزجاجي', 'Glass button', 'Cam buton'],
             ['شريط الخرز', 'Bead strip', 'Boncuk şerit'],
@@ -4210,76 +4112,6 @@ class _MainShellScreenState extends State<MainShellScreen>
                       },
                     );
                   }),
-                  const SizedBox(height: 8),
-                  SwitchListTile.adaptive(
-                    contentPadding: EdgeInsets.zero,
-                    value: volumeOn,
-                    activeColor: const Color(0xFF38BDF8),
-                    onChanged: (v) {
-                      prefs.setBool('volumeButtonsEnabled', v);
-                      setSheet(() {});
-                      _syncVolumeCapture();
-                    },
-                    title: Text(
-                      widget.appState.tr('التسبيح بأزرار الصوت',
-'Count with volume buttons', 'Ses tuşlarıyla say'),
-                      style: const TextStyle(fontSize: 13.5),
-                    ),
-                    subtitle: Text(
-                      widget.appState.tr(
-'زر رفع أو خفض الصوت يزيد العداد ويمنع تغيير صوت الهاتف داخل السبحة.',
-'Inside the Tasbih page the volume keys count instead of changing volume.',
-'Tesbih sayfasında ses tuşları sayar, sesi değiştirmez.',
-                      ),
-                      style: const TextStyle(fontSize: 11),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  // تشخيص حي: يكشف فورًا إن كانت قناة الأزرار غير مسجّلة أصلًا.
-                  Card(
-                    elevation: 0,
-                    color: const Color(0xFF0288D1).withOpacity(0.08),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      side: BorderSide(
-                          color: const Color(0xFF38BDF8).withOpacity(0.35)),
-                    ),
-                    child: ListTile(
-                      dense: true,
-                      leading: const Icon(Icons.troubleshoot_rounded,
-                          color: Color(0xFF38BDF8), size: 20),
-                      title: Text(
-                        widget.appState.tr('فحص أزرار الصوت', 'Volume keys check',
-                            'Ses tuşları denetimi'),
-                        style: const TextStyle(
-                            fontSize: 12.5, fontWeight: FontWeight.bold),
-                      ),
-                      subtitle: Text(
-                        _volumeDiagText ??
-                            widget.appState.tr('اضغط «فحص» لعرض الحالة',
-                                'Tap check to see status', 'Durumu görmek için dokun'),
-                        style: const TextStyle(fontSize: 11),
-                      ),
-                      trailing: IconButton(
-                        icon: const Icon(Icons.refresh_rounded, size: 20),
-                        tooltip: widget.appState.tr('فحص', 'Check', 'Denetle'),
-                        onPressed: () async {
-                          final d = await VolumeButtonService.instance.diagnostics();
-                          setSheet(() {
-                            _volumeDiagText = d == null
-                                ? widget.appState.tr(
-                                    'قناة الأزرار غير مسجّلة (المشكلة في النشاط الأصلي)',
-                                    'Volume channel is not registered (native activity issue)',
-                                    'Ses kanalı kayıtlı değil (yerel aktivite sorunu)')
-                                : widget.appState.tr(
-                                    'الاعتراض: ${d['capturing'] == true ? 'مفعّل ✅' : 'معطّل ✘'} · ضغطات وصلت: ${VolumeButtonService.instance.receivedPresses}',
-                                    'Capture: ${d['capturing'] == true ? 'on' : 'off'} · presses: ${VolumeButtonService.instance.receivedPresses}',
-                                    'Yakalama: ${d['capturing'] == true ? 'açık' : 'kapalı'} · basış: ${VolumeButtonService.instance.receivedPresses}');
-                          });
-                        },
-                      ),
-                    ),
-                  ),
                 ],
               ),
             ),
@@ -4287,7 +4119,6 @@ class _MainShellScreenState extends State<MainShellScreen>
         },
       ),
     );
-    _syncVolumeCapture();
   }
 
   /// يضبط عدد التسبيح المطلوب للدورة ويحفظه.

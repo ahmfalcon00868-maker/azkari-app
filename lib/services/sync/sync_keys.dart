@@ -14,7 +14,7 @@
 /// | `azkarState` | JSON list | `main.dart` (**المفضّلة فقط**) |
 /// | `qada_days_total`, `lastQuranSurah`, `lastQuranAyah` | int | `more_screen` / `quran_screen` |
 /// | `tasbihPhrase`, `quranReciterId`, `quranFontFamily` | String | `main.dart` / `quran_screen.dart` |
-/// | `quranTajweedColors`, `volumeButtonsEnabled` | bool | `quran_screen.dart` / `main.dart` |
+/// | `quranTajweedColors` | bool | `quran_screen.dart` |
 /// | `firstInstallDate` | String (min) | `main.dart` |
 ///
 /// **مستثنى نهائيًا:** كل مفاتيح PRO والدفع، وهوية الجهاز/فيسبوك، وتفضيلات الجهاز
@@ -61,7 +61,6 @@ class SyncKeys {
 
   static const List<String> boolValues = <String>[
     'quranTajweedColors',
-    'volumeButtonsEnabled',
   ];
 
   /// قيم تأخذ الأصغر دائمًا (لا تتغيّر للأمام).

@@ -16,6 +16,7 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 import '../services/khushu_service.dart';
 import '../services/quran_download_index.dart';
 import '../services/quran_ayah_tracker.dart';
+import '../services/quran_download_engine.dart';
 import '../services/quran_download_progress.dart';
 import 'quran_downloads_manager_screen.dart';
 import 'sha7nawy_payment_screen.dart';
@@ -852,6 +853,8 @@ class _QuranHomeScreenState extends State<QuranHomeScreen> {
                           prefs: widget.prefs,
                           appLang: widget.appLang,
                           isDarkMode: widget.isDarkMode,
+                          isEnglish: widget.isEnglish,
+                          fontScale: widget.fontScale,
                           onChanged: () {},
                         ),
                       ),
@@ -1247,6 +1250,10 @@ class SurahReaderScreen extends StatefulWidget {
   final bool flashSurahHeader;
   final VoidCallback? onSurahCompleted;
 
+  /// يبدأ التشغيل بعد فتح الشاشة (يُستخدم من «تشغيل الآن» في مدير التنزيلات
+  /// فقط؛ الفتح العادي لا يشغّل شيئًا).
+  final bool startPlayback;
+
   const SurahReaderScreen({
     super.key,
     required this.initialSurahNumber,
@@ -1258,6 +1265,7 @@ class SurahReaderScreen extends StatefulWidget {
     this.jumpToAyah,
     this.flashSurahHeader = false,
     this.onSurahCompleted,
+    this.startPlayback = false,
   });
 
   @override
@@ -1305,7 +1313,11 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
   bool _audioOfflineReady = false;
 
   /// تقدم تنزيل السورة الحالية (حقيقي من الملفات، لا مؤقت تقديري).
+  ///
+  /// يأتي من محرّك التنزيل المشترك، فما يبدأ هنا يظهر في مدير التنزيلات
+  /// بالحالة نفسها والعكس.
   SurahDownloadProgress? _downloadProgress;
+  String? _downloadStateSignature;
 
   // ─── فهرس تنزيلات القراء (مبني على الملفات الفعلية) ───────────────
   QuranDownloadIndex? _downloadIndex;
@@ -1376,6 +1388,8 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
         widget.prefs.getString(_kLastSuccessfulReciterKey);
     _ensureMediaArtUri();
     _refreshDownloadIndex();
+    QuranDownloadEngine.instance.addListener(_onDownloadEngineChanged);
+    _syncDownloadStateFromEngine();
     if (widget.jumpToAyah != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _scrollToAyahNumber(widget.jumpToAyah!);
@@ -1383,6 +1397,12 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
     } else if (widget.flashSurahHeader) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _triggerAyahFlash(1);
+      });
+    }
+    if (widget.startPlayback) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        // لا تشغيل إن لم تُحمَّل آيات السورة بعد.
+        if (mounted && _ayahs.isNotEmpty) _playFullSurah();
       });
     }
 
@@ -2090,77 +2110,89 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
     }
   }
 
+  /// يزامن شارة السورة مع حالة المحرّك (بلا بدء أي تنزيل تلقائي).
+  void _syncDownloadStateFromEngine() {
+    final task = QuranDownloadEngine.instance.taskFor(_reciterId, _surahNumber);
+    if (task == null) return;
+    if (!mounted) return;
+    setState(() {
+      _downloadProgress = task.progress;
+      _isDownloadingAudio = task.running;
+    });
+    _downloadStateSignature = '${task.key}#${task.status.name}';
+  }
+
+  void _onDownloadEngineChanged() {
+    if (!mounted) return;
+    final task = QuranDownloadEngine.instance.taskFor(_reciterId, _surahNumber);
+    if (task == null) return;
+    final signature = '${task.key}#${task.status.name}';
+    final isNewState = signature != _downloadStateSignature;
+    setState(() {
+      _downloadProgress = task.progress;
+      _isDownloadingAudio = task.running;
+    });
+    if (!isNewState) return;
+    final previous = _downloadStateSignature;
+    _downloadStateSignature = signature;
+    if (task.status == QuranDownloadStatus.completed &&
+        !_audioOfflineReady &&
+        previous != null) {
+      setState(() => _audioOfflineReady = true);
+      _refreshDownloadIndex();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(tr(
+            'تم حفظ السورة كاملة للاستماع بدون نت',
+            'Surah audio saved offline',
+            'Sure çevrimdışı dinleme için kaydedildi',
+          )),
+        ),
+      );
+    } else if (task.status == QuranDownloadStatus.failed &&
+        previous != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(tr(
+            'توقف التنزيل: الملفات المحفوظة بأمان، ويمكنك إعادة المحاولة',
+            'Download stopped: saved files are safe, you can retry',
+            'İndirme durdu: kaydedilen dosyalar güvende, yeniden deneyebilirsiniz',
+          )),
+        ),
+      );
+    }
+  }
+
+  /// يبدأ تنزيل صوت السورة في المحرّك المشترك.
+  ///
+  /// لا ينتظر الانتهاء: التنزيل يكمل عند مغادرة الشاشة، ويُدار من مدير
+  /// التنزيلات بنفس المهمة (لا نسختان متعارضتان).
   Future<void> _downloadSurahAudio() async {
     if (_ayahs.isEmpty) return;
     final reciterId = _reciterId;
     final surahNumber = _surahNumber;
-    // لا تنزيلان متعارضان للسورة والقارئ نفسيهما (حتى بين شاشتين).
-    if (_isDownloadingAudio ||
-        !QuranDownloadLock.tryAcquire(reciterId, surahNumber)) {
-      return;
-    }
-    final progress = SurahDownloadProgress(totalAyahs: _ayahs.length);
+    final engine = QuranDownloadEngine.instance;
+    final existing = engine.taskFor(reciterId, surahNumber);
+    if (existing != null && existing.running) return;
+    final dir = await getApplicationDocumentsDirectory();
+    final numbers = <int>[
+      for (final a in _ayahs) (a['numberInSurah'] as int?) ?? 1,
+    ];
+    final task = engine.startOrResume(
+      reciterId: reciterId,
+      surah: surahNumber,
+      ayahNumbers: numbers,
+      dir: dir,
+      urlFor: _ayahAudioUrl,
+    );
+    if (!mounted) return;
     setState(() {
-      _isDownloadingAudio = true;
-      _downloadProgress = progress;
+      _downloadProgress = task.progress;
+      _isDownloadingAudio = task.running;
     });
-    try {
-      for (final a in _ayahs) {
-        if (!mounted) return;
-        final numInSurah = (a['numberInSurah'] as int?) ?? 1;
-        final path = await _ayahFilePath(numInSurah);
-        final file = File(path);
-        // الموجود يُحسب فقط إن كان بحجم صالح؛ الملف المبتور يُستكمل.
-        final bool existingIsGood = await file.exists() &&
-            await file.length() >= QuranDownloads.kMinUsableBytes;
-        if (!existingIsGood) {
-          final res = await http
-              .get(Uri.parse(_ayahAudioUrl(numInSurah)))
-              .timeout(const Duration(seconds: 30));
-          if (res.statusCode != 200 ||
-              res.bodyBytes.length < QuranDownloads.kMinUsableBytes) {
-            throw Exception('HTTP ${res.statusCode}');
-          }
-          await file.writeAsBytes(res.bodyBytes);
-        }
-        // لا تُحتسب الآية إلا إذا كان ملفها موجودًا فعلًا وبحجم صالح.
-        final saved = await file.exists() &&
-            await file.length() >= QuranDownloads.kMinUsableBytes;
-        if (!saved) continue;
-        if (progress.markDone(numInSurah) && mounted) {
-          setState(() {}); // تحديث الدائرة والنسبة من التقدم الفعلي
-        }
-      }
-      if (mounted && progress.isComplete) {
-        setState(() => _audioOfflineReady = true);
-        // فهرس جديد فورًا: الترتيب والشارات يتحدثان بلا إعادة تشغيل.
-        await _refreshDownloadIndex();
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(tr(
-'تم حفظ السورة كاملة للاستماع بدون نت',
-'Surah audio saved offline',
-'Sure çevrimdışı dinleme için kaydedildi',
-            )),
-          ),
-        );
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(tr(
-'فشل التحميل: تأكد من الاتصال بالإنترنت',
-'Download failed: check internet connection',
-'İndirme başarısız: internet bağlantısını kontrol edin',
-            )),
-          ),
-        );
-      }
-    } finally {
-      QuranDownloadLock.release(reciterId, surahNumber);
-      if (mounted) setState(() => _isDownloadingAudio = false);
-    }
+    _downloadStateSignature = '${task.key}#${task.status.name}';
+    // تصحيح العدّ من الملفات قبل بدء العرض (قد تكون هناك آيات محفوظة).
+    await engine.refreshFromDisk(task);
   }
 
   void _cancelSleepTimer() {
@@ -3677,6 +3709,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
     _cancelTracking();
     _posSub?.cancel();
     _stateSub?.cancel();
+    QuranDownloadEngine.instance.removeListener(_onDownloadEngineChanged);
     _scrollController.dispose();
     _translitScrollCtrl.dispose();
     super.dispose();
