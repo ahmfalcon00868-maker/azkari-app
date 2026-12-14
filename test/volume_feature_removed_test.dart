@@ -47,12 +47,15 @@ void main() {
       expect(mainDart.contains('_onVolumePressed'), isFalse);
     });
 
-    test('لا اعتراض KeyEvent ولا MethodChannel في النشاط الأصلي', () {
-      expect(activity.contains('MethodChannel'), isFalse);
+    test('لا اعتراض KeyEvent ولا قناة لأزرار الصوت في النشاط الأصلي', () {
+      // النشاط قد يحمل قنوات أخرى (الذكر العائم) — الممنوع هو كل ما يخص
+      // أزرار الصوت: اعتراض المفاتيح أو قناة `com.flc.azkari/volume`.
       expect(activity.contains('dispatchKeyEvent'), isFalse);
       expect(activity.contains('onKeyDown'), isFalse);
       expect(activity.contains('com.flc.azkari/volume'), isFalse);
       expect(activity.contains('KEYCODE_VOLUME'), isFalse);
+      expect(activity.contains('VolumeButton'), isFalse);
+      expect(activity.contains('AudioManager.adjustStreamVolume'), isFalse);
     });
   });
 

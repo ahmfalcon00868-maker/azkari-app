@@ -57,24 +57,37 @@ void main() {
     });
 
     test('صوت الصلاة على النبي مشروط بالبوابة', () {
-      final start = mainSrc.indexOf(
-          "if (phrase.contains('صل على')");
-      expect(start, greaterThan(0));
-      final block = mainSrc.substring(start, start + 700);
-      expect(block.contains('QuranPlaybackGate.reminderSoundAllowed'), isTrue);
-      // لا لمس لمشغّل القرآن داخل هذه الكتلة.
-      expect(block.contains('QuranAudioManager'), isFalse);
-      expect(block.contains('_player'), isFalse);
+      // حدث ظهور الذكر هو المكان الوحيد الذي يقرأ البوابة قبل تشغيل الصوت.
+      final evStart = mainSrc.indexOf('void _onOverlayEvent(');
+      final evEnd = mainSrc.indexOf('Future<void> _playSalawatSound()');
+      expect(evStart, greaterThan(0));
+      expect(evEnd, greaterThan(evStart));
+      final ev = mainSrc.substring(evStart, evEnd);
+      expect(ev.contains('shouldPlaySalawatSound('), isTrue);
+      expect(ev.contains('soundAllowed: QuranPlaybackGate.reminderSoundAllowed'),
+          isTrue);
+      // لا لمس لمشغّل القرآن داخل هذا المسار.
+      expect(ev.contains('QuranAudioManager'), isFalse);
+      expect(ev.contains('_player'), isFalse);
     });
 
-    test('الذكر العائم يظهر بلا شرط صوت (الصوت داخله فقط)', () {
-      final fnStart = mainSrc.indexOf('Future<void> showFloatingZikrNow()');
-      final fn = mainSrc.substring(fnStart, fnStart + 2200);
-      final overlayAt = fn.indexOf('FlutterOverlayWindow.showOverlay');
-      final playAt = fn.indexOf("AssetSource('audio/salawat.mp3')");
-      expect(playAt, greaterThan(0));
-      expect(overlayAt, greaterThan(playAt),
-          reason: 'ظهور الذكر مستقل ولا يعتمد على تشغيل الصوت');
+    test('الذكر العائم يظهر بلا شرط صوت (الصوت داخل حدث الظهور فقط)', () {
+      final fnStart = mainSrc.indexOf('Future<void> showFloatingZikrNow() async {');
+      final fnEnd = mainSrc.indexOf('void _rebuildAzkarList()');
+      expect(fnStart, greaterThan(0));
+      expect(fnEnd, greaterThan(fnStart));
+      final fn = mainSrc.substring(fnStart, fnEnd);
+      // الظهور يبدأ النافذة دائمًا، ولا يقرأ بوابة الصوت ولا يشغّل الصوت بنفسه.
+      expect(fn.contains('overlay.start('), isTrue);
+      expect(fn.contains('QuranPlaybackGate'), isFalse,
+          reason: 'ظهور الذكر مستقل عن حالة الصوت تمامًا');
+      expect(fn.contains('salawat.mp3'), isFalse);
+      // الصوت مشغَّل في مكان واحد فقط: دالة الصلاة على النبي.
+      final playStart = mainSrc.indexOf('Future<void> _playSalawatSound()');
+      final playEnd = mainSrc.indexOf('Future<void> _refreshOverlayDiag()');
+      final play = mainSrc.substring(playStart, playEnd);
+      expect(play.contains("AssetSource('audio/salawat.mp3')"), isTrue);
+      expect(play.contains('QuranPlaybackGate'), isFalse);
     });
   });
 }

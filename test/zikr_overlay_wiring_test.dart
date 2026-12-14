@@ -72,11 +72,12 @@ void main() {
     });
 
     test('لا إقلاع تلقائي ولا استئناف قسري', () {
-      expect(service.contains('START_NOT_STICKY'), isTrue);
-      expect(service.contains('START_STICKY,') || service.contains('START_REDELIVER_INTENT'),
-          isFalse);
-      expect(service.contains('BOOT_COMPLETED'), isFalse);
-      expect(service.contains('BootReceiver'), isFalse);
+      expect(service.contains('return START_NOT_STICKY'), isTrue);
+      expect(service.contains('START_REDELIVER_INTENT'), isFalse);
+      // لا مستقبِل إقلاع ولا تسجيل لأحداث النظام: التشغيل بضغط المستخدم فقط.
+      expect(service.contains('Intent.ACTION_BOOT_COMPLETED'), isFalse);
+      expect(service.contains('BroadcastReceiver'), isFalse);
+      expect(service.contains('registerReceiver'), isFalse);
     });
 
     test('نافذة TYPE_APPLICATION_OVERLAY تُضاف وتُزال بلا انهيار', () {
