@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 /// تتبّع الآية المسموعة فعليًا — مرجع واحد للحقيقة.
 ///
 /// الفكرة الجذرية: لكل عملية تشغيل **جلسة** (`session`) بمعرّف متزايد، وتحويل
@@ -97,7 +95,10 @@ class AyahTracker {
       _activeSourceIndex = null;
       _lastAcceptedIndex = null;
     } else {
-      final start = startIndex.clamp(0, session.length - 1);
+      var start = startIndex;
+      final last = session.length - 1;
+      if (start < 0) start = 0;
+      if (start > last) start = last;
       _activeSourceIndex = start;
       _lastAcceptedIndex = start;
     }
@@ -160,7 +161,10 @@ class AyahTracker {
   void expectIndex(int sourceIndex, {Duration? window}) {
     final session = _session;
     if (session == null) return;
-    final target = sourceIndex.clamp(0, math.max(0, session.length - 1));
+    var target = sourceIndex;
+    final last = session.length - 1;
+    if (target < 0) target = 0;
+    if (target > last) target = last < 0 ? 0 : last;
     _activeSourceIndex = target;
     _lastAcceptedIndex = target;
     _settleTarget = target;
