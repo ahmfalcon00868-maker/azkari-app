@@ -325,15 +325,21 @@ class QuranDownloadEngine extends ChangeNotifier {
   Future<void> refreshFromDisk(QuranDownloadTask task,
       {bool notify = true}) async {
     var complete = true;
+    final valid = <int>{};
     for (final ayah in task.ayahNumbers) {
       final file = File(task.pathFor(ayah));
       final ok = await file.exists() &&
           await file.length() >= QuranDownloads.kMinUsableBytes;
       if (ok) {
-        task.progress.markDone(ayah);
+        valid.add(ayah);
       } else {
         complete = false;
       }
+    }
+    // إعادة بناء العدّ من القرص: علامة ملف محذوف/تالف لا تبقى محسوبة.
+    task.progress.reset();
+    for (final ayah in valid) {
+      task.progress.markDone(ayah);
     }
     if (!task.running) {
       if (complete && task.progress.isComplete) {

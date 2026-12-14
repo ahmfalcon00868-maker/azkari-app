@@ -2191,8 +2191,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
       _isDownloadingAudio = task.running;
     });
     _downloadStateSignature = '${task.key}#${task.status.name}';
-    // تصحيح العدّ من الملفات قبل بدء العرض (قد تكون هناك آيات محفوظة).
-    await engine.refreshFromDisk(task);
+    // المحرّك نفسه يتحقق من الملفات الموجودة ويحتسبها (المصدر هو القرص).
   }
 
   void _cancelSleepTimer() {

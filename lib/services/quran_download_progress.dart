@@ -32,6 +32,9 @@ class SurahDownloadProgress {
   /// تُسجّل آية جاهزة. تعيد `true` لو كانت جديدة (تغيّرت النسبة).
   bool markDone(int ayahNumber) => _counted.add(ayahNumber);
 
+  /// يُفرّغ العدّ (لبناء الحالة من الملفات الفعلية مرة أخرى).
+  void reset() => _counted.clear();
+
   /// آيات لم تنجح بعد (للتشخيص ولاختبار الانقطاع).
   List<int> get missingAyahs => <int>[
         for (var a = 1; a <= totalAyahs; a++)

@@ -32,12 +32,11 @@ void main() {
     });
 
     test('شاشة التلاوة تعتمد المحرّك المشترك بلا حلقة تنزيل خاصة', () {
-      expect(
-        reader.contains('QuranDownloadEngine.instance.startOrResume('),
-        isTrue,
-      );
+      expect(reader.contains('engine.startOrResume('), isTrue);
+      expect(reader.contains('QuranDownloadEngine.instance'), isTrue);
       expect(reader.contains('urlFor: _ayahAudioUrl'), isTrue);
-      expect(reader.contains('await engine.refreshFromDisk(task)'), isTrue);
+      expect(reader.contains('QuranDownloadStatus.completed'), isTrue,
+          reason: 'الشارة تتبع حالة المحرّك نفسها');
       expect(
         reader.contains(
             'QuranDownloadEngine.instance.addListener(_onDownloadEngineChanged)'),
@@ -136,10 +135,13 @@ void main() {
       expect(engine.contains('String exportJson()'), isTrue);
       expect(engine.contains('void restoreFromJson('), isTrue);
       expect(engine.contains('future.refreshFromDisk'), isFalse);
-      final restoreAt = engine.indexOf('void restoreFromJson(');
-      final restoreBody = engine.substring(restoreAt, restoreAt + 900);
-      expect(restoreBody.contains('QuranDownloadStatus.paused'), isTrue,
-          reason: 'ما كان جاريًا يعود متوقفًا قابلًا للاستكمال');
+      // المهمة المستعادة تُقرأ كـ«متوقفة» لا كـ«مكتملة» (السجل ليس دليلًا).
+      final fromJsonAt = engine.indexOf('static QuranDownloadTask? fromJson(');
+      final fromJsonBody = engine.substring(
+          fromJsonAt, engine.indexOf('/// دالة تنزيل بايتات آية', fromJsonAt));
+      expect(fromJsonBody.contains('QuranDownloadStatus.paused'), isTrue);
+      expect(fromJsonBody.contains('QuranDownloadStatus.completed'), isFalse,
+          reason: 'لا تُستعاد مهمة على أنها مكتملة من سجل محفوظ');
       expect(engine.contains('Future<void> refreshFromDisk('), isTrue);
     });
 
@@ -160,7 +162,7 @@ void main() {
       expect(manager.contains('recitersWithDownloads'), isTrue);
       expect(manager.contains('surahsWithFiles'), isTrue);
       expect(manager.contains('formatBytes('), isTrue);
-      expect(manager.contains('completeSurahCount'), isTrue);
+      expect(manager.contains('سورة مكتملة'), isTrue);
       expect(manager.contains('CircularProgressIndicator('), isTrue);
       expect(manager.contains("'\$done / \$total"), isTrue,
           reason: '120 / 286 آية');
