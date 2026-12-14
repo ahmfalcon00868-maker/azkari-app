@@ -650,8 +650,6 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
   /// آخر خطأ حقيقي في الذكر العائم (لا يُبتلع).
   String? _overlayError;
 
-  /// هل طُلب من المستخدم منح صلاحية الظهور فوق التطبيقات؟
-  bool _overlayPermissionRequested = false;
   bool _overlayGranted = false;
   bool _overlayRunning = false;
   Map<String, Object?> _overlayDiag = <String, Object?>{};
@@ -1261,23 +1259,30 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
   Future<void> _resumeFloatingOverlay() async {
     final overlay = ZikrOverlayService.instance;
     overlay.ensureHandler();
-    if (!floatingEnabled) {
-      if (await overlay.isRunning()) await overlay.stop();
-      await _refreshOverlayDiag();
-      return;
-    }
     final granted = await overlay.isPermissionGranted();
-    if (!granted) {
-      await _refreshOverlayDiag();
-      return;
-    }
-    if (!await overlay.isRunning()) {
-      await overlay.start(
-        zikrs: _floatingZikrPool(),
-        intervalMinutes: clampOverlayIntervalMinutes(floatingIntervalMinutes),
-        texts: _floatingOverlayTexts(),
-        showNow: false,
-      );
+    final running = await overlay.isRunning();
+    final action = decideOverlayAction(
+      enabled: floatingEnabled,
+      permissionGranted: granted,
+      running: running,
+      // لا نفتح شاشة الصلاحية تلقائيًا عند فتح التطبيق؛ الطلب بضغط المستخدم.
+      permissionRequested: true,
+    );
+    switch (action) {
+      case ZikrOverlayAction.stop:
+        await overlay.stop();
+        break;
+      case ZikrOverlayAction.start:
+        await overlay.start(
+          zikrs: _floatingZikrPool(),
+          intervalMinutes: clampOverlayIntervalMinutes(floatingIntervalMinutes),
+          texts: _floatingOverlayTexts(),
+          showNow: false,
+        );
+        break;
+      case ZikrOverlayAction.requestPermission:
+      case ZikrOverlayAction.none:
+        break;
     }
     await _refreshOverlayDiag();
   }
@@ -1382,7 +1387,6 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
     overlay.ensureHandler();
     final granted = await overlay.isPermissionGranted();
     if (!granted) {
-      _overlayPermissionRequested = true;
       final opened = await overlay.requestPermission();
       if (!opened) {
         _overlayError = tr(
@@ -4736,7 +4740,6 @@ class _MainShellScreenState extends State<MainShellScreen>
                     await ZikrOverlayService.instance.stop();
                     await s._refreshOverlayDiag();
                   }
-                  s._overlayPermissionRequested = false;
                   if (mounted) setState(() {});
                 },
               ),

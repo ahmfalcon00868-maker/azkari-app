@@ -133,7 +133,7 @@ class ZikrOverlayService {
       final detail = map['detail']?.toString();
       lastState = rawState ?? lastState;
       if (detail != null && detail.isNotEmpty) lastError = detail;
-      final kind = ZikrOverlayEventKind.parse(rawState);
+      final kind = ZikrOverlayEvent.parse(rawState);
       if (!_events.isClosed) {
         _events.add(ZikrOverlayEvent(kind, detail: detail));
       }
