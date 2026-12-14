@@ -185,6 +185,40 @@
   .taskrow .arrow{margin-inline-start:auto;color:var(--muted);font-size:.9em}
   .prog{height:6px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden;margin-top:9px}
   .prog > i{display:block;height:100%;width:62%;border-radius:99px;background:linear-gradient(90deg,var(--sky2),var(--ok))}
+  /* ---------- حديث اليوم ---------- */
+  .hadith{
+    background:linear-gradient(180deg,#0E1F38,#0B1728);
+    border:1px solid rgba(240,196,104,.28);border-radius:18px;padding:13px;margin-top:12px
+  }
+  .hadith .hd{display:flex;align-items:center;gap:7px;font-size:.86em;font-weight:800}
+  .hadith .hd .ic{
+    width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
+    background:rgba(240,196,104,.14);color:var(--gold)
+  }
+  .hadith .hd .today{
+    margin-inline-start:auto;font-size:.62em;font-weight:700;color:var(--gold);
+    border:1px solid rgba(240,196,104,.35);border-radius:99px;padding:1px 8px
+  }
+  .hadith .body{
+    font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.0em;line-height:1.95;
+    margin:9px 0 0;color:#E8F1FA
+  }
+  .hadith .meta{
+    display:flex;flex-wrap:wrap;gap:5px;align-items:center;
+    margin-top:9px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.10);
+    font-size:.66em;color:var(--muted)
+  }
+  .hadith .grade{
+    font-size:1em;padding:1px 7px;border-radius:99px;font-weight:700;
+    background:rgba(52,211,153,.12);color:#7FE3B8;border:1px solid rgba(52,211,153,.3)
+  }
+  .hadith .acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+  .hadith .acts .a{
+    font-size:.66em;display:inline-flex;align-items:center;gap:4px;
+    padding:4px 8px;border-radius:9px;background:rgba(56,189,248,.08);
+    border:1px solid rgba(56,189,248,.2);color:var(--sky2);cursor:pointer
+  }
+  .hadith .acts .a:last-child{margin-inline-start:auto;background:none;border-color:transparent;color:var(--muted)}
   /* ---------- المزيد ---------- */
   .more-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
   .more-hd h3{margin:0;font-size:1.36em}
@@ -483,6 +517,27 @@
           <div class="taskrow"><span class="dot"></span><span class="t">أذكار المساء</span><span class="arrow">›</span></div>
           <div class="taskrow"><span class="dot"></span><span class="t">سورة الملك</span><span class="arrow">›</span></div>
         </div>
+
+        <!-- حديث اليوم -->
+        <div class="hadith">
+          <div class="hd">
+            <span class="ic"><svg class="icon" style="width:15px;height:15px"><use href="#i-book"/></svg></span>
+            حديث اليوم
+            <span class="today">اليوم</span>
+          </div>
+          <p class="body">«إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوْ إِلَى امْرَأَةٍ يَنْكِحُهَا، فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ»</p>
+          <div class="meta">
+            <span>صحيح البخاري · 1</span>
+            <span>·</span>
+            <span>عمر بن الخطاب رضي الله عنه</span>
+            <span class="grade">صحيح · بحكم الكتاب</span>
+          </div>
+          <div class="acts">
+            <span class="a">نسخ</span>
+            <span class="a">مشاركة</span>
+            <span class="a">المصدر ↗</span>
+          </div>
+        </div>
       </div>
       <div class="nav">
         <div class="it on"><svg class="icon" style="width:19px;height:19px"><use href="#i-home"/></svg>الرئيسية</div>
@@ -498,6 +553,8 @@
       <li><b>حالة البيانات واضحة:</b> «محسوبة اليوم» تتبدّل إلى «آخر مواقيت محفوظة — قد تكون غير محدّثة» عند غياب الشبكة.</li>
       <li><b>الضغط على الصلاة</b> يفتح تفاصيلها وتشغيل/إيقاف أذانها منفردًا.</li>
       <li>بطاقة «موصى به الآن» الحالية تُنقل أسفل الاختصارات ولا تُحذف.</li>
+      <li><b>حديث اليوم</b> أسفل «المهمات اليومية» مباشرة: نص + كتاب/رقم/راوٍ + درجة بمصحِّحها + نسخ/مشاركة/المصدر.
+        ثابت طوال اليوم، ويعمل بلا إنترنت (حزمة محلية موثّفة).</li>
     </ul>
   </section>
 
