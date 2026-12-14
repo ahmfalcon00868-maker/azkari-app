@@ -385,6 +385,38 @@ jobs:
             echo "::error::ayah widget receiver missing from the shipped manifest"
             fail=1
           fi
+          # ── R-G: خدمة الذكر العائم الأصلية بنوع specialUse — إثبات من الـ APK ──
+          if ! grep -q 'com.flc.azkari.ZikrOverlayService' manifest.txt; then
+            echo '::error::ZikrOverlayService missing from the shipped manifest'
+            fail=1
+          fi
+          if grep -q 'flutter_overlay_window' manifest.txt; then
+            echo '::error::old flutter_overlay_window service is still shipped'
+            fail=1
+          fi
+          if ! grep -q 'PROPERTY_SPECIAL_USE_FGS_SUBTYPE' manifest.txt; then
+            echo '::error::specialUse FGS subtype property missing from the shipped manifest'
+            fail=1
+          fi
+          if ! grep -q 'android.permission.FOREGROUND_SERVICE_SPECIAL_USE' perms.txt; then
+            echo '::error::FOREGROUND_SERVICE_SPECIAL_USE permission missing from the APK'
+            fail=1
+          fi
+          SVC_LINE=$(grep -n 'com.flc.azkari.ZikrOverlayService' manifest.txt | head -n1 | cut -d: -f1)
+          if [ -n "$SVC_LINE" ]; then
+            SEG=$(sed -n "${SVC_LINE},$((SVC_LINE+12))p" manifest.txt)
+            echo '--- shipped ZikrOverlayService node ---'
+            echo "$SEG"
+            if ! echo "$SEG" | grep -q 'foregroundServiceType'; then
+              echo '::error::ZikrOverlayService has no foregroundServiceType in the shipped manifest'
+              fail=1
+            fi
+            if ! echo "$SEG" | grep -qi 'specialUse'; then
+              echo '::error::ZikrOverlayService foregroundServiceType is not specialUse'
+              fail=1
+            fi
+            echo '::notice::shipped manifest declares com.flc.azkari.ZikrOverlayService (specialUse)'
+          fi
           # ── S3: إثبات أن النسخ الاحتياطي ممنوع — من APK النهائي لا من المصدر ──
           AB_LINE=$(grep -m1 'android:allowBackup' manifest.txt || true)
           FBC_LINE=$(grep -m1 'android:fullBackupContent' manifest.txt || true)
