@@ -93,10 +93,14 @@ void main() {
     ).readAsStringSync();
     expect(activity.contains('class MainActivity : AudioServiceActivity()'),
         isTrue);
-    // أزيلت ميزة أزرار الصوت نهائيًا: لا قناة ولا اعتراض، والنشاط باقٍ كما هو.
-    expect(activity.contains('MethodChannel'), isFalse);
-    expect(activity.contains('dispatchKeyEvent'), isFalse);
+    // أزيلت ميزة أزرار الصوت نهائيًا: لا قناة صوت ولا اعتراض مفاتيح، والنشاط
+    // باقٍ كما هو. (قناة الذكر العائم `com.flc.azkari/overlay` لا علاقة لها
+    // بأزرار الصوت ولا تعترض أي KeyEvent.)
     expect(activity.contains('com.flc.azkari/volume'), isFalse);
+    expect(activity.contains('dispatchKeyEvent'), isFalse);
+    expect(activity.contains('onKeyDown'), isFalse);
+    expect(activity.contains('KEYCODE_VOLUME'), isFalse);
+    expect(activity.contains('VolumeButton'), isFalse);
     expect(src.contains('Abu_Bakr_Ash-Shaatree_128kbps'), isTrue);
     final updates = File('lib/services/update_service.dart').readAsStringSync();
     expect(updates.contains('kUpdatesEnabled = false'), isTrue);
