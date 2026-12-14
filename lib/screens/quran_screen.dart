@@ -14,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 import '../services/khushu_service.dart';
+import '../services/quran_download_index.dart';
 import 'sha7nawy_payment_screen.dart';
 
 class QuranReciter {
@@ -1268,6 +1269,13 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
   StreamSubscription<PlayerState>? _stateSub;
   bool _isDownloadingAudio = false;
   bool _audioOfflineReady = false;
+
+  // ─── فهرس تنزيلات القراء (مبني على الملفات الفعلية) ───────────────
+  QuranDownloadIndex? _downloadIndex;
+  String? _lastSuccessfulReciter;
+  bool _resolvingPlayback = false;
+  String? _lastNoticeSignature;
+  DateTime _lastNoticeAt = DateTime.fromMillisecondsSinceEpoch(0);
   bool _repeatSurah = false;
   bool _autoNextSurah = true;
   bool _advancingSurah = false;
@@ -1327,8 +1335,10 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
       });
     }
     _isPlaying = _player.playing;
+    _lastSuccessfulReciter =
+        widget.prefs.getString(_kLastSuccessfulReciterKey);
     _ensureMediaArtUri();
-    _checkAudioCache();
+    _refreshDownloadIndex();
     if (widget.jumpToAyah != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _scrollToAyahNumber(widget.jumpToAyah!);
@@ -1478,6 +1488,259 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
   List<dynamic> get _tafsirAyahs =>
       _currentTafsirSurah['ayahs'] as List<dynamic>;
 
+  // ═══════════════ إدارة تنزيلات القراء والتبديل الذكي ═══════════════
+  // الحالة تُبنى من الملفات الفعلية على القرص، لا من سجل تنزيل.
+
+  static const String _kLastSuccessfulReciterKey = 'quranLastSuccessfulReciter';
+  static const Duration _kOfflineSwitchDelay = Duration(milliseconds: 900);
+
+  /// أعداد آيات كل سورة — مرجع «الاكتمال».
+  /// نبدأ بالجدول الثابت (١١٤ سورة) ثم نُطابق عليه البيانات المحمّلة إن وُجدت،
+  /// حتى لا يصبح الحكم «غير محمّلة» لمجرد أن الأصول لم تُقرأ بعد.
+  Map<int, int> _expectedAyahsMap() {
+    final map = <int, int>{...kQuranAyahCounts};
+    for (final surah in QuranDataRepository.surahs) {
+      final number = surah['number'];
+      final ayahs = surah['ayahs'];
+      if (number is int && ayahs is List && ayahs.isNotEmpty) {
+        map[number] = ayahs.length;
+      }
+    }
+    return map;
+  }
+
+  /// فهرس التنزيلات (مع كاش في الذاكرة). لا يرمي أبدًا.
+  Future<QuranDownloadIndex> _ensureDownloadIndex({bool force = false}) async {
+    final cached = _downloadIndex;
+    if (cached != null && !force) return cached;
+    final expected = _expectedAyahsMap();
+    try {
+      final dir = await getApplicationDocumentsDirectory();
+      final index = await QuranDownloadIndex.scan(
+        directory: dir,
+        expectedAyahs: expected,
+      );
+      _downloadIndex = index;
+      return index;
+    } catch (_) {
+      final empty = QuranDownloadIndex.empty(expected);
+      _downloadIndex = empty;
+      return empty;
+    }
+  }
+
+  /// إعادة المسح فورًا بعد أي تنزيل/حذف — بلا إعادة تشغيل التطبيق.
+  Future<void> _refreshDownloadIndex() async {
+    final index = await _ensureDownloadIndex(force: true);
+    if (!mounted) return;
+    setState(() {
+      _audioOfflineReady = index.hasSurah(_reciterId, _surahNumber);
+    });
+  }
+
+  List<String> _orderedReciterIds(QuranDownloadIndex index) =>
+      orderRecitersForSurah<QuranReciter>(
+        reciters: kReciters,
+        idOf: (r) => r.id,
+        surah: _surahNumber,
+        index: index,
+      ).map((r) => r.id).toList();
+
+  /// يُسجّل «آخر قارئ نجح تشغيله فعلًا» — بعد تأكيد التشغيل لا بعد الضغط.
+  Future<void> _confirmAndRememberSuccess(String reciterId) async {
+    try {
+      if (!_player.playing) {
+        await _player.playerStateStream
+            .firstWhere((state) => state.playing)
+            .timeout(const Duration(seconds: 6));
+      }
+    } catch (_) {
+      return; // لم يتأكد التشغيل ⇒ لا نسجّل نجاحًا ولا نغيّر المرجع
+    }
+    if (QuranAudioManager.instance.currentReciterId != reciterId) return;
+    if (_lastSuccessfulReciter == reciterId) return;
+    _lastSuccessfulReciter = reciterId;
+    await widget.prefs.setString(_kLastSuccessfulReciterKey, reciterId);
+  }
+
+  /// فحص سريع لقابلية الوصول إلى صوت البثّ قبل إيقاف ما يعمل الآن.
+  Future<bool> _probeStreamReachable() async {
+    try {
+      final res = await http
+          .head(Uri.parse(_ayahAudioUrl(1)))
+          .timeout(const Duration(seconds: 4));
+      final code = res.statusCode;
+      if (code >= 200 && code < 400) return true;
+      // 404 = غياب حقيقي للملف. أما 403/405/5xx فقد تعني أن HEAD غير مدعوم
+      // ⇒ لا نحكم بالفشل، بل نجرّب التشغيل فعليًا.
+      if (code == 404) return false;
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// إشعار واحد فقط لكل حالة خلال 3 ثوانٍ (منع تكرار الإشعارات).
+  void _showPlaybackNoticeOnce(String signature, String message) {
+    final now = DateTime.now();
+    if (_lastNoticeSignature == signature &&
+        now.difference(_lastNoticeAt) < const Duration(seconds: 3)) {
+      return;
+    }
+    _lastNoticeSignature = signature;
+    _lastNoticeAt = now;
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message), duration: const Duration(seconds: 3)),
+    );
+  }
+
+  /// قرار التشغيل: نكمل بالقارئ المختار، أم نبدّل إلى بديل محلي صالح؟
+  /// لا نوقف التلاوة الحالية قبل التأكد من صلاحية البديل.
+  Future<bool> _preparePlaybackTarget() async {
+    if (_resolvingPlayback) return false;
+    _resolvingPlayback = true;
+    try {
+      final index = await _ensureDownloadIndex();
+      final playingReciter = QuranAudioManager.instance.currentReciterId;
+      final playingSurah = QuranAudioManager.instance.currentSurahNumber;
+      final isPlayingNow = _player.playing &&
+          _player.processingState != ProcessingState.completed &&
+          _player.processingState != ProcessingState.idle;
+
+      // 1) نفس القارئ ونفس السورة يعملان الآن ⇒ لا إعادة تشغيل ولا صوت مزدوج.
+      if (isPlayingNow &&
+          playingReciter == _reciterId &&
+          playingSurah == _surahNumber) {
+        return true;
+      }
+
+      // 2) السورة محمّلة بصوت القارئ المختار ⇒ الأمان كامل للإيقاف.
+      if (index.hasSurah(_reciterId, _surahNumber)) return true;
+
+      // 3) لا شيء يعمل الآن ⇒ نجرّب البثّ (والفشل يُعالَج في catch).
+      if (!isPlayingNow) return true;
+
+      // 4) شيء يعمل الآن والقارئ غير محمّل ⇒ لا نوقفه قبل التحقق من البثّ.
+      if (await _probeStreamReachable()) return true;
+
+      return await _fallbackToLocalAlternative();
+    } finally {
+      _resolvingPlayback = false;
+    }
+  }
+
+  /// إشعار واضح + تبديل إلى بديل محلي صالح (آخر قارئ ناجح، أو أول قارئ يملكها).
+  Future<bool> _fallbackToLocalAlternative() async {
+    final index = await _ensureDownloadIndex();
+    final decision = PlaybackPolicy.decide(
+      surah: _surahNumber,
+      selectedReciterId: _reciterId,
+      index: index,
+      pickerOrder: _orderedReciterIds(index),
+      online: false,
+      lastSuccessfulReciterId: _lastSuccessfulReciter,
+      currentlyPlayingReciterId:
+          _player.playing ? QuranAudioManager.instance.currentReciterId : null,
+      currentlyPlayingSurah: QuranAudioManager.instance.currentSurahNumber,
+    );
+
+    if (decision.reason == PlaybackReason.noLocalCopy) {
+      _showPlaybackNoticeOnce(
+        'no-local-$_surahNumber',
+        tr(
+          'هذه السورة غير متاحة دون إنترنت، ولم يتم تنزيلها بأي قارئ.',
+          'This surah is not available offline and is not downloaded by any reciter.',
+          'Bu sure çevrimdışı kullanılamıyor ve hiçbir karide indirilmemiş.',
+        ),
+      );
+      return false;
+    }
+
+    if (decision.canPlay && decision.reciterId == _reciterId) {
+      // الفهرس يقول «محمّلة» لكن التشغيل فشل ⇒ ملف تالف على الأرجح.
+      // نعيد المسح (قد يتغيّر الحكم) ثم نُظهر خطأً واضحًا بلا تبديل وهمي.
+      await _ensureDownloadIndex(force: true);
+      return false;
+    }
+
+    if (!decision.canPlay) {
+      // الصوت الحالي يعمل: لا نقطعه — نوضّح فقط.
+      _showPlaybackNoticeOnce(
+        'keep-$_surahNumber',
+        tr(
+          'هذا القارئ لم يتم تنزيل هذه السورة. التلاوة الحالية مستمرة.',
+          'This reciter has not downloaded this surah. Current recitation continues.',
+          'Bu kari bu sureyi indirmemiş. Mevcut tilavet devam ediyor.',
+        ),
+      );
+      return false;
+    }
+
+    _showPlaybackNoticeOnce(
+      'switch-$_surahNumber-${decision.reciterId}',
+      tr(
+        'هذا القارئ لم يتم تنزيل هذه السورة. سيتم التحويل إلى قارئ محمّل.',
+        'This reciter has not downloaded this surah. Switching to a downloaded reciter.',
+        'Bu kari bu sureyi indirmemiş. İndirilmiş bir kariye geçiliyor.',
+      ),
+    );
+
+    await Future<void>.delayed(_kOfflineSwitchDelay);
+    if (!mounted) return false;
+    final target = decision.reciterId;
+    if (target == null || target.isEmpty) return false;
+    widget.prefs.setString('quranReciterId', target);
+    setState(() => _reciterId = target);
+    await _checkAudioCache();
+    return true;
+  }
+
+  /// ترجمة فرعية لصف القارئ: اسمه الإنجليزي + حالة التنزيل.
+  String _reciterSubtitle(QuranReciter r, ReciterBadge badge, int count) {
+    final otherName = widget.appLang == 'ar' ? r.nameEn : r.nameAr;
+    if (badge == ReciterBadge.fullQuran) {
+      return '$otherName • ${tr('كل السور محمّلة ✓', 'All surahs downloaded ✓', 'Tüm sureler indirildi ✓')}';
+    }
+    if (count > 0) {
+      return '$otherName • ${tr('$count سورة محمّلة', '$count surahs saved', '$count sure kayıtlı')}';
+    }
+    return otherName;
+  }
+
+  /// شارة التنزيل بجانب اسم القارئ.
+  Widget _downloadBadgeWidget(ReciterBadge badge, int count) {
+    if (badge == ReciterBadge.none) return const SizedBox.shrink();
+    final String label;
+    final Color color;
+    if (badge == ReciterBadge.fullQuran) {
+      label = tr('كل السور محمّلة ✓', 'All ✓', 'Tümü ✓');
+      color = const Color(0xFFF0C468);
+    } else if (badge == ReciterBadge.currentSurah) {
+      label = tr('تم التنزيل ✓', 'Downloaded ✓', 'İndirildi ✓');
+      color = const Color(0xFF34D399);
+    } else {
+      label = tr('$count سورة', '$count saved', '$count kayıtlı');
+      color = const Color(0xFF38BDF8);
+    }
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      decoration: BoxDecoration(
+        color: color.withOpacity(0.14),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: color.withOpacity(0.45)),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          fontSize: 10,
+          fontWeight: FontWeight.bold,
+          color: color,
+        ),
+      ),
+    );
+  }
+
   Future<String> _ayahFilePath(int numInSurah) async {
     final dir = await getApplicationDocumentsDirectory();
     return '${dir.path}/azkari_ayah_${_reciterId}_s${_surahNumber}_a$numInSurah.mp3';
@@ -1488,16 +1751,11 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
       if (mounted) setState(() => _audioOfflineReady = false);
       return;
     }
-    bool allExist = true;
-    for (final a in _ayahs) {
-      final numInSurah = (a['numberInSurah'] as int?) ?? 1;
-      final path = await _ayahFilePath(numInSurah);
-      if (!await File(path).exists()) {
-        allExist = false;
-        break;
-      }
-    }
-    if (mounted) setState(() => _audioOfflineReady = allExist);
+    // الحكم من الفهرس المبني على الملفات: كل آيات السورة موجودة وبحجم صالح.
+    final index = await _ensureDownloadIndex();
+    final ready = index.hasSurah(_reciterId, _surahNumber);
+    _downloadIndex = index;
+    if (mounted) setState(() => _audioOfflineReady = ready);
   }
 
   QuranReciter get _currentReciter => kReciters.firstWhere(
@@ -1628,11 +1886,17 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
     ));
   }
 
-  Future<void> _playSingleAyah(int ayahIndex, {bool repeat = false}) async {
+  Future<void> _playSingleAyah(
+    int ayahIndex, {
+    bool repeat = false,
+    bool allowFallback = true,
+  }) async {
     if (_currentReciter.temporarilyUnavailable) {
       _showReciterUnavailable();
       return;
     }
+    // قرار المصدر قبل أي إيقاف: محلي، أم بثّ، أم تبديل إلى بديل صالح.
+    if (!await _preparePlaybackTarget()) return;
     try {
       await _fetchWordTimingsIfNeeded();
       await _player.stop();
@@ -1666,16 +1930,22 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
             .timeout(const Duration(seconds: 25));
       }
       await _player.play();
+      await _confirmAndRememberSuccess(_reciterId);
     } catch (_) {
+      if (allowFallback && await _fallbackToLocalAlternative()) {
+        await _playSingleAyah(ayahIndex, repeat: repeat, allowFallback: false);
+        return;
+      }
       _showAudioFailure(() => _playSingleAyah(ayahIndex, repeat: repeat));
     }
   }
 
-  Future<void> _playFromAyah(int startIndex) async {
+  Future<void> _playFromAyah(int startIndex, {bool allowFallback = true}) async {
     if (_currentReciter.temporarilyUnavailable) {
       _showReciterUnavailable();
       return;
     }
+    if (!await _preparePlaybackTarget()) return;
     try {
       await _fetchWordTimingsIfNeeded();
       await _player.stop();
@@ -1717,7 +1987,12 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
               useLazyPreparation: true, children: sources))
           .timeout(const Duration(seconds: 40));
       await _player.play();
+      await _confirmAndRememberSuccess(_reciterId);
     } catch (_) {
+      if (allowFallback && await _fallbackToLocalAlternative()) {
+        await _playFromAyah(startIndex, allowFallback: false);
+        return;
+      }
       _showAudioFailure(() => _playFromAyah(startIndex));
     }
   }
@@ -1746,22 +2021,29 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
         if (!mounted) return;
         final numInSurah = (a['numberInSurah'] as int?) ?? 1;
         final path = await _ayahFilePath(numInSurah);
-        if (!await File(path).exists()) {
+        final file = File(path);
+        // الموجود يُحسب فقط إن كان بحجم صالح؛ الملف المبتور يُستكمل.
+        final bool existingIsGood = await file.exists() &&
+            await file.length() >= QuranDownloads.kMinUsableBytes;
+        if (existingIsGood) {
+          okCount++;
+        } else {
           final res = await http
               .get(Uri.parse(_ayahAudioUrl(numInSurah)))
               .timeout(const Duration(seconds: 30));
-          if (res.statusCode == 200 && res.bodyBytes.isNotEmpty) {
-            await File(path).writeAsBytes(res.bodyBytes);
+          if (res.statusCode == 200 &&
+              res.bodyBytes.length >= QuranDownloads.kMinUsableBytes) {
+            await file.writeAsBytes(res.bodyBytes);
             okCount++;
           } else {
             throw Exception('HTTP ${res.statusCode}');
           }
-        } else {
-          okCount++;
         }
       }
       if (mounted && okCount == _ayahs.length) {
         setState(() => _audioOfflineReady = true);
+        // فهرس جديد فورًا: الترتيب والشارات يتحدثان بلا إعادة تشغيل.
+        await _refreshDownloadIndex();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(tr(
@@ -1885,6 +2167,9 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
 
   Future<void> _openReciterPicker() async {
     String qStr = '';
+    // حالة تنزيل طازجة عند كل فتح — بلا حاجة لإعادة تشغيل التطبيق.
+    await _ensureDownloadIndex(force: true);
+    if (!mounted) return;
     await showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -1895,11 +2180,19 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
         builder: (bCtx, setBState) {
           final normQ = normalizeArabicForSearch(qStr);
           final normL = normalizeLatinForSearch(qStr);
-          final list = kReciters.where((r) {
-            if (qStr.trim().isEmpty) return true;
-            return normalizeArabicForSearch(r.nameAr).contains(normQ) ||
-                normalizeLatinForSearch(r.nameEn).contains(normL);
-          }).toList();
+          final index =
+              _downloadIndex ?? QuranDownloadIndex.empty(_expectedAyahsMap());
+          // الترتيب: السورة الحالية محمّلة ← سور أخرى ← الباقي (مستقر).
+          final list = orderRecitersForSurah<QuranReciter>(
+            reciters: kReciters.where((r) {
+              if (qStr.trim().isEmpty) return true;
+              return normalizeArabicForSearch(r.nameAr).contains(normQ) ||
+                  normalizeLatinForSearch(r.nameEn).contains(normL);
+            }).toList(),
+            idOf: (r) => r.id,
+            surah: _surahNumber,
+            index: index,
+          );
           return DraggableScrollableSheet(
             expand: false,
             initialChildSize: 0.72,
@@ -1934,6 +2227,8 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                       final r = list[idx];
                       final isSel = r.id == _reciterId;
                       final unavailable = r.temporarilyUnavailable;
+                      final badge = badgeFor(index, r.id, _surahNumber);
+                      final savedCount = index.completeSurahCount(r.id);
                       return ListTile(
                         enabled: !unavailable,
                         leading: Icon(
@@ -1956,7 +2251,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                         subtitle: Text(
                           unavailable
                               ? '${widget.appLang == 'ar' ? r.nameEn : r.nameAr} • ${tr("غير متاح مؤقتًا", "Temporarily unavailable", "Geçici olarak kullanılamıyor")}'
-                              : (widget.appLang == 'ar' ? r.nameEn : ''),
+                              : _reciterSubtitle(r, badge, savedCount),
                           style: TextStyle(
                             fontSize: 11.5,
                             color: unavailable ? Colors.orangeAccent : Colors.grey,
@@ -1983,7 +2278,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                                   ),
                                 ),
                               )
-                            : null,
+                            : _downloadBadgeWidget(badge, savedCount),
                         onTap: unavailable
                             ? () {
                                 ScaffoldMessenger.of(context).showSnackBar(

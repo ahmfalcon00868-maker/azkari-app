@@ -20,23 +20,33 @@ List<AyahFile> fullSurah(String reciterId, int surah, int bytes) {
   ];
 }
 
-AyahFile one(String reciterId, int surah, int ayah, {int bytes = 4096}) =>
+AyahFile one(String reciterId, int surah, int ayah, {int bytes = 16384}) =>
     AyahFile(reciterId: reciterId, surah: surah, ayah: ayah, bytes: bytes);
 
 void main() {
   group('بناء الفهرس من الملفات الفعلية', () {
     test('السورة لا تُعدّ محمّلة إذا نقصت آية واحدة', () {
       final files = <AyahFile>[
-        ...fullSurah('r1', 1, 4096).take(6), // 6 من 7
+        ...fullSurah('r1', 1, 16384).take(6), // 6 من 7
       ];
       final index = QuranDownloadIndex.fromFiles(files, expectedAyahs: kTestExpected);
       expect(index.hasSurah('r1', 1), isFalse);
       expect(index.coverageOf('r1')!.ayahCountFor(1), 6);
     });
 
+    test('ملف أصغر من 8KB يُعدّ غير صالح (الحجم وحده ليس دليلًا، لكنه شرط)', () {
+      final files = <AyahFile>[
+        ...fullSurah('r1', 1, 16384).take(6),
+        one('r1', 1, 7, bytes: 6144), // أكبر من 1KB وأصغر من 8KB
+      ];
+      final index = QuranDownloadIndex.fromFiles(files, expectedAyahs: kTestExpected);
+      expect(index.hasSurah('r1', 1), isFalse);
+      expect(QuranDownloads.kMinUsableBytes, 8192);
+    });
+
     test('الملف التالف (أصغر من الحد) لا يُحتسب', () {
       final files = <AyahFile>[
-        ...fullSurah('r1', 1, 4096).take(6),
+        ...fullSurah('r1', 1, 16384).take(6),
         one('r1', 1, 7, bytes: 0), // تالف
       ];
       final index = QuranDownloadIndex.fromFiles(files, expectedAyahs: kTestExpected);
@@ -45,7 +55,7 @@ void main() {
 
     test('السورة تكتمل فقط عند وجود كل آياتها بملفات صالحة', () {
       final index = QuranDownloadIndex.fromFiles(
-        fullSurah('r1', 1, 4096),
+        fullSurah('r1', 1, 16384),
         expectedAyahs: kTestExpected,
       );
       expect(index.hasSurah('r1', 1), isTrue);
@@ -54,9 +64,9 @@ void main() {
 
     test('«كل السور محمّلة» تُحسب من اكتمال كل السور وليس من عدّاد', () {
       final files = <AyahFile>[
-        ...fullSurah('r1', 1, 4096),
-        ...fullSurah('r1', 2, 4096),
-        ...fullSurah('r1', 112, 4096),
+        ...fullSurah('r1', 1, 16384),
+        ...fullSurah('r1', 2, 16384),
+        ...fullSurah('r1', 112, 16384),
       ];
       final index = QuranDownloadIndex.fromFiles(files, expectedAyahs: kTestExpected);
       expect(index.hasFullQuran('r1'), isTrue);
@@ -65,8 +75,8 @@ void main() {
 
     test('قارئ بسورتين فقط ليس «كل السور محمّلة»', () {
       final files = <AyahFile>[
-        ...fullSurah('r1', 1, 4096),
-        ...fullSurah('r1', 2, 4096),
+        ...fullSurah('r1', 1, 16384),
+        ...fullSurah('r1', 2, 16384),
       ];
       final index = QuranDownloadIndex.fromFiles(files, expectedAyahs: kTestExpected);
       expect(index.hasFullQuran('r1'), isFalse);
@@ -78,8 +88,8 @@ void main() {
     setUp(() {
       index = QuranDownloadIndex.fromFiles(
         <AyahFile>[
-          ...fullSurah('hasCurrent', 2, 4096),
-          ...fullSurah('hasOther', 1, 4096),
+          ...fullSurah('hasCurrent', 2, 16384),
+          ...fullSurah('hasOther', 1, 16384),
           one('broken', 2, 1, bytes: 10),
         ],
         expectedAyahs: kTestExpected,
@@ -146,8 +156,8 @@ void main() {
     setUp(() {
       index = QuranDownloadIndex.fromFiles(
         <AyahFile>[
-          ...fullSurah(previous, 2, 4096),
-          ...fullSurah(other, 2, 4096),
+          ...fullSurah(previous, 2, 16384),
+          ...fullSurah(other, 2, 16384),
         ],
         expectedAyahs: kTestExpected,
       );
@@ -322,7 +332,7 @@ void main() {
       final expected = kTestExpected[surah]!;
       for (var a = 1; a <= expected; a++) {
         final f = File('${dir.path}/${QuranDownloads.filePrefix}${reciter}_s${surah}_a$a.mp3');
-        await f.writeAsBytes(List<int>.filled(2048, 0));
+        await f.writeAsBytes(List<int>.filled(16384, 0));
       }
     }
 
@@ -364,7 +374,7 @@ void main() {
 
     test('ملفات لا تخصّ الفهرس تُتجاهل بلا انهيار', () async {
       await File('${dir.path}/random.txt').writeAsString('x');
-      await File('${dir.path}/azkari_ayah_r1_s1.mp3').writeAsBytes(List<int>.filled(4096, 0));
+      await File('${dir.path}/azkari_ayah_r1_s1.mp3').writeAsBytes(List<int>.filled(16384, 0));
       final index = await QuranDownloadIndex.scan(
         directory: dir,
         expectedAyahs: kTestExpected,
@@ -379,6 +389,41 @@ void main() {
         expectedAyahs: kTestExpected,
       );
       expect(index.recitersWithDownloads.isEmpty, isTrue);
+    });
+  });
+  group('جدول أعداد الآيات الثابت', () {
+    test('١١٤ سورة ومجموعها ٦٢٣٦ آية', () {
+      expect(kQuranAyahCounts.length, 114);
+      expect(kQuranAyahCounts.keys.reduce((a, b) => a > b ? a : b), 114);
+      expect(kQuranAyahCounts.values.fold<int>(0, (a, b) => a + b), 6236);
+      expect(kQuranAyahCounts[1], 7);
+      expect(kQuranAyahCounts[2], 286);
+      expect(kQuranAyahCounts[36], 83);
+      expect(kQuranAyahCounts[112], 4);
+      expect(kQuranAyahCounts[114], 6);
+    });
+
+    test('الفهرس يعمل بجدول ثابت بلا أصول محمّلة في الذاكرة', () {
+      final index = QuranDownloadIndex.fromFiles(
+        fullSurah('r1', 1, 16384),
+        expectedAyahs: kQuranAyahCounts,
+      );
+      expect(index.hasSurah('r1', 1), isTrue, reason: 'الفاتحة ٧ آيات');
+      expect(index.hasFullQuran('r1'), isFalse);
+      expect(index.coverageOf('r1')!.completeSurahCount, 1);
+    });
+
+    test('سورة البقرة لا تُعدّ محمّلة بـ ٢٨٥ آية', () {
+      final files = <AyahFile>[
+        for (var a = 1; a <= 285; a++)
+          AyahFile(reciterId: 'r1', surah: 2, ayah: a, bytes: 16384),
+      ];
+      final index = QuranDownloadIndex.fromFiles(
+        files,
+        expectedAyahs: kQuranAyahCounts,
+      );
+      expect(index.hasSurah('r1', 2), isFalse);
+      expect(index.coverageOf('r1')!.ayahCountFor(2), 285);
     });
   });
 }
