@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  S3 — نسخة احتياطية صفرية لبيانات التطبيق (Android 12 وأقدم، وقواعد fullBackupContent).
+
+  السبب: التطبيق يخزّن محليًا جلسة Supabase المشفّرة (flutter_secure_storage)، وتفضيلات
+  تشمل راية PRO ومراجع الدفع، ومعرّف الجهاز ومستند المزامنة. أي نسخة احتياطية تنقلها
+  إلى جهاز آخر تعني: راية PRO منقولة، ومعرّف جهاز مكرّر، وجلسة غير قابلة للفك (مفتاح
+  Keystore لا يُنسخ). لذلك تُستثنى كل المجالات بلا استثناء.
+
+  ملاحظة: `path="."` تعني «المجال كاملًا».
+-->
+<full-backup-content>
+    <exclude domain="root" path="." />
+    <exclude domain="file" path="." />
+    <exclude domain="database" path="." />
+    <exclude domain="sharedpref" path="." />
+    <exclude domain="external" path="." />
+    <exclude domain="device_root" path="." />
+    <exclude domain="device_file" path="." />
+    <exclude domain="device_database" path="." />
+    <exclude domain="device_sharedpref" path="." />
+</full-backup-content>
