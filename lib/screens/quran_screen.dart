@@ -15,6 +15,7 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 import '../services/khushu_service.dart';
 import '../services/quran_download_index.dart';
+import '../services/quran_ayah_tracker.dart';
 import 'sha7nawy_payment_screen.dart';
 
 class QuranReciter {
@@ -1254,10 +1255,17 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
   final GlobalKey _tajweedHelpKey = GlobalKey();
   final GlobalKey _surahSettingsKey = GlobalKey();
   final GlobalKey _playerBarKey = GlobalKey();
-  int? get _playingAyahIndex => QuranAudioManager.instance.playingAyahIndex;
-  set _playingAyahIndex(int? v) => QuranAudioManager.instance.playingAyahIndex = v;
-  int get _playStartAyahIndex => QuranAudioManager.instance.playStartAyahIndex;
-  set _playStartAyahIndex(int v) => QuranAudioManager.instance.playStartAyahIndex = v;
+  // ─── تتبّع الآية: مرجع واحد داخل هذه الشاشة، لا حالة عامة مشتركة ──────
+  // كان المؤشّر فهرسًا عامًّا في `QuranAudioManager` تُكتب فيه كل شاشة قارئ
+  // (وشاشات سابقة ما زالت في المكدّس)، فيتحرك إلى آية ليست هي المسموعة.
+  final AyahTracker _tracker = AyahTracker();
+
+  /// رقم الآية داخل السورة (`numberInSurah`) للآية التي تُسمَع الآن.
+  /// لا شيء آخر يكتب على المؤشّر: لا التمرير ولا فهرس القائمة.
+  int? get _activeAyahNumber =>
+      _tracker.activeSurah == _surahNumber ? _tracker.activeAyahNumber : null;
+
+  int? get _playingAyahIndex => _indexOfAyahNumber(_activeAyahNumber);
   double get _ayahProgress => QuranAudioManager.instance.ayahProgress;
   set _ayahProgress(double v) => QuranAudioManager.instance.ayahProgress = v;
   int? _flashAyahNum;
@@ -1349,21 +1357,6 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
       });
     }
 
-    _idxSub = _player.currentIndexStream.listen((idx) {
-      if (!mounted || idx == null) return;
-      if (QuranAudioManager.instance.currentSurahNumber != _surahNumber) return;
-      final targetIdx = _playStartAyahIndex + idx;
-      if (targetIdx >= 0 && targetIdx < _ayahs.length) {
-        setState(() {
-          _playingAyahIndex = targetIdx;
-          _ayahProgress = 0.0;
-          QuranAudioManager.instance.currentPositionMs = 0;
-        });
-        final numInSurah = (_ayahs[targetIdx]['numberInSurah'] as int?) ?? (targetIdx + 1);
-        _scrollToAyahNumber(numInSurah, flash: false);
-      }
-    });
-
     _posSub = _player.positionStream.listen((pos) {
       if (!mounted || !_isPlaying) return;
       if (QuranAudioManager.instance.currentSurahNumber != _surahNumber) return;
@@ -1377,16 +1370,20 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
 
     _stateSub = _player.playerStateStream.listen((state) async {
       if (!mounted) return;
+      final wentIdle = state.processingState == ProcessingState.idle;
       setState(() {
         _isPlaying = state.playing;
-        if (state.processingState == ProcessingState.idle) {
-          _playingAyahIndex = null;
-          _ayahProgress = 0.0;
-        }
+        if (wentIdle) _ayahProgress = 0.0;
       });
       // أثناء جلسة «ردد واحفظ» لا نُنفّذ الانتقال التلقائي للسورة التالية:
       // انتهاء صوت الآية الواحدة ليس نهاية السورة.
+      // لا نتعامل مع «انتهاء» تشغيل يخصّ سورة/قارئًا آخر: شاشات قرآنية أخرى
+      // قد تكون في المكدّس وتستمع لنفس المشغّل الواحد.
+      final ownsPlayer =
+          QuranAudioManager.instance.currentSurahNumber == _surahNumber &&
+              QuranAudioManager.instance.currentReciterId == _reciterId;
       if (state.processingState == ProcessingState.completed &&
+          ownsPlayer &&
           !_advancingSurah &&
           !_isHifzSessionActive) {
         _advancingSurah = true;
@@ -1394,18 +1391,19 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
           widget.onSurahCompleted?.call();
           if (_stopAfterSurah) {
             _cancelSleepTimer();
+            _cancelTracking();
             return;
           }
           if (_repeatSurah) {
+            _tracker.expectIndex(0);
             await _player.seek(Duration.zero, index: 0);
             await _player.play();
           } else if (_autoNextSurah && _surahNumber < 114) {
             await _player.stop();
             if (!mounted) return;
+            _cancelTracking();
             setState(() {
               _surahNumber += 1;
-              _playingAyahIndex = 0;
-              _playStartAyahIndex = 0;
               _ayahProgress = 0.0;
             });
             await _checkAudioCache();
@@ -1442,9 +1440,65 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
     });
   }
 
+  /// يبدأ جلسة تتبّع جديدة ويربط الأحداث بها.
+  ///
+  /// [ayahNumbers] تحويل صريح: `sourceIndex → numberInSurah`. لا جمع ولا طرح.
+  void _beginTracking({required List<int> ayahNumbers, int startIndex = 0}) {
+    _idxSub?.cancel();
+    if (ayahNumbers.isEmpty) {
+      _cancelTracking();
+      return;
+    }
+    final session = _tracker.begin(
+      surah: _surahNumber,
+      ayahNumbers: ayahNumbers,
+      startIndex: startIndex,
+    );
+    if (mounted) {
+      setState(() {
+        _ayahProgress = 0.0;
+        QuranAudioManager.instance.currentPositionMs = 0;
+      });
+    }
+    // معرّف الجلسة يُلتقط في الإغلاق: أي حدث منها بعد إبطالها يُرفض.
+    final sid = session.id;
+    _idxSub = _player.currentIndexStream.listen((idx) {
+      if (!mounted || idx == null) return;
+      if (QuranAudioManager.instance.currentSurahNumber != _surahNumber) return;
+      if (!_tracker.accept(sid, idx, surah: _surahNumber)) return;
+      final numInSurah = _tracker.activeAyahNumber;
+      if (numInSurah == null) return;
+      setState(() {
+        _ayahProgress = 0.0;
+        QuranAudioManager.instance.currentPositionMs = 0;
+      });
+      _scrollToAyahNumber(numInSurah, flash: false);
+    });
+  }
+
+  /// يُبطل التتبّع: لا حدث بعد الإيقاف أو تغيير السورة يحرّك المؤشّر.
+  void _cancelTracking() {
+    _idxSub?.cancel();
+    _idxSub = null;
+    _tracker.cancel();
+  }
+
+  int? _indexOfAyahNumber(int? numInSurah) {
+    if (numInSurah == null || _ayahs.isEmpty) return null;
+    for (var i = 0; i < _ayahs.length; i++) {
+      final a = _ayahs[i];
+      if (a is Map && a['numberInSurah'] == numInSurah) return i;
+    }
+    return null;
+  }
+
+  /// عصر التمرير: يمنع متابعة `then` قديمة من سحب الشاشة بعد هدف أحدث.
+  int _scrollEpoch = 0;
+
   void _scrollToAyahNumber(int ayahNum, {bool flash = true}) {
     final idx = _ayahs.indexWhere((a) => a['numberInSurah'] == ayahNum);
     if (idx < 0) return;
+    final epoch = ++_scrollEpoch;
     if (flash) _triggerAyahFlash(ayahNum);
 
     final key = _ayahKeys[ayahNum];
@@ -1467,7 +1521,8 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
       duration: const Duration(milliseconds: 420),
       curve: Curves.easeOut,
     ).then((_) {
-      if (mounted && _ayahKeys[ayahNum]?.currentContext != null) {
+      if (!mounted || epoch != _scrollEpoch) return;
+      if (_ayahKeys[ayahNum]?.currentContext != null) {
         Scrollable.ensureVisible(
           _ayahKeys[ayahNum]!.currentContext!,
           alignment: 0.5,
@@ -1909,12 +1964,6 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
       QuranAudioManager.instance.currentSurahNameEn = (_currentSurah['englishName'] ?? '').toString();
       QuranAudioManager.instance.currentReciterName = _currentReciter.nameAr;
       QuranAudioManager.instance.currentReciterNameEn = _currentReciter.nameEn;
-      _playStartAyahIndex = ayahIndex;
-      setState(() {
-        _playingAyahIndex = ayahIndex;
-        _ayahProgress = 0.0;
-        QuranAudioManager.instance.currentPositionMs = 0;
-      });
       final numInSurah = (_ayahs[ayahIndex]['numberInSurah'] as int?) ?? (ayahIndex + 1);
       final localPath = await _ayahFilePath(numInSurah);
       if (await File(localPath).exists()) {
@@ -1929,6 +1978,8 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                 tag: _surahMediaItem(ayahNum: numInSurah)))
             .timeout(const Duration(seconds: 25));
       }
+      // بعد ثبات المصدر الجديد فقط: ربط الحدث بخريطة الفهرس ← رقم الآية.
+      _beginTracking(ayahNumbers: <int>[numInSurah]);
       await _player.play();
       await _confirmAndRememberSuccess(_reciterId);
     } catch (_) {
@@ -1958,12 +2009,9 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
       QuranAudioManager.instance.currentSurahNameEn = (_currentSurah['englishName'] ?? '').toString();
       QuranAudioManager.instance.currentReciterName = _currentReciter.nameAr;
       QuranAudioManager.instance.currentReciterNameEn = _currentReciter.nameEn;
-      _playStartAyahIndex = startIndex;
-      setState(() {
-        _playingAyahIndex = startIndex;
-        _ayahProgress = 0.0;
-        QuranAudioManager.instance.currentPositionMs = 0;
-      });
+      final ayahNums = <int>[
+        for (final a in _ayahs.sublist(startIndex)) a['numberInSurah'] as int,
+      ];
       final sources = <AudioSource>[];
       for (final a in _ayahs.sublist(startIndex)) {
         final numInSurah = a['numberInSurah'] as int;
@@ -1986,6 +2034,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
           .setAudioSource(ConcatenatingAudioSource(
               useLazyPreparation: true, children: sources))
           .timeout(const Duration(seconds: 40));
+      _beginTracking(ayahNumbers: ayahNums);
       await _player.play();
       await _confirmAndRememberSuccess(_reciterId);
     } catch (_) {
@@ -3002,6 +3051,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
     try {
       await _player.stop();
     } catch (_) {}
+    _cancelTracking();
     if (!mounted) return;
     setState(() {});
     ScaffoldMessenger.of(context).showSnackBar(
@@ -3581,7 +3631,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
   void dispose() {
     _sleepTimer?.cancel();
     _flashTimer?.cancel();
-    _idxSub?.cancel();
+    _cancelTracking();
     _posSub?.cancel();
     _stateSub?.cancel();
     _scrollController.dispose();
@@ -3860,7 +3910,9 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                 final isSavedBookmark = (savedSurah == _surahNumber &&
                         savedAyah == numInSurah) ||
                     (widget.jumpToAyah == numInSurah);
-                final isActiveAyah = _playingAyahIndex == i;
+                final activeNum = _activeAyahNumber;
+                final isActiveAyah =
+                    activeNum != null && numInSurah == activeNum;
                 final baseTextColor = Theme.of(context).textTheme.bodyLarge?.color ?? Colors.white;
 
                 final ayahKey = _ayahKeys.putIfAbsent(numInSurah, () => GlobalKey());
@@ -3927,7 +3979,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
             ),
           ),
 
-          if (_isPlaying && _playingAyahIndex != null)
+          if (_isPlaying && _activeAyahNumber != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 4),
               child: FilledButton.tonalIcon(
@@ -3937,11 +3989,9 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                       borderRadius: BorderRadius.circular(999)),
                 ),
                 onPressed: () {
-                  final idx = _playingAyahIndex!;
-                  if (idx >= 0 && idx < _ayahs.length) {
-                    final n = (_ayahs[idx]['numberInSurah'] as int?) ?? (idx + 1);
-                    _scrollToAyahNumber(n, flash: true);
-                  }
+                  // نفس الرقم الذي يظلّل به المؤشّر — لا حساب مستقل.
+                  final n = _activeAyahNumber;
+                  if (n != null) _scrollToAyahNumber(n, flash: true);
                 },
                 icon: const Icon(Icons.my_location_rounded, size: 16),
                 label: Text(
@@ -4099,7 +4149,8 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
 
   Widget _buildBottomTranslitStrip() {
     if (_ayahs.isEmpty) return const SizedBox.shrink();
-    final activeIdx = (_playingAyahIndex ?? 0).clamp(0, _ayahs.length - 1);
+    final activeIdx =
+        (_indexOfAyahNumber(_activeAyahNumber) ?? 0).clamp(0, _ayahs.length - 1);
     final ayah = _ayahs[activeIdx] as Map<String, dynamic>;
     final numInSurah = (ayah['numberInSurah'] as int?) ?? (activeIdx + 1);
     final rawText = stripLeadingBasmala(
