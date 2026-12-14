@@ -11,7 +11,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_overlay_window/flutter_overlay_window.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -37,6 +36,8 @@ import 'services/widget_service.dart';
 import 'services/widget_sync_store.dart';
 import 'services/khushu_service.dart';
 import 'services/notification_service.dart';
+import 'services/zikr_overlay_policy.dart';
+import 'services/zikr_overlay_service.dart';
 import 'services/cloud_sync_service.dart';
 import 'services/update_service.dart';
 import 'screens/sha7nawy_payment_screen.dart';
@@ -384,169 +385,6 @@ String formatHijriAndGregorian(DateTime date, String lang) {
   return '${weekDaysAr[wIdx]} • $hDay ${hijriMonthsAr[mIdx]} $hYear هـ • $gStr';
 }
 
-@pragma("vm:entry-point")
-void overlayMain() {
-  WidgetsFlutterBinding.ensureInitialized();
-  runApp(
-    const MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: _FloatingZikrOverlayWidget(),
-    ),
-  );
-}
-
-class _FloatingZikrOverlayWidget extends StatefulWidget {
-  const _FloatingZikrOverlayWidget();
-
-  @override
-  State<_FloatingZikrOverlayWidget> createState() =>
-      _FloatingZikrOverlayWidgetState();
-}
-
-class _FloatingZikrOverlayWidgetState
-    extends State<_FloatingZikrOverlayWidget>
-    with SingleTickerProviderStateMixin {
-  String _zikr = stripAllTashkeel(kFloatingAzkarPool[0]);
-  Timer? _autoHideTimer;
-  late final AnimationController _animCtrl = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 340),
-  );
-  late final Animation<Offset> _slideAnim = Tween<Offset>(
-    begin: const Offset(0, -0.35),
-    end: Offset.zero,
-  ).animate(CurvedAnimation(parent: _animCtrl, curve: Curves.easeOutCubic));
-
-  @override
-  void initState() {
-    super.initState();
-    _zikr = stripAllTashkeel(
-        kFloatingAzkarPool[Random().nextInt(kFloatingAzkarPool.length)]);
-    _animCtrl.forward();
-    _resetAutoHide();
-    FlutterOverlayWindow.overlayListener.listen((event) {
-      if (event is String && event.trim().isNotEmpty && mounted) {
-        setState(() => _zikr = stripAllTashkeel(event));
-        _animCtrl.forward(from: 0);
-        _resetAutoHide();
-      }
-    });
-  }
-
-  Future<void> _closeSmoothly() async {
-    _autoHideTimer?.cancel();
-    if (mounted) {
-      await _animCtrl.reverse();
-    }
-    try {
-      await FlutterOverlayWindow.closeOverlay();
-    } catch (_) {}
-  }
-
-  void _resetAutoHide() {
-    _autoHideTimer?.cancel();
-    _autoHideTimer = Timer(const Duration(seconds: 7), _closeSmoothly);
-  }
-
-  @override
-  void dispose() {
-    _autoHideTimer?.cancel();
-    _animCtrl.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: Padding(
-        padding: const EdgeInsets.only(top: 38, left: 16, right: 16),
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: SlideTransition(
-            position: _slideAnim,
-            child: FadeTransition(
-              opacity: _animCtrl,
-              child: GestureDetector(
-                onTap: _closeSmoothly,
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF0A192F), Color(0xFF0D47A1), Color(0xFF0288D1)],
-                  begin: Alignment.topRight,
-                  end: Alignment.bottomLeft,
-                ),
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(color: const Color(0xFF38BDF8), width: 1.8),
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFF0288D1).withOpacity(0.45),
-                    blurRadius: 14,
-                    offset: const Offset(0, 5),
-                  ),
-                ],
-              ),
-              child: Row(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: Image.asset(
-'assets/images/app_icon.png',
-                      width: 34,
-                      height: 34,
-                      errorBuilder: (_, __, ___) => const Icon(
-                        Icons.auto_awesome_rounded,
-                        color: Color(0xFF38BDF8),
-                        size: 26,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-'أذكاري • واذكر ربك إذا نسيت',
-                          style: TextStyle(
-                            color: Color(0xFFBAE6FD),
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          _zikr,
-                          maxLines: 3,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontFamily: 'NotoKufi',
-                            color: Colors.white,
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.bold,
-                            height: 1.45,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  const Icon(Icons.close_rounded, color: Colors.white70, size: 18),
-                ],
-              ),
-            ),
-              ),
-            ),
-          ),
-      ),
-    ),
-    );
-  }
-}
-
 class AppColors {
   static const Color primaryBlue = Color(0xFF0D47A1);
   static const Color skyBlue = Color(0xFF38BDF8);
@@ -805,7 +643,18 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
   /// عدد التسبيحات المطلوبة للدورة الواحدة (0 = مفتوح بلا حد).
   late int tasbihTarget;
   Timer? _midnightTimer;
-  Timer? _floatingTimer;
+
+  /// مستمع أحداث خدمة الذكر العائم الأصلية.
+  StreamSubscription<ZikrOverlayEvent>? _overlaySub;
+
+  /// آخر خطأ حقيقي في الذكر العائم (لا يُبتلع).
+  String? _overlayError;
+
+  /// هل طُلب من المستخدم منح صلاحية الظهور فوق التطبيقات؟
+  bool _overlayPermissionRequested = false;
+  bool _overlayGranted = false;
+  bool _overlayRunning = false;
+  Map<String, Object?> _overlayDiag = <String, Object?>{};
   Timer? _saveDebounce;
   final ap.AudioPlayer _splashAudioPlayer = ap.AudioPlayer();
   final ap.AudioPlayer _salawatPlayer = ap.AudioPlayer();
@@ -972,7 +821,7 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
     _pullTasbihFromWidget();
     syncAyahWidget();
     _syncReminders();
-    _syncFloatingTimer();
+    _initFloatingOverlay();
     _playStartupAyahAudio();
   }
 
@@ -1364,51 +1213,194 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
     } catch (_) {}
   }
 
-  void _syncFloatingTimer() {
-    _floatingTimer?.cancel();
-    _saveDebounce?.cancel();
-    if (!floatingEnabled) return;
-    _floatingTimer = Timer.periodic(
-      Duration(minutes: floatingIntervalMinutes),
-      (_) => showFloatingZikrNow(),
+  // ─── الذكر العائم (خدمة أمامية أصلية) ─────────────────────────
+  //
+  // سبب جذري: المكتبة السابقة (flutter_overlay_window 0.4.5) كانت تُشغّل
+  // خدمتها بـ `Context.startService()` من مؤقّت داخل التطبيق وهو في الخلفية،
+  // وهو ممنوع على أندرويد 8+ ⇒ IllegalStateException مبتلع ⇒ لا نافذة.
+  // الآن: خدمة أمامية واحدة تُشغَّل بطلب المستخدم من واجهة التطبيق بعد تحقق
+  // الصلاحية، وتضيف TYPE_APPLICATION_OVERLAY بنفسها. لا إقلاع تلقائي.
+
+  /// قائمة الذكر المرسلة للخدمة (بلا تشكيل، كما كانت تُعرض سابقًا).
+  List<String> _floatingZikrPool() =>
+      kFloatingAzkarPool.map(stripAllTashkeel).toList(growable: false);
+
+  /// نصوص النافذة والإشعار بلغة التطبيق.
+  ZikrOverlayTexts _floatingOverlayTexts() {
+    return ZikrOverlayTexts(
+      brand: tr('أذكاري • واذكر ربك إذا نسيت', 'Azkari • remember your Lord',
+          'Azkari • Rabbini hatırla'),
+      channelName: tr('الذكر العائم', 'Floating Zikr', 'Yüzen Zikir'),
+      channelDesc: tr(
+          'إشعار ثابت ما دام الذكر العائم مفعّلًا',
+          'Persistent while the floating zikr is on',
+          'Yüzen zikir açıkken sabit bildirim'),
+      notificationTitle: tr(
+          'الذكر العائم يعمل', 'Floating zikr is on', 'Yüzen zikir açık'),
+      notificationBody: tr(
+          'يظهر الذكر فوق التطبيقات حسب المدة المختارة',
+          'Shown over apps at your chosen interval',
+          'Seçtiğiniz aralıkla uygulamaların üzerinde görünür'),
+      notificationStop: tr(
+          'إيقاف الذكر العائم', 'Stop floating zikr', 'Yüzen zikri kapat'),
+      closeLabel: tr('إخفاء الذكر', 'Hide zikr', 'Zikri gizle'),
     );
   }
 
-  Future<void> showFloatingZikrNow() async {
-    try {
-      final granted = await FlutterOverlayWindow.isPermissionGranted();
-      if (!granted) {
-        await FlutterOverlayWindow.requestPermission();
-        return;
-      }
-      if (await FlutterOverlayWindow.isActive()) {
-        await FlutterOverlayWindow.closeOverlay();
-      }
-      final rawPhrase =
-          kFloatingAzkarPool[Random().nextInt(kFloatingAzkarPool.length)];
-      final phrase = stripAllTashkeel(rawPhrase);
-      if (phrase.contains('صل على') || phrase.contains('صلي على') || phrase.contains('محمد')) {
-        // أثناء تلاوة قرآن فعلية (ولو في الخلفية): الذكر يظهر **بلا صوت**،
-        // ولا نلمس مشغّل القرآن إطلاقًا. القرار يُقرأ الآن من حالة المشغّل.
-        if (QuranPlaybackGate.reminderSoundAllowed) {
-          try {
-            await _salawatPlayer.stop();
-            await _salawatPlayer.play(ap.AssetSource('audio/salawat.mp3'));
-          } catch (_) {
-            // صوت الذكر اختياري: فشله لا يمنع ظهور الذكر العائم.
-          }
-        }
-      }
-      await FlutterOverlayWindow.showOverlay(
-        enableDrag: true,
-        height: 215,
-        width: WindowSize.matchParent,
-        alignment: OverlayAlignment.topCenter,
-        positionGravity: PositionGravity.auto,
-        flag: OverlayFlag.defaultFlag,
+  /// تهيئة قناة الخدمة ثم استئنافها بلا إظهار ذكر مفاجئ.
+  void _initFloatingOverlay() {
+    final overlay = ZikrOverlayService.instance;
+    overlay.ensureHandler();
+    _overlaySub = overlay.events.listen(_onOverlayEvent);
+    _resumeFloatingOverlay();
+  }
+
+  /// يستأنف/يوقف الخدمة بحسب الإعدادات — **من التطبيق المفتوح فقط**.
+  ///
+  /// لا يطلب صلاحية تلقائيًا هنا: طلب الصلاحية لا يكون إلا بضغط المستخدم.
+  Future<void> _resumeFloatingOverlay() async {
+    final overlay = ZikrOverlayService.instance;
+    overlay.ensureHandler();
+    if (!floatingEnabled) {
+      if (await overlay.isRunning()) await overlay.stop();
+      await _refreshOverlayDiag();
+      return;
+    }
+    final granted = await overlay.isPermissionGranted();
+    if (!granted) {
+      await _refreshOverlayDiag();
+      return;
+    }
+    if (!await overlay.isRunning()) {
+      await overlay.start(
+        zikrs: _floatingZikrPool(),
+        intervalMinutes: clampOverlayIntervalMinutes(floatingIntervalMinutes),
+        texts: _floatingOverlayTexts(),
+        showNow: false,
       );
-      await FlutterOverlayWindow.shareData(phrase);
-    } catch (_) {}
+    }
+    await _refreshOverlayDiag();
+  }
+
+  /// أحداث الخدمة: الصوت محكوم ببوابة القرآن، والأعطال تُعرض لا تُبتلع.
+  void _onOverlayEvent(ZikrOverlayEvent event) {
+    if (!mounted) return;
+    switch (event.kind) {
+      case ZikrOverlayEventKind.shown:
+        final zikr = event.detail ?? '';
+        if (shouldPlaySalawatSound(
+          zikr: zikr,
+          soundAllowed: QuranPlaybackGate.reminderSoundAllowed,
+        )) {
+          _playSalawatSound();
+        }
+        _overlayError = null;
+        break;
+      case ZikrOverlayEventKind.started:
+        _overlayRunning = true;
+        _overlayError = null;
+        break;
+      case ZikrOverlayEventKind.stopped:
+        _overlayRunning = false;
+        if (event.detail == 'user' && floatingEnabled) {
+          // إيقاف صريح (من الإشعار أو من زر الإيقاف): نُطفئ الميزة حتى لا
+          // تعود عند فتح التطبيق التالي.
+          floatingEnabled = false;
+          saveAllState(resyncTimers: false);
+        } else if (event.detail == 'failed') {
+          _overlayError = tr(
+              'تعذّر تشغيل خدمة الذكر العائم. جرّب من جديد.',
+              'The floating zikr service could not start. Try again.',
+              'Yüzen zikir servisi başlatılamadı. Yeniden deneyin.');
+        } else if (event.detail == 'destroyed') {
+          _overlayError = tr(
+              'أوقفت خدمة الذكر العائم من النظام. أعد تشغيلها من هنا.',
+              'The floating zikr service was stopped by the system. Start it again here.',
+              'Yüzen zikir servisi sistem tarafından durduruldu. Buradan yeniden başlatın.');
+        }
+        break;
+      case ZikrOverlayEventKind.permissionMissing:
+        _overlayGranted = false;
+        _overlayError = tr(
+            'صلاحية «الظهور فوق التطبيقات» غير ممنوحة — امنحها ليظهر الذكر.',
+            'Overlay permission is missing — grant it for the zikr to appear.',
+            'Üzerinde gösterim izni yok — zikrin görünmesi için verin.');
+        break;
+      case ZikrOverlayEventKind.windowFailed:
+        _overlayError = tr(
+            'تعذّر إنشاء النافذة: ${event.detail ?? ''}',
+            'Could not create the window: ${event.detail ?? ''}',
+            'Pencere oluşturulamadı: ${event.detail ?? ''}');
+        break;
+      case ZikrOverlayEventKind.startFailed:
+        _overlayError = tr(
+            'رفض النظام تشغيل الخدمة: ${event.detail ?? ''}',
+            'The system refused to start the service: ${event.detail ?? ''}',
+            'Sistem servisi başlatmayı reddetti: ${event.detail ?? ''}');
+        break;
+      case ZikrOverlayEventKind.empty:
+        _overlayError = tr('لا توجد أذكار للعرض', 'No zikr to show',
+            'Gösterilecek zikir yok');
+        break;
+      case ZikrOverlayEventKind.hidden:
+        break;
+      case ZikrOverlayEventKind.unknown:
+        break;
+    }
+    if (mounted) setState(() {});
+  }
+
+  /// صوت الصلاة على النبي — لا يمسّ مشغّل القرآن إطلاقًا.
+  Future<void> _playSalawatSound() async {
+    try {
+      await _salawatPlayer.stop();
+      await _salawatPlayer.play(ap.AssetSource('audio/salawat.mp3'));
+    } catch (_) {
+      // صوت الذكر اختياري: فشله لا يمنع ظهور الذكر العائم.
+    }
+  }
+
+  Future<void> _refreshOverlayDiag() async {
+    final overlay = ZikrOverlayService.instance;
+    final diag = await overlay.diagnostics();
+    final granted = await overlay.isPermissionGranted();
+    final running = await overlay.isRunning();
+    if (!mounted) return;
+    final lastError = overlay.lastError;
+    setState(() {
+      _overlayDiag = diag;
+      _overlayGranted = granted;
+      _overlayRunning = running;
+      // لا نمسح رسالة عطل معروضة بسبب نجاح استدعاء آخر.
+      if (lastError != null) _overlayError = lastError;
+    });
+  }
+
+  /// يعرض ذكرًا الآن (تجربة فورية) — أو يطلب الصلاحية إن كانت ناقصة.
+  Future<void> showFloatingZikrNow() async {
+    final overlay = ZikrOverlayService.instance;
+    overlay.ensureHandler();
+    final granted = await overlay.isPermissionGranted();
+    if (!granted) {
+      _overlayPermissionRequested = true;
+      final opened = await overlay.requestPermission();
+      if (!opened) {
+        _overlayError = tr(
+            'تعذّر فتح شاشة الصلاحية. افتحها من إعدادات النظام: التطبيقات › أذكاري › الظهور فوق التطبيقات.',
+            'Could not open the permission screen. Open it from system settings: Apps › Azkari › Display over other apps.',
+            'İzin ekranı açılamadı. Sistem ayarlarından açın: Uygulamalar › Azkari › Diğer uygulamaların üzerinde göster.');
+      }
+      await _refreshOverlayDiag();
+      return;
+    }
+    final ok = await overlay.start(
+      zikrs: _floatingZikrPool(),
+      intervalMinutes: clampOverlayIntervalMinutes(floatingIntervalMinutes),
+      texts: _floatingOverlayTexts(),
+      showNow: true,
+    );
+    if (!ok) _overlayError = overlay.lastError;
+    await _refreshOverlayDiag();
   }
 
   void _rebuildAzkarList() {
@@ -1490,6 +1482,8 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       _pullTasbihFromWidget();
+      // العودة من شاشة الصلاحية: نعيد التحقق الفعلي ثم نشغّل إن مُنحت.
+      _resumeFloatingOverlay();
     }
   }
 
@@ -1686,7 +1680,6 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
 'deletedAzkarIds', deletedAzkarIds.map((e) => e.toString()).toList());
     if (resyncTimers) {
       _syncReminders();
-      _syncFloatingTimer();
     }
     setState(() {});
   }
@@ -1694,7 +1687,7 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    _floatingTimer?.cancel();
+    _overlaySub?.cancel();
     _midnightTimer?.cancel();
     _splashAudioPlayer.dispose();
     _salawatPlayer.dispose();
@@ -1950,6 +1943,123 @@ class _MainShellScreenState extends State<MainShellScreen>
           ),
         ),
       );
+
+  /// بطاقة تشخيص الذكر العائم: الحالة الحقيقية + زر تجربة + فحص.
+  Widget _buildOverlayStatusCard(_AzkariAppState s) {
+    final granted = s._overlayGranted;
+    final running = s._overlayRunning;
+    final statusText = !granted
+        ? s.tr('صلاحية الظهور فوق التطبيقات غير ممنوحة',
+            'Overlay permission is not granted', 'Üzerinde gösterim izni yok')
+        : running
+            ? s.tr('الخدمة تعمل — سيظهر الذكر حسب المدة',
+                'Service running — the zikr will appear on schedule',
+                'Servis çalışıyor — zikir aralıkla görünecek')
+            : s.tr('الخدمة متوقفة', 'Service is stopped', 'Servis durdu');
+    final diag = s._overlayDiag;
+    final notificationsText = diag['notificationsEnabled'] == false
+        ? s.tr('الإشعارات مطفأة', 'notifications off', 'bildirimler kapalı')
+        : s.tr('الإشعارات مفعّلة', 'notifications on', 'bildirimler açık');
+    final diagLine = diag.isEmpty
+        ? null
+        : 'SDK ${diag['sdk']} • target ${diag['targetSdk']} • '
+            '${diag['lastState'] ?? '-'} • $notificationsText';
+    final error = s._overlayError;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: s.isDarkMode ? AppColors.surfaceDark : AppColors.surfaceLight,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: (granted && running
+                  ? const Color(0xFF34D399)
+                  : AppColors.skyBlue)
+              .withOpacity(0.4),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                granted && running
+                    ? Icons.check_circle_rounded
+                    : Icons.error_outline_rounded,
+                size: 17,
+                color: granted && running
+                    ? const Color(0xFF34D399)
+                    : AppColors.skyBlue,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  statusText,
+                  style: const TextStyle(
+                      fontSize: 12, fontWeight: FontWeight.bold),
+                ),
+              ),
+            ],
+          ),
+          if (error != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              error,
+              style: const TextStyle(fontSize: 11, color: Color(0xFFF87171)),
+            ),
+          ],
+          if (diagLine != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              diagLine,
+              style: TextStyle(
+                fontSize: 10,
+                color: Theme.of(context)
+                    .textTheme
+                    .bodySmall
+                    ?.color
+                    ?.withOpacity(0.75),
+              ),
+            ),
+          ],
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              if (!granted)
+                OutlinedButton.icon(
+                  onPressed: () =>
+                      ZikrOverlayService.instance.requestPermission(),
+                  icon: const Icon(Icons.open_in_new_rounded, size: 15),
+                  label: Text(
+                    s.tr('فتح الصلاحية', 'Open permission', 'İzni aç'),
+                    style: const TextStyle(fontSize: 11),
+                  ),
+                ),
+              OutlinedButton.icon(
+                onPressed: () => s.showFloatingZikrNow(),
+                icon: const Icon(Icons.play_arrow_rounded, size: 15),
+                label: Text(
+                  s.tr('تجربة الآن', 'Try now', 'Şimdi dene'),
+                  style: const TextStyle(fontSize: 11),
+                ),
+              ),
+              OutlinedButton.icon(
+                onPressed: () => s._refreshOverlayDiag(),
+                icon: const Icon(Icons.refresh_rounded, size: 15),
+                label: Text(
+                  s.tr('فحص', 'Check', 'Kontrol'),
+                  style: const TextStyle(fontSize: 11),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _zikrSearchTile(ZikrItem z) {
     final s = widget.appState;
@@ -4608,16 +4718,29 @@ class _MainShellScreenState extends State<MainShellScreen>
               SwitchListTile(
                 key: _settingsFloatingKey,
                 title: Text(s.tr('الذكر العائم فوق التطبيقات', 'Floating Zikr Overlay', 'Uygulamalar Üzerinde Zikir')),
+                subtitle: Text(
+                  s.tr(
+                    'يُشغَّل من هنا فقط، مع إشعار صغير دائم يوقف الميزة.',
+                    'Started from here only, with a small persistent notification.',
+                    'Yalnızca buradan başlatılır; küçük kalıcı bir bildirimle.',
+                  ),
+                  style: const TextStyle(fontSize: 11),
+                ),
                 value: s.floatingEnabled,
-                onChanged: (v) {
+                onChanged: (v) async {
                   s.floatingEnabled = v;
-                  s.saveAllState();
+                  s.saveAllState(resyncTimers: false);
                   if (v) {
-                    s.showFloatingZikrNow();
+                    await s.showFloatingZikrNow();
+                  } else {
+                    await ZikrOverlayService.instance.stop();
+                    await s._refreshOverlayDiag();
                   }
+                  s._overlayPermissionRequested = false;
+                  if (mounted) setState(() {});
                 },
               ),
-              if (s.floatingEnabled)
+              if (s.floatingEnabled) ...[
                 ListTile(
                   title: Text(s.tr('مدة ظهور الذكر العائم', 'Floating Reminder Interval', 'Zikir Gösterim Aralığı')),
                   subtitle: Wrap(
@@ -4632,12 +4755,22 @@ class _MainShellScreenState extends State<MainShellScreen>
                         selected: s.floatingIntervalMinutes == mins,
                         onSelected: (_) {
                           s.floatingIntervalMinutes = mins;
-                          s.saveAllState();
+                          s.saveAllState(resyncTimers: false);
+                          ZikrOverlayService.instance.configure(
+                            intervalMinutes: clampOverlayIntervalMinutes(mins),
+                            texts: s._floatingOverlayTexts(),
+                          );
+                          setState(() {});
                         },
                       );
                     }).toList(),
                   ),
                 ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  child: _buildOverlayStatusCard(s),
+                ),
+              ],
               const Divider(height: 1),
               if (s.appLang == 'ar') ...[
                 SwitchListTile(
@@ -5397,7 +5530,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   s.reminderMode = mode;
                   s.floatingEnabled = mode == 'overlay';
                   s.floatingIntervalMinutes = opt.$3;
-                  s.saveAllState();
+                  s.saveAllState(resyncTimers: false);
+                  if (mode == 'overlay') {
+                    s.showFloatingZikrNow();
+                  } else {
+                    ZikrOverlayService.instance.stop();
+                  }
                   Navigator.pop(ctx);
                   if (mounted) setState(() => _step = 3);
                 },
@@ -5889,13 +6027,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       InkWell(
                         borderRadius: BorderRadius.circular(22),
                         onTap: () async {
-                          try {
-                            final granted = await FlutterOverlayWindow
-                                .isPermissionGranted();
-                            if (!granted) {
-                              await FlutterOverlayWindow.requestPermission();
-                            }
-                          } catch (_) {}
+                          final granted = await ZikrOverlayService.instance
+                              .isPermissionGranted();
+                          if (!granted) {
+                            await ZikrOverlayService.instance
+                                .requestPermission();
+                          }
                           if (mounted) {
                             _showFrequencyDialog('overlay');
                           }

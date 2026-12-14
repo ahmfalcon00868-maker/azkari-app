@@ -1,15 +1,187 @@
 package com.flc.azkari
 
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
+import androidx.core.app.NotificationManagerCompat
 import com.ryanheise.audioservice.AudioServiceActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodCall
+import io.flutter.plugin.common.MethodChannel
 
 /**
  * النشاط الرئيسي للتطبيق.
  *
  * ⚠️ لا تُغيِّر الوراثة: `AudioServiceActivity` لازمة لخدمة الصوت في الخلفية
- * (مشغّل القرآن والإشعار الصوتي)، وليست خاصة بأي ميزة أخرى.
+ * (مشغّل القرآن والإشعار الصوتي).
  *
- * ملاحظة تاريخية: كانت هنا ميزة «التسبيح بأزرار الصوت» (قناة أصلية + اعتراض
- * لمفاتيح الصوت). أُزيلت الميزة نهائيًا بطلب المستخدم، فلم يبقَ في هذا
- * النشاط أي كود: أزرار الصوت تعمل بسلوك أندرويد الطبيعي دائمًا.
+ * هنا أيضًا قناة الذكر العائم (`com.flc.azkari/overlay`): التحقق من الصلاحية،
+ * طلبها، وتشغيل/إيقاف الخدمة الأمامية **من داخل التطبيق** بطلب المستخدم.
  */
-class MainActivity : AudioServiceActivity()
+class MainActivity : AudioServiceActivity() {
+
+    private var overlayChannel: MethodChannel? = null
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        val channel = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            ZikrOverlayBridge.CHANNEL
+        )
+        overlayChannel = channel
+        ZikrOverlayBridge.channel = channel
+        channel.setMethodCallHandler { call, result ->
+            try {
+                handleOverlayCall(call, result)
+            } catch (t: Throwable) {
+                result.error(
+                    "OVERLAY_ERROR",
+                    t.javaClass.simpleName + ": " + (t.message ?: ""),
+                    null
+                )
+            }
+        }
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        val existing = overlayChannel
+        existing?.setMethodCallHandler(null)
+        if (ZikrOverlayBridge.channel === existing) {
+            ZikrOverlayBridge.channel = null
+        }
+        overlayChannel = null
+        super.cleanUpFlutterEngine(flutterEngine)
+    }
+
+    private fun handleOverlayCall(call: MethodCall, result: MethodChannel.Result) {
+        when (call.method) {
+            "isPermissionGranted" -> result.success(canDrawOverlays())
+            "requestPermission" -> result.success(openOverlayPermissionSettings())
+            "start" -> {
+                if (!canDrawOverlays()) {
+                    result.success(false)
+                    return
+                }
+                startOverlayService(call, ZikrOverlayService.ACTION_START)
+                result.success(true)
+            }
+            "showNow" -> {
+                if (!canDrawOverlays()) {
+                    result.success(false)
+                    return
+                }
+                startOverlayService(call, ZikrOverlayService.ACTION_SHOW_NOW)
+                result.success(true)
+            }
+            "configure" -> {
+                if (!ZikrOverlayService.isRunning) {
+                    result.success(false)
+                    return
+                }
+                startOverlayService(call, ZikrOverlayService.ACTION_CONFIGURE)
+                result.success(true)
+            }
+            "stop" -> {
+                if (!ZikrOverlayService.isRunning) {
+                    result.success(true)
+                    return
+                }
+                // إيقاف لطيف: ACTION_STOP تُزيل النافذة والإشعار ثم stopSelf.
+                // لو تعذّر إرساله (حالة نادرة) نُوقف الخدمة مباشرة.
+                val stopIntent = Intent(this, ZikrOverlayService::class.java)
+                    .setAction(ZikrOverlayService.ACTION_STOP)
+                val stopped = try {
+                    startService(stopIntent)
+                    true
+                } catch (_: Throwable) {
+                    stopService(Intent(this, ZikrOverlayService::class.java))
+                }
+                result.success(stopped)
+            }
+            "isRunning" -> result.success(ZikrOverlayService.isRunning)
+            "diagnostics" -> result.success(diagnostics())
+            else -> result.notImplemented()
+        }
+    }
+
+    private fun canDrawOverlays(): Boolean {
+        if (Build.VERSION.SDK_INT < 23) return true
+        return Settings.canDrawOverlays(this)
+    }
+
+    /**
+     * يفتح شاشة صلاحية «الظهور فوق التطبيقات» للتطبيق تحديدًا.
+     * يعود المستخدم للتطبيق ونعيد التحقق من الصلاحية عند `resumed`.
+     */
+    private fun openOverlayPermissionSettings(): Boolean {
+        if (Build.VERSION.SDK_INT < 23) return true
+        val intents = ArrayList<Intent>()
+        intents.add(
+            Intent(
+                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                Uri.parse("package:$packageName")
+            )
+        )
+        intents.add(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION))
+        intents.add(Intent(Settings.ACTION_SETTINGS))
+        for (intent in intents) {
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            try {
+                startActivity(intent)
+                return true
+            } catch (_: Throwable) {
+                // نجرّب البديل التالي بدل الانهيار.
+            }
+        }
+        return false
+    }
+
+    private fun startOverlayService(call: MethodCall, action: String) {
+        val intent = Intent(this, ZikrOverlayService::class.java)
+        intent.action = action
+        call.argument<List<String>>("zikrs")?.let { list ->
+            intent.putStringArrayListExtra(
+                ZikrOverlayService.EXTRA_ZIKRS,
+                ArrayList(list)
+            )
+        }
+        call.argument<Int>("intervalMinutes")?.let { minutes ->
+            intent.putExtra(ZikrOverlayService.EXTRA_INTERVAL, minutes)
+        }
+        call.argument<Boolean>("showNow")?.let { showNow ->
+            intent.putExtra(ZikrOverlayService.EXTRA_SHOW_NOW, showNow)
+        }
+        call.argument<Map<String, String>>("texts")?.let { texts ->
+            for ((key, value) in texts) {
+                if (ZikrOverlayService.TEXT_KEYS.contains(key)) {
+                    intent.putExtra(key, value)
+                }
+            }
+        }
+        if (Build.VERSION.SDK_INT >= 26) {
+            startForegroundService(intent)
+        } else {
+            startService(intent)
+        }
+    }
+
+    private fun diagnostics(): Map<String, Any?> {
+        val notificationsEnabled = try {
+            NotificationManagerCompat.from(this).areNotificationsEnabled()
+        } catch (_: Throwable) {
+            true
+        }
+        return mapOf(
+            "sdk" to Build.VERSION.SDK_INT,
+            "targetSdk" to applicationInfo.targetSdkVersion,
+            "canDrawOverlays" to canDrawOverlays(),
+            "running" to ZikrOverlayService.isRunning,
+            "lastState" to ZikrOverlayBridge.lastState,
+            "lastDetail" to ZikrOverlayBridge.lastDetail,
+            "notificationsEnabled" to notificationsEnabled,
+            "manufacturer" to Build.MANUFACTURER,
+            "model" to Build.MODEL
+        )
+    }
+}
