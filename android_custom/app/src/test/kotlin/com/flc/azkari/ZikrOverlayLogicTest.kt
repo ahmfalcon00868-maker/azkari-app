@@ -46,7 +46,8 @@ class ZikrOverlayLogicTest {
 
     @Test
     fun `next index is safe for out of range and empty lists`() {
-        assertEquals(0, ZikrOverlayLogic.nextIndex(-3, 5))
+        // الفهرس السالب يُعامَل كبداية (0) ثم يتقدّم خطوة واحدة.
+        assertEquals(1, ZikrOverlayLogic.nextIndex(-3, 5))
         assertEquals(1, ZikrOverlayLogic.nextIndex(99, 5))
         assertEquals(0, ZikrOverlayLogic.nextIndex(0, 1))
         assertEquals(0, ZikrOverlayLogic.nextIndex(0, 0))
