@@ -426,4 +426,147 @@ void main() {
       expect(index.coverageOf('r1')!.ayahCountFor(2), 285);
     });
   });
+  group('أحجام التنزيلات (للعرض في إدارة التنزيلات)', () {
+    test('مجموع الحجم لكل سورة وكل قارئ', () {
+      final files = <AyahFile>[
+        ...fullSurah('r1', 1, 16384), // 7 × 16384
+        ...fullSurah('r1', 112, 8192), // 4 × 8192
+        one('r2', 1, 1, bytes: 9000),
+      ];
+      final index = QuranDownloadIndex.fromFiles(
+        files,
+        expectedAyahs: kQuranAyahCounts,
+      );
+      final r1 = index.coverageOf('r1')!;
+      expect(r1.bytesFor(1), 7 * 16384);
+      expect(r1.bytesFor(112), 4 * 8192);
+      expect(r1.totalBytes, 7 * 16384 + 4 * 8192);
+      expect(index.coverageOf('r2')!.totalBytes, 9000);
+      expect(index.coverageOf('r2')!.completeSurahCount, 0);
+    });
+  });
+
+  group('حذف تنزيل سورة (بطلب صريح فقط)', () {
+    late Directory dir;
+
+    setUp(() async {
+      dir = await Directory.systemTemp.createTemp('azkari_del_');
+    });
+
+    tearDown(() async {
+      if (await dir.exists()) await dir.delete(recursive: true);
+    });
+
+    Future<File> put(String reciter, int surah, int ayah, {int bytes = 16384}) {
+      final f = File('${dir.path}/azkari_ayah_${reciter}_s${surah}_a$ayah.mp3');
+      return f.writeAsBytes(List<int>.filled(bytes, 0));
+    }
+
+    test('يحذف سورة قارئ واحد فقط ويترك الباقي سليمًا', () async {
+      for (var a = 1; a <= 7; a++) {
+        await put('r1', 1, a);
+      }
+      await put('r1', 2, 1);
+      await put('r2', 1, 1);
+      await File('${dir.path}/random.txt').writeAsString('x');
+
+      final report = await QuranDownloads.deleteSurahFiles(
+        directory: dir,
+        reciterId: 'r1',
+        surah: 1,
+      );
+      expect(report.deletedFiles, 7);
+      expect(report.failedFiles, 0);
+      expect(report.freedBytes, 7 * 16384);
+      expect(report.success, isTrue);
+
+      final left = await dir.list().map((e) => e.uri.pathSegments.last).toList();
+      expect(left.contains('azkari_ayah_r1_s2_a1.mp3'), isTrue);
+      expect(left.contains('azkari_ayah_r2_s1_a1.mp3'), isTrue);
+      expect(left.contains('random.txt'), isTrue);
+      expect(left.where((n) => n.contains('_r1_s1_')).isEmpty, isTrue);
+    });
+
+    test('حذف سورة غير موجودة: لا شيء يُحذف ولا استثناء', () async {
+      await put('r1', 1, 1);
+      final report = await QuranDownloads.deleteSurahFiles(
+        directory: dir,
+        reciterId: 'r9',
+        surah: 9,
+      );
+      expect(report.deletedFiles, 0);
+      expect(report.deletedAnything, isFalse);
+      final index = await QuranDownloadIndex.scan(
+        directory: dir,
+        expectedAyahs: kQuranAyahCounts,
+      );
+      expect(index.coverageOf('r1')!.ayahCountFor(1), 1);
+    });
+
+    test('حذف سورة ناقصة يحذف ملفاتها المتبقية فقط', () async {
+      await put('r1', 3, 1);
+      await put('r1', 3, 2);
+      await put('r1', 4, 1);
+      final report = await QuranDownloads.deleteSurahFiles(
+        directory: dir,
+        reciterId: 'r1',
+        surah: 3,
+      );
+      expect(report.deletedFiles, 2);
+      final index = await QuranDownloadIndex.scan(
+        directory: dir,
+        expectedAyahs: kQuranAyahCounts,
+      );
+      expect(index.coverageOf('r1')!.ayahCountFor(4), 1);
+    });
+
+    test('بعد الحذف: السورة تختفي من الفهرس وتُعاد الشارات للصحيح', () async {
+      for (var a = 1; a <= 7; a++) {
+        await put('r1', 1, a);
+      }
+      var index = await QuranDownloadIndex.scan(
+        directory: dir,
+        expectedAyahs: kQuranAyahCounts,
+      );
+      expect(index.hasSurah('r1', 1), isTrue);
+      expect(index.completeSurahCount('r1'), 1);
+
+      await QuranDownloads.deleteSurahFiles(
+        directory: dir,
+        reciterId: 'r1',
+        surah: 1,
+      );
+      index = await QuranDownloadIndex.scan(
+        directory: dir,
+        expectedAyahs: kQuranAyahCounts,
+      );
+      expect(index.hasSurah('r1', 1), isFalse);
+      expect(index.completeSurahCount('r1'), 0);
+      expect(index.recitersWithDownloads.isEmpty, isTrue);
+    });
+
+    test('حذف ملف آية واحد فقط ⇒ السورة لم تعد مكتملة', () async {
+      for (var a = 1; a <= 7; a++) {
+        await put('r3', 1, a);
+      }
+      await File('${dir.path}/azkari_ayah_r3_s1_a4.mp3').delete();
+      final index = await QuranDownloadIndex.scan(
+        directory: dir,
+        expectedAyahs: kQuranAyahCounts,
+      );
+      expect(index.hasSurah('r3', 1), isFalse);
+      expect(index.coverageOf('r3')!.ayahCountFor(1), 6);
+      expect(index.coverageOf('r3')!.incompleteSurahs.contains(1), isTrue);
+    });
+
+    test('مجلد غير موجود: تقرير فارغ بلا استثناء', () async {
+      final report = await QuranDownloads.deleteSurahFiles(
+        directory: Directory('${dir.path}/nope'),
+        reciterId: 'r1',
+        surah: 1,
+      );
+      expect(report.deletedFiles, 0);
+      expect(report.failedFiles, 0);
+    });
+  });
 }

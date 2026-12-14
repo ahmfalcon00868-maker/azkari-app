@@ -23,6 +23,7 @@ import 'data/azkar_data.dart';
 import 'screens/explore_islamic_screen.dart';
 import 'screens/favorites_screen.dart';
 import 'screens/quran_screen.dart';
+import 'services/quran_playback_gate.dart';
 import 'screens/more_screen.dart';
 import 'widgets/favorite_star_button.dart';
 import 'widgets/tasbih_skins.dart';
@@ -918,6 +919,10 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    // بوابة صوت التلاوة: تُقرأ لحظة قرار صوت الذكر من حالة المشغّل الفعلية
+    // (وتستمر في الخلفية بعد إغلاق شاشة القرآن).
+    QuranPlaybackGate.probe =
+        () => QuranAudioManager.instance.player.playing;
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       // كل ما هنا اختياري: فشله أو تعليقه لا يجوز أن يمنع الواجهة (ظهرت أصلًا).
       await guardedStartup(
@@ -1375,10 +1380,16 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
           kFloatingAzkarPool[Random().nextInt(kFloatingAzkarPool.length)];
       final phrase = stripAllTashkeel(rawPhrase);
       if (phrase.contains('صل على') || phrase.contains('صلي على') || phrase.contains('محمد')) {
-        try {
-          await _salawatPlayer.stop();
-          await _salawatPlayer.play(ap.AssetSource('audio/salawat.mp3'));
-        } catch (_) {}
+        // أثناء تلاوة قرآن فعلية (ولو في الخلفية): الذكر يظهر **بلا صوت**،
+        // ولا نلمس مشغّل القرآن إطلاقًا. القرار يُقرأ الآن من حالة المشغّل.
+        if (QuranPlaybackGate.reminderSoundAllowed) {
+          try {
+            await _salawatPlayer.stop();
+            await _salawatPlayer.play(ap.AssetSource('audio/salawat.mp3'));
+          } catch (_) {
+            // صوت الذكر اختياري: فشله لا يمنع ظهور الذكر العائم.
+          }
+        }
       }
       await FlutterOverlayWindow.showOverlay(
         enableDrag: true,

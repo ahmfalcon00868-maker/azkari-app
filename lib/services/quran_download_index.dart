@@ -32,7 +32,8 @@ const Map<int, int> kQuranAyahCounts = {
 /// قواعد ثابتة في هذا الملف (مقصودة، ومُختبَرة):
 /// 1. لا نعتبر السورة محمّلة إلا إذا وُجد **كل** ملفات آياتها وبحجم صالح.
 /// 2. الملف الفارغ أو الأصغر من [kMinUsableBytes] يُعدّ تالفًا ويُستبعد.
-/// 3. لا حذف ولا تنزيل في هذا الملف — قراءة فقط.
+/// 3. لا حذف ولا تنزيل تلقائي في هذا الملف؛ الحذف **بطلب صريح من المستخدم**
+///    فقط عبر [QuranDownloads.deleteSurahFiles]، ويقتصر على سورة/قارئ واحدين.
 /// 4. قرارات التشغيل/التبديل دوال نقية (بلا شبكة وبلا واجهة) لتكون قابلة للاختبار.
 class QuranDownloads {
   QuranDownloads._();
@@ -49,6 +50,60 @@ class QuranDownloads {
 
   static final RegExp fileNamePattern =
       RegExp(r'^azkari_ayah_(.+)_s(\d+)_a(\d+)\.mp3$');
+
+  /// تعبير يخصّ **قارئًا وسورة واحدة فقط** (لا يلتقط قارئًا آخر ولا سورة أخرى).
+  static RegExp surahFilePattern(String reciterId, int surah) => RegExp(
+        '^azkari_ayah_${RegExp.escape(reciterId)}_s${surah}_a\\d+\\.mp3\$',
+      );
+
+  /// حذف تنزيل سورة واحدة لقارئ واحد — بطلب صريح من المستخدم فقط.
+  ///
+  /// - لا يُحذف أي ملف لا يطابق (قارئ، سورة) بدقة.
+  /// - لا حذف تلقائي ولا «تنظيف» لأي شيء آخر.
+  /// - لا يرمي عند تعذّر حذف ملف؛ يُبلغ عنه في التقرير.
+  static Future<QuranDeleteReport> deleteSurahFiles({
+    required Directory directory,
+    required String reciterId,
+    required int surah,
+  }) async {
+    final report = QuranDeleteReport(reciterId: reciterId, surah: surah);
+    if (!await directory.exists()) return report;
+    final pattern = surahFilePattern(reciterId, surah);
+    await for (final entity in directory.list(followLinks: false)) {
+      if (entity is! File) continue;
+      final name = entity.uri.pathSegments.isEmpty
+          ? ''
+          : entity.uri.pathSegments.last;
+      if (!pattern.hasMatch(name)) continue;
+      int size = 0;
+      try {
+        size = await entity.length();
+      } catch (_) {
+        size = 0;
+      }
+      try {
+        await entity.delete();
+        report.deletedFiles++;
+        report.freedBytes += size;
+      } catch (_) {
+        report.failedFiles++;
+      }
+    }
+    return report;
+  }
+}
+
+/// نتيجة حذف تنزيل سورة (للعرض والتشخيص).
+class QuranDeleteReport {
+  QuranDeleteReport({required this.reciterId, required this.surah});
+
+  final String reciterId;
+  final int surah;
+  int deletedFiles = 0;
+  int failedFiles = 0;
+  int freedBytes = 0;
+  bool get success => failedFiles == 0;
+  bool get deletedAnything => deletedFiles > 0;
 }
 
 /// ملف آية واحد مكتشَف على القرص (أو مُمرَّر في الاختبارات).
@@ -75,12 +130,30 @@ class ReciterCoverage {
     required this.reciterId,
     required Map<int, Set<int>> ayahsBySurah,
     required this.expectedAyahs,
+    Map<int, int> bytesBySurah = const <int, int>{},
   }) : _ayahsBySurah = ayahsBySurah,
+       _bytesBySurah = bytesBySurah,
        completeSurahs = _computeCompleteSurahs(ayahsBySurah, expectedAyahs);
 
   final String reciterId;
   final Map<int, Set<int>> _ayahsBySurah;
+  final Map<int, int> _bytesBySurah;
   final Map<int, int> expectedAyahs;
+
+  /// مجموع أحجام الملفات الصالحة لسورة (بايت) — للعرض في إدارة التنزيلات.
+  int bytesFor(int surah) => _bytesBySurah[surah] ?? 0;
+
+  /// مجموع أحجام كل تنزيلات هذا القارئ.
+  int get totalBytes =>
+      _bytesBySurah.values.fold<int>(0, (sum, b) => sum + b);
+
+  /// السور التي لها ملفات صالحة (كاملة أو ناقصة) — لعرض «الناقصة» أيضًا.
+  Set<int> get surahsWithFiles =>
+      _ayahsBySurah.keys.where((s) => (_ayahsBySurah[s] ?? const {}).isNotEmpty).toSet();
+
+  /// السور التي لها ملفات لكنها لم تكتمل.
+  Set<int> get incompleteSurahs =>
+      surahsWithFiles.where((s) => !completeSurahs.contains(s)).toSet();
 
   /// السور التي اكتملت كل آياتها بملفات صالحة.
   final Set<int> completeSurahs;
@@ -145,11 +218,15 @@ class QuranDownloadIndex {
     required Map<int, int> expectedAyahs,
   }) {
     final grouped = <String, Map<int, Set<int>>>{};
+    final bytesByReciter = <String, Map<int, int>>{};
     for (final f in files) {
       if (!f.usable) continue;
       if (f.surah <= 0 || f.ayah <= 0) continue;
       final perSurah = grouped.putIfAbsent(f.reciterId, () => {});
       perSurah.putIfAbsent(f.surah, () => <int>{}).add(f.ayah);
+      final perReciterBytes =
+          bytesByReciter.putIfAbsent(f.reciterId, () => {});
+      perReciterBytes[f.surah] = (perReciterBytes[f.surah] ?? 0) + f.bytes;
     }
     final byReciter = <String, ReciterCoverage>{};
     grouped.forEach((reciterId, perSurah) {
@@ -157,6 +234,7 @@ class QuranDownloadIndex {
         reciterId: reciterId,
         ayahsBySurah: perSurah,
         expectedAyahs: expectedAyahs,
+        bytesBySurah: bytesByReciter[reciterId] ?? const <int, int>{},
       );
     });
     return QuranDownloadIndex(byReciter: byReciter, expectedAyahs: expectedAyahs);

@@ -16,6 +16,8 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 import '../services/khushu_service.dart';
 import '../services/quran_download_index.dart';
 import '../services/quran_ayah_tracker.dart';
+import '../services/quran_download_progress.dart';
+import 'quran_downloads_manager_screen.dart';
 import 'sha7nawy_payment_screen.dart';
 
 class QuranReciter {
@@ -683,6 +685,8 @@ class _QuranHomeScreenState extends State<QuranHomeScreen> {
     final reciter = kReciters.firstWhere((r) => r.id == reciterId, orElse: () => kReciters.first);
     for (int s = 1; s <= 114; s++) {
       if (!_downloadingAll || !mounted) break;
+      // لا نزاحم تنزيلًا جاريًا لنفس السورة من شاشة التلاوة.
+      if (!QuranDownloadLock.tryAcquire(reciterId, s)) continue;
       final surahMap = QuranDataRepository.surahs.firstWhere((e) => e['number'] == s, orElse: () => null);
       if (surahMap != null) {
         final ayahs = (surahMap['ayahs'] as List<dynamic>?) ?? [];
@@ -702,6 +706,7 @@ class _QuranHomeScreenState extends State<QuranHomeScreen> {
           }
         }
       }
+      QuranDownloadLock.release(reciterId, s);
       if (mounted) setState(() => _downloadDoneCount = s);
     }
     if (mounted) setState(() => _downloadingAll = false);
@@ -836,6 +841,27 @@ class _QuranHomeScreenState extends State<QuranHomeScreen> {
             icon: const Icon(Icons.bookmark_rounded, color: Colors.amber),
           ),
 
+            IconButton(
+              key: const ValueKey('open-downloads-manager'),
+              tooltip: tr('إدارة التنزيلات', 'Manage downloads', 'İndirmeleri yönet'),
+              onPressed: () {
+                Navigator.of(context)
+                    .push(
+                      MaterialPageRoute(
+                        builder: (_) => QuranDownloadsManagerScreen(
+                          prefs: widget.prefs,
+                          appLang: widget.appLang,
+                          isDarkMode: widget.isDarkMode,
+                          onChanged: () {},
+                        ),
+                      ),
+                    )
+                    .then((_) {
+                  if (mounted) setState(() {});
+                });
+              },
+              icon: const Icon(Icons.folder_open_rounded),
+            ),
             IconButton(
               tooltip: tr('تحميل التلاوات بدون نت', 'Download Audio Offline'),
               onPressed: _downloadingAll
@@ -1277,6 +1303,9 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
   StreamSubscription<PlayerState>? _stateSub;
   bool _isDownloadingAudio = false;
   bool _audioOfflineReady = false;
+
+  /// تقدم تنزيل السورة الحالية (حقيقي من الملفات، لا مؤقت تقديري).
+  SurahDownloadProgress? _downloadProgress;
 
   // ─── فهرس تنزيلات القراء (مبني على الملفات الفعلية) ───────────────
   QuranDownloadIndex? _downloadIndex;
@@ -2062,10 +2091,20 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
   }
 
   Future<void> _downloadSurahAudio() async {
-    if (_isDownloadingAudio || _ayahs.isEmpty) return;
-    setState(() => _isDownloadingAudio = true);
+    if (_ayahs.isEmpty) return;
+    final reciterId = _reciterId;
+    final surahNumber = _surahNumber;
+    // لا تنزيلان متعارضان للسورة والقارئ نفسيهما (حتى بين شاشتين).
+    if (_isDownloadingAudio ||
+        !QuranDownloadLock.tryAcquire(reciterId, surahNumber)) {
+      return;
+    }
+    final progress = SurahDownloadProgress(totalAyahs: _ayahs.length);
+    setState(() {
+      _isDownloadingAudio = true;
+      _downloadProgress = progress;
+    });
     try {
-      int okCount = 0;
       for (final a in _ayahs) {
         if (!mounted) return;
         final numInSurah = (a['numberInSurah'] as int?) ?? 1;
@@ -2074,22 +2113,25 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
         // الموجود يُحسب فقط إن كان بحجم صالح؛ الملف المبتور يُستكمل.
         final bool existingIsGood = await file.exists() &&
             await file.length() >= QuranDownloads.kMinUsableBytes;
-        if (existingIsGood) {
-          okCount++;
-        } else {
+        if (!existingIsGood) {
           final res = await http
               .get(Uri.parse(_ayahAudioUrl(numInSurah)))
               .timeout(const Duration(seconds: 30));
-          if (res.statusCode == 200 &&
-              res.bodyBytes.length >= QuranDownloads.kMinUsableBytes) {
-            await file.writeAsBytes(res.bodyBytes);
-            okCount++;
-          } else {
+          if (res.statusCode != 200 ||
+              res.bodyBytes.length < QuranDownloads.kMinUsableBytes) {
             throw Exception('HTTP ${res.statusCode}');
           }
+          await file.writeAsBytes(res.bodyBytes);
+        }
+        // لا تُحتسب الآية إلا إذا كان ملفها موجودًا فعلًا وبحجم صالح.
+        final saved = await file.exists() &&
+            await file.length() >= QuranDownloads.kMinUsableBytes;
+        if (!saved) continue;
+        if (progress.markDone(numInSurah) && mounted) {
+          setState(() {}); // تحديث الدائرة والنسبة من التقدم الفعلي
         }
       }
-      if (mounted && okCount == _ayahs.length) {
+      if (mounted && progress.isComplete) {
         setState(() => _audioOfflineReady = true);
         // فهرس جديد فورًا: الترتيب والشارات يتحدثان بلا إعادة تشغيل.
         await _refreshDownloadIndex();
@@ -2116,6 +2158,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
         );
       }
     } finally {
+      QuranDownloadLock.release(reciterId, surahNumber);
       if (mounted) setState(() => _isDownloadingAudio = false);
     }
   }
@@ -4062,23 +4105,33 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                               fontSize: 11, color: Color(0xFF38BDF8), fontWeight: FontWeight.bold),
                         ),
                       ),
-                    IconButton(
-                      visualDensity: VisualDensity.compact,
-                      constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
-                      tooltip: tr('تحميل أوفلاين', 'Download Offline'),
-                      onPressed: _audioOfflineReady ? null : _downloadSurahAudio,
-                      icon: _isDownloadingAudio
-                          ? const SizedBox(
-                              width: 16,
-                              height: 16,
-                              child: CircularProgressIndicator(strokeWidth: 2))
-                          : Icon(
-                              _audioOfflineReady
-                                  ? Icons.offline_pin_rounded
-                                  : Icons.download_rounded,
-                              size: 20,
-                              color: _audioOfflineReady ? Colors.green : const Color(0xFF38BDF8),
-                            ),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          visualDensity: VisualDensity.compact,
+                          constraints:
+                              const BoxConstraints(minWidth: 34, minHeight: 34),
+                          tooltip: tr('تحميل أوفلاين', 'Download Offline',
+                              'Çevrimdışı indir'),
+                          onPressed: (_audioOfflineReady || _isDownloadingAudio)
+                              ? null
+                              : _downloadSurahAudio,
+                          icon: Icon(
+                            _audioOfflineReady
+                                ? Icons.offline_pin_rounded
+                                : Icons.download_rounded,
+                            size: 20,
+                            color: _audioOfflineReady
+                                ? Colors.green
+                                : const Color(0xFF38BDF8),
+                          ),
+                        ),
+                        // دائرة تقدم حتمية + النسبة أسفلها (لا تتقاطع مع الزر).
+                        if (_downloadProgress != null)
+                          _SurahDownloadProgressBadge(
+                              progress: _downloadProgress!),
+                      ],
                     ),
                   ],
                 ),
@@ -4233,6 +4286,50 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
             children: spans,
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// دائرة تقدّم تنزيل السورة + النسبة المئوية أسفلها.
+///
+/// قيمة الدائرة من [SurahDownloadProgress] (ملفات متحقَّق منها فعلًا)،
+/// ولا تصل إلى 100% إلا عند اكتمال كل الآيات.
+class _SurahDownloadProgressBadge extends StatelessWidget {
+  const _SurahDownloadProgressBadge({required this.progress});
+
+  final SurahDownloadProgress progress;
+
+  @override
+  Widget build(BuildContext context) {
+    final percent = progress.percent;
+    final color = progress.isComplete ? Colors.green : const Color(0xFF38BDF8);
+    return SizedBox(
+      width: 42,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            width: 16,
+            height: 16,
+            child: CircularProgressIndicator(
+              value: progress.value,
+              strokeWidth: 2.2,
+              backgroundColor: color.withOpacity(0.18),
+              valueColor: AlwaysStoppedAnimation<Color>(color),
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            '$percent%',
+            style: TextStyle(
+              fontSize: 9,
+              height: 1.0,
+              fontWeight: FontWeight.bold,
+              color: color,
+            ),
+          ),
+        ],
       ),
     );
   }
