@@ -404,15 +404,21 @@ jobs:
           fi
           SVC_LINE=$(grep -n 'com.flc.azkari.ZikrOverlayService' manifest.txt | head -n1 | cut -d: -f1)
           if [ -n "$SVC_LINE" ]; then
-            SEG=$(sed -n "${SVC_LINE},$((SVC_LINE+12))p" manifest.txt)
+            SEG=$(sed -n "${SVC_LINE},$((SVC_LINE+10))p" manifest.txt)
             echo '--- shipped ZikrOverlayService node ---'
             echo "$SEG"
-            if ! echo "$SEG" | grep -q 'foregroundServiceType'; then
+            # aapt2 يطبع قيم enum كأعداد: specialUse = 0x40000000 (1073741824).
+            FGS_LINE=$(echo "$SEG" | grep -m1 'foregroundServiceType' || true)
+            echo "::notice::ZikrOverlayService foregroundServiceType => ${FGS_LINE:-MISSING}"
+            if [ -z "$FGS_LINE" ]; then
               echo '::error::ZikrOverlayService has no foregroundServiceType in the shipped manifest'
               fail=1
+            elif ! echo "$FGS_LINE" | grep -Eq '(0x40000000|1073741824|specialUse)'; then
+              echo '::error::ZikrOverlayService foregroundServiceType is not specialUse (0x40000000)'
+              fail=1
             fi
-            if ! echo "$SEG" | grep -qi 'specialUse'; then
-              echo '::error::ZikrOverlayService foregroundServiceType is not specialUse'
+            if ! echo "$SEG" | grep -q 'PROPERTY_SPECIAL_USE_FGS_SUBTYPE'; then
+              echo '::error::ZikrOverlayService is missing the PROPERTY_SPECIAL_USE_FGS_SUBTYPE property'
               fail=1
             fi
             echo '::notice::shipped manifest declares com.flc.azkari.ZikrOverlayService (specialUse)'
