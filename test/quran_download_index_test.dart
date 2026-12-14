@@ -1,0 +1,384 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:azkari/services/quran_download_index.dart';
+
+/// خريطة قصيرة للاختبار: ثلاث سور فقط بأعداد آيات حقيقية.
+const Map<int, int> kTestExpected = <int, int>{
+  1: 7, // الفاتحة
+  2: 286, // البقرة
+  112: 4, // الإخلاص
+};
+
+/// يبني ملفات صالحة لسورة كاملة لقارئ معيّن.
+List<AyahFile> fullSurah(String reciterId, int surah, int bytes) {
+  final expected = kTestExpected[surah] ?? 0;
+  return <AyahFile>[
+    for (var a = 1; a <= expected; a++)
+      AyahFile(reciterId: reciterId, surah: surah, ayah: a, bytes: bytes),
+  ];
+}
+
+AyahFile one(String reciterId, int surah, int ayah, {int bytes = 4096}) =>
+    AyahFile(reciterId: reciterId, surah: surah, ayah: ayah, bytes: bytes);
+
+void main() {
+  group('بناء الفهرس من الملفات الفعلية', () {
+    test('السورة لا تُعدّ محمّلة إذا نقصت آية واحدة', () {
+      final files = <AyahFile>[
+        ...fullSurah('r1', 1, 4096).take(6), // 6 من 7
+      ];
+      final index = QuranDownloadIndex.fromFiles(files, expectedAyahs: kTestExpected);
+      expect(index.hasSurah('r1', 1), isFalse);
+      expect(index.coverageOf('r1')!.ayahCountFor(1), 6);
+    });
+
+    test('الملف التالف (أصغر من الحد) لا يُحتسب', () {
+      final files = <AyahFile>[
+        ...fullSurah('r1', 1, 4096).take(6),
+        one('r1', 1, 7, bytes: 0), // تالف
+      ];
+      final index = QuranDownloadIndex.fromFiles(files, expectedAyahs: kTestExpected);
+      expect(index.hasSurah('r1', 1), isFalse);
+    });
+
+    test('السورة تكتمل فقط عند وجود كل آياتها بملفات صالحة', () {
+      final index = QuranDownloadIndex.fromFiles(
+        fullSurah('r1', 1, 4096),
+        expectedAyahs: kTestExpected,
+      );
+      expect(index.hasSurah('r1', 1), isTrue);
+      expect(index.completeSurahCount('r1'), 1);
+    });
+
+    test('«كل السور محمّلة» تُحسب من اكتمال كل السور وليس من عدّاد', () {
+      final files = <AyahFile>[
+        ...fullSurah('r1', 1, 4096),
+        ...fullSurah('r1', 2, 4096),
+        ...fullSurah('r1', 112, 4096),
+      ];
+      final index = QuranDownloadIndex.fromFiles(files, expectedAyahs: kTestExpected);
+      expect(index.hasFullQuran('r1'), isTrue);
+      expect(index.completeSurahCount('r1'), 3);
+    });
+
+    test('قارئ بسورتين فقط ليس «كل السور محمّلة»', () {
+      final files = <AyahFile>[
+        ...fullSurah('r1', 1, 4096),
+        ...fullSurah('r1', 2, 4096),
+      ];
+      final index = QuranDownloadIndex.fromFiles(files, expectedAyahs: kTestExpected);
+      expect(index.hasFullQuran('r1'), isFalse);
+    });
+  });
+
+  group('ترتيب قائمة القراء', () {
+    late QuranDownloadIndex index;
+    setUp(() {
+      index = QuranDownloadIndex.fromFiles(
+        <AyahFile>[
+          ...fullSurah('hasCurrent', 2, 4096),
+          ...fullSurah('hasOther', 1, 4096),
+          one('broken', 2, 1, bytes: 10),
+        ],
+        expectedAyahs: kTestExpected,
+      );
+    });
+
+    test('الدرجات الثلاث بالترتيب المطلوب', () {
+      expect(tierOf(index, 'hasCurrent', 2), ReciterTier.currentSurahDownloaded);
+      expect(tierOf(index, 'hasOther', 2), ReciterTier.otherSurahsDownloaded);
+      expect(tierOf(index, 'none', 2), ReciterTier.notDownloaded);
+    });
+
+    test('الترتيب: السورة الحالية ← سور أخرى ← الباقي، مع ثبات داخل كل درجة', () {
+      final reciters = <Map<String, String>>[
+        {'id': 'none1'},
+        {'id': 'hasOther'},
+        {'id': 'hasCurrent'},
+        {'id': 'none2'},
+      ];
+      final ordered = orderRecitersForSurah<Map<String, String>>(
+        reciters: reciters,
+        idOf: (r) => r['id']!,
+        surah: 2,
+        index: index,
+      );
+      expect(
+        ordered.map((r) => r['id']).toList(),
+        <String>['hasCurrent', 'hasOther', 'none1', 'none2'],
+      );
+    });
+
+    test('الترتيب متسق عند تكرار الحساب (نفس النتيجة دائمًا)', () {
+      final reciters = <String>['a', 'b', 'c', 'd', 'e'];
+      final first = orderRecitersForSurah<String>(
+        reciters: reciters,
+        idOf: (r) => r,
+        surah: 1,
+        index: index,
+      );
+      final second = orderRecitersForSurah<String>(
+        reciters: reciters,
+        idOf: (r) => r,
+        surah: 1,
+        index: index,
+      );
+      expect(first, second);
+    });
+
+    test('الشارات: كل القرآن / السورة / سور أخرى / لا شيء', () {
+      expect(badgeFor(index, 'hasCurrent', 2), ReciterBadge.currentSurah);
+      expect(badgeFor(index, 'hasOther', 2), ReciterBadge.otherSurahs);
+      expect(badgeFor(index, 'none', 2), ReciterBadge.none);
+      expect(badgeFor(index, 'broken', 2), ReciterBadge.none);
+    });
+  });
+
+  group('قرار التشغيل والتبديل', () {
+    late QuranDownloadIndex index;
+    const String selected = 'chosen';
+    const String previous = 'lastOk';
+    const String other = 'otherLocal';
+    final List<String> pickerOrder = <String>[other, previous, selected];
+
+    setUp(() {
+      index = QuranDownloadIndex.fromFiles(
+        <AyahFile>[
+          ...fullSurah(previous, 2, 4096),
+          ...fullSurah(other, 2, 4096),
+        ],
+        expectedAyahs: kTestExpected,
+      );
+    });
+
+    test('1) القارئ المختار يملك السورة + بلا إنترنت ⇒ تشغيل محلي', () {
+      final d = PlaybackPolicy.decide(
+        surah: 2,
+        selectedReciterId: previous,
+        index: index,
+        pickerOrder: pickerOrder,
+        online: false,
+        lastSuccessfulReciterId: previous,
+      );
+      expect(d.reason, PlaybackReason.downloaded);
+      expect(d.reciterId, previous);
+    });
+
+    test('4) اختيار قارئ غير محمّل مع وجود قارئ سابق صالح ⇒ تبديل بعد إشعار', () {
+      final d = PlaybackPolicy.decide(
+        surah: 2,
+        selectedReciterId: selected,
+        index: index,
+        pickerOrder: pickerOrder,
+        online: false,
+        lastSuccessfulReciterId: previous,
+      );
+      expect(d.reason, PlaybackReason.lastSuccessfulReciter);
+      expect(d.reciterId, previous);
+      expect(d.showNotice, isTrue);
+    });
+
+    test('5) لا سابق صالح ⇒ أول قارئ في القائمة يملك السورة', () {
+      final d = PlaybackPolicy.decide(
+        surah: 2,
+        selectedReciterId: selected,
+        index: index,
+        pickerOrder: pickerOrder,
+        online: false,
+        lastSuccessfulReciterId: null,
+      );
+      expect(d.reason, PlaybackReason.firstReciterWithSurah);
+      expect(d.reciterId, other);
+      expect(d.showNotice, isTrue);
+    });
+
+    test('السابق الصالح يسبق «أول قارئ» في القائمة', () {
+      final d = PlaybackPolicy.decide(
+        surah: 2,
+        selectedReciterId: selected,
+        index: index,
+        pickerOrder: pickerOrder,
+        online: false,
+        lastSuccessfulReciterId: previous,
+      );
+      expect(d.reciterId, previous);
+    });
+
+    test('لا نسخة محلية + صوت يعمل الآن ⇒ لا نقطع التلاوة', () {
+      final d = PlaybackPolicy.decide(
+        surah: 1, // غير محمّلة لأي قارئ
+        selectedReciterId: selected,
+        index: index,
+        pickerOrder: pickerOrder,
+        online: false,
+        currentlyPlayingReciterId: previous,
+        currentlyPlayingSurah: 2,
+      );
+      expect(d.reason, PlaybackReason.keepCurrentPlaying);
+      expect(d.canPlay, isFalse);
+      expect(d.requiresStoppingCurrent, isFalse);
+    });
+
+    test('لا نسخة محلية ولا شيء يعمل ⇒ رسالة «غير متاحة دون إنترنت»', () {
+      final d = PlaybackPolicy.decide(
+        surah: 1,
+        selectedReciterId: selected,
+        index: index,
+        pickerOrder: pickerOrder,
+        online: false,
+      );
+      expect(d.reason, PlaybackReason.noLocalCopy);
+      expect(d.canPlay, isFalse);
+      expect(d.showNotice, isTrue);
+    });
+
+    test('التبديل لا يطلب إيقاف الصوت إلا عند وجود بديل صالح', () {
+      final withAlt = PlaybackPolicy.decide(
+        surah: 2,
+        selectedReciterId: selected,
+        index: index,
+        pickerOrder: pickerOrder,
+        online: false,
+        lastSuccessfulReciterId: previous,
+        currentlyPlayingReciterId: other,
+        currentlyPlayingSurah: 2,
+      );
+      expect(withAlt.canPlay, isTrue);
+      expect(withAlt.requiresStoppingCurrent, isTrue);
+
+      final withoutAlt = PlaybackPolicy.decide(
+        surah: 1,
+        selectedReciterId: selected,
+        index: index,
+        pickerOrder: pickerOrder,
+        online: false,
+        currentlyPlayingReciterId: other,
+        currentlyPlayingSurah: 2,
+      );
+      expect(withoutAlt.canPlay, isFalse);
+      expect(withoutAlt.requiresStoppingCurrent, isFalse);
+    });
+
+    test('8) عودة الاتصال ⇒ بثّ عادي بلا ادّعاء تنزيل', () {
+      final d = PlaybackPolicy.decide(
+        surah: 1,
+        selectedReciterId: selected,
+        index: index,
+        pickerOrder: pickerOrder,
+        online: true,
+      );
+      expect(d.reason, PlaybackReason.streaming);
+      expect(d.reciterId, selected);
+    });
+
+    test('10) نفس القارئ ونفس السورة يعملان الآن ⇒ لا إعادة تشغيل (بلا صوت مزدوج)', () {
+      final d = PlaybackPolicy.decide(
+        surah: 2,
+        selectedReciterId: previous,
+        index: index,
+        pickerOrder: pickerOrder,
+        online: false,
+        currentlyPlayingReciterId: previous,
+        currentlyPlayingSurah: 2,
+      );
+      expect(d.reason, PlaybackReason.alreadyPlaying);
+      expect(d.showNotice, isFalse);
+    });
+
+    test('9) التنقل بين السور يحفظ «آخر قارئ ناجح» ولا يغيّره', () {
+      final s2 = PlaybackPolicy.decide(
+        surah: 2,
+        selectedReciterId: previous,
+        index: index,
+        pickerOrder: pickerOrder,
+        online: false,
+      );
+      expect(s2.reciterId, previous);
+
+      final s1 = PlaybackPolicy.decide(
+        surah: 1,
+        selectedReciterId: previous,
+        index: index,
+        pickerOrder: pickerOrder,
+        online: false,
+        lastSuccessfulReciterId: previous,
+      );
+      expect(s1.reason, PlaybackReason.noLocalCopy);
+    });
+  });
+
+  group('المسح الفعلي من القرص', () {
+    late Directory dir;
+    setUp(() async {
+      dir = await Directory.systemTemp.createTemp('azkari_dl_');
+    });
+    tearDown(() async {
+      if (await dir.exists()) await dir.delete(recursive: true);
+    });
+
+    Future<void> writeSurah(String reciter, int surah) async {
+      final expected = kTestExpected[surah]!;
+      for (var a = 1; a <= expected; a++) {
+        final f = File('${dir.path}/${QuranDownloads.filePrefix}${reciter}_s${surah}_a$a.mp3');
+        await f.writeAsBytes(List<int>.filled(2048, 0));
+      }
+    }
+
+    test('ملفات صالحة ⇒ السورة محمّلة', () async {
+      await writeSurah('r1', 1);
+      final index = await QuranDownloadIndex.scan(
+        directory: dir,
+        expectedAyahs: kTestExpected,
+      );
+      expect(index.hasSurah('r1', 1), isTrue);
+    });
+
+    test('6) حذف ملف بعد «اكتمال التنزيل» ⇒ لم تعد محمّلة', () async {
+      await writeSurah('r1', 1);
+      final before = await QuranDownloadIndex.scan(
+        directory: dir,
+        expectedAyahs: kTestExpected,
+      );
+      expect(before.hasSurah('r1', 1), isTrue);
+
+      await File('${dir.path}/${QuranDownloads.filePrefix}r1_s1_a4.mp3').delete();
+      final after = await QuranDownloadIndex.scan(
+        directory: dir,
+        expectedAyahs: kTestExpected,
+      );
+      expect(after.hasSurah('r1', 1), isFalse);
+    });
+
+    test('7) ملف ناقص (صفر بايت) ⇒ السورة غير مكتملة', () async {
+      await writeSurah('r1', 1);
+      final f = File('${dir.path}/${QuranDownloads.filePrefix}r1_s1_a2.mp3');
+      await f.writeAsBytes(<int>[]);
+      final index = await QuranDownloadIndex.scan(
+        directory: dir,
+        expectedAyahs: kTestExpected,
+      );
+      expect(index.hasSurah('r1', 1), isFalse);
+    });
+
+    test('ملفات لا تخصّ الفهرس تُتجاهل بلا انهيار', () async {
+      await File('${dir.path}/random.txt').writeAsString('x');
+      await File('${dir.path}/azkari_ayah_r1_s1.mp3').writeAsBytes(List<int>.filled(4096, 0));
+      final index = await QuranDownloadIndex.scan(
+        directory: dir,
+        expectedAyahs: kTestExpected,
+      );
+      expect(index.recitersWithDownloads.isEmpty, isTrue);
+    });
+
+    test('مجلد غير موجود ⇒ فهرس فارغ بلا استثناء', () async {
+      final missing = Directory('${dir.path}/nope');
+      final index = await QuranDownloadIndex.scan(
+        directory: missing,
+        expectedAyahs: kTestExpected,
+      );
+      expect(index.recitersWithDownloads.isEmpty, isTrue);
+    });
+  });
+}

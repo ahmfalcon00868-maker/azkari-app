@@ -237,3 +237,62 @@
 4. **التفضيلات**: هل نزامن `sabhaSkin` و`qiblaCityIdx`؟
 5. **PRO**: يبقى مصدره الخادم حصرًا ولو اختلف مع أي شيء محلي؟
 6. **حذف الحساب**: نضيف زر الحذف الكامل في نفس المرحلة أم لاحقًا؟
+
+---
+
+# ملحق أ — سياسات RLS التفصيلية (مسودة للمراجعة فقط، **لم تُطبَّق**)
+
+> قرارك: «لا تُعتمد سياسة RLS قبل تقديم السياسات التفصيلية واختبار عزل مستخدمين اثنين». هذا الملحق هو تلك المسودة، ولا يتضمن أي تنفيذ.
+
+## أ.1 الوضع الحالي (سبب الرفض)
+```sql
+create policy "sync read"   on public.azkari_sync for select using (true);
+create policy "sync insert" on public.azkari_sync for insert with check (true);
+create policy "sync update" on public.azkari_sync for update using (true) with check (true);
+```
+`true` = أي عميل يملك المفتاح العام (وهو داخل الـAPK) يقرأ ويكتب صفوف كل المستخدمين. غير مقبول.
+
+## أ.2 المقترح
+```sql
+-- 1) الشكل: المفتاح هو هوية المصادقة نفسها
+alter table public.azkari_sync alter column user_id type uuid using user_id::uuid;
+alter table public.azkari_sync add column if not exists rev integer not null default 0;
+
+-- 2) تنظيف السياسات القديمة
+drop policy if exists "sync read"   on public.azkari_sync;
+drop policy if exists "sync insert" on public.azkari_sync;
+drop policy if exists "sync update" on public.azkari_sync;
+
+-- 3) سياسات الملكية فقط
+create policy "sync_select_own" on public.azkari_sync
+  for select using (auth.uid() = user_id);
+create policy "sync_insert_own" on public.azkari_sync
+  for insert with check (auth.uid() = user_id);
+create policy "sync_update_own" on public.azkari_sync
+  for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
+create policy "sync_delete_own" on public.azkari_sync
+  for delete using (auth.uid() = user_id);
+```
+
+**ملاحظات إلزامية:**
+1. `user_id` يجب أن يصبح `uuid` = `auth.uid()`؛ المفتاح النصي القديم كان `text`.
+2. لا سياسة `insert` تسمح بكتابة صف لمستخدم آخر (`with check` تمنع ذلك).
+3. `rev` يُزاد عبر CAS كما يفعل `sync_remote.dart:110`؛ وإلا فكل كتابة ستُرفض.
+4. `user_subscriptions` مُفتاحه اليوم `fb_user_id` — لا يجوز ربطه بـ`auth.uid()` قبل ترحيله؛ ويبقى **كتابة service_role فقط** وقراءة «صفّي فقط». تصميمه النهائي خارج نطاق هذا التصميم ويحتاج موافقة مستقلة.
+5. الجدول فارغ عمليًا (المزامنة مطفأة) ⇒ الترحيل آمن الآن؛ بعده يصبح مكلفًا.
+
+## أ.3 اختبار عزل مستخدمَين (يُنفَّذ قبل الاعتماد)
+
+| # | الخطوة | النتيجة المتوقعة |
+|---|---|---|
+| 1 | مستخدم A يكتب مستندًا | 200 + صف واحد `user_id = A` |
+| 2 | مستخدم B يقرأ بلا فلترة | **0 صفوف** (لا يرى A) |
+| 3 | B يحاول `select` بشرط `user_id=A` | **0 صفوف** |
+| 4 | B يحاول `update` على صف A | **0 صفوف متأثرة** (لا خطأ صريح بالضرورة) |
+| 5 | B يحاول `insert` بـ`user_id=A` | **رفض RLS** |
+| 6 | B يحاول `delete` صف A | 0 صفوف محذوفة، وصف A ما زال موجودًا |
+| 7 | طلب بالمفتاح العام فقط (بلا JWT) | `401` أو 0 صفوف |
+| 8 | `service_role` (خادم فقط) | يقرأ الكل — لا يُستخدم في التطبيق |
+| 9 | A يقرأ بعد كل ما سبق | صفّه سليم بلا تغيير |
+
+**لا أعتبر RLS «مُعتمدة» إلا بعد اجتياز هذه التسعة موثّقة بالطلبات والردود.**
