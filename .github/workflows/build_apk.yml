@@ -967,6 +967,22 @@ jobs:
           A logcat -d -v threadtime > "$OUT/full.txt" 2>&1
           echo "::notice::pid_20s=${PID20:-DEAD} pid_60s=${PID60:-DEAD}"
 
+          # (3ب) المسار الأصلي: تشغيل الخدمة ثم force-stop ثم إعادة فتح.
+          # (am يعمل هنا كـ root لتجاوز export — فحص على مستوى الخدمة لا الواجهة.)
+          A shell am start-foreground-service -n com.flc.azkari/.ZikrOverlayService -a com.flc.azkari.overlay.START > "$OUT/amstart.txt" 2>&1
+          echo "::notice::amstart=$(tr '\n' ' ' < "$OUT/amstart.txt" | cut -c1-150)"
+          sleep 8
+          A shell dumpsys activity services com.flc.azkari > "$OUT/services-started.txt" 2>&1
+          A shell am force-stop com.flc.azkari
+          sleep 4
+          A logcat -c > /dev/null 2>&1
+          A logcat -b crash -c > /dev/null 2>&1
+          A shell am start -W -n com.flc.azkari/.MainActivity > "$OUT/launch2.txt" 2>&1
+          sleep 25
+          PID2=$(A shell pidof com.flc.azkari 2>/dev/null | tr -d '\r')
+          A logcat -d -v threadtime > "$OUT/full2.txt" 2>&1
+          A logcat -d -b crash -v threadtime > "$OUT/crash2.txt" 2>&1
+
           # (4) تقرير مضغوط داخل تعليق واحد مقروء من أي مكان.
           {
             echo "== repro api36 sha=$(sha256sum startup.apk | cut -d' ' -f1) =="
@@ -982,6 +998,13 @@ jobs:
             echo "== FATAL in main log =="
             LINE=$(grep -an 'FATAL EXCEPTION' "$OUT/full.txt" | head -1 | cut -d: -f1)
             if [ -n "$LINE" ]; then sed -n "${LINE},$((LINE+45))p" "$OUT/full.txt"; else echo "(none)"; fi
+            echo "== phase2: am start-foreground-service =="
+            tr '\n' ' ' < "$OUT/amstart.txt" | cut -c1-200
+            grep -aE 'ServiceRecord|isForeground|foregroundId' "$OUT/services-started.txt" | head -6
+            echo "== phase2: after force-stop + reopen pid=${PID2:-DEAD} =="
+            head -40 "$OUT/crash2.txt" 2>/dev/null | sed -n '1,40p'
+            LINE2=$(grep -an 'FATAL EXCEPTION' "$OUT/full2.txt" 2>/dev/null | head -1 | cut -d: -f1)
+            if [ -n "$LINE2" ]; then sed -n "${LINE2},$((LINE2+30))p" "$OUT/full2.txt"; else echo "(no fatal in phase2)"; fi
             echo "== app/key log lines =="
             grep -aE 'com\.flc\.azkari|ZikrOverlay|RemoteServiceException|ForegroundServiceDidNotStart|MissingForegroundServiceType|ForegroundServiceStartNotAllowed|AndroidRuntime|ANR in' "$OUT/full.txt" | grep -avE 'GoogleApi|chatty' | tail -120
           } > "$OUT/report.txt" 2>&1
