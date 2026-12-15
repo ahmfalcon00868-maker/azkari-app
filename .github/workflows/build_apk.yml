@@ -25,6 +25,10 @@ on:
         description: 'إعادة إنتاج حالة «الميزة مفعّلة» على Android 16 والتقاط الانهيار (Stack Trace)'
         type: boolean
         default: false
+      previous_apk_run_id:
+        description: 'معرّف تشغيل نسخة أقدم تُثبَّت أولًا ثم تُحدَّث (سيناريو الترقية فوق بيانات محفوظة)'
+        type: string
+        default: ''
 
 # صلاحية قراءة فقط: هذا المسار لا يستطيع نشر Release أو تعديل الإصدارات إطلاقاً.
 permissions:
@@ -864,7 +868,24 @@ jobs:
           f=$(find dist -type f -name '*.apk' | head -1)
           if [ -z "$f" ]; then f=$(find dist -type f | head -1); fi
           cp "$f" startup.apk
+          if [ -d prev ]; then
+            pf=$(find prev -type f -name '*.apk' | head -1)
+            if [ -n "$pf" ]; then
+              cp "$pf" previous.apk
+              echo "::notice::previous apk=$pf sha=$(sha256sum previous.apk | cut -d' ' -f1)"
+            fi
+          fi
           echo "::notice::repro apk=$f sha=$(sha256sum startup.apk | cut -d' ' -f1) bytes=$(stat -c%s startup.apk)"
+
+      - name: Download previous (older) APK for the upgrade scenario
+        if: inputs.previous_apk_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: Azkari-*
+          path: prev
+          merge-multiple: true
+          run-id: ${{ inputs.previous_apk_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Enable KVM
         run: |
@@ -911,6 +932,19 @@ jobs:
           echo "::notice::boot_completed=${BOOT:-none}"
 
           A() { "$ADB" -s "$SERIAL" "$@"; }
+
+          # (0) سيناريو الترقية: نسخة أقدم تُستخدم أولًا لإنشاء بيانات حقيقية،
+          # ثم تُحدَّث بالنسخة الجديدة فوقها (البيانات تبقى) — هذه حالة المستخدم.
+          if [ -f previous.apk ]; then
+            A install -r previous.apk > "$OUT/install-previous.txt" 2>&1
+            echo "::notice::install_previous=$(tail -c 120 "$OUT/install-previous.txt" | tr '\n' ' ')"
+            A logcat -c > /dev/null 2>&1
+            A shell am start -W -n com.flc.azkari/.MainActivity > "$OUT/previous-launch.txt" 2>&1
+            sleep 30
+            echo "::notice::previous_pid=$(A shell pidof com.flc.azkari 2>/dev/null | tr -d '\r')"
+            A shell am force-stop com.flc.azkari
+            sleep 3
+          fi
 
           A install -r startup.apk > "$OUT/install.txt" 2>&1
           echo "::notice::install=$(tail -c 150 "$OUT/install.txt" | tr '\n' ' ')"
