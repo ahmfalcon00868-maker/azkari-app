@@ -868,13 +868,6 @@ jobs:
           f=$(find dist -type f -name '*.apk' | head -1)
           if [ -z "$f" ]; then f=$(find dist -type f | head -1); fi
           cp "$f" startup.apk
-          if [ -d prev ]; then
-            pf=$(find prev -type f -name '*.apk' | head -1)
-            if [ -n "$pf" ]; then
-              cp "$pf" previous.apk
-              echo "::error::repro-prev-apk $pf sha=$(sha256sum previous.apk | cut -d' ' -f1)"
-            fi
-          fi
           echo "::notice::repro apk=$f sha=$(sha256sum startup.apk | cut -d' ' -f1) bytes=$(stat -c%s startup.apk)"
 
       - name: Download previous (older) APK for the upgrade scenario
@@ -932,6 +925,17 @@ jobs:
           echo "::notice::boot_completed=${BOOT:-none}"
 
           A() { "$ADB" -s "$SERIAL" "$@"; }
+
+          # نسخة أقدم للترقية: تُنسخ هنا لأن خطوة التنزيل تأتي بعد خطوة التحضير.
+          if [ ! -f previous.apk ] && [ -d prev ]; then
+            pf=$(find prev -type f -name '*.apk' | head -1)
+            if [ -n "$pf" ]; then cp "$pf" previous.apk; fi
+          fi
+          if [ -f previous.apk ]; then
+            echo "::error::repro-prev-apk ready sha=$(sha256sum previous.apk | cut -d' ' -f1) bytes=$(stat -c%s previous.apk)"
+          else
+            echo "::warning::repro-prev-apk missing"
+          fi
 
           # (0) سيناريو الترقية: نسخة أقدم تُستخدم أولًا لإنشاء بيانات حقيقية،
           # ثم تُحدَّث بالنسخة الجديدة فوقها (البيانات تبقى) — هذه حالة المستخدم.
