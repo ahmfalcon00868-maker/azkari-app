@@ -128,7 +128,8 @@ class ZikrOverlayService : Service() {
      */
     override fun onTaskRemoved(rootIntent: Intent?) {
         recordEvent("task_removed")
-        if (!stopped) scheduleNextShow()
+        // لا نُعيد ضبط المؤقّت هنا: إعادة الضبط كانت ستؤجّل ذكرًا اقترب موعده
+        // إلى مدة كاملة جديدة بعد إزالة التطبيق من التطبيقات الأخيرة.
         super.onTaskRemoved(rootIntent)
     }
 
