@@ -872,7 +872,7 @@ jobs:
             pf=$(find prev -type f -name '*.apk' | head -1)
             if [ -n "$pf" ]; then
               cp "$pf" previous.apk
-              echo "::notice::previous apk=$pf sha=$(sha256sum previous.apk | cut -d' ' -f1)"
+              echo "::error::repro-prev-apk $pf sha=$(sha256sum previous.apk | cut -d' ' -f1)"
             fi
           fi
           echo "::notice::repro apk=$f sha=$(sha256sum startup.apk | cut -d' ' -f1) bytes=$(stat -c%s startup.apk)"
@@ -937,11 +937,11 @@ jobs:
           # ثم تُحدَّث بالنسخة الجديدة فوقها (البيانات تبقى) — هذه حالة المستخدم.
           if [ -f previous.apk ]; then
             A install -r previous.apk > "$OUT/install-previous.txt" 2>&1
-            echo "::notice::install_previous=$(tail -c 120 "$OUT/install-previous.txt" | tr '\n' ' ')"
+            echo "::error::repro-prev-install=$(tail -c 120 "$OUT/install-previous.txt" | tr '\n' ' ')"
             A logcat -c > /dev/null 2>&1
             A shell am start -W -n com.flc.azkari/.MainActivity > "$OUT/previous-launch.txt" 2>&1
             sleep 30
-            echo "::notice::previous_pid=$(A shell pidof com.flc.azkari 2>/dev/null | tr -d '\r')"
+            echo "::error::repro-prev-pid=$(A shell pidof com.flc.azkari 2>/dev/null | tr -d '\r')"
             A shell am force-stop com.flc.azkari
             sleep 3
           fi
