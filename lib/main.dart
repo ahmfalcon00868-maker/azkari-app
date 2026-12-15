@@ -19,6 +19,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'data/azkar_data.dart';
+import 'data/floating_azkar_data.dart';
 import 'screens/explore_islamic_screen.dart';
 import 'screens/favorites_screen.dart';
 import 'screens/quran_screen.dart';
@@ -1219,9 +1220,11 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
   // الآن: خدمة أمامية واحدة تُشغَّل بطلب المستخدم من واجهة التطبيق بعد تحقق
   // الصلاحية، وتضيف TYPE_APPLICATION_OVERLAY بنفسها. لا إقلاع تلقائي.
 
-  /// قائمة الذكر المرسلة للخدمة (بلا تشكيل، كما كانت تُعرض سابقًا).
-  List<String> _floatingZikrPool() =>
-      kFloatingAzkarPool.map(stripAllTashkeel).toList(growable: false);
+  /// قاعدة الأذكار المرسلة للخدمة: نص + مصدر + تصنيف.
+  ///
+  /// الاختيار (Shuffle Bag) والجدولة كلها في Kotlin، فلا يعتمد الظهور على
+  /// بقاء هذه الشاشة مفتوحة.
+  List<Map<String, String>> _floatingZikrItems() => floatingZikrChannelItems();
 
   /// نصوص النافذة والإشعار بلغة التطبيق.
   ZikrOverlayTexts _floatingOverlayTexts() {
@@ -1274,7 +1277,7 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
         break;
       case ZikrOverlayAction.start:
         await overlay.start(
-          zikrs: _floatingZikrPool(),
+          items: _floatingZikrItems(),
           intervalMinutes: clampOverlayIntervalMinutes(floatingIntervalMinutes),
           texts: _floatingOverlayTexts(),
           showNow: false,
@@ -1398,7 +1401,7 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
       return;
     }
     final ok = await overlay.start(
-      zikrs: _floatingZikrPool(),
+      items: _floatingZikrItems(),
       intervalMinutes: clampOverlayIntervalMinutes(floatingIntervalMinutes),
       texts: _floatingOverlayTexts(),
       showNow: true,
@@ -1964,10 +1967,22 @@ class _MainShellScreenState extends State<MainShellScreen>
     final notificationsText = diag['notificationsEnabled'] == false
         ? s.tr('الإشعارات مطفأة', 'notifications off', 'bildirimler kapalı')
         : s.tr('الإشعارات مفعّلة', 'notifications on', 'bildirimler açık');
+    final shows = diag['shows'];
+    final lastShowAt = diag['lastShowAt'];
+    String? lastShowText;
+    if (lastShowAt is int && lastShowAt > 0) {
+      final at = DateTime.fromMillisecondsSinceEpoch(lastShowAt);
+      final hh = at.hour.toString().padLeft(2, '0');
+      final mm = at.minute.toString().padLeft(2, '0');
+      final ss = at.second.toString().padLeft(2, '0');
+      lastShowText = '$hh:$mm:$ss';
+    }
     final diagLine = diag.isEmpty
         ? null
-        : 'SDK ${diag['sdk']} • target ${diag['targetSdk']} • '
-            '${diag['lastState'] ?? '-'} • $notificationsText';
+        : 'SDK ${diag['sdk']} • ${diag['lastState'] ?? '-'} • '
+            '${s.tr('ظهور', 'shown', 'gösterim')}: ${shows ?? 0}'
+            '${lastShowText == null ? '' : ' • ${s.tr('آخر ظهور', 'last', 'son')}: $lastShowText'}'
+            ' • $notificationsText';
     final error = s._overlayError;
     return Container(
       width: double.infinity,
@@ -2013,6 +2028,22 @@ class _MainShellScreenState extends State<MainShellScreen>
               style: const TextStyle(fontSize: 11, color: Color(0xFFF87171)),
             ),
           ],
+          const SizedBox(height: 6),
+          Text(
+            s.tr(
+              'يعمل بعد الخروج من أذكاري حتى تُوقفه. إيقافه بالقوة من إعدادات النظام (Force stop) يُنهي الخدمة — هذا حدّ في أندرويد نفسه.',
+              'Keeps working after you leave Azkari until you stop it. A forced stop from system settings ends the service — that is an Android limit.',
+              'Azkari’den çıktıktan sonra siz durdurana kadar çalışır. Sistem ayarlarından zorla durdurmak servisi bitirir — bu Android’in sınırıdır.',
+            ),
+            style: TextStyle(
+              fontSize: 10,
+              color: Theme.of(context)
+                  .textTheme
+                  .bodySmall
+                  ?.color
+                  ?.withOpacity(0.8),
+            ),
+          ),
           if (diagLine != null) ...[
             const SizedBox(height: 6),
             Text(
@@ -4724,9 +4755,9 @@ class _MainShellScreenState extends State<MainShellScreen>
                 title: Text(s.tr('الذكر العائم فوق التطبيقات', 'Floating Zikr Overlay', 'Uygulamalar Üzerinde Zikir')),
                 subtitle: Text(
                   s.tr(
-                    'يُشغَّل من هنا فقط، مع إشعار صغير دائم يوقف الميزة.',
-                    'Started from here only, with a small persistent notification.',
-                    'Yalnızca buradan başlatılır; küçük kalıcı bir bildirimle.',
+                    'يبدأ من هنا فقط، ويستمر بعد الخروج من التطبيق. الضغط على البطاقة يخفيها ويبقى الخدمة تعمل.',
+                    'Started here only, keeps working after you leave the app. Tapping the card hides it, the service stays on.',
+                    'Yalnızca buradan başlar, uygulamadan çıkınca sürer. Karta dokunmak onu gizler, servis açık kalır.',
                   ),
                   style: const TextStyle(fontSize: 11),
                 ),

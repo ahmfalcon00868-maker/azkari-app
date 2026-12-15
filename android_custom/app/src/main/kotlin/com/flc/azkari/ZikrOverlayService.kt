@@ -7,6 +7,7 @@ import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.pm.ServiceInfo
 import android.graphics.Color
 import android.graphics.PixelFormat
@@ -31,21 +32,21 @@ import android.widget.TextView
 import androidx.core.app.NotificationCompat
 
 /**
- * خدمة الذكر العائم: الخدمة الأمامية الوحيدة المسؤولة عن نافذة الذكر.
+ * خدمة الذكر العائم: المسؤولة وحدها عن الجدولة والنافذة والإخفاء.
  *
- * سبب جذري أُصلح هنا (بديل flutter_overlay_window 0.4.5):
- * 1) المكتبة القديمة كانت تُشغّل خدمتها بـ `Context.startService()` من مؤقّت
- *    داخل التطبيق وهو في الخلفية ⇒ `IllegalStateException` على أندرويد 8+
- *    (قيود الخدمات الخلفية) ⇒ لا نافذة إطلاقًا وبلا أي أثر (الخطأ كان مبتلعًا).
- * 2) حتى مع `startForegroundService`، أندرويد 12+ يرفض بدء خدمة أمامية من
- *    الخلفية، وأندرويد 15+ يشترط لمن يحمل SYSTEM_ALERT_WINDOW أن تكون هناك
- *    نافذة ظاهرة قبل بدء الخدمة (حلقة مغلقة). لذلك تُشغَّل الخدمة **من واجهة
- *    التطبيق** بطلب المستخدم، ثم تبقى حيّة وتضيف النافذة بنفسها.
- * 3) النافذة تُضاف مباشرة بـ TYPE_APPLICATION_OVERLAY بصلاحية
- *    SYSTEM_ALERT_WINDOW — بلا وسيط ولا محرّك Flutter ثانٍ.
+ * لا تعتمد على أي مؤقّت في Dart ولا على بقاء شاشة Flutter مفتوحة:
+ * كل شيء هنا (Handler على الخيط الرئيسي) داخل خدمة أمامية تبقى حيّة بعد
+ * مغادرة التطبيق، ولا تتأثر بإزالة التطبيق من شاشة التطبيقات الأخيرة
+ * (`android:stopWithTask="false"` + `onTaskRemoved` لا توقف الخدمة).
  *
- * لا إقلاع تلقائي: START_NOT_STICKY ولا مستقبِل BOOT_COMPLETED. التشغيل فقط
- * بطلب صريح من المستخدم داخل التطبيق أو من إشعاره.
+ * إصلاحات جذرية هنا:
+ * 1) المكتبة القديمة كانت تُشغّل خدمتها من الخلفية بـ startService ⇒ ممنوع على
+ *    أندرويد 8+؛ هذه الخدمة تُشغَّل من واجهة التطبيق بضغط المستخدم فقط.
+ * 2) النافذة القديمة كانت تبدأ بشفافية صفر ثم تعتمد على انتهاء الحركة لإظهارها؛
+ *    عندما لا تُسلَّم إطارات VSYNC (التطبيق في الخلفية) تبقى النافذة غير مرئية
+ *    أبدًا. الآن: النافذة مرئية من أول لحظة (شفافية 0.72 ← 1) مع تأمين يفرض
+ *    الحالة النهائية بعد مدة الحركة، فلا يمكن أن تبقى مخفية.
+ * 3) الضغط على البطاقة يُخفيها فقط (لا يغيّر النص ولا يوقف الخدمة).
  */
 class ZikrOverlayService : Service() {
 
@@ -53,35 +54,39 @@ class ZikrOverlayService : Service() {
     private var windowManager: WindowManager? = null
     private var cardView: View? = null
     private var textView: TextView? = null
+    private var sourceView: TextView? = null
     private var brandView: TextView? = null
 
-    private var zikrs: List<String> = emptyList()
-    private var index: Int = -1
+    private var items: List<ZikrLine> = emptyList()
+    private var bag: ZikrBag = ZikrBag()
     private var intervalMinutes: Int = ZikrOverlayLogic.MAX_INTERVAL_MINUTES
     private var texts: Map<String, String> = emptyMap()
     private var permissionMissingReported = false
     private var stopped = false
+    private var prefs: SharedPreferences? = null
 
     private val autoHideTask = Runnable { hideOverlay(animate = true) }
-    private val nextShowTask = Runnable {
-        if (!stopped) showOverlay(scheduleAutoHide = true)
-    }
+    private val nextShowTask = Runnable { if (!stopped) showOverlay() }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
         super.onCreate()
         windowManager = getSystemService(Context.WINDOW_SERVICE) as? WindowManager
+        prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         setRunningState(true)
+        aliveSince = System.currentTimeMillis()
+        recordEvent("created")
         ZikrOverlayBridge.emit(STATE_RUNNING, null)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        // أي بدء عبر startForegroundService يُلزمنا بـ startForeground خلال 5 ثوانٍ.
+        // أي بدء عبر startForegroundService يُلزمنا بـ startForeground فورًا.
         ensureForeground()
 
         val action = intent?.action
         if (action == ACTION_STOP) {
+            recordEvent("stop_action")
             stopEverything()
             return START_NOT_STICKY
         }
@@ -89,24 +94,27 @@ class ZikrOverlayService : Service() {
 
         when (action) {
             ACTION_SHOW_NOW -> {
-                showOverlay(scheduleAutoHide = true)
+                recordEvent("show_now")
+                showOverlay()
                 scheduleNextShow()
             }
-            ACTION_CONFIGURE -> scheduleNextShow()
+            ACTION_CONFIGURE -> {
+                recordEvent("configure")
+                scheduleNextShow()
+            }
             ACTION_START -> {
-                // عند إعادة تشغيل الميزة تلقائيًا بعد فتح التطبيق لا نُظهر ذكرًا
-                // فورًا؛ الظهور الفوري يكون بطلب المستخدم فقط.
+                // إعادة تشغيل الميزة بعد فتح التطبيق لا تُظهر ذكرًا مفاجئًا؛
+                // الظهور الفوري يكون بطلب المستخدم.
                 val showImmediately = intent?.getBooleanExtra(EXTRA_SHOW_NOW, true) ?: true
-                if (showImmediately) {
-                    showOverlay(scheduleAutoHide = true)
-                }
+                recordEvent(if (showImmediately) "start_show" else "start")
+                if (showImmediately) showOverlay()
                 scheduleNextShow()
             }
             else -> {
-                // بدء بلا Intent (نادر) أو إعادة إنشاء: لا نُظهر شيئًا تلقائيًا.
-                if (zikrs.isEmpty()) {
+                if (items.isEmpty()) {
                     stopEverything()
                 } else {
+                    recordEvent("restart")
                     scheduleNextShow()
                 }
             }
@@ -114,19 +122,27 @@ class ZikrOverlayService : Service() {
         return START_NOT_STICKY
     }
 
-    // ─── الإعداد ────────────────────────────────────────────────
+    /**
+     * إزالة التطبيق من «التطبيقات الأخيرة» لا تُوقف الميزة.
+     * لا نُنهي الخدمة هنا إطلاقًا، ونعيد ضبط المؤقّت احتياطًا.
+     */
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        recordEvent("task_removed")
+        if (!stopped) scheduleNextShow()
+        super.onTaskRemoved(rootIntent)
+    }
+
+    // ─── الإعداد والحالة ────────────────────────────────────────
 
     private fun applyConfig(intent: Intent) {
-        val list = intent.getStringArrayListExtra(EXTRA_ZIKRS)
-        if (list != null) {
-            val cleaned = ArrayList<String>()
-            for (item in list) {
-                val trimmed = item.trim()
-                if (trimmed.isNotEmpty()) cleaned.add(trimmed)
-            }
-            if (cleaned.isNotEmpty()) {
-                zikrs = cleaned
-                if (index >= zikrs.size) index = -1
+        val decoded = ZikrItemsCodec.decode(intent.getStringExtra(EXTRA_ITEMS))
+        if (decoded.isNotEmpty()) {
+            val signature = ZikrItemsCodec.signature(decoded)
+            if (decoded.size != items.size || signature != currentSignature) {
+                items = decoded
+                currentSignature = signature
+                bag = ZikrBag()
+                restoreSelection(signature)
             }
         }
         intervalMinutes = ZikrOverlayLogic.clampIntervalMinutes(
@@ -138,6 +154,27 @@ class ZikrOverlayService : Service() {
             if (!value.isNullOrEmpty()) map[key] = value
         }
         if (map.isNotEmpty()) texts = map
+    }
+
+    private var currentSignature: String = ""
+
+    private fun restoreSelection(signature: String) {
+        val store = prefs ?: return
+        if (store.getString(KEY_SIGNATURE, null) != signature) return
+        val restored = bag.restore(store.getString(KEY_BAG, null), items)
+        if (restored) recordEvent("selection_restored")
+    }
+
+    private fun persistSelection() {
+        val store = prefs ?: return
+        try {
+            store.edit()
+                .putString(KEY_SIGNATURE, currentSignature)
+                .putString(KEY_BAG, bag.snapshot())
+                .apply()
+        } catch (_: Throwable) {
+            // فشل حفظ الاختيار لا يجوز أن يمنع العرض.
+        }
     }
 
     private fun label(key: String, fallback: String): String {
@@ -161,12 +198,11 @@ class ZikrOverlayService : Service() {
                 startForeground(NOTIFICATION_ID, notification)
             }
         } catch (t: Throwable) {
-            // ForegroundServiceStartNotAllowedException / SecurityException على 12+:
-            // لا انهيار — نُبلّغ التطبيق ليُرشد المستخدم.
             ZikrOverlayBridge.emit(
                 STATE_START_FAILED,
                 t.javaClass.simpleName + ": " + (t.message ?: "")
             )
+            recordEvent("foreground_failed")
             stopEverything("failed")
         }
     }
@@ -255,47 +291,71 @@ class ZikrOverlayService : Service() {
 
     // ─── النافذة ────────────────────────────────────────────────
 
-    private fun showOverlay(scheduleAutoHide: Boolean) {
-        if (zikrs.isEmpty()) {
+    private fun showOverlay() {
+        if (stopped) return
+        if (items.isEmpty()) {
             ZikrOverlayBridge.emit(STATE_EMPTY, null)
+            recordEvent("empty")
             return
         }
         if (!permissionGranted()) {
             if (!permissionMissingReported) {
                 permissionMissingReported = true
                 ZikrOverlayBridge.emit(STATE_PERMISSION_MISSING, null)
+                recordEvent("permission_missing")
                 refreshNotification()
             }
             return
         }
         permissionMissingReported = false
 
+        val item = bag.next(items) ?: return
+        persistSelection()
+
         val existing = cardView
         if (existing != null) {
-            advanceZikr(animateText = true)
-            if (scheduleAutoHide) restartAutoHide()
+            // نافذة قائمة بالفعل: نُبقيها ظاهرة ونحدّث نصها فقط (حالة نادرة).
+            bindItem(item)
+            normalize(existing)
+            restartAutoHide()
+            ZikrOverlayBridge.emit(STATE_SHOWN, item.text)
+            recordEvent("shown_again")
             return
         }
 
         val manager = windowManager ?: return
         val view = buildCard()
+        bindItem(item)
+        // مرئية من أول لحظة: لا نبدأ بشفافية صفر.
+        view.alpha = ZikrOverlayLogic.ENTER_START_ALPHA
+        view.translationY = -dp(14f).toFloat()
+        view.scaleX = 0.99f
+        view.scaleY = 0.99f
         try {
             manager.addView(view, buildParams())
         } catch (t: Throwable) {
-            // BadTokenException / SecurityException: لا انهيار، بل تشخيص ظاهر.
             ZikrOverlayBridge.emit(
                 STATE_WINDOW_FAILED,
                 t.javaClass.simpleName + ": " + (t.message ?: "")
             )
+            recordEvent("window_failed")
             return
         }
 
         cardView = view
-        if (index < 0) index = ZikrOverlayLogic.firstIndex(zikrs.size)
-        bindText()
+        showsCount++
+        lastShowAt = System.currentTimeMillis()
         animateIn(view)
-        ZikrOverlayBridge.emit(STATE_SHOWN, zikrs.getOrNull(index))
-        if (scheduleAutoHide) restartAutoHide()
+        ZikrOverlayBridge.emit(STATE_SHOWN, item.text)
+        recordEvent("shown")
+        restartAutoHide()
+    }
+
+    private fun bindItem(item: ZikrLine) {
+        textView?.text = item.text
+        sourceView?.text = item.source.ifEmpty { "" }
+        sourceView?.visibility = if (item.source.isEmpty()) View.GONE else View.VISIBLE
+        brandView?.text = label(TEXT_BRAND, "أذكاري • واذكر ربك إذا نسيت")
     }
 
     private fun buildParams(): WindowManager.LayoutParams {
@@ -330,7 +390,7 @@ class ZikrOverlayService : Service() {
         card.orientation = LinearLayout.HORIZONTAL
         card.gravity = Gravity.CENTER_VERTICAL
         card.layoutDirection = View.LAYOUT_DIRECTION_RTL
-        card.setPadding(dp(14f), dp(11f), dp(10f), dp(11f))
+        card.setPadding(dp(13f), dp(10f), dp(9f), dp(10f))
         card.background = cardBackground()
         card.elevation = dp(8f).toFloat()
         card.isClickable = true
@@ -341,8 +401,8 @@ class ZikrOverlayService : Service() {
             icon.setImageResource(iconRes)
             icon.background = iconBackground()
             icon.clipToOutline = true
-            val iconLp = LinearLayout.LayoutParams(dp(34f), dp(34f))
-            iconLp.marginEnd = dp(10f)
+            val iconLp = LinearLayout.LayoutParams(dp(32f), dp(32f))
+            iconLp.marginEnd = dp(9f)
             icon.layoutParams = iconLp
             card.addView(icon)
         }
@@ -355,7 +415,7 @@ class ZikrOverlayService : Service() {
         val brand = TextView(this)
         brand.text = label(TEXT_BRAND, "أذكاري • واذكر ربك إذا نسيت")
         brand.setTextColor(Color.parseColor("#BAE6FD"))
-        brand.textSize = 10.5f
+        brand.textSize = 10f
         brand.typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
         brand.maxLines = 1
         brand.textDirection = View.TEXT_DIRECTION_RTL
@@ -364,33 +424,48 @@ class ZikrOverlayService : Service() {
         column.addView(brand)
 
         val zikrText = TextView(this)
-        zikrText.text = zikrs.getOrNull(index) ?: zikrs.firstOrNull().orEmpty()
         zikrText.setTextColor(Color.WHITE)
-        zikrText.textSize = 16f
+        zikrText.textSize = 15.5f
         zikrText.typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
         zikrText.maxLines = 3
         zikrText.ellipsize = TextUtils.TruncateAt.END
-        zikrText.setLineSpacing(dp(3f).toFloat(), 1f)
-        zikrText.setPadding(0, dp(3f), 0, 0)
+        zikrText.setLineSpacing(dp(2f).toFloat(), 1f)
+        zikrText.setPadding(0, dp(2f), 0, 0)
         zikrText.textDirection = View.TEXT_DIRECTION_RTL
         zikrText.layoutDirection = View.LAYOUT_DIRECTION_RTL
         textView = zikrText
         column.addView(zikrText)
+
+        // سطر المصدر/التخريج: تمييز صريح بين القرآن والحديث.
+        val source = TextView(this)
+        source.setTextColor(Color.parseColor("#8FB8D8"))
+        source.textSize = 9.5f
+        source.maxLines = 1
+        source.ellipsize = TextUtils.TruncateAt.END
+        source.textDirection = View.TEXT_DIRECTION_RTL
+        source.layoutDirection = View.LAYOUT_DIRECTION_RTL
+        sourceView = source
+        column.addView(source)
         card.addView(column)
 
         val close = ImageView(this)
         close.setImageDrawable(closeDrawable())
         close.contentDescription = label(TEXT_CLOSE, "إخفاء الذكر")
-        val closeLp = LinearLayout.LayoutParams(dp(30f), dp(30f))
+        val closeLp = LinearLayout.LayoutParams(dp(28f), dp(28f))
         closeLp.marginStart = dp(6f)
         close.layoutParams = closeLp
-        close.setPadding(dp(8f), dp(8f), dp(8f), dp(8f))
+        close.setPadding(dp(7f), dp(7f), dp(7f), dp(7f))
         close.setOnClickListener {
+            recordEvent("close_button")
             hideOverlay(animate = true)
         }
         card.addView(close)
 
-        card.setOnClickListener { advanceZikr(animateText = true) }
+        // الضغط على البطاقة كلها: إخفاء فوري ناعم — لا تغيير للنص ولا إيقاف للخدمة.
+        card.setOnClickListener {
+            recordEvent("tap_hide")
+            hideOverlay(animate = true)
+        }
         attachSwipeToDismiss(card)
 
         outer.addView(
@@ -432,44 +507,35 @@ class ZikrOverlayService : Service() {
         return drawable
     }
 
-    private fun bindText() {
-        textView?.text = zikrs.getOrNull(index) ?: ""
-        brandView?.text = label(TEXT_BRAND, "أذكاري • واذكر ربك إذا نسيت")
-    }
-
-    private fun advanceZikr(animateText: Boolean) {
-        if (zikrs.isEmpty()) return
-        index = ZikrOverlayLogic.nextIndex(index, zikrs.size)
-        val view = textView
-        if (view == null || !animateText) {
-            bindText()
-            return
-        }
-        view.animate()
-            .alpha(0.25f)
-            .setDuration(ZikrOverlayLogic.TEXT_SWAP_MS)
-            .withEndAction {
-                bindText()
-                view.animate().alpha(1f).setDuration(ZikrOverlayLogic.TEXT_SWAP_MS).start()
-                ZikrOverlayBridge.emit(STATE_SHOWN, zikrs.getOrNull(index))
-            }
-            .start()
-        restartAutoHide()
-    }
-
+    /**
+     * حركة الظهور: لا تعتمد على انتهاء الرسوم المتحركة للحفاظ على الرؤية.
+     * الشفافية تبدأ 0.72 (مرئية) وتُفرض الحالة النهائية بعد مدة الحركة + هامش.
+     */
     private fun animateIn(view: View) {
-        view.alpha = 0f
-        view.translationY = -dp(18f).toFloat()
-        view.scaleX = 0.98f
-        view.scaleY = 0.98f
-        view.animate()
-            .alpha(1f)
-            .translationY(0f)
-            .scaleX(1f)
-            .scaleY(1f)
-            .setDuration(ZikrOverlayLogic.ENTER_MS)
-            .setInterpolator(DecelerateInterpolator())
-            .start()
+        try {
+            view.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .scaleX(1f)
+                .scaleY(1f)
+                .setDuration(ZikrOverlayLogic.ENTER_MS)
+                .setInterpolator(DecelerateInterpolator())
+                .start()
+        } catch (_: Throwable) {
+            normalize(view)
+        }
+        handler.postDelayed({
+            if (cardView === view) normalize(view)
+        }, ZikrOverlayLogic.ENTER_FALLBACK_MS)
+    }
+
+    /** يفرض الحالة النهائية المرئية بلا اعتماد على مكالمات الحركة. */
+    private fun normalize(view: View) {
+        view.animate().cancel()
+        view.alpha = 1f
+        view.translationY = 0f
+        view.scaleX = 1f
+        view.scaleY = 1f
     }
 
     private fun hideOverlay(animate: Boolean) {
@@ -483,13 +549,22 @@ class ZikrOverlayService : Service() {
             removeNow(view)
             return
         }
-        view.animate()
-            .alpha(0f)
-            .translationY(-dp(14f).toFloat())
-            .setDuration(ZikrOverlayLogic.EXIT_MS)
-            .setInterpolator(DecelerateInterpolator())
-            .withEndAction { removeNow(view) }
-            .start()
+        try {
+            view.animate()
+                .alpha(0f)
+                .translationY(-dp(10f).toFloat())
+                .setDuration(ZikrOverlayLogic.EXIT_MS)
+                .setInterpolator(DecelerateInterpolator())
+                .withEndAction { removeNow(view) }
+                .start()
+        } catch (_: Throwable) {
+            removeNow(view)
+            return
+        }
+        // تأمين: إن لم تُسلَّم إطارات الحركة تُزال النافذة رغم ذلك.
+        handler.postDelayed({
+            if (cardView === view) removeNow(view)
+        }, ZikrOverlayLogic.EXIT_FALLBACK_MS)
     }
 
     private fun removeNow(view: View) {
@@ -497,12 +572,14 @@ class ZikrOverlayService : Service() {
         try {
             windowManager?.removeView(view)
         } catch (_: Throwable) {
-            // سباق إزالة مزدوج: لا شيء لفعله.
+            // سباق إزالة مزدوج.
         }
         cardView = null
         textView = null
+        sourceView = null
         brandView = null
         ZikrOverlayBridge.emit(STATE_HIDDEN, null)
+        recordEvent("hidden")
         scheduleNextShow()
     }
 
@@ -542,12 +619,13 @@ class ZikrOverlayService : Service() {
                     } else {
                         val delta = event.rawY - downY
                         if (ZikrOverlayLogic.shouldDismissBySwipe(delta / density())) {
+                            recordEvent("swipe_hide")
                             hideOverlay(animate = true)
                         } else {
                             view.animate()
                                 .translationY(0f)
                                 .alpha(1f)
-                                .setDuration(160L)
+                                .setDuration(150L)
                                 .start()
                         }
                         true
@@ -587,8 +665,10 @@ class ZikrOverlayService : Service() {
         }
         cardView = null
         textView = null
+        sourceView = null
         brandView = null
         setRunningState(false)
+        recordEvent("stopped:" + reason)
         ZikrOverlayBridge.emit(STATE_STOPPED, reason)
         try {
             if (Build.VERSION.SDK_INT >= 24) {
@@ -614,10 +694,16 @@ class ZikrOverlayService : Service() {
         cardView = null
         setRunningState(false)
         if (!stopped) {
-            // النظام أنهى الخدمة (مثلاً من إعدادات النظام): نُبلّغ التطبيق.
+            recordEvent("destroyed")
             ZikrOverlayBridge.emit(STATE_STOPPED, "destroyed")
         }
         super.onDestroy()
+    }
+
+    private fun recordEvent(event: String) {
+        lastEvent = event
+        eventLog.add(0, event)
+        while (eventLog.size > LOG_SIZE) eventLog.removeAt(eventLog.size - 1)
     }
 
     companion object {
@@ -626,7 +712,8 @@ class ZikrOverlayService : Service() {
         const val ACTION_SHOW_NOW = "com.flc.azkari.overlay.SHOW_NOW"
         const val ACTION_CONFIGURE = "com.flc.azkari.overlay.CONFIGURE"
 
-        const val EXTRA_ZIKRS = "zikrs"
+        /** قائمة الأذكار مشفّرة نصًا واحدًا عبر [ZikrItemsCodec]. */
+        const val EXTRA_ITEMS = "items"
         const val EXTRA_INTERVAL = "intervalMinutes"
         const val EXTRA_SHOW_NOW = "showNow"
         const val TEXT_BRAND = "brand"
@@ -660,16 +747,53 @@ class ZikrOverlayService : Service() {
         private const val NOTIFICATION_ID = 7331
         private const val REQUEST_OPEN = 20
         private const val REQUEST_STOP = 21
+        private const val PREFS_NAME = "azkari_zikr_overlay_state"
+        private const val KEY_BAG = "bagState"
+        private const val KEY_SIGNATURE = "itemsSignature"
+        private const val LOG_SIZE = 8
 
         @Volatile
         private var runningState: Boolean = false
 
-        /** هل الخدمة تعمل الآن؟ (تُقرأ من MainActivity) */
+        @Volatile
+        private var showsCount: Int = 0
+
+        @Volatile
+        private var lastShowAt: Long = 0L
+
+        @Volatile
+        private var aliveSince: Long = 0L
+
+        @Volatile
+        private var lastEvent: String = "none"
+
+        private val eventLog = ArrayList<String>()
+
+        /** هل الخدمة تعمل الآن؟ */
         val isRunning: Boolean
             get() = runningState
 
         internal fun setRunningState(value: Boolean) {
             runningState = value
+        }
+
+        /** أرقام التشخيص المعروضة في الإعدادات — مرجع المستخدم عند أي عطل. */
+        fun stats(): Map<String, Any?> {
+            val snapshot = HashMap<String, Any?>()
+            snapshot["shows"] = showsCount
+            snapshot["lastShowAt"] = lastShowAt
+            snapshot["aliveSince"] = aliveSince
+            snapshot["lastEvent"] = lastEvent
+            snapshot["events"] = synchronized(eventLog) { ArrayList(eventLog) }
+            return snapshot
+        }
+
+        internal fun resetStats() {
+            showsCount = 0
+            lastShowAt = 0L
+            aliveSince = 0L
+            lastEvent = "none"
+            synchronized(eventLog) { eventLog.clear() }
         }
     }
 }

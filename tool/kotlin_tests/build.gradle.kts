@@ -27,11 +27,13 @@ sourceSets {
         kotlin.setSrcDirs(listOf("../../android_custom/app/src/main/kotlin"))
         kotlin.include("com/flc/azkari/TasbihPressLog.kt")
         kotlin.include("com/flc/azkari/ZikrOverlayLogic.kt")
+        kotlin.include("com/flc/azkari/ZikrSelection.kt")
     }
     test {
         kotlin.setSrcDirs(listOf("../../android_custom/app/src/test/kotlin"))
         kotlin.include("com/flc/azkari/TasbihPressLogTest.kt")
         kotlin.include("com/flc/azkari/ZikrOverlayLogicTest.kt")
+        kotlin.include("com/flc/azkari/ZikrSelectionTest.kt")
     }
 }
 

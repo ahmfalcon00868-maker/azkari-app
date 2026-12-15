@@ -140,11 +140,20 @@ class MainActivity : AudioServiceActivity() {
     private fun startOverlayService(call: MethodCall, action: String) {
         val intent = Intent(this, ZikrOverlayService::class.java)
         intent.action = action
-        call.argument<List<String>>("zikrs")?.let { list ->
-            intent.putStringArrayListExtra(
-                ZikrOverlayService.EXTRA_ZIKRS,
-                ArrayList(list)
+        // قائمة الأذكار تُمرَّر نصًا واحدًا (ترميز ZikrItemsCodec) بدل Parcelable.
+        val rawItems = call.argument<List<Any?>>("items")
+        if (rawItems != null) {
+            val encoded = ZikrItemsCodec.encode(
+                rawItems.mapNotNull { entry ->
+                    val map = entry as? Map<*, *> ?: return@mapNotNull null
+                    Triple(
+                        map["text"]?.toString().orEmpty(),
+                        map["source"]?.toString().orEmpty(),
+                        map["category"]?.toString().orEmpty()
+                    )
+                }
             )
+            intent.putExtra(ZikrOverlayService.EXTRA_ITEMS, encoded)
         }
         call.argument<Int>("intervalMinutes")?.let { minutes ->
             intent.putExtra(ZikrOverlayService.EXTRA_INTERVAL, minutes)
@@ -182,6 +191,6 @@ class MainActivity : AudioServiceActivity() {
             "notificationsEnabled" to notificationsEnabled,
             "manufacturer" to Build.MANUFACTURER,
             "model" to Build.MODEL
-        )
+        ) + ZikrOverlayService.stats()
     }
 }

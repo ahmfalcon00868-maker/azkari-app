@@ -165,14 +165,17 @@ class ZikrOverlayService {
       await _invoke<bool>('requestPermission') ?? false;
 
   /// تشغيل الخدمة (مع إظهار ذكر الآن ما لم يُطلب خلاف ذلك).
+  ///
+  /// [items] قاعدة الأذكار كاملة (نص + مصدر + تصنيف). الاختيار والجدولة
+  /// والعرض كلها في الخدمة الأصلية، ولا تعتمد على بقاء شاشة Flutter مفتوحة.
   Future<bool> start({
-    required List<String> zikrs,
+    required List<Map<String, String>> items,
     required int intervalMinutes,
     required ZikrOverlayTexts texts,
     bool showNow = true,
   }) async {
     final ok = await _invoke<bool>('start', <String, Object?>{
-      'zikrs': zikrs,
+      'items': items,
       'intervalMinutes': intervalMinutes,
       'texts': texts.toMap(),
       'showNow': showNow,
@@ -182,12 +185,12 @@ class ZikrOverlayService {
 
   /// إظهار ذكر الآن دون إعادة تشغيل (أو بدء الخدمة إن كانت متوقفة).
   Future<bool> showNow({
-    required List<String> zikrs,
+    required List<Map<String, String>> items,
     required int intervalMinutes,
     required ZikrOverlayTexts texts,
   }) async {
     final ok = await _invoke<bool>('showNow', <String, Object?>{
-      'zikrs': zikrs,
+      'items': items,
       'intervalMinutes': intervalMinutes,
       'texts': texts.toMap(),
     });

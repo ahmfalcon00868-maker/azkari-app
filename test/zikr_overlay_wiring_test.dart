@@ -142,4 +142,60 @@ void main() {
       expect(File('lib/services/quran_playback_gate.dart').existsSync(), isTrue);
     });
   });
+
+  group('استقلال الخدمة عن واجهة Flutter (المرحلة الثانية)', () {
+    test('الجدولة والعرض داخل الخدمة لا في main.dart', () {
+      expect(service.contains('handler.postDelayed(nextShowTask'), isTrue);
+      expect(service.contains('private fun scheduleNextShow()'), isTrue);
+      expect(mainDart.contains('_floatingTimer'), isFalse,
+          reason: 'لا مؤقّت للذكر العائم في Dart');
+    });
+
+    test('إزالة التطبيق من التطبيقات الأخيرة لا توقف الخدمة', () {
+      expect(service.contains('override fun onTaskRemoved'), isTrue);
+      expect(service.contains('recordEvent("task_removed")'), isTrue);
+      expect(
+        manifestYml.contains('android:stopWithTask=\\"false\\"'),
+        isTrue,
+        reason: 'الخدمة يجب ألا تُوقف مع إزالة المهمة',
+      );
+    });
+
+    test('الاختيار العشوائي والحفظ داخل الخدمة', () {
+      expect(service.contains('ZikrBag'), isTrue);
+      expect(service.contains('bag.next(items)'), isTrue);
+      expect(service.contains('persistSelection()'), isTrue);
+      expect(
+        File('android_custom/app/src/main/kotlin/com/flc/azkari/ZikrSelection.kt')
+            .existsSync(),
+        isTrue,
+      );
+    });
+
+    test('الضغط على البطاقة يُخفيها ولا يغيّر النص ولا يوقف الخدمة', () {
+      expect(service.contains('advanceZikr'), isFalse,
+          reason: 'تغيير النص أثناء الظهور لم يبقَ مطلوبًا');
+      expect(service.contains('card.setOnClickListener'), isTrue);
+      expect(service.contains('recordEvent("tap_hide")'), isTrue);
+      expect(service.contains('hideOverlay(animate = true)'), isTrue);
+      // الإيقاف الكامل يبقى من إشعار الخدمة أو من التطبيق فقط.
+      expect(service.contains('ACTION_STOP'), isTrue);
+    });
+
+    test('النافذة مرئية من أول لحظة مع تأمين ضد تعطّل الحركة', () {
+      expect(service.contains('ENTER_START_ALPHA'), isTrue);
+      expect(service.contains('ENTER_FALLBACK_MS'), isTrue);
+      expect(service.contains('EXIT_FALLBACK_MS'), isTrue);
+      expect(service.contains('private fun normalize('), isTrue);
+      expect(service.contains('view.alpha = 0f'), isFalse,
+          reason: 'البدء بشفافية صفر يجعل النافذة غير مرئية في الخلفية');
+    });
+
+    test('قاعدة الأذكار تُرسل من Dart وتُفكّ في الخدمة', () {
+      expect(mainDart.contains("import 'data/floating_azkar_data.dart'"), isTrue);
+      expect(mainDart.contains('floatingZikrChannelItems()'), isTrue);
+      expect(activity.contains('ZikrItemsCodec.encode'), isTrue);
+      expect(service.contains('ZikrItemsCodec.decode'), isTrue);
+    });
+  });
 }
