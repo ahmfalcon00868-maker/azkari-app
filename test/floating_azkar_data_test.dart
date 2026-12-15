@@ -50,11 +50,14 @@ void main() {
       }
     });
 
-    test('كل حديث مبيَّن الدرجة (صحيح/حسن) أو متفق عليه', () {
+    test('كل حديث مبيَّن الدرجة (صحيح/حسن) أو في الصحيحين', () {
+      // الصحيحان (البخاري ومسلم) صحيحان بذاتهما، فذكرهما كافٍ لبيان الدرجة.
       for (final z in db.where((z) => z.kind == FloatingZikrKind.hadith)) {
         final ok = z.source.contains('صحيح') ||
             z.source.contains('حسن') ||
-            z.source.contains('متفق عليه');
+            z.source.contains('متفق عليه') ||
+            z.source.contains('رواه البخاري') ||
+            z.source.contains('رواه مسلم');
         expect(ok, isTrue, reason: 'بلا درجة: ${z.text} — ${z.source}');
       }
     });
