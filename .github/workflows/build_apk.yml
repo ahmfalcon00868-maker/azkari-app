@@ -576,9 +576,7 @@ jobs:
   # ===========================================================================
   startup-diagnosis:
     needs: build-android-apk
-    if: >-
-      always() && github.event_name == 'workflow_dispatch' && inputs.diagnose_emulators &&
-      (inputs.diagnose_api == '' || matrix.api == inputs.diagnose_api)
+    if: always() && github.event_name == 'workflow_dispatch' && inputs.diagnose_emulators
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -651,7 +649,7 @@ jobs:
           done
 
       - name: Enable KVM for the emulator
-        if: inputs.inspect_only != true
+        if: inputs.inspect_only != true && (inputs.diagnose_api == '' || matrix.api == inputs.diagnose_api)
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"'             | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
@@ -660,7 +658,7 @@ jobs:
       # نشغّل المحاكي يدويًا (بدل الأكشن الجاهز) لأن الأكشن يفشل بصمت على هذا
       # الرانر، ولأننا نحتاج طباعة سطور logcat كتعليقات يمكن قراءتها بلا تنزيل.
       - name: Preflight (SDK, emulator tools, KVM)
-        if: inputs.inspect_only != true
+        if: inputs.inspect_only != true && (inputs.diagnose_api == '' || matrix.api == inputs.diagnose_api)
         run: |
           set -u
           SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
@@ -677,7 +675,7 @@ jobs:
           fi
 
       - name: Boot emulator, install, launch, capture logcat
-        if: inputs.inspect_only != true
+        if: inputs.inspect_only != true && (inputs.diagnose_api == '' || matrix.api == inputs.diagnose_api)
         shell: bash
         run: |
           set -u
