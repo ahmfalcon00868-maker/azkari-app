@@ -1,8 +1,11 @@
 package com.flc.azkari
 
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
 import android.util.Log
+import androidx.core.app.NotificationCompat
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -30,6 +33,8 @@ object CrashRecorder {
     private const val KEY_WHEN = "lastCrashAt"
     private const val FILE_NAME = "last_crash.txt"
     private const val MAX_CHARS = 8000
+    private const val NOTIFICATION_ID = 7332
+    private const val CHANNEL_ID = "azkari_crash_reports"
 
     @Volatile
     private var installed = false
@@ -86,6 +91,13 @@ object CrashRecorder {
         if (text.length > MAX_CHARS) text = text.substring(0, MAX_CHARS) + "\n...(truncated)"
 
         Log.e(TAG, text)
+
+        // إشعار يبقى بعد موت العملية: يقرأه المستخدم حتى لو لم يفتح التطبيق،
+        // فيصل إلينا سبب الانهيار الحقيقي بدل «تم إغلاق التطبيق» فقط.
+        try {
+            notifyCrash(app, error, text)
+        } catch (_: Throwable) {
+        }
         try {
             File(app.filesDir, FILE_NAME).writeText(text)
         } catch (_: Throwable) {
@@ -97,6 +109,39 @@ object CrashRecorder {
                 .commit()
         } catch (_: Throwable) {
         }
+    }
+
+    private fun notifyCrash(app: Context, error: Throwable, full: String) {
+        val manager = app.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+            ?: return
+        if (Build.VERSION.SDK_INT >= 26) {
+            val channel = NotificationChannel(
+                CHANNEL_ID,
+                "تقارير الأعطال",
+                NotificationManager.IMPORTANCE_HIGH
+            )
+            channel.description = "يظهر مرة واحدة عند انهيار التطبيق ليساعد على إصلاحه"
+            manager.createNotificationChannel(channel)
+        }
+        val head = error.javaClass.simpleName + ": " + (error.message ?: "")
+        val stackLines = full.split('\n')
+            .filter { it.startsWith("at ") }
+            .take(2)
+            .joinToString("\n")
+        val notification = NotificationCompat.Builder(app, CHANNEL_ID)
+            .setContentTitle("تقرير عطل أذكاري")
+            .setContentText(head.take(120))
+            .setStyle(
+                NotificationCompat.BigTextStyle().bigText(
+                    head + "\n" + stackLines + "\n\n" +
+                        "التفاصيل الكاملة داخل التطبيق: الإعدادات › التشخيص."
+                )
+            )
+            .setSmallIcon(android.R.drawable.stat_notify_error)
+            .setAutoCancel(true)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .build()
+        manager.notify(NOTIFICATION_ID, notification)
     }
 
     /** آخر انهيار محفوظ (للعرض في إعدادات التشخيص). */
