@@ -3,6 +3,7 @@ package com.flc.azkari
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.provider.Settings
 import androidx.core.app.NotificationManagerCompat
 import com.ryanheise.audioservice.AudioServiceActivity
@@ -22,6 +23,33 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : AudioServiceActivity() {
 
     private var overlayChannel: MethodChannel? = null
+
+    /**
+     * هل النشاط ظاهر فعليًا (بين `onResume` و`onPause`)؟
+     *
+     * هذا هو حارس بدء الخدمة الأمامية: أندرويد 12+ يرفض `startForegroundService`
+     * إذا لم يكن التطبيق في المقدمة، والرفض أثناء الإقلاع البارد قد ينتهي بإغلاق
+     * التطبيق. لذلك لا نبدأ الخدمة إلا بعد ظهور النشاط وبضغط المستخدم.
+     */
+    @Volatile
+    private var overlayResumed = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // تسجيل انهيارات أصلي: إن انهار التطبيق مستقبلًا يظهر السبب الحقيقي
+        // (النوع + الرسالة + stack) في الإعدادات › التشخيص وفي logcat.
+        CrashRecorder.install(this)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        overlayResumed = true
+    }
+
+    override fun onPause() {
+        overlayResumed = false
+        super.onPause()
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -58,21 +86,37 @@ class MainActivity : AudioServiceActivity() {
         when (call.method) {
             "isPermissionGranted" -> result.success(canDrawOverlays())
             "requestPermission" -> result.success(openOverlayPermissionSettings())
-            "start" -> {
+            "start", "showNow" -> {
                 if (!canDrawOverlays()) {
                     result.success(false)
                     return
                 }
-                startOverlayService(call, ZikrOverlayService.ACTION_START)
-                result.success(true)
-            }
-            "showNow" -> {
-                if (!canDrawOverlays()) {
+                // الخدمة لا تبدأ إلا والنشاط ظاهر وبطلب صريح من المستخدم.
+                if (!overlayResumed) {
+                    ZikrOverlayBridge.emit(
+                        ZikrOverlayService.STATE_START_FAILED,
+                        "activity_not_resumed"
+                    )
                     result.success(false)
                     return
                 }
-                startOverlayService(call, ZikrOverlayService.ACTION_SHOW_NOW)
-                result.success(true)
+                val action = if (call.method == "showNow") {
+                    ZikrOverlayService.ACTION_SHOW_NOW
+                } else {
+                    ZikrOverlayService.ACTION_START
+                }
+                val started = try {
+                    startOverlayService(call, action)
+                    true
+                } catch (t: Throwable) {
+                    // فشل البدء يُعرض في الإعدادات ولا يُسقط التطبيق.
+                    ZikrOverlayBridge.emit(
+                        ZikrOverlayService.STATE_START_FAILED,
+                        t.javaClass.simpleName + ": " + (t.message ?: "")
+                    )
+                    false
+                }
+                result.success(started)
             }
             "configure" -> {
                 if (!ZikrOverlayService.isRunning) {
@@ -190,7 +234,9 @@ class MainActivity : AudioServiceActivity() {
             "lastDetail" to ZikrOverlayBridge.lastDetail,
             "notificationsEnabled" to notificationsEnabled,
             "manufacturer" to Build.MANUFACTURER,
-            "model" to Build.MODEL
+            "model" to Build.MODEL,
+            "activityResumed" to overlayResumed,
+            "lastCrash" to (CrashRecorder.lastCrashSummary(this) ?: "")
         ) + ZikrOverlayService.stats()
     }
 }

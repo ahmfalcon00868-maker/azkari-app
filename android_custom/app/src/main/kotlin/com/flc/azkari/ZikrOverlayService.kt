@@ -82,7 +82,15 @@ class ZikrOverlayService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         // أي بدء عبر startForegroundService يُلزمنا بـ startForeground فورًا.
-        ensureForeground()
+        if (!ensureForeground()) {
+            // فشل البدء (نوع الخدمة/الصلاحية/الإشعار): نُنهي الخدمة قبل انقضاء
+            // مهلة النظام، وإلا رمى النظام RemoteServiceException وقتل التطبيق
+            // كله — وهذا كان يُظهر «تم إغلاق التطبيق» بدل رسالة واضحة.
+            // السبب الحقيقي يصل إلى Dart كـ start_failed مع نص الاستثناء.
+            stopEverything("failed")
+            stopSelf(startId)
+            return START_NOT_STICKY
+        }
 
         val action = intent?.action
         if (action == ACTION_STOP) {
@@ -185,10 +193,30 @@ class ZikrOverlayService : Service() {
 
     // ─── الخدمة الأمامية والإشعار ───────────────────────────────
 
-    private fun ensureForeground() {
-        ensureChannel()
-        val notification = buildNotification(permissionGranted())
-        try {
+    /**
+     * يُحوّل الخدمة إلى خدمة أمامية بردًا وسلامًا.
+     *
+     * **الترتيب مقصود**: انظر تعليق `onStartCommand` — أي استثناء يتسلل من هنا
+     * (أو عدم استدعاء `startForeground` في المهلة) يُسقط عملية التطبيق بأكملها
+     * على أندرويد 12+، لا الخدمة فقط. لذا:
+     *  - بناء الإشعار داخل try (قد يرمي على إصدارات/أجهزة مختلفة).
+     *  - الفشل يُبلَّغ عنه نصًّا إلى Dart (`start_failed`) ثم تُنهى الخدمة فورًا.
+     *
+     * @return true إذا أصبحت الخدمة أمامية فعلًا.
+     */
+    private fun ensureForeground(): Boolean {
+        val notification = try {
+            ensureChannel()
+            buildNotification(permissionGranted())
+        } catch (t: Throwable) {
+            ZikrOverlayBridge.emit(
+                STATE_START_FAILED,
+                "notification " + t.javaClass.simpleName + ": " + (t.message ?: "")
+            )
+            recordEvent("notification_failed")
+            return false
+        }
+        return try {
             if (Build.VERSION.SDK_INT >= 34) {
                 startForeground(
                     NOTIFICATION_ID,
@@ -198,13 +226,14 @@ class ZikrOverlayService : Service() {
             } else {
                 startForeground(NOTIFICATION_ID, notification)
             }
+            true
         } catch (t: Throwable) {
             ZikrOverlayBridge.emit(
                 STATE_START_FAILED,
-                t.javaClass.simpleName + ": " + (t.message ?: "")
+                "startForeground " + t.javaClass.simpleName + ": " + (t.message ?: "")
             )
             recordEvent("foreground_failed")
-            stopEverything("failed")
+            false
         }
     }
 

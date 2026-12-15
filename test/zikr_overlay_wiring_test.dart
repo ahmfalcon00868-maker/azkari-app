@@ -198,4 +198,74 @@ void main() {
       expect(service.contains('ZikrItemsCodec.decode'), isTrue);
     });
   });
+
+  group('انهيار الإقلاع على Android 16: لا بدء تلقائي + مسار بدء محمي', () {
+    /// يستخرج جسم دالة من المصدر حتى بداية الدالة التالية على نفس المستوى.
+    String functionBody(String source, String signature) {
+      final start = source.indexOf(signature);
+      expect(start, greaterThanOrEqualTo(0), reason: 'الدالة موجودة: $signature');
+      final candidates = <int>[
+        source.indexOf('\n  Future<', start + signature.length),
+        source.indexOf('\n  void ', start + signature.length),
+      ].where((i) => i != -1).toList();
+      final end = candidates.isEmpty
+          ? source.length
+          : candidates.reduce((a, b) => a < b ? a : b);
+      return source.substring(start, end);
+    }
+
+    test('فتح التطبيق أو العودة للمقدمة لا يُشغّل الخدمة ولا يوقفها', () {
+      final body = functionBody(
+        mainDart,
+        'Future<void> _resumeFloatingOverlay() async {',
+      );
+      expect(body.contains('overlay.start('), isFalse,
+          reason: 'لا بدء تلقائي للخدمة الأمامية عند فتح التطبيق');
+      expect(body.contains('overlay.stop('), isFalse,
+          reason: 'لا إيقاف تلقائي عند فتح التطبيق');
+      // التشغيل بضغط صريح فقط، ومن خلال دالة مستقلة واضحة.
+      expect(mainDart.contains('Future<void> startFloatingService() async {'),
+          isTrue);
+      expect(body.contains('startFloatingService('), isFalse,
+          reason: 'دالة المزامنة لا تستدعي التشغيل');
+    });
+
+    test('النشاط يرفض بدء الخدمة قبل ظهوره ويُبلّغ بدل الانهيار', () {
+      expect(activity.contains('private var overlayResumed'), isTrue);
+      expect(activity.contains('override fun onResume'), isTrue);
+      expect(activity.contains('override fun onPause'), isTrue);
+      expect(activity.contains('activity_not_resumed'), isTrue);
+      expect(activity.contains('ZikrOverlayService.STATE_START_FAILED'), isTrue);
+      // الوراثة تبقى كما هي لخدمة الصوت.
+      expect(activity.contains('class MainActivity : AudioServiceActivity()'),
+          isTrue);
+    });
+
+    test('فشل startForeground يُنهي الخدمة نفسها بدل قتل التطبيق', () {
+      expect(service.contains('private fun ensureForeground(): Boolean'), isTrue);
+      expect(service.contains('if (!ensureForeground())'), isTrue);
+      expect(service.contains('stopSelf(startId)'), isTrue);
+      expect(service.contains('startId'), isTrue);
+      // بناء الإشعار داخل try أيضًا: قد يرمي قبل الوصول إلى startForeground.
+      expect(service.contains('recordEvent("notification_failed")'), isTrue);
+    });
+
+    test('الخدمة لم تعد تُشغّل نفسها من الخلفية', () {
+      expect(activity.contains('startForegroundService(intent)'), isTrue);
+      expect(service.contains('startForegroundService(intent)'), isFalse,
+          reason: 'الخدمة لا تُشغّل نفسها؛ التشغيل من النشاط فقط');
+      expect(activity.contains('startForegroundService(intent)'), isTrue);
+    });
+
+    test('مسجّل الانهيارات الأصلي موجود ويُعرض في التشخيص', () {
+      expect(
+        File('android_custom/app/src/main/kotlin/com/flc/azkari/CrashRecorder.kt')
+            .existsSync(),
+        isTrue,
+      );
+      expect(activity.contains('CrashRecorder.install(this)'), isTrue);
+      expect(activity.contains('"lastCrash"'), isTrue);
+      expect(mainDart.contains("diag['lastCrash']"), isTrue);
+    });
+  });
 }

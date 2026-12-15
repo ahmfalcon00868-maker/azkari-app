@@ -653,6 +653,14 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
 
   bool _overlayGranted = false;
   bool _overlayRunning = false;
+
+  /// الميزة مطلوبة (مفتاحها مفعّل) لكن الخدمة متوقفة — تُعرض دعوة صريحة
+  /// للتشغيل بدل تشغيلها تلقائيًا عند فتح التطبيق.
+  bool _overlayNeedsStart = false;
+
+  /// مسار بدأه المستخدم: ضغط «تجربة الآن» ← فُتحت شاشة الصلاحية ← عاد للتطبيق.
+  /// عندها فقط نُكمل التشغيل بعد منح الصلاحية (وليس عند فتح التطبيق).
+  bool _startAfterPermission = false;
   Map<String, Object?> _overlayDiag = <String, Object?>{};
   Timer? _saveDebounce;
   final ap.AudioPlayer _splashAudioPlayer = ap.AudioPlayer();
@@ -1256,9 +1264,15 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
     _resumeFloatingOverlay();
   }
 
-  /// يستأنف/يوقف الخدمة بحسب الإعدادات — **من التطبيق المفتوح فقط**.
+  /// مزامنة حالة الخدمة مع الواجهة — **قراءةً فقط، بلا تشغيل ولا إيقاف**.
   ///
-  /// لا يطلب صلاحية تلقائيًا هنا: طلب الصلاحية لا يكون إلا بضغط المستخدم.
+  /// ★ قاعدة أمان (سبب انهيار الإقلاع على Android 16):
+  /// فتح التطبيق أو عودته للمقدمة لا يُشغّل الخدمة ولا يوقفها إطلاقًا. بدء خدمة
+  /// أمامية أثناء الإقلاع البارد — قبل أن يصبح النشاط ظاهرًا فعليًا — يرفضه
+  /// أندرويد 12+ (`ForegroundServiceStartNotAllowedException`)، والفشل في تلك
+  /// اللحظة قد ينتهي بإغلاق التطبيق كله بدل إظهار رسالة.
+  /// التشغيل الآن لا يكون إلا بضغط المستخدم على مفتاح الخيار أو زر
+  /// «تشغيل الخدمة»، والنشاط ظاهر ومستأنَف.
   Future<void> _resumeFloatingOverlay() async {
     final overlay = ZikrOverlayService.instance;
     overlay.ensureHandler();
@@ -1271,23 +1285,47 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
       // لا نفتح شاشة الصلاحية تلقائيًا عند فتح التطبيق؛ الطلب بضغط المستخدم.
       permissionRequested: true,
     );
-    switch (action) {
-      case ZikrOverlayAction.stop:
-        await overlay.stop();
-        break;
-      case ZikrOverlayAction.start:
-        await overlay.start(
-          items: _floatingZikrItems(),
-          intervalMinutes: clampOverlayIntervalMinutes(floatingIntervalMinutes),
-          texts: _floatingOverlayTexts(),
-          showNow: false,
-        );
-        break;
-      case ZikrOverlayAction.requestPermission:
-      case ZikrOverlayAction.none:
-        break;
+    // لا ننفّذ action.start هنا أبدًا؛ نكتفي بإظهار أن الخدمة تحتاج تشغيلًا.
+    if (mounted) {
+      setState(() => _overlayNeedsStart = action == ZikrOverlayAction.start);
     }
     await _refreshOverlayDiag();
+  }
+
+  /// يُكمل تشغيلًا بدأه المستخدم قبل فتح شاشة الصلاحية (بعد منحها والعودة).
+  Future<void> _resumeUserInitiatedStart() async {
+    if (!_startAfterPermission) return;
+    final granted = await ZikrOverlayService.instance.isPermissionGranted();
+    if (!granted) return;
+    _startAfterPermission = false;
+    await startFloatingService();
+  }
+
+  /// تشغيل الخدمة بطلب صريح من المستخدم (النشاط ظاهر الآن).
+  ///
+  /// هذا هو المسار المقصود والمختبر للتشغيل: لا يُستدعى تلقائيًا عند الإقلاع.
+  Future<void> startFloatingService() async {
+    final overlay = ZikrOverlayService.instance;
+    overlay.ensureHandler();
+    final granted = await overlay.isPermissionGranted();
+    if (!granted) {
+      // لا صلاحية: نفتح شاشة الصلاحية بدل تشغيل خدمة لن تظهر شيئًا.
+      await showFloatingZikrNow();
+      return;
+    }
+    final ok = await overlay.start(
+      items: _floatingZikrItems(),
+      intervalMinutes: clampOverlayIntervalMinutes(floatingIntervalMinutes),
+      texts: _floatingOverlayTexts(),
+      showNow: false,
+    );
+    if (!ok) {
+      _overlayError = overlay.lastError ??
+          tr('تعذّر تشغيل خدمة الذكر العائم.', 'The floating zikr service could not start.',
+              'Yüzen zikir servisi başlatılamadı.');
+    }
+    await _refreshOverlayDiag();
+    if (mounted) setState(() => _overlayNeedsStart = !ok);
   }
 
   /// أحداث الخدمة: الصوت محكوم ببوابة القرآن، والأعطال تُعرض لا تُبتلع.
@@ -1379,6 +1417,7 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
       _overlayDiag = diag;
       _overlayGranted = granted;
       _overlayRunning = running;
+      _overlayNeedsStart = floatingEnabled && granted && !running;
       // لا نمسح رسالة عطل معروضة بسبب نجاح استدعاء آخر.
       if (lastError != null) _overlayError = lastError;
     });
@@ -1391,6 +1430,8 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
     final granted = await overlay.isPermissionGranted();
     if (!granted) {
       final opened = await overlay.requestPermission();
+      // إن فُتحت شاشة الصلاحية فسنُكمل التشغيل عند العودة (بضغط المستخدم أيضًا).
+      _startAfterPermission = opened;
       if (!opened) {
         _overlayError = tr(
             'تعذّر فتح شاشة الصلاحية. افتحها من إعدادات النظام: التطبيقات › أذكاري › الظهور فوق التطبيقات.',
@@ -1489,8 +1530,10 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       _pullTasbihFromWidget();
-      // العودة من شاشة الصلاحية: نعيد التحقق الفعلي ثم نشغّل إن مُنحت.
+      // العودة من شاشة الصلاحية: نتحقق من الحالة فقط (بلا تشغيل تلقائي)،
+      // ثم نُكمل المسار الذي بدأه المستخدم بنفسه إن كان معلّقًا.
       _resumeFloatingOverlay();
+      _resumeUserInitiatedStart();
     }
   }
 
@@ -1962,8 +2005,13 @@ class _MainShellScreenState extends State<MainShellScreen>
             ? s.tr('الخدمة تعمل — سيظهر الذكر حسب المدة',
                 'Service running — the zikr will appear on schedule',
                 'Servis çalışıyor — zikir aralıkla görünecek')
-            : s.tr('الخدمة متوقفة', 'Service is stopped', 'Servis durdu');
+            : s._overlayNeedsStart
+                ? s.tr('الخدمة متوقفة — اضغط «تشغيل الخدمة» لتعود',
+                    'Service stopped — tap "Start service" to resume',
+                    'Servis durdu — sürdürmek için "Servisi başlat"a dokunun')
+                : s.tr('الخدمة متوقفة', 'Service is stopped', 'Servis durdu');
     final diag = s._overlayDiag;
+    final lastCrash = diag['lastCrash'];
     final notificationsText = diag['notificationsEnabled'] == false
         ? s.tr('الإشعارات مطفأة', 'notifications off', 'bildirimler kapalı')
         : s.tr('الإشعارات مفعّلة', 'notifications on', 'bildirimler açık');
@@ -2044,6 +2092,15 @@ class _MainShellScreenState extends State<MainShellScreen>
                   ?.withOpacity(0.8),
             ),
           ),
+          if (lastCrash is String && lastCrash.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(
+              s.tr('آخر انهيار مسجَّل: ', 'Last recorded crash: ',
+                      'Kaydedilen son çökme: ') +
+                  lastCrash,
+              style: const TextStyle(fontSize: 10, color: Color(0xFFF87171)),
+            ),
+          ],
           if (diagLine != null) ...[
             const SizedBox(height: 6),
             Text(
@@ -2070,6 +2127,15 @@ class _MainShellScreenState extends State<MainShellScreen>
                   icon: const Icon(Icons.open_in_new_rounded, size: 15),
                   label: Text(
                     s.tr('فتح الصلاحية', 'Open permission', 'İzni aç'),
+                    style: const TextStyle(fontSize: 11),
+                  ),
+                ),
+              if (granted && !running)
+                FilledButton.icon(
+                  onPressed: () => s.startFloatingService(),
+                  icon: const Icon(Icons.play_circle_fill_rounded, size: 15),
+                  label: Text(
+                    s.tr('تشغيل الخدمة', 'Start service', 'Servisi başlat'),
                     style: const TextStyle(fontSize: 11),
                   ),
                 ),
