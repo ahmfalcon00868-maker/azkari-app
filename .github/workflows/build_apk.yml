@@ -17,6 +17,10 @@ on:
         description: 'معرّف تشغيل سابق لاستخدام الـ APK منه (اتركه فارغًا لبناء جديد)'
         type: string
         default: ''
+      diagnose_api:
+        description: 'تقييد تشخيص المحاكي على API واحد (مثال: 36) — اتركه فارغًا للجميع'
+        type: string
+        default: ''
 
 # صلاحية قراءة فقط: هذا المسار لا يستطيع نشر Release أو تعديل الإصدارات إطلاقاً.
 permissions:
@@ -572,7 +576,9 @@ jobs:
   # ===========================================================================
   startup-diagnosis:
     needs: build-android-apk
-    if: always() && github.event_name == 'workflow_dispatch' && inputs.diagnose_emulators
+    if: >-
+      always() && github.event_name == 'workflow_dispatch' && inputs.diagnose_emulators &&
+      (inputs.diagnose_api == '' || matrix.api == inputs.diagnose_api)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
