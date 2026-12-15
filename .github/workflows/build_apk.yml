@@ -21,6 +21,10 @@ on:
         description: 'تقييد تشخيص المحاكي على API واحد (مثال: 36) — اتركه فارغًا للجميع'
         type: string
         default: ''
+      reproduce_overlay_start:
+        description: 'إعادة إنتاج حالة «الميزة مفعّلة» على Android 16 والتقاط الانهيار (Stack Trace)'
+        type: boolean
+        default: false
 
 # صلاحية قراءة فقط: هذا المسار لا يستطيع نشر Release أو تعديل الإصدارات إطلاقاً.
 permissions:
@@ -819,3 +823,155 @@ jobs:
           name: startup-diagnosis-api${{ matrix.api }}
           path: diag-api${{ matrix.api }}
           if-no-files-found: warn
+
+  # ===========================================================================
+  # إعادة إنتاج انهيار بدء التشغيل على Android 16 بحالة المستخدم الحقيقية:
+  # صلاحية «الظهور فوق التطبيقات» ممنوحة + مفتاح الذكر العائم محفوظ كـ true.
+  # المهمة تُثبّت الـ APK، تزرع الحالة، ثم تفتح التطبيق فتحًا باردًا وتلتقط
+  # أول FATAL EXCEPTION وسجل النظام كاملًا كتعليقات يمكن قراءتها بلا تنزيل.
+  # لا تنشر ولا تعدّل الإصدار — تشخيص فقط.
+  # ===========================================================================
+  overlay-start-repro:
+    name: Diagnose overlay start state (API 36)
+    needs: [build-android-apk]
+    if: always() && github.event_name == 'workflow_dispatch' && inputs.reproduce_overlay_start
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the shipped APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          pattern: Azkari-*
+          path: dist
+          merge-multiple: true
+          run-id: ${{ inputs.apk_run_id || github.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Prepare APK
+        run: |
+          set -euo pipefail
+          ls -la dist
+          f=$(find dist -type f -name '*.apk' | head -1)
+          if [ -z "$f" ]; then f=$(find dist -type f | head -1); fi
+          cp "$f" startup.apk
+          echo "::notice::repro apk=$f sha=$(sha256sum startup.apk | cut -d' ' -f1) bytes=$(stat -c%s startup.apk)"
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Boot API 36, seed overlay state, cold start, capture crash
+        shell: bash
+        run: |
+          set +e
+          API=36
+          TARGET=google_apis
+          OUT=repro-api36
+          mkdir -p "$OUT"
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          SDKM=$(ls "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1)
+          AVDM=$(ls "$SDK"/cmdline-tools/*/bin/avdmanager 2>/dev/null | head -1)
+          IMG="system-images;android-${API};${TARGET};x86_64"
+          "$SDKM" --install "$IMG" "platforms;android-${API}" emulator platform-tools > "$OUT/sdkmanager.txt" 2>&1
+          echo "::notice::sdkmanager rc=$?"
+          EMU=$(ls "$SDK"/emulator/emulator 2>/dev/null | head -1)
+          if [ -z "$EMU" ]; then echo "::error::emulator binary missing"; exit 1; fi
+          ADB="$SDK/platform-tools/adb"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "no" | "$AVDM" create avd -n "repro$API" -k "$IMG" --device pixel --force > "$OUT/avdmanager.txt" 2>&1
+          nohup "$EMU" -avd "repro$API" -no-window -no-snapshot -noaudio -no-boot-anim \
+            -gpu swiftshader_indirect -camera-back none -camera-front none \
+            -memory 2048 -port 5554 > "$OUT/emulator.log" 2>&1 &
+          "$ADB" start-server >/dev/null 2>&1
+          SERIAL=""
+          for i in $(seq 1 60); do
+            SERIAL=$("$ADB" devices 2>/dev/null | awk 'NR>1 && $2=="device" {print $1; exit}')
+            [ -n "$SERIAL" ] && break
+            sleep 3
+          done
+          if [ -z "$SERIAL" ]; then echo "::error::no adb device"; tail -c 900 "$OUT/emulator.log"; exit 1; fi
+          echo "::notice::serial=$SERIAL"
+          for i in $(seq 1 120); do
+            BOOT=$("$ADB" -s "$SERIAL" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+            [ "$BOOT" = "1" ] && break
+            sleep 5
+          done
+          echo "::notice::boot_completed=${BOOT:-none}"
+
+          "$ADB" -s "$SERIAL" install -r startup.apk > "$OUT/install.txt" 2>&1
+          echo "::notice::install=$(tail -c 200 "$OUT/install.txt" | tr '\n' ' ')"
+
+          # ── زرع حالة المستخدم: الصلاحية + المفتاح ──────────────────────────
+          for perm in android.permission.POST_NOTIFICATIONS android.permission.RECORD_AUDIO; do
+            "$ADB" -s "$SERIAL" shell pm grant com.flc.azkari "$perm" >/dev/null 2>&1
+          done
+          "$ADB" -s "$SERIAL" shell appops set com.flc.azkari SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1
+          echo "::notice::appops overlay=$("$ADB" -s "$SERIAL" shell appops get com.flc.azkari SYSTEM_ALERT_WINDOW 2>&1 | tr -d '\r' | head -1)"
+
+          "$ADB" -s "$SERIAL" root > "$OUT/root.txt" 2>&1
+          sleep 4
+          "$ADB" -s "$SERIAL" wait-for-device
+          UID_LINE=$("$ADB" -s "$SERIAL" shell dumpsys package com.flc.azkari 2>/dev/null | grep -m1 'userId=' | tr -d ' \r')
+          UID_NUM=$(echo "$UID_LINE" | sed 's/.*userId=\([0-9]*\).*/\1/')
+          echo "::notice::uid=${UID_NUM:-unknown} ($UID_LINE)"
+          cat > "$OUT/prefs.xml" <<'XML'
+          <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+          <map>
+              <boolean name="flutter.floatingEnabled" value="true" />
+              <int name="flutter.floatingIntervalMinutes" value="5" />
+          </map>
+          XML
+          "$ADB" -s "$SERIAL" push "$OUT/prefs.xml" /data/local/tmp/prefs.xml > /dev/null 2>&1
+          "$ADB" -s "$SERIAL" shell "mkdir -p /data/data/com.flc.azkari/shared_prefs /data/data/com.flc.azkari/files"
+          "$ADB" -s "$SERIAL" shell "cp /data/local/tmp/prefs.xml /data/data/com.flc.azkari/shared_prefs/FlutterSharedPreferences.xml"
+          if [ -n "$UID_NUM" ]; then
+            "$ADB" -s "$SERIAL" shell "chown -R $UID_NUM:$UID_NUM /data/data/com.flc.azkari"
+          fi
+          "$ADB" -s "$SERIAL" shell "chmod -R 771 /data/data/com.flc.azkari; chmod 660 /data/data/com.flc.azkari/shared_prefs/FlutterSharedPreferences.xml"
+          "$ADB" -s "$SERIAL" shell "restorecon -R /data/data/com.flc.azkari" > /dev/null 2>&1
+          echo "::notice::prefs seeded=$("$ADB" -s "$SERIAL" shell "grep -c floatingEnabled /data/data/com.flc.azkari/shared_prefs/FlutterSharedPreferences.xml" 2>&1 | tr -d '\r')"
+
+          # ── فتح بارد مع الحالة المزروعة ───────────────────────────────────
+          "$ADB" -s "$SERIAL" logcat -c > /dev/null 2>&1
+          "$ADB" -s "$SERIAL" logcat -b crash -c > /dev/null 2>&1
+          "$ADB" -s "$SERIAL" shell am start -W -n com.flc.azkari/.MainActivity > "$OUT/launch.txt" 2>&1
+          echo "::notice::launch=$(grep -E 'Status|Error|Warning' "$OUT/launch.txt" | head -3 | tr '\n' ' ' | cut -c1-300)"
+          sleep 20
+          PID20=$("$ADB" -s "$SERIAL" shell pidof com.flc.azkari 2>/dev/null | tr -d '\r')
+          sleep 25
+          PID45=$("$ADB" -s "$SERIAL" shell pidof com.flc.azkari 2>/dev/null | tr -d '\r')
+          "$ADB" -s "$SERIAL" shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' > "$OUT/focus.txt"
+          "$ADB" -s "$SERIAL" logcat -d -b crash -v threadtime > "$OUT/crash.txt" 2>&1
+          "$ADB" -s "$SERIAL" logcat -d -v threadtime > "$OUT/full.txt" 2>&1
+          "$ADB" -s "$SERIAL" exec-out screencap > "$OUT/screen.raw" 2>/dev/null
+          echo "::notice::pid_after_20s=${PID20:-DEAD} pid_after_45s=${PID45:-DEAD}"
+          echo "::notice::focus=$(tr '\n' ' ' < "$OUT/focus.txt" | tr -s ' ' | cut -c1-300)"
+
+          # ── طباعة أول FATAL EXCEPTION مع الـ stack trace ───────────────────
+          SRC="$OUT/full.txt"
+          if ! grep -qa 'FATAL EXCEPTION' "$SRC"; then SRC="$OUT/crash.txt"; fi
+          LINE=$(grep -an 'FATAL EXCEPTION' "$SRC" | head -1 | cut -d: -f1)
+          if [ -n "$LINE" ]; then
+            echo "::error::FATAL EXCEPTION found at line $LINE of $(basename "$SRC")"
+            sed -n "${LINE},$((LINE+55))p" "$SRC" | sed 's/::/-/g' | while IFS= read -r l; do
+              echo "::error::fatal $l"
+            done
+          else
+            echo "::notice::no FATAL EXCEPTION on this cold start"
+          fi
+
+          # ── سطور النظام المفتاحية (FGS / security / service) ───────────────
+          grep -aE 'RemoteServiceException|ForegroundServiceDidNotStart|MissingForegroundServiceType|ForegroundServiceStartNotAllowed|SecurityException|ZikrOverlayService|ZikrOverlayBridge|AndroidRuntime|ANR in com.flc.azkari|FATAL' "$OUT/full.txt" | tail -60 | sed 's/::/-/g' | while IFS= read -r l; do
+            echo "::warning::sys $l"
+          done
+
+          # ── هل ظهرت النافذة؟ ────────────────────────────────────────────────
+          "$ADB" -s "$SERIAL" shell dumpsys window windows 2>/dev/null | grep -a 'AzkariZikrOverlay' | head -3 > "$OUT/overlaywindow.txt"
+          echo "::notice::overlay_window=$(tr '\n' ' ' < "$OUT/overlaywindow.txt" | cut -c1-200)"
+          "$ADB" -s "$SERIAL" shell dumpsys activity services com.flc.azkari 2>/dev/null | grep -aE 'ZikrOverlayService|ServiceRecord' | head -5 > "$OUT/services.txt"
+          echo "::notice::services=$(tr '\n' ' ' < "$OUT/services.txt" | cut -c1-300)"
