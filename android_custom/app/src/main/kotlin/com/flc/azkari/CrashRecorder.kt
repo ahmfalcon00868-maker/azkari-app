@@ -27,6 +27,9 @@ import java.util.Locale
  */
 object CrashRecorder {
 
+    /** قناة Flutter لقراءة/نسخ/مسح تقرير العطل من داخل التطبيق. */
+    const val CHANNEL = "com.flc.azkari/crash"
+
     private const val TAG = "AzkariCrash"
     private const val PREFS = "azkari_crash_state"
     private const val KEY_LAST = "lastCrash"
@@ -123,10 +126,10 @@ object CrashRecorder {
             channel.description = "يظهر مرة واحدة عند انهيار التطبيق ليساعد على إصلاحه"
             manager.createNotificationChannel(channel)
         }
-        val head = error.javaClass.simpleName + ": " + (error.message ?: "")
+        val head = describe(error)
         val stackLines = full.split('\n')
             .filter { it.startsWith("at ") }
-            .take(2)
+            .take(6)
             .joinToString("\n")
         val notification = NotificationCompat.Builder(app, CHANNEL_ID)
             .setContentTitle("تقرير عطل أذكاري")
@@ -157,24 +160,52 @@ object CrashRecorder {
         }
     }
 
-    /** سطران مختصران للعرض داخل التطبيق: النوع والرسالة وأول إطار. */
+    /**
+     * سطر مختصر للعرض داخل التطبيق: النوع والرسالة، ثم `Caused by` (وهو السبب
+     * الحقيقي في أخطاء المستقبلات: `Unable to start receiver` لا يحمل السبب في
+     * رسالته)، ثم أول إطار من كود التطبيق مع اسم الملف ورقم السطر.
+     */
     fun lastCrashSummary(context: Context): String? {
         val full = lastCrash(context) ?: return null
         val lines = full.split('\n')
         val exception = lines.firstOrNull { it.startsWith("exception: ") }
-        var firstFrame: String? = null
+        val causes = lines.filter { it.startsWith("caused_by[") }
+        var appFrame: String? = null
+        var anyFrame: String? = null
         val stackStart = lines.indexOf("stack:")
         if (stackStart >= 0) {
             for (i in stackStart + 1 until lines.size) {
                 val line = lines[i].trim()
-                if (line.startsWith("at ")) {
-                    firstFrame = line
+                if (!line.startsWith("at ")) continue
+                if (anyFrame == null) anyFrame = line
+                if (line.contains("com.flc.azkari")) {
+                    appFrame = line
                     break
                 }
             }
         }
         val head = (exception ?: lines.firstOrNull() ?: "").removePrefix("exception: ")
-        return if (firstFrame == null) head else head + " @ " + firstFrame.removePrefix("at ")
+        val builder = StringBuilder(head)
+        causes.take(2).forEach { cause ->
+            builder.append(" ← ").append(cause.substringAfter("]: "))
+        }
+        val frame = (appFrame ?: anyFrame)?.removePrefix("at ")
+        if (frame != null) builder.append(" @ ").append(frame)
+        return builder.toString()
+    }
+
+    /** وصف مختصر لسلسلة الاستثناءات (النوع + الرسالة) مع أسبابها. */
+    private fun describe(error: Throwable): String {
+        val builder = StringBuilder(error.javaClass.simpleName + ": " + (error.message ?: ""))
+        var cause: Throwable? = error.cause
+        var depth = 0
+        while (cause != null && depth < 2) {
+            builder.append(" ← ").append(cause.javaClass.simpleName)
+                .append(": ").append(cause.message ?: "")
+            cause = cause.cause
+            depth++
+        }
+        return builder.toString()
     }
 
     fun clear(context: Context) {

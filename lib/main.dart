@@ -39,6 +39,7 @@ import 'services/khushu_service.dart';
 import 'services/notification_service.dart';
 import 'services/zikr_overlay_policy.dart';
 import 'services/zikr_overlay_service.dart';
+import 'services/crash_report_service.dart';
 import 'services/cloud_sync_service.dart';
 import 'services/update_service.dart';
 import 'screens/sha7nawy_payment_screen.dart';
@@ -658,6 +659,10 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
   /// للتشغيل بدل تشغيلها تلقائيًا عند فتح التطبيق.
   bool _overlayNeedsStart = false;
 
+  /// مختصر آخر عطل أصلي مسجَّل (يُقرأ من الطبقة الأصلية، لا يُبتلع).
+  String? _crashSummary;
+  bool _crashLoaded = false;
+
   /// مسار بدأه المستخدم: ضغط «تجربة الآن» ← فُتحت شاشة الصلاحية ← عاد للتطبيق.
   /// عندها فقط نُكمل التشغيل بعد منح الصلاحية (وليس عند فتح التطبيق).
   bool _startAfterPermission = false;
@@ -1262,6 +1267,48 @@ class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
     overlay.ensureHandler();
     _overlaySub = overlay.events.listen(_onOverlayEvent);
     _resumeFloatingOverlay();
+    loadCrashReport();
+  }
+
+  /// يقرأ مختصر آخر عطل أصلي لعرضه في الإعدادات.
+  Future<void> loadCrashReport() async {
+    final summary = await CrashReportService.instance.summary();
+    if (!mounted) return;
+    setState(() {
+      _crashSummary = summary;
+      _crashLoaded = true;
+    });
+  }
+
+  /// ينسخ **النص الكامل** (مع Caused by وكل الـ stack واسم الملف والسطر).
+  Future<void> copyCrashReport() async {
+    final text = await CrashReportService.instance.last();
+    if (!mounted) return;
+    if (text == null || text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(tr('لا يوجد تقرير عطل محفوظ.',
+              'No crash report is stored.', 'Kayıtlı çökme raporu yok.')),
+        ),
+      );
+      return;
+    }
+    await Clipboard.setData(ClipboardData(text: text));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(tr(
+            'نُسخ تقرير العطل كاملًا — ألصقه في المحادثة.',
+            'The full crash report was copied — paste it in the chat.',
+            'Tam çökme raporu kopyalandı — sohbete yapıştırın.')),
+      ),
+    );
+  }
+
+  Future<void> clearCrashReport() async {
+    await CrashReportService.instance.clear();
+    if (!mounted) return;
+    setState(() => _crashSummary = null);
   }
 
   /// مزامنة حالة الخدمة مع الواجهة — **قراءةً فقط، بلا تشغيل ولا إيقاف**.
@@ -4871,6 +4918,41 @@ class _MainShellScreenState extends State<MainShellScreen>
                   child: _buildOverlayStatusCard(s),
                 ),
               ],
+              ListTile(
+                leading: const Icon(Icons.bug_report_outlined, size: 20),
+                title: Text(
+                  s.tr('تقرير آخر عطل', 'Last crash report',
+                      'Son çökme raporu'),
+                  style: const TextStyle(fontSize: 13),
+                ),
+                subtitle: Text(
+                  s._crashSummary ??
+                      (s._crashLoaded
+                          ? s.tr('لا يوجد عطل مسجَّل', 'No crash recorded',
+                              'Kayıtlı çökme yok')
+                          : s.tr('جارٍ القراءة…', 'Loading…', 'Yükleniyor…')),
+                  style: const TextStyle(fontSize: 10),
+                  maxLines: 4,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                trailing: Wrap(
+                  spacing: 0,
+                  children: [
+                    IconButton(
+                      tooltip: s.tr('نسخ التقرير كاملًا', 'Copy full report',
+                          'Tam raporu kopyala'),
+                      icon: const Icon(Icons.copy_all_rounded, size: 18),
+                      onPressed: () => s.copyCrashReport(),
+                    ),
+                    IconButton(
+                      tooltip: s.tr('مسح التقرير', 'Clear report',
+                          'Raporu temizle'),
+                      icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                      onPressed: () => s.clearCrashReport(),
+                    ),
+                  ],
+                ),
+              ),
               const Divider(height: 1),
               if (s.appLang == 'ar') ...[
                 SwitchListTile(

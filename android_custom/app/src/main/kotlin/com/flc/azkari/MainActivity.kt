@@ -23,6 +23,7 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : AudioServiceActivity() {
 
     private var overlayChannel: MethodChannel? = null
+    private var crashChannel: MethodChannel? = null
 
     /**
      * هل النشاط ظاهر فعليًا (بين `onResume` و`onPause`)؟
@@ -59,6 +60,24 @@ class MainActivity : AudioServiceActivity() {
         )
         overlayChannel = channel
         ZikrOverlayBridge.channel = channel
+
+        // قناة تقارير الأعطال: تتيح نسخ الـ stack الكامل من داخل التطبيق.
+        val crash = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            CrashRecorder.CHANNEL
+        )
+        crashChannel = crash
+        crash.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "last" -> result.success(CrashRecorder.lastCrash(this) ?: "")
+                "summary" -> result.success(CrashRecorder.lastCrashSummary(this) ?: "")
+                "clear" -> {
+                    CrashRecorder.clear(this)
+                    result.success(true)
+                }
+                else -> result.notImplemented()
+            }
+        }
         channel.setMethodCallHandler { call, result ->
             try {
                 handleOverlayCall(call, result)
@@ -73,6 +92,8 @@ class MainActivity : AudioServiceActivity() {
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        crashChannel?.setMethodCallHandler(null)
+        crashChannel = null
         val existing = overlayChannel
         existing?.setMethodCallHandler(null)
         if (ZikrOverlayBridge.channel === existing) {

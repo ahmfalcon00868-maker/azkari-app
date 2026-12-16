@@ -6,10 +6,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.widget.RemoteViews
-
-import es.antonborri.home_widget.HomeWidgetLaunchIntent
 
 /** ويدجت «آية اليوم وورد الأذكار»: آية + حالة أذكار الصباح/المساء. */
 class AyahWidgetProvider : AppWidgetProvider() {
@@ -63,11 +60,10 @@ class AyahWidgetProvider : AppWidgetProvider() {
             if (evening) "المساء: تم" else "المساء: لم يتم"
         )
 
-        val openPending = HomeWidgetLaunchIntent.getActivity(
-            context,
-            MainActivity::class.java,
-            Uri.parse("azkari://azkar")
-        )
+        // لا نستخدم HomeWidgetLaunchIntent.getActivity: تُمرّر ActivityOptions
+        // بخيار pendingIntentBackgroundActivityStartMode فيرفضه أندرويد 14+
+        // ويُسقط المستقبل (Unable to start receiver). التفاصيل في WidgetLaunchIntents.
+        val openPending = WidgetLaunchIntents.openApp(context, "azkari://azkar")
         views.setOnClickPendingIntent(R.id.widget_root, openPending)
 
         manager.updateAppWidget(widgetId, views)

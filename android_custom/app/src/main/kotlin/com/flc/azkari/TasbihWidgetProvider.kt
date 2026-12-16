@@ -6,10 +6,8 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.widget.RemoteViews
 
-import es.antonborri.home_widget.HomeWidgetLaunchIntent
 
 /** ويدجت «السبحة والذكر السريع»: ذكر متجدد + عداد يزيد من الشاشة الرئيسية. */
 class TasbihWidgetProvider : AppWidgetProvider() {
@@ -115,11 +113,8 @@ class TasbihWidgetProvider : AppWidgetProvider() {
         )
         views.setOnClickPendingIntent(R.id.widget_zikr_text, nextPending)
 
-        val openPending = HomeWidgetLaunchIntent.getActivity(
-            context,
-            MainActivity::class.java,
-            Uri.parse("azkari://tasbih")
-        )
+        // نفس علّة home_widget 0.6.0 على أندرويد 14+ — التفاصيل في WidgetLaunchIntents.
+        val openPending = WidgetLaunchIntents.openApp(context, "azkari://tasbih", 4102)
         views.setOnClickPendingIntent(R.id.widget_title, openPending)
         views.setOnClickPendingIntent(R.id.widget_root, openPending)
 
