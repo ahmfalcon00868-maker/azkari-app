@@ -25,6 +25,10 @@ on:
         description: 'إعادة إنتاج حالة «الميزة مفعّلة» على Android 16 والتقاط الانهيار (Stack Trace)'
         type: boolean
         default: false
+      widget_repro:
+        description: 'تشخيص مستقبل ويدجت الآية: إطلاق APPWIDGET_UPDATE مع stack كامل من CrashRecorder'
+        type: boolean
+        default: false
       previous_apk_run_id:
         description: 'معرّف تشغيل نسخة أقدم تُثبَّت أولًا ثم تُحدَّث (سيناريو الترقية فوق بيانات محفوظة)'
         type: string
@@ -1063,3 +1067,168 @@ jobs:
         with:
           name: repro-api36-logs
           path: repro-api36/
+
+  # ===========================================================================
+  # تشخيص مستقبل ويدجت الآية (AyahWidgetProvider) على Android 16:
+  # 1) يفرّغ تعريف الـ receiver من مانيفست الـ APK المنشور نفسه (aapt2 xmltree).
+  # 2) يفتح التطبيق، ثم يُطلق APPWIDGET_UPDATE مباشرة إلى المستقبل مع appWidgetIds،
+  #    فيُنفَّذ onReceive/onUpdate/render فعليًا (لا يكفي وجود التطبيق بلا ويدجت).
+  # 3) يلتقط سجل CrashRecorder (وسم AzkariCrash) = أول FATAL كاملًا مع Caused by
+  #    والملف والسطر، ويرسله في تعليق واحد قابل للقراءة.
+  # تشخيص فقط: لا نشر ولا دمج ولا تغيير إصدار.
+  # ===========================================================================
+  widget-receiver-diagnosis:
+    name: Diagnose widget receiver (API 36)
+    needs: [build-android-apk]
+    if: always() && github.event_name == 'workflow_dispatch' && inputs.widget_repro
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          pattern: Azkari-*
+          path: dist
+          merge-multiple: true
+          run-id: ${{ inputs.apk_run_id || github.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Prepare APK and dump shipped receiver declarations
+        run: |
+          set -euo pipefail
+          f=$(find dist -type f -name '*.apk' | head -1)
+          cp "$f" startup.apk
+          echo "::notice::widget repro apk=$f sha=$(sha256sum startup.apk | cut -d' ' -f1) bytes=$(stat -c%s startup.apk)"
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          AAPT=$(ls "$SDK"/build-tools/*/aapt2 2>/dev/null | tail -1)
+          if [ -z "$AAPT" ]; then
+            echo 'y' | "$SDK/cmdline-tools/latest/bin/sdkmanager" --install "build-tools;34.0.0" > /dev/null 2>&1 || true
+            AAPT=$(ls "$SDK"/build-tools/*/aapt2 2>/dev/null | tail -1)
+          fi
+          "$AAPT" dump xmltree startup.apk --file AndroidManifest.xml > manifest-tree.txt 2>&1 || true
+          echo "manifest-tree lines: $(wc -l < manifest-tree.txt)"
+          grep -n -B 3 -A 12 'AyahWidgetProvider' manifest-tree.txt > receiver-block.txt 2>&1 || true
+          echo "receiver block lines: $(wc -l < receiver-block.txt)"
+          {
+            echo '=== shipped manifest: AyahWidgetProvider ==='
+            cat receiver-block.txt
+          } > manifest-report.txt
+          python3 - <<'PY'
+          import pathlib
+          body = pathlib.Path('manifest-report.txt').read_text(errors='replace')
+          msg = body.replace('%', '%25').replace('\r', '').replace('\n', '%0A')
+          print('::error::WIDGET_MANIFEST ' + msg[:30000])
+          PY
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Boot API 36 and trigger the widget receiver
+        shell: bash
+        run: |
+          set +e
+          API=36
+          OUT=widget-api36
+          mkdir -p "$OUT"
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          SDKM=$(ls "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1)
+          AVDM=$(ls "$SDK"/cmdline-tools/*/bin/avdmanager 2>/dev/null | head -1)
+          IMG="system-images;android-${API};google_apis;x86_64"
+          "$SDKM" --install "$IMG" "platforms;android-${API}" emulator platform-tools > "$OUT/sdkmanager.txt" 2>&1
+          EMU=$(ls "$SDK"/emulator/emulator 2>/dev/null | head -1)
+          if [ -z "$EMU" ]; then echo "::error::emulator binary missing"; exit 1; fi
+          ADB="$SDK/platform-tools/adb"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "no" | "$AVDM" create avd -n "widget$API" -k "$IMG" --device pixel --force > "$OUT/avdmanager.txt" 2>&1
+          nohup "$EMU" -avd "widget$API" -no-window -no-snapshot -noaudio -no-boot-anim \
+            -gpu swiftshader_indirect -camera-back none -camera-front none \
+            -memory 2048 -port 5554 > "$OUT/emulator.log" 2>&1 &
+          "$ADB" start-server >/dev/null 2>&1
+          SERIAL=""
+          for i in $(seq 1 60); do
+            SERIAL=$("$ADB" devices 2>/dev/null | awk 'NR>1 && $2=="device" {print $1; exit}')
+            [ -n "$SERIAL" ] && break
+            sleep 3
+          done
+          if [ -z "$SERIAL" ]; then echo "::error::no adb device"; tail -c 900 "$OUT/emulator.log"; exit 1; fi
+          A() { "$ADB" -s "$SERIAL" "$@"; }
+          for i in $(seq 1 120); do
+            BOOT=$(A shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+            [ "$BOOT" = "1" ] && break
+            sleep 5
+          done
+
+          A install -r startup.apk > "$OUT/install.txt" 2>&1
+          echo "::notice::install=$(tail -c 120 "$OUT/install.txt" | tr '\n' ' ')"
+          for perm in android.permission.POST_NOTIFICATIONS android.permission.RECORD_AUDIO; do
+            A shell pm grant com.flc.azkari "$perm" >/dev/null 2>&1
+          done
+
+          # فتح التطبيق مرة: يُنشئ مجلد البيانات ويبدأ CrashRecorder.
+          A shell am start -W -n com.flc.azkari/.MainActivity > "$OUT/launch.txt" 2>&1
+          sleep 25
+          PID0=$(A shell pidof com.flc.azkari 2>/dev/null | tr -d '\r')
+          echo "::notice::pid_before=$PID0"
+
+          # (1) APPWIDGET_UPDATE مباشرة إلى مستقبل الآية مع معرّف ويدجت.
+          A logcat -c > /dev/null 2>&1
+          A logcat -b crash -c > /dev/null 2>&1
+          A shell am broadcast -a android.appwidget.action.APPWIDGET_UPDATE -n com.flc.azkari/.AyahWidgetProvider --eia appWidgetIds 1 > "$OUT/bc-ayah.txt" 2>&1
+          sleep 8
+          PID1=$(A shell pidof com.flc.azkari 2>/dev/null | tr -d '\r')
+          A logcat -d -v threadtime > "$OUT/log-ayah.txt" 2>&1
+          A logcat -d -b crash -v threadtime > "$OUT/crash-ayah.txt" 2>&1
+          echo "::notice::ayah_bc=$(tr '\n' ' ' < "$OUT/bc-ayah.txt" | cut -c1-160) pid_after_ayah=${PID1:-DEAD}"
+
+          # (2) نفس الاختبار لويدجت التسبيح (للفصل بين العطلين).
+          A logcat -c > /dev/null 2>&1
+          A shell am broadcast -a android.appwidget.action.APPWIDGET_UPDATE -n com.flc.azkari/.TasbihWidgetProvider --eia appWidgetIds 1 > "$OUT/bc-tasbih.txt" 2>&1
+          sleep 8
+          PID2=$(A shell pidof com.flc.azkari 2>/dev/null | tr -d '\r')
+          A logcat -d -v threadtime > "$OUT/log-tasbih.txt" 2>&1
+          echo "::notice::tasbih_bc=$(tr '\n' ' ' < "$OUT/bc-tasbih.txt" | cut -c1-160) pid_after_tasbih=${PID2:-DEAD}"
+
+          # تقرير واحد: أول FATAL كامل مع Caused by + سطور الملف/السطر.
+          {
+            echo "== widget repro sha=$(sha256sum startup.apk | cut -d' ' -f1) =="
+            echo "pid_before=${PID0:-DEAD} pid_after_ayah=${PID1:-DEAD} pid_after_tasbih=${PID2:-DEAD}"
+            echo "== broadcast ayah =="
+            tr '\n' ' ' < "$OUT/bc-ayah.txt" | cut -c1-300
+            echo
+            echo "== CrashRecorder stack (AzkariCrash) =="
+            grep -a 'AzkariCrash' "$OUT/log-ayah.txt" | sed 's/^.*AzkariCrash *: //' | head -90
+            echo "== crash buffer =="
+            if [ -s "$OUT/crash-ayah.txt" ]; then head -70 "$OUT/crash-ayah.txt"; else echo "(empty)"; fi
+            echo "== FATAL in main log =="
+            LINE=$(grep -an 'FATAL EXCEPTION' "$OUT/log-ayah.txt" | head -1 | cut -d: -f1)
+            if [ -n "$LINE" ]; then sed -n "${LINE},$((LINE+60))p" "$OUT/log-ayah.txt"; else echo "(none)"; fi
+            echo "== AyahWidgetProvider / receiver lines =="
+            grep -aE 'AyahWidgetProvider|Unable to start receiver|AppWidgetHost|RemoteViews|ClassNotFound|NoClassDefFound|Resources\$NotFound' "$OUT/log-ayah.txt" | tail -40
+            echo "== tasbih run =="
+            tr '\n' ' ' < "$OUT/bc-tasbih.txt" | cut -c1-200
+            echo
+            grep -aE 'TasbihWidgetProvider|Unable to start receiver|AzkariCrash' "$OUT/log-tasbih.txt" | tail -20
+          } > "$OUT/report.txt" 2>&1
+          echo "report lines=$(wc -l < "$OUT/report.txt")"
+          python3 - "$OUT/report.txt" <<'PYTHON'
+          import sys, pathlib
+          body = pathlib.Path(sys.argv[1]).read_text(errors='replace')
+          body = body.replace('%', '%25').replace('\r', '')
+          msg = body.replace('\n', '%0A')
+          if len(msg) > 60000:
+              msg = msg[:60000] + '%0A...(truncated)'
+          print('::error::WIDGET_REPRO_REPORT ' + msg)
+          PYTHON
+
+      - name: Upload widget repro logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: widget-api36-logs
+          path: widget-api36/
