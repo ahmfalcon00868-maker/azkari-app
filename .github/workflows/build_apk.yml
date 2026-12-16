@@ -1176,10 +1176,18 @@ jobs:
           PID0=$(A shell pidof com.flc.azkari 2>/dev/null | tr -d '\r')
           echo "::notice::pid_before=$PID0"
 
+          # Bثّ APPWIDGET_UPDATE محمي: لا يُرسله إلا النظام/root — نرفع الصلاحية.
+          A root > "$OUT/root.txt" 2>&1
+          sleep 4
+          A wait-for-device
+          echo "::error::repro-root=$(A shell id 2>&1 | tr -d '\r' | cut -c1-60)"
+          A shell 'cmd -l 2>/dev/null | grep -i widget' > "$OUT/widget-cmds.txt" 2>&1
+          echo "::error::repro-widget-cmds=$(tr '\n' ' ' < "$OUT/widget-cmds.txt" | cut -c1-120)"
+
           # (1) APPWIDGET_UPDATE مباشرة إلى مستقبل الآية مع معرّف ويدجت.
           A logcat -c > /dev/null 2>&1
           A logcat -b crash -c > /dev/null 2>&1
-          A shell am broadcast -a android.appwidget.action.APPWIDGET_UPDATE -n com.flc.azkari/.AyahWidgetProvider --eia appWidgetIds 1 > "$OUT/bc-ayah.txt" 2>&1
+          A shell "am broadcast --user 0 -a android.appwidget.action.APPWIDGET_UPDATE -n com.flc.azkari/.AyahWidgetProvider --eia appWidgetIds 1" > "$OUT/bc-ayah.txt" 2>&1
           sleep 8
           PID1=$(A shell pidof com.flc.azkari 2>/dev/null | tr -d '\r')
           A logcat -d -v threadtime > "$OUT/log-ayah.txt" 2>&1
@@ -1188,7 +1196,7 @@ jobs:
 
           # (2) نفس الاختبار لويدجت التسبيح (للفصل بين العطلين).
           A logcat -c > /dev/null 2>&1
-          A shell am broadcast -a android.appwidget.action.APPWIDGET_UPDATE -n com.flc.azkari/.TasbihWidgetProvider --eia appWidgetIds 1 > "$OUT/bc-tasbih.txt" 2>&1
+          A shell "am broadcast --user 0 -a android.appwidget.action.APPWIDGET_UPDATE -n com.flc.azkari/.TasbihWidgetProvider --eia appWidgetIds 1" > "$OUT/bc-tasbih.txt" 2>&1
           sleep 8
           PID2=$(A shell pidof com.flc.azkari 2>/dev/null | tr -d '\r')
           A logcat -d -v threadtime > "$OUT/log-tasbih.txt" 2>&1
