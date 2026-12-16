@@ -1,0 +1,2980 @@
+{
+ "name": "r18d-habits-evening",
+ "package": "com.flc.azkari",
+ "continue_on_error": true,
+ "note": "جولة5-د: إكمال أذكار المساء كاملة (30 ذكرًا/184 ضغطة) ⇒ taskEveningDone مرة واحدة، وتكرار الضغط لا يغيّر العلامة ولا tasksDate.",
+ "steps": [
+  {
+   "action": "launch"
+  },
+  {
+   "action": "sleep",
+   "ms": 9000
+  },
+  {
+   "action": "tap_text",
+   "text": "متابعة",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 3000
+  },
+  {
+   "action": "tap_text",
+   "text": "مركز الإشعارات",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "tap_text",
+   "text": "متوازن",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "tap_text",
+   "text": "متابعة",
+   "optional": true
+  },
+  {
+   "action": "tap_text",
+   "text": "تم",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 4000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "assert_screen",
+   "any": [
+    "المهام اليومية"
+   ],
+   "gate": true
+  },
+  {
+   "action": "dump_prefs",
+   "name": "baseline"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "baseline"
+  },
+  {
+   "action": "tap_tab",
+   "text": "الأذكار",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "tap_text",
+   "text": "أذكار المساء",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 3000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "dump",
+   "name": "01_reader_open"
+  },
+  {
+   "action": "shot",
+   "name": "01_reader_open"
+  },
+  {
+   "action": "dump_prefs",
+   "name": "before"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "reader_open"
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 700,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 120
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 120
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "dump_prefs",
+   "name": "after_first_pass"
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 700,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 700,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 700,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 700,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 700,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 700,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 700,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 700,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 700,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 700,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 700,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 700,
+   "x2": 360,
+   "y2": 1300,
+   "ms": 250
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 120
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 120
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "dump",
+   "name": "02_after_completion"
+  },
+  {
+   "action": "shot",
+   "name": "02_after_completion"
+  },
+  {
+   "action": "dump_prefs",
+   "name": "completed"
+  },
+  {
+   "action": "logcat_mark",
+   "name": "completed"
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^\\d+$",
+   "timeout": 2,
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 250
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 120
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 120
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "dump_prefs",
+   "name": "repeat"
+  },
+  {
+   "action": "assert_no_crash",
+   "gate": true
+  },
+  {
+   "action": "logcat_mark",
+   "name": "final"
+  }
+ ]
+}

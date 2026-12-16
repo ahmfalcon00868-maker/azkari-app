@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:audioplayers/audioplayers.dart' as ap;
@@ -12,32 +11,71 @@ import 'package:flutter/services.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_overlay_window/flutter_overlay_window.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:home_widget/home_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'data/azkar_data.dart';
+import 'data/floating_azkar_data.dart';
 import 'screens/explore_islamic_screen.dart';
+import 'screens/favorites_screen.dart';
 import 'screens/quran_screen.dart';
-import 'screens/tools_screen.dart';
+import 'services/quran_download_engine.dart';
+import 'services/quran_playback_gate.dart';
+import 'screens/more_screen.dart';
+import 'widgets/favorite_star_button.dart';
+import 'widgets/tasbih_skins.dart';
+import 'services/daily_task_completion.dart';
+import 'services/favorites_store.dart';
+import 'services/search_policy.dart';
+import 'services/reminder_bootstrap.dart';
+import 'services/widget_sync_logic.dart';
+import 'services/widget_service.dart';
+import 'services/widget_sync_store.dart';
+import 'services/khushu_service.dart';
 import 'services/notification_service.dart';
+import 'services/zikr_overlay_policy.dart';
+import 'services/zikr_overlay_service.dart';
+import 'services/crash_report_service.dart';
 import 'services/cloud_sync_service.dart';
 import 'services/update_service.dart';
 import 'screens/sha7nawy_payment_screen.dart';
 import 'widgets/google_play_icon.dart';
+import 'widgets/startup_failure_screen.dart';
+import 'services/startup_diagnostics.dart';
+import 'services/supabase_bootstrap.dart';
+import 'services/sync/sync_engine.dart';
+import 'services/sync/sync_identity.dart';
+import 'services/sync/sync_remote.dart';
+import 'services/sync/sync_triggers.dart';
 
-const String kAppDownloadLink =
-    'https://github.com/ahmfalcon00868-maker/azkari-app/releases/latest';
+/// صفحة التطبيق الرسمية للتحميل والمشاركة (متجر APKPure).
+///
+/// تُستخدم في: مشاركة التطبيق مع الأصدقاء، تقييم التطبيق، مشاركة الأذكار
+/// كبطاقة/نص، ورسائل النشر. لا تُستخدم في التحديث الذاتي (انظر
+/// `UpdateService`) الذي يحتاج رابط ملف APK مباشر.
+const String kAppDownloadLink = 'https://apkpure.com/p/com.flc.azkari';
+
+/// آيات قصيرة لويدجت «آية اليوم» (نص + المرجع).
+const List<List<String>> kWidgetAyahPool = [
+  ['﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾', 'الرعد ٢٨'],
+  ['﴿وَاذْكُرْ رَبَّكَ إِذَا نَسِيتَ﴾', 'الكهف ٢٤'],
+  ['﴿وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ﴾', 'الطلاق ٣'],
+  ['﴿فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ﴾', 'البقرة ١٥٢'],
+  ['﴿وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ الشَّمْسِ وَقَبْلَ غُرُوبِهَا﴾', 'طه ١٣٠'],
+  ['﴿إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾', 'الشرح ٦'],
+  ['﴿وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ﴾', 'البقرة ١٨٦'],
+];
 
 const List<String> kSplashVerses = [
-  '﴿وَاذْكُرْ رَبَّكَ إِذَا نَسِيتَ﴾',
-  '﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',
-  '﴿فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ﴾',
-  '﴿وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ الشَّمْسِ وَقَبْلَ غُرُوبِهَا﴾',
-  '﴿وَالذَّاكِرِينَ اللَّهَ كَثِيرًا وَالذَّاكِرَاتِ أَعَدَّ اللَّهُ لَهُمْ مَغْفِرَةً وَأَجْرًا عَظِيمًا﴾',
+'﴿وَاذْكُرْ رَبَّكَ إِذَا نَسِيتَ﴾',
+'﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',
+'﴿فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ﴾',
+'﴿وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ الشَّمْسِ وَقَبْلَ غُرُوبِهَا﴾',
+'﴿وَالذَّاكِرِينَ اللَّهَ كَثِيرًا وَالذَّاكِرَاتِ أَعَدَّ اللَّهُ لَهُمْ مَغْفِرَةً وَأَجْرًا عَظِيمًا﴾',
 ];
 
 String stripAllTashkeel(String input) {
@@ -139,38 +177,38 @@ Widget buildHighlightedSearchText(
 }
 
 const List<String> kFloatingAzkarPool = [
-  'سبحان الله وبحمده',
-  'سبحان الله العظيم',
-  'أستغفر الله العظيم وأتوب إليه',
-  'الحمد لله رب العالمين',
-  'لا إله إلا الله وحده لا شريك له',
-  'الله أكبر كبيرا والحمد لله كثيرا',
-  'لا حول ولا قوة إلا بالله العلي العظيم',
-  'لا إله إلا أنت سبحانك إني كنت من الظالمين',
-  'اللهم صل وسلم وبارك على نبينا محمد',
-  'صل على رسول الله محمد',
-  'صل على محمد وآل محمد',
-  'حسبي الله لا إله إلا هو عليه توكلت',
-  'سبحان الله والحمد لله ولا إله إلا الله والله أكبر',
-  'اللهم إني أسألك الهدى والتقى والعفاف والغنى',
-  'رب اغفر لي ولوالدي وللمؤمنين',
-  'اللهم أعني على ذكرك وشكرك وحسن عبادتك',
-  'يا حي يا قيوم برحمتك أستغيث',
-  'اللهم إنك عفو تحب العفو فاعف عني',
-  'رضيت بالله ربا وبالإسلام دينا وبمحمد صلى الله عليه وسلم نبيا',
-  'اللهم بارك لنا في أوقاتنا وأعمالنا',
-  'تذكير: حان وقت ذكر الله وأذكار الصباح والمساء',
-  'تذكير: لا تنس الصلاة في وقتها والخشوع فيها',
-  'تذكير: اقرأ وردك اليومي من القرآن الكريم',
-  'اللهم ارزقنا حسن الخاتمة وثبت قلوبنا على دينك',
-  'أصبحنا وأصبح الملك لله والحمد لله',
-  'أمسينا وأمسى الملك لله والحمد لله',
-  'باسمك اللهم أموت وأحيا',
-  'سبحان الله وبحمده عدد خلقه ورضا نفسه وزنة عرشه ومداد كلماته',
-  'اللهم اجعل القرآن ربيع قلوبنا ونور صدورنا',
-  'ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار',
-  'اللهم اغفر للمسلمين والمسلمات الأحياء منهم والأموات',
-  'أستغفر الله الذي لا إله إلا هو الحي القيوم وأتوب إليه',
+'سبحان الله وبحمده',
+'سبحان الله العظيم',
+'أستغفر الله العظيم وأتوب إليه',
+'الحمد لله رب العالمين',
+'لا إله إلا الله وحده لا شريك له',
+'الله أكبر كبيرا والحمد لله كثيرا',
+'لا حول ولا قوة إلا بالله العلي العظيم',
+'لا إله إلا أنت سبحانك إني كنت من الظالمين',
+'اللهم صل وسلم وبارك على نبينا محمد',
+'صل على رسول الله محمد',
+'صل على محمد وآل محمد',
+'حسبي الله لا إله إلا هو عليه توكلت',
+'سبحان الله والحمد لله ولا إله إلا الله والله أكبر',
+'اللهم إني أسألك الهدى والتقى والعفاف والغنى',
+'رب اغفر لي ولوالدي وللمؤمنين',
+'اللهم أعني على ذكرك وشكرك وحسن عبادتك',
+'يا حي يا قيوم برحمتك أستغيث',
+'اللهم إنك عفو تحب العفو فاعف عني',
+'رضيت بالله ربا وبالإسلام دينا وبمحمد صلى الله عليه وسلم نبيا',
+'اللهم بارك لنا في أوقاتنا وأعمالنا',
+'تذكير: حان وقت ذكر الله وأذكار الصباح والمساء',
+'تذكير: لا تنس الصلاة في وقتها والخشوع فيها',
+'تذكير: اقرأ وردك اليومي من القرآن الكريم',
+'اللهم ارزقنا حسن الخاتمة وثبت قلوبنا على دينك',
+'أصبحنا وأصبح الملك لله والحمد لله',
+'أمسينا وأمسى الملك لله والحمد لله',
+'باسمك اللهم أموت وأحيا',
+'سبحان الله وبحمده عدد خلقه ورضا نفسه وزنة عرشه ومداد كلماته',
+'اللهم اجعل القرآن ربيع قلوبنا ونور صدورنا',
+'ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار',
+'اللهم اغفر للمسلمين والمسلمات الأحياء منهم والأموات',
+'أستغفر الله الذي لا إله إلا هو الحي القيوم وأتوب إليه',
 ];
 
 class SoundEffectsService {
@@ -209,12 +247,12 @@ String toEnglishTranslit(String ar) {
   if (clean.contains('اللهم إني أسألك العفو والعافية')) return 'Allahumma inni as’alukal-afwa wal-afiyah fid-dunya wal-akhirah.';
   // General phonetic fallback
   const map = {
-    'ا': 'a', 'أ': 'a', 'إ': 'i', 'آ': 'aa', 'ب': 'b', 'ت': 't', 'ث': 'th',
-    'ج': 'j', 'ح': 'h', 'خ': 'kh', 'د': 'd', 'ذ': 'dh', 'ر': 'r', 'ز': 'z',
-    'س': 's', 'ش': 'sh', 'ص': 's', 'ض': 'd', 'ط': 't', 'ظ': 'z', 'ع': '’',
-    'غ': 'gh', 'ف': 'f', 'ق': 'q', 'ك': 'k', 'ل': 'l', 'م': 'm', 'ن': 'n',
-    'ه': 'h', 'و': 'w', 'ي': 'y', 'ى': 'a', 'ة': 'h', 'ء': '’', 'ئ': 'y',
-    'ؤ': 'w', ' ': ' ', '\n': '\n',
+'ا': 'a', 'أ': 'a', 'إ': 'i', 'آ': 'aa', 'ب': 'b', 'ت': 't', 'ث': 'th',
+'ج': 'j', 'ح': 'h', 'خ': 'kh', 'د': 'd', 'ذ': 'dh', 'ر': 'r', 'ز': 'z',
+'س': 's', 'ش': 'sh', 'ص': 's', 'ض': 'd', 'ط': 't', 'ظ': 'z', 'ع': '’',
+'غ': 'gh', 'ف': 'f', 'ق': 'q', 'ك': 'k', 'ل': 'l', 'م': 'm', 'ن': 'n',
+'ه': 'h', 'و': 'w', 'ي': 'y', 'ى': 'a', 'ة': 'h', 'ء': '’', 'ئ': 'y',
+'ؤ': 'w', ' ': ' ', '\n': '\n',
   };
   final buf = StringBuffer();
   for (final r in clean.runes) {
@@ -228,24 +266,24 @@ String toEnglishTranslit(String ar) {
 String translateShortZikr(String ar, String lang) {
   if (lang == 'ar') return ar;
   const enMap = {
-    'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ': 'SubhanAllahi wa bihamdih (Glory and praise be to Allah)',
-    'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ': 'Astaghfirullahal-Azim wa atubu ilayh',
-    'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ': 'Alhamdulillahi Rabbil-Alamin',
-    'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ': 'Allahumma salli wa sallim ala Nabiyyina Muhammad',
-    'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ': 'La hawla wa la quwwata illa billah',
-    'لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ': 'La ilaha illa Anta subhanaka inni kuntu minaz-zalimin',
-    'سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ': 'SubhanAllah, Alhamdulillah, La ilaha illAllah, Allahu Akbar',
-    'حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ': 'HasbiyAllahu la ilaha illa Huwa alayhi tawakkaltu',
+'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ': 'SubhanAllahi wa bihamdih (Glory and praise be to Allah)',
+'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ': 'Astaghfirullahal-Azim wa atubu ilayh',
+'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ': 'Alhamdulillahi Rabbil-Alamin',
+'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ': 'Allahumma salli wa sallim ala Nabiyyina Muhammad',
+'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ': 'La hawla wa la quwwata illa billah',
+'لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ': 'La ilaha illa Anta subhanaka inni kuntu minaz-zalimin',
+'سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ': 'SubhanAllah, Alhamdulillah, La ilaha illAllah, Allahu Akbar',
+'حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ': 'HasbiyAllahu la ilaha illa Huwa alayhi tawakkaltu',
   };
   const trMap = {
-    'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ': 'Subhanallahi ve bihamdih',
-    'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ': 'Estağfirullah el-Azim ve etübü ileyh',
-    'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ': 'Elhamdülillahi Rabbil-Alemin',
-    'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ': 'Allahümme salli ve sellim ala Nebiyyina Muhammed',
-    'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ': 'La havle ve la kuvvete illa billah',
-    'لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ': 'La ilahe illa Ente subhaneke inni küntü minez-zalimin',
-    'سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ': 'Subhanallah, Elhamdülillah, La ilahe illallah, Allahu Ekber',
-    'حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ': 'Hasbiyallahu la ilahe illa Hu aleyhi tevekkeltü',
+'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ': 'Subhanallahi ve bihamdih',
+'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ': 'Estağfirullah el-Azim ve etübü ileyh',
+'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ': 'Elhamdülillahi Rabbil-Alemin',
+'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ': 'Allahümme salli ve sellim ala Nebiyyina Muhammed',
+'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ': 'La havle ve la kuvvete illa billah',
+'لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ': 'La ilahe illa Ente subhaneke inni küntü minez-zalimin',
+'سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ': 'Subhanallah, Elhamdülillah, La ilahe illallah, Allahu Ekber',
+'حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ': 'Hasbiyallahu la ilahe illa Hu aleyhi tevekkeltü',
   };
   if (lang == 'tr') return trMap[ar] ?? ar;
   return enMap[ar] ?? ar;
@@ -254,50 +292,50 @@ String translateShortZikr(String ar, String lang) {
 String lightTashkeel(String text) {
   var out = text.replaceAll(RegExp(r'[\u064E\u064F\u0650\u0652]'), '');
   const criticalWords = <String, String>{
-    'الجبن': 'الجُبنِ',
-    'جبن': 'جُبنٍ',
-    'البخل': 'البُخلِ',
-    'بخل': 'بُخلٍ',
-    'غلبة الدين': 'غَلَبةِ الدَّينِ',
-    'قهر الرجال': 'قَهرِ الرجال',
-    'العجز': 'العَجزِ',
-    'الكسل': 'الكَسَلِ',
-    'الهم والحزن': 'الهَمِّ والحَزَنِ',
-    'الضر': 'الضُّرِّ',
-    'الشرك': 'الشِّركِ',
-    'الخبث والخبائث': 'الخُبُثِ والخَبائِثِ',
-    'الخبث': 'الخُبُثِ',
-    'البرص': 'البَرَصِ',
-    'الجنون': 'الجُنونِ',
-    'الجذام': 'الجُذامِ',
-    'سيئ الأسقام': 'سَيِّئِ الأَسقامِ',
-    'سيء الأسقام': 'سَيِّئِ الأَسقامِ',
-    'درك الشقاء': 'دَرَكِ الشَّقاءِ',
-    'جهد البلاء': 'جَهدِ البَلاءِ',
-    'سوء القضاء': 'سُوءِ القَضاءِ',
-    'شماتة الأعداء': 'شَماتَةِ الأَعداءِ',
-    'عذاب القبر': 'عَذابِ القَبرِ',
-    'فتنة المحيا والممات': 'فِتنةِ المَحيا والمَماتِ',
-    'الذل': 'الذُّلِّ',
-    'القلة': 'القِلَّةِ',
-    'الفقر': 'الفَقرِ',
-    'الكفر': 'الكُفرِ',
-    'سخطك': 'سَخَطِكَ',
-    'عقوبتك': 'عُقوبَتِكَ',
-    'زوال نعمتك': 'زَوالِ نِعمَتِكَ',
-    'تحول عافيتك': 'تَحَوُّلِ عافِيَتِكَ',
-    'فجاءة نقمتك': 'فُجاءَةِ نِقمَتِكَ',
-    'الردى': 'الرَّدى',
-    'الهدم': 'الهَدمِ',
-    'الغرق': 'الغَرَقِ',
-    'الحرق': 'الحَرَقِ',
-    'الهرم': 'الهَرَمِ',
-    'أشرك': 'أُشرِكَ',
-    'أضل': 'أَضِلَّ',
-    'أزل': 'أَزِلَّ',
-    'أظلم': 'أَظلِمَ',
-    'أجهل': 'أَجهَلَ',
-    'يجهل علي': 'يُجهَلَ عَلَيَّ',
+'الجبن': 'الجُبنِ',
+'جبن': 'جُبنٍ',
+'البخل': 'البُخلِ',
+'بخل': 'بُخلٍ',
+'غلبة الدين': 'غَلَبةِ الدَّينِ',
+'قهر الرجال': 'قَهرِ الرجال',
+'العجز': 'العَجزِ',
+'الكسل': 'الكَسَلِ',
+'الهم والحزن': 'الهَمِّ والحَزَنِ',
+'الضر': 'الضُّرِّ',
+'الشرك': 'الشِّركِ',
+'الخبث والخبائث': 'الخُبُثِ والخَبائِثِ',
+'الخبث': 'الخُبُثِ',
+'البرص': 'البَرَصِ',
+'الجنون': 'الجُنونِ',
+'الجذام': 'الجُذامِ',
+'سيئ الأسقام': 'سَيِّئِ الأَسقامِ',
+'سيء الأسقام': 'سَيِّئِ الأَسقامِ',
+'درك الشقاء': 'دَرَكِ الشَّقاءِ',
+'جهد البلاء': 'جَهدِ البَلاءِ',
+'سوء القضاء': 'سُوءِ القَضاءِ',
+'شماتة الأعداء': 'شَماتَةِ الأَعداءِ',
+'عذاب القبر': 'عَذابِ القَبرِ',
+'فتنة المحيا والممات': 'فِتنةِ المَحيا والمَماتِ',
+'الذل': 'الذُّلِّ',
+'القلة': 'القِلَّةِ',
+'الفقر': 'الفَقرِ',
+'الكفر': 'الكُفرِ',
+'سخطك': 'سَخَطِكَ',
+'عقوبتك': 'عُقوبَتِكَ',
+'زوال نعمتك': 'زَوالِ نِعمَتِكَ',
+'تحول عافيتك': 'تَحَوُّلِ عافِيَتِكَ',
+'فجاءة نقمتك': 'فُجاءَةِ نِقمَتِكَ',
+'الردى': 'الرَّدى',
+'الهدم': 'الهَدمِ',
+'الغرق': 'الغَرَقِ',
+'الحرق': 'الحَرَقِ',
+'الهرم': 'الهَرَمِ',
+'أشرك': 'أُشرِكَ',
+'أضل': 'أَضِلَّ',
+'أزل': 'أَزِلَّ',
+'أظلم': 'أَظلِمَ',
+'أجهل': 'أَجهَلَ',
+'يجهل علي': 'يُجهَلَ عَلَيَّ',
   };
   criticalWords.forEach((k, v) {
     if (out.contains(k)) out = out.replaceAll(k, v);
@@ -307,21 +345,21 @@ String lightTashkeel(String text) {
 
 String formatHijriAndGregorian(DateTime date, String lang) {
   const weekDaysAr = [
-    'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'
+'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'
   ];
   const weekDaysEn = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const weekDaysTr = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
   const hijriMonthsAr = [
-    'محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة',
-    'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'
+'محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة',
+'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'
   ];
   const hijriMonthsEn = [
-    'Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Ula', 'Jumada al-Akhirah',
-    'Rajab', 'Sha’ban', 'Ramadan', 'Shawwal', 'Dhul-Qi’dah', 'Dhul-Hijjah'
+'Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Ula', 'Jumada al-Akhirah',
+'Rajab', 'Sha’ban', 'Ramadan', 'Shawwal', 'Dhul-Qi’dah', 'Dhul-Hijjah'
   ];
   const hijriMonthsTr = [
-    'Muharrem', 'Safer', 'Rebiülevvel', 'Rebiülahir', 'Cemaziyelevvel', 'Cemaziyelahir',
-    'Recep', 'Şaban', 'Ramazan', 'Şevval', 'Zilkade', 'Zilhicce'
+'Muharrem', 'Safer', 'Rebiülevvel', 'Rebiülahir', 'Cemaziyelevvel', 'Cemaziyelahir',
+'Recep', 'Şaban', 'Ramazan', 'Şevval', 'Zilkade', 'Zilhicce'
   ];
   final jd = (date.millisecondsSinceEpoch / 86400000).floor() + 2440588;
   final l = jd - 1948440 + 10632;
@@ -349,169 +387,6 @@ String formatHijriAndGregorian(DateTime date, String lang) {
   return '${weekDaysAr[wIdx]} • $hDay ${hijriMonthsAr[mIdx]} $hYear هـ • $gStr';
 }
 
-@pragma("vm:entry-point")
-void overlayMain() {
-  WidgetsFlutterBinding.ensureInitialized();
-  runApp(
-    const MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: _FloatingZikrOverlayWidget(),
-    ),
-  );
-}
-
-class _FloatingZikrOverlayWidget extends StatefulWidget {
-  const _FloatingZikrOverlayWidget();
-
-  @override
-  State<_FloatingZikrOverlayWidget> createState() =>
-      _FloatingZikrOverlayWidgetState();
-}
-
-class _FloatingZikrOverlayWidgetState
-    extends State<_FloatingZikrOverlayWidget>
-    with SingleTickerProviderStateMixin {
-  String _zikr = stripAllTashkeel(kFloatingAzkarPool[0]);
-  Timer? _autoHideTimer;
-  late final AnimationController _animCtrl = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 340),
-  );
-  late final Animation<Offset> _slideAnim = Tween<Offset>(
-    begin: const Offset(0, -0.35),
-    end: Offset.zero,
-  ).animate(CurvedAnimation(parent: _animCtrl, curve: Curves.easeOutCubic));
-
-  @override
-  void initState() {
-    super.initState();
-    _zikr = stripAllTashkeel(
-        kFloatingAzkarPool[Random().nextInt(kFloatingAzkarPool.length)]);
-    _animCtrl.forward();
-    _resetAutoHide();
-    FlutterOverlayWindow.overlayListener.listen((event) {
-      if (event is String && event.trim().isNotEmpty && mounted) {
-        setState(() => _zikr = stripAllTashkeel(event));
-        _animCtrl.forward(from: 0);
-        _resetAutoHide();
-      }
-    });
-  }
-
-  Future<void> _closeSmoothly() async {
-    _autoHideTimer?.cancel();
-    if (mounted) {
-      await _animCtrl.reverse();
-    }
-    try {
-      await FlutterOverlayWindow.closeOverlay();
-    } catch (_) {}
-  }
-
-  void _resetAutoHide() {
-    _autoHideTimer?.cancel();
-    _autoHideTimer = Timer(const Duration(seconds: 7), _closeSmoothly);
-  }
-
-  @override
-  void dispose() {
-    _autoHideTimer?.cancel();
-    _animCtrl.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: Padding(
-        padding: const EdgeInsets.only(top: 38, left: 16, right: 16),
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: SlideTransition(
-            position: _slideAnim,
-            child: FadeTransition(
-              opacity: _animCtrl,
-              child: GestureDetector(
-                onTap: _closeSmoothly,
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF0A192F), Color(0xFF0D47A1), Color(0xFF0288D1)],
-                  begin: Alignment.topRight,
-                  end: Alignment.bottomLeft,
-                ),
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(color: const Color(0xFF38BDF8), width: 1.8),
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFF0288D1).withOpacity(0.45),
-                    blurRadius: 14,
-                    offset: const Offset(0, 5),
-                  ),
-                ],
-              ),
-              child: Row(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: Image.asset(
-                      'assets/images/app_icon.png',
-                      width: 34,
-                      height: 34,
-                      errorBuilder: (_, __, ___) => const Icon(
-                        Icons.auto_awesome_rounded,
-                        color: Color(0xFF38BDF8),
-                        size: 26,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'أذكاري • واذكر ربك إذا نسيت',
-                          style: TextStyle(
-                            color: Color(0xFFBAE6FD),
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          _zikr,
-                          maxLines: 3,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontFamily: 'NotoKufi',
-                            color: Colors.white,
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.bold,
-                            height: 1.45,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  const Icon(Icons.close_rounded, color: Colors.white70, size: 18),
-                ],
-              ),
-            ),
-              ),
-            ),
-          ),
-      ),
-    ),
-    );
-  }
-}
-
 class AppColors {
   static const Color primaryBlue = Color(0xFF0D47A1);
   static const Color skyBlue = Color(0xFF38BDF8);
@@ -533,31 +408,157 @@ class AppColors {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  FlutterError.onError = (details) {
+  _installStartupErrorHandlers();
+  // منطقة محمية: أي خطأ غير مُلتقَط كان يُبتلع سابقًا بلا أثر. الآن يُسجَّل
+  // ويُطبع، ولا يمنع الواجهة من الظهور.
+  await runZonedGuarded<Future<void>>(
+    _bootstrap,
+    (Object error, StackTrace stack) {
+      StartupDiagnostics.instance.error('uncaught-async', error, stack);
+    },
+  );
+}
+
+/// يجعل كل خطأ مرئيًا: في Logcat قبلًا، وفي شاشة الفشل عند الحاجة.
+void _installStartupErrorHandlers() {
+  FlutterError.onError = (FlutterErrorDetails details) {
+    StartupDiagnostics.instance
+        .error('framework', details.exception, details.stack);
+    // يُبقي السلوك القديم (طباعة الخطأ) لكن بعد تسجيله.
     FlutterError.presentError(details);
   };
-  ui.PlatformDispatcher.instance.onError = (error, stack) {
+  ui.PlatformDispatcher.instance.onError = (Object error, StackTrace stack) {
+    // سابقًا كانت `return true` وحدها: ابتلاع صامت كامل لكل خطأ غير متزامن.
+    StartupDiagnostics.instance.error('platform-dispatcher', error, stack);
+    // نُرجع true كي لا يُسقط خطأ في خدمة اختيارية التطبيق كله؛ لكنه لم يعد صامتًا.
     return true;
   };
-  try {
-    await JustAudioBackground.init(
+}
+
+/// مسار الإقلاع الأساسي: كل ما هو إلزامي لرسم أول إطار فقط.
+///
+/// ما لا يجوز أن يمنع الفتح: الصوت في الخلفية، الإشعارات، المزامنة السحابية،
+/// الإنترنت. كلها إما بمهلة صريحة هنا أو مؤجّلة إلى ما بعد أول إطار.
+Future<void> _bootstrap() async {
+  StartupDiagnostics.instance.phase('bootstrap-start');
+
+  await guardedStartup(
+    'orientation',
+    () => SystemChrome.setPreferredOrientations(const <DeviceOrientation>[
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]),
+    timeout: const Duration(seconds: 3),
+  );
+
+  // صوت الخلفية: يُنتظر لأنه يُستخدم في أول إطار (آية البدء)، لكن بمهلة صريحة
+  // حتى لا يُعلّق الإقلاع على أي جهاز.
+  await guardedStartup(
+    'audio-background',
+    () => JustAudioBackground.init(
       androidNotificationChannelId: 'com.flc.azkari.channel.audio',
       androidNotificationChannelName: 'تلاوة القرآن الكريم • أذكاري',
       androidNotificationIcon: 'drawable/ic_notification',
       androidNotificationOngoing: false,
       androidStopForegroundOnPause: true,
       notificationColor: const Color(0xFF0288D1),
+    ),
+    timeout: const Duration(seconds: 6),
+  );
+
+  final prefs = await loadPrefsSafely();
+  if (prefs == null) {
+    // فشل التخزين: رسالة مفهومة + إعادة محاولة، لا شاشة بيضاء ولا حذف بيانات.
+    StartupDiagnostics.instance.error(
+      'storage-unavailable',
+      'SharedPreferences.getInstance() failed twice',
     );
-  } catch (_) {}
-  await SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-    DeviceOrientation.portraitDown,
-  ]);
-  final prefs = await SharedPreferences.getInstance();
-  try {
-    await NotificationService.instance.init();
-  } catch (_) {}
+    runApp(
+      StartupFailureApp(
+        lang: _deviceLanguageCode(),
+        loadPrefs: loadPrefsSafely,
+        onReady: _startApplication,
+      ),
+    );
+    return;
+  }
+  _startApplication(prefs);
+}
+
+/// يفتح التطبيق الحقيقي ثم يؤجّل كل تهيئة اختيارية إلى ما بعد أول إطار.
+void _startApplication(SharedPreferences prefs) {
   runApp(AzkariApp(prefs: prefs));
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    _initOptionalServices();
+  });
+}
+
+/// تهيئة الخدمات الاختيارية: لا شيء منها يستطيع منع الواجهة من الظهور.
+///
+/// S1 من طبقة المزامنة: تهيئة عميل Supabase هنا فقط (بعد أول إطار).
+/// لا تنشئ جلسة، ولا تُزامن، ولا تعتمد على الشبكة ولا تمنع الإقلاع.
+Future<void> _initOptionalServices() async {
+  await guardedStartup(
+    'supabase-client',
+    () => SupabaseBootstrap.instance.start(),
+    timeout: const Duration(seconds: 10),
+  );
+
+  await guardedStartup(
+    'notifications',
+    () => NotificationService.instance.init(),
+    timeout: const Duration(seconds: 6),
+  );
+
+  // S4: مُشغِّلات المزامنة. لا شيء يعمل ما دام SyncFlags.enabled == false،
+  // وحتى عند التفعيل لا تبدأ إلا بعد جهوزية المصادقة (الجلسة من S3).
+  await guardedStartup(
+    'sync-triggers',
+    () async {
+      if (!SyncFlags.enabled) return;
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      SyncTriggers.instance.attach(
+        SyncEngine(
+          prefs: prefs,
+          remote: SupabaseSyncRemote(),
+          // بوابة S4: ensureIdentity + توكن جلسة فعلي + تطابق
+          // currentUser.id مع هوية S3. تُعيد null ⇒ needsAuth بلا شبكة.
+          resolveUid: SyncIdentityGate.supabase().resolveUid,
+        ),
+      );
+      SyncTriggers.instance.start();
+    },
+    timeout: const Duration(seconds: 5),
+  );
+}
+
+/// قراءة التخزين المحلي بمحاولتين ومهلة لكل محاولة. تعيد `null` عند الفشل
+/// بدل رمي استثناء يُسقط الإقلاع.
+Future<SharedPreferences?> loadPrefsSafely() async {
+  const int attempts = 2;
+  for (int attempt = 1; attempt <= attempts; attempt++) {
+    try {
+      final SharedPreferences prefs = await SharedPreferences.getInstance()
+          .timeout(const Duration(seconds: 6));
+      StartupDiagnostics.instance.phase('storage-ready(attempt=$attempt)');
+      return prefs;
+    } catch (error, stack) {
+      StartupDiagnostics.instance.error('storage-attempt-$attempt', error, stack);
+      if (attempt < attempts) {
+        await Future<void>.delayed(const Duration(milliseconds: 300));
+      }
+    }
+  }
+  return null;
+}
+
+/// لغة شاشة الفشل: من الجهاز مباشرة (لا نعتمد على التخزين لأنه هو الفاشل).
+String _deviceLanguageCode() {
+  final String code =
+      ui.PlatformDispatcher.instance.locale.languageCode.toLowerCase();
+  if (code == 'tr') return 'tr';
+  if (code == 'en') return 'en';
+  return 'ar';
 }
 
 class AzkariApp extends StatefulWidget {
@@ -568,7 +569,7 @@ class AzkariApp extends StatefulWidget {
   State<AzkariApp> createState() => _AzkariAppState();
 }
 
-class _AzkariAppState extends State<AzkariApp> {
+class _AzkariAppState extends State<AzkariApp> with WidgetsBindingObserver {
   late bool isDarkMode;
   late String appLang; // 'ar', 'en', 'tr'
   bool get isEnglish => appLang == 'en';
@@ -593,6 +594,23 @@ class _AzkariAppState extends State<AzkariApp> {
   late int tasbihLifetime;
   late String tasbihPhrase;
   late Map<String, int> tasbihCountsByPhrase;
+
+  /// علامات مائية لكل ذكر: آخر مجموع ضغطات استهلكه التطبيق من سجل الويدجت
+  /// الأصلي (`widget_totals`). تُحفظ مع العدّادات في كتابة واحدة.
+  Map<String, int> widgetTotalsSeen = <String, int>{};
+
+  /// مفتاح الحالة الذرّية لمزامنة الويدجت:
+  /// العدّادات + العلامات المائية + الإجمالي + الذكر + **المراجعة المستهلكة**.
+  static const String kWidgetSyncStateKey = 'widget_sync_state';
+
+  /// آخر مراجعة ويدجت استوعبها التطبيق. تُحفظ **داخل** [kWidgetSyncStateKey]
+  /// ليكون استهلاك الضغطات والمراجعة عملية واحدة غير قابلة للانقسام.
+  int widgetRevisionSeen = 0;
+
+  /// تخزين متين (ملف + fsync) لحالة المزامنة الحرجة.
+  WidgetSyncStore? _widgetSyncStore;
+  WidgetSyncStore get widgetSyncStore =>
+      _widgetSyncStore ??= WidgetSyncStore(prefs: widget.prefs);
   late int currentStreak;
   late int bestStreak;
   late int totalAzkarCompleted;
@@ -620,7 +638,35 @@ class _AzkariAppState extends State<AzkariApp> {
   late String lastStartupAudioDate;
   late String lastDoubleRewardPromptDate;
   late List<String> activeDaysHistory;
-  Timer? _floatingTimer;
+
+  /// تاريخ آخر تصفير يومي لعدادات الأذكار (YYYY-MM-DD).
+  late String lastAzkarResetDate;
+
+  /// عدد التسبيحات المطلوبة للدورة الواحدة (0 = مفتوح بلا حد).
+  late int tasbihTarget;
+  Timer? _midnightTimer;
+
+  /// مستمع أحداث خدمة الذكر العائم الأصلية.
+  StreamSubscription<ZikrOverlayEvent>? _overlaySub;
+
+  /// آخر خطأ حقيقي في الذكر العائم (لا يُبتلع).
+  String? _overlayError;
+
+  bool _overlayGranted = false;
+  bool _overlayRunning = false;
+
+  /// الميزة مطلوبة (مفتاحها مفعّل) لكن الخدمة متوقفة — تُعرض دعوة صريحة
+  /// للتشغيل بدل تشغيلها تلقائيًا عند فتح التطبيق.
+  bool _overlayNeedsStart = false;
+
+  /// مختصر آخر عطل أصلي مسجَّل (يُقرأ من الطبقة الأصلية، لا يُبتلع).
+  String? _crashSummary;
+  bool _crashLoaded = false;
+
+  /// مسار بدأه المستخدم: ضغط «تجربة الآن» ← فُتحت شاشة الصلاحية ← عاد للتطبيق.
+  /// عندها فقط نُكمل التشغيل بعد منح الصلاحية (وليس عند فتح التطبيق).
+  bool _startAfterPermission = false;
+  Map<String, Object?> _overlayDiag = <String, Object?>{};
   Timer? _saveDebounce;
   final ap.AudioPlayer _splashAudioPlayer = ap.AudioPlayer();
   final ap.AudioPlayer _salawatPlayer = ap.AudioPlayer();
@@ -685,6 +731,36 @@ class _AzkariAppState extends State<AzkariApp> {
     }
   }
 
+  /// شكل السبحة المختار (0..4).
+  int get sabhaSkinIndex => widget.prefs.getInt('sabhaSkin') ?? 0;
+
+  /// يزامن ويدجت الشاشة الرئيسية بالعداد الحالي للسبحة.
+  ///
+  /// ويحفظ «خط الأساس» (الذكر + العدّاد) الذي صار الويدجت يعرضه، ليُحسب في
+  /// المزامنة التالية عدد الضغطات الجديدة فقط دون مضاعفة.
+  void syncTasbihWidget() {
+    WidgetService.instance.syncTasbih(
+      zikr: tasbihPhrase,
+      count: tasbihCount,
+      lifetime: tasbihLifetime,
+    );
+    widget.prefs.setString('widget_pushed_zikr', tasbihPhrase);
+    widget.prefs.setInt('widget_pushed_count', tasbihCount);
+  }
+
+  /// يزامن ويدجت «آية اليوم» مع حالة ورد الأذكار.
+  void syncAyahWidget() {
+    final idx = DateTime.now().difference(DateTime(2024)).inDays.abs() %
+        kWidgetAyahPool.length;
+    final ayah = kWidgetAyahPool[idx];
+    WidgetService.instance.syncAyah(
+      ayah: ayah[0],
+      reference: ayah[1],
+      morningDone: taskMorningDone,
+      eveningDone: taskEveningDone,
+    );
+  }
+
   List<Color> get sabhaColors {
     final skin = widget.prefs.getInt('sabhaSkin') ?? 0;
     switch (skin) {
@@ -702,27 +778,62 @@ class _AzkariAppState extends State<AzkariApp> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    // بوابة صوت التلاوة: تُقرأ لحظة قرار صوت الذكر من حالة المشغّل الفعلية
+    // (وتستمر في الخلفية بعد إغلاق شاشة القرآن).
+    QuranPlaybackGate.probe =
+        () => QuranAudioManager.instance.player.playing;
+    // تنظيف مفتاح ميزة «التسبيح بأزرار الصوت» التي أُزيلت نهائيًا.
+    // حذف مفتاح واحد فقط؛ لا يمسّ أي إعداد آخر للمستخدم.
+    widget.prefs.remove('volumeButtonsEnabled');
+    // مدير التنزيلات: لقطة حالة لحفظ ما كان جاريًا (للاستئناف بعد الإغلاق)،
+    // وليست دليلًا على الاكتمال — الملفات تبقى المرجع.
+    QuranDownloadEngine.instance.persist =
+        (json) => widget.prefs.setString('quranDownloadTasksV1', json);
+    QuranDownloadEngine.instance
+        .restoreFromJson(widget.prefs.getString('quranDownloadTasksV1'));
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      try {
-        final plugin = FlutterLocalNotificationsPlugin();
-        await plugin
-            .resolvePlatformSpecificImplementation<
-                AndroidFlutterLocalNotificationsPlugin>()
-            ?.requestNotificationsPermission();
-      } catch (_) {}
-      await AzkariProManager.syncServerSubscription(widget.prefs);
+      // كل ما هنا اختياري: فشله أو تعليقه لا يجوز أن يمنع الواجهة (ظهرت أصلًا).
+      await guardedStartup(
+        'notification-permission',
+        () async {
+          final plugin = FlutterLocalNotificationsPlugin();
+          await plugin
+              .resolvePlatformSpecificImplementation<
+                  AndroidFlutterLocalNotificationsPlugin>()
+              ?.requestNotificationsPermission();
+          // أذونات الإشعارات وتنبيهات المواعيد الدقيقة (أندرويد 13+ و14+).
+          await NotificationService.instance.requestPermissions();
+        },
+        timeout: const Duration(seconds: 6),
+      );
+      // المزامنة تحتاج إنترنت: بلا إنترنت تفشل بهدوء ولا تؤثر على المحتوى.
+      await guardedStartup(
+        'subscription-sync',
+        () => AzkariProManager.syncServerSubscription(widget.prefs),
+        timeout: const Duration(seconds: 10),
+      );
       if (mounted) setState(() {});
     });
     Timer.periodic(const Duration(minutes: 1), (_) async {
       if (!mounted) return;
-      final granted = await AzkariProManager.recordActiveMinuteAndCheckSecretReward(widget.prefs);
-      if (granted && mounted) setState(() {});
+      try {
+        final granted = await AzkariProManager.recordActiveMinuteAndCheckSecretReward(widget.prefs);
+        if (granted && mounted) setState(() {});
+      } catch (_) {
+        // عدّاد الدقائق ليس حرجًا: فشله لا يمسّ الاستخدام.
+      }
     });
     SoundEffectsService.instance.init();
     _loadPrefsFromDisk();
     _rebuildAzkarList();
+    resetDailyAzkarIfNeeded();
+    _scheduleMidnightReset();
+    // مهم: نقرأ حالة الويدجت أولاً ثم نكتبها، حتى لا يعود ذكر قديم عند الفتح.
+    _pullTasbihFromWidget();
+    syncAyahWidget();
     _syncReminders();
-    _syncFloatingTimer();
+    _initFloatingOverlay();
     _playStartupAyahAudio();
   }
 
@@ -762,6 +873,8 @@ class _AzkariAppState extends State<AzkariApp> {
     dailyAyahEnabled = p.getBool('dailyAyahEnabled') ?? true;
     dailyAyahIndex = p.getInt('dailyAyahIndex') ?? 0;
     customTasbihPhrases = p.getStringList('customTasbihPhrases') ?? [];
+    lastAzkarResetDate = p.getString('lastAzkarResetDate') ?? '';
+    tasbihTarget = p.getInt('tasbihTarget') ?? 33;
 
     editedAzkarOverrides = {};
     final edRaw = p.getString('editedAzkarOverrides');
@@ -794,6 +907,28 @@ class _AzkariAppState extends State<AzkariApp> {
         });
       } catch (_) {}
     }
+    // الحالة الذرّية (إن وُجدت) هي الأحدث: تحمل العدّادات والعلامات المائية
+    // والإجمالي في كتابة واحدة، فلا يمكن أن تتضاعف ضغطات أو تُفقد.
+    final WidgetSyncState? syncState =
+        WidgetSyncState.tryParse(p.getString(kWidgetSyncStateKey));
+    if (syncState != null) {
+      if (syncState.counts.isNotEmpty) {
+        tasbihCountsByPhrase = Map<String, int>.from(syncState.counts);
+      }
+      widgetTotalsSeen = Map<String, int>.from(syncState.watermarks);
+      if (syncState.lifetime > tasbihLifetime) {
+        tasbihLifetime = syncState.lifetime;
+      }
+      if (syncState.zikr.trim().isNotEmpty) {
+        tasbihPhrase = syncState.zikr;
+      }
+    }
+    // المراجعة: من الحالة الحديثة (v=2 + وجود الحقل) ولو كانت صفرًا، وإلا المفتاح
+    // القديم للإصدارات السابقة. لا نستخدم «== 0» كإشارة غياب لأن الصفر قيمة صحيحة.
+    widgetRevisionSeen = WidgetSyncState.resolveRevision(
+      syncState,
+      p.getInt('widget_revision_seen') ?? 0,
+    );
     tasbihCount =
         tasbihCountsByPhrase[tasbihPhrase] ?? (p.getInt('tasbihCount') ?? 0);
 
@@ -880,7 +1015,9 @@ class _AzkariAppState extends State<AzkariApp> {
     }
   }
 
-  void recordDailyActivity({String? completedCategory}) {
+  /// المواظبة اليومية — **بلا أي علاقة بإنجاز عادات الأذكار**.
+  /// السلوك كما كان قبل جولة الإصلاحات: سلسلة/أفضل سلسلة/آخر نشاط + حفظ شامل.
+  void recordDailyActivity() {
     final now = DateTime.now();
     final today = now.toIso8601String().split('T').first;
     final yesterday =
@@ -896,10 +1033,79 @@ class _AzkariAppState extends State<AzkariApp> {
       lastActiveDate = today;
     }
 
-    if (completedCategory == 'morning') taskMorningDone = true;
-    if (completedCategory == 'evening') taskEveningDone = true;
-    if (completedCategory == 'sleep') taskSleepDone = true;
     saveAllState();
+  }
+
+  /// F13: تُضبط عادة اليوم عند **اكتمال** فئة الأذكار فقط (حدث الإنجاز)،
+  /// لا عند فتح القارئ. آمنة للتكرار: العلامة اليومية تمنع التسجيل مرتين.
+  ///
+  /// **لا تمسّ المواظبة**: لا استدعاء لـ recordDailyActivity، ولا تغيير في
+  /// currentStreak / bestStreak / lastActiveDate. تكتب مفاتيح المهام فقط.
+  void recordCategoryCompletion(String category) {
+    // أولًا: هل لهذه الفئة عادة يومية فعلًا؟ إن لا، فلا مساس بـ tasksDate
+    // ولا بتصفير الأعلام ولا بأي كتابة — حتى لو اختلف التاريخ عن اليوم.
+    final String? currentKey = DailyTaskCompletion.flagKeyFor(category);
+    if (currentKey == null) return;
+
+    final String today = DateTime.now().toIso8601String().split('T').first;
+    final bool alreadyRecorded = currentKey == 'taskMorningDone'
+        ? taskMorningDone
+        : currentKey == 'taskEveningDone'
+            ? taskEveningDone
+            : taskSleepDone;
+
+    final DailyTaskUpdate update = DailyTaskCompletion.plan(
+      category: category,
+      tasksDate: tasksDate,
+      today: today,
+      alreadyRecorded: alreadyRecorded,
+    );
+
+    if (update.newDay) {
+      // يوم جديد: صفّ المهام يبدأ فارغًا (نفس سلوك بدء التشغيل) دون أي مساس
+      // ببيانات أخرى أو بالمفضلة أو بالمواظبة.
+      tasksDate = today;
+      taskMorningDone = false;
+      taskEveningDone = false;
+      taskSleepDone = false;
+      final p = widget.prefs;
+      p.setString('tasksDate', today);
+      p.setBool('taskMorningDone', false);
+      p.setBool('taskEveningDone', false);
+      p.setBool('taskSleepDone', false);
+    }
+
+    final String? key = update.flagKey;
+    if (key == null) {
+      // لا عادة لهذه الفئة، أو سُجّلت اليوم بالفعل ⇒ لا كتابة ولا تغيير.
+      return;
+    }
+    if (key == 'taskMorningDone') taskMorningDone = true;
+    if (key == 'taskEveningDone') taskEveningDone = true;
+    if (key == 'taskSleepDone') taskSleepDone = true;
+    widget.prefs.setBool(key, true);
+    setState(() {});
+  }
+
+  /// حفظ المفضلة فورًا (F11): كتابة `azkarState` كاملة بانتظار اكتمال الكتابة،
+  /// بدل تأجيل `saveLightState` 450ms. لا يغيّر توقيت بقية العدادات.
+  /// `true` = كُتبت الحالة فعلًا في التخزين. `false` = فشل الحفظ
+  /// (قيمة `setString` الراجعة `false` أو استثناء) — لا يُتجاهل أبدًا.
+  Future<bool> saveFavoritesNow() =>
+      FavoritesStore.saveNow(widget.prefs, azkarList);
+
+  /// ضبط/إزالة تفضيل عنصر مع حفظ فوري، وتراجع كامل عند الفشل:
+  /// تُعاد `favorite` لقيمتها السابقة في الذاكرة والواجهة، وتُعاد `false`.
+  Future<bool> setFavoriteAndSave(ZikrItem item, {required bool value}) async {
+    final bool previous = item.favorite;
+    item.favorite = value;
+    setState(() {});
+    final bool ok = await saveFavoritesNow();
+    if (!ok) {
+      item.favorite = previous;
+      setState(() {});
+    }
+    return ok;
   }
 
   bool isSecondDayOrLater() {
@@ -930,8 +1136,8 @@ class _AzkariAppState extends State<AzkariApp> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(tr(
-                'تم تسجيل الدخول بنجاح: $fbUserName',
-                'Signed in as $fbUserName',
+'تم تسجيل الدخول بنجاح: $fbUserName',
+'Signed in as $fbUserName',
               )),
             ),
           );
@@ -940,8 +1146,8 @@ class _AzkariAppState extends State<AzkariApp> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(tr(
-              'تعذر تسجيل الدخول بفيسبوك',
-              'Facebook login failed',
+'تعذر تسجيل الدخول بفيسبوك',
+'Facebook login failed',
             )),
           ),
         );
@@ -951,8 +1157,8 @@ class _AzkariAppState extends State<AzkariApp> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(tr(
-              'تحقق من الاتصال بالإنترنت وإعدادات فيسبوك',
-              'Check internet connection and Facebook setup',
+'تحقق من الاتصال بالإنترنت وإعدادات فيسبوك',
+'Check internet connection and Facebook setup',
             )),
           ),
         );
@@ -1004,48 +1210,292 @@ class _AzkariAppState extends State<AzkariApp> {
       } else {
         await NotificationService.instance.cancel(103);
       }
+      // ترحيل تذكيرات الإثنين/الخميس إلى الجدولة الأسبوعية — مرة واحدة،
+      // عند بدء التطبيق، مع احترام إعداد المستخدم.
+      await ReminderBootstrap(widget.prefs).run(
+        mondayTitle: tr('صيام الإثنين', 'Monday fasting', 'Pazartesi orucu'),
+        thursdayTitle:
+            tr('صيام الخميس', 'Thursday fasting', 'Perşembe orucu'),
+        body: tr(
+          'لا تنس صيام اليوم إن شاء الله.',
+          'Do not forget today\u2019s fast.',
+          'Bugünkü orucu unutmayın.',
+        ),
+      );
     } catch (_) {}
   }
 
-  void _syncFloatingTimer() {
-    _floatingTimer?.cancel();
-    _saveDebounce?.cancel();
-    if (!floatingEnabled) return;
-    _floatingTimer = Timer.periodic(
-      Duration(minutes: floatingIntervalMinutes),
-      (_) => showFloatingZikrNow(),
+  // ─── الذكر العائم (خدمة أمامية أصلية) ─────────────────────────
+  //
+  // سبب جذري: المكتبة القديمة للنافذة كانت تُشغّل خدمتها بـ
+  // `Context.startService()` من مؤقّت داخل التطبيق وهو في الخلفية، وهو ممنوع
+  // على أندرويد 8+ ⇒ IllegalStateException مبتلع ⇒ لا نافذة إطلاقًا.
+  // الآن: خدمة أمامية واحدة تُشغَّل بطلب المستخدم من واجهة التطبيق بعد تحقق
+  // الصلاحية، وتضيف TYPE_APPLICATION_OVERLAY بنفسها. لا إقلاع تلقائي.
+
+  /// قاعدة الأذكار المرسلة للخدمة: نص + مصدر + تصنيف.
+  ///
+  /// الاختيار (Shuffle Bag) والجدولة كلها في Kotlin، فلا يعتمد الظهور على
+  /// بقاء هذه الشاشة مفتوحة.
+  List<Map<String, String>> _floatingZikrItems() => floatingZikrChannelItems();
+
+  /// نصوص النافذة والإشعار بلغة التطبيق.
+  ZikrOverlayTexts _floatingOverlayTexts() {
+    return ZikrOverlayTexts(
+      brand: tr('أذكاري • واذكر ربك إذا نسيت', 'Azkari • remember your Lord',
+          'Azkari • Rabbini hatırla'),
+      channelName: tr('الذكر العائم', 'Floating Zikr', 'Yüzen Zikir'),
+      channelDesc: tr(
+          'إشعار ثابت ما دام الذكر العائم مفعّلًا',
+          'Persistent while the floating zikr is on',
+          'Yüzen zikir açıkken sabit bildirim'),
+      notificationTitle: tr(
+          'الذكر العائم يعمل', 'Floating zikr is on', 'Yüzen zikir açık'),
+      notificationBody: tr(
+          'يظهر الذكر فوق التطبيقات حسب المدة المختارة',
+          'Shown over apps at your chosen interval',
+          'Seçtiğiniz aralıkla uygulamaların üzerinde görünür'),
+      notificationStop: tr(
+          'إيقاف الذكر العائم', 'Stop floating zikr', 'Yüzen zikri kapat'),
+      closeLabel: tr('إخفاء الذكر', 'Hide zikr', 'Zikri gizle'),
     );
   }
 
-  Future<void> showFloatingZikrNow() async {
-    try {
-      final granted = await FlutterOverlayWindow.isPermissionGranted();
-      if (!granted) {
-        await FlutterOverlayWindow.requestPermission();
-        return;
-      }
-      if (await FlutterOverlayWindow.isActive()) {
-        await FlutterOverlayWindow.closeOverlay();
-      }
-      final rawPhrase =
-          kFloatingAzkarPool[Random().nextInt(kFloatingAzkarPool.length)];
-      final phrase = stripAllTashkeel(rawPhrase);
-      if (phrase.contains('صل على') || phrase.contains('صلي على') || phrase.contains('محمد')) {
-        try {
-          await _salawatPlayer.stop();
-          await _salawatPlayer.play(ap.AssetSource('audio/salawat.mp3'));
-        } catch (_) {}
-      }
-      await FlutterOverlayWindow.showOverlay(
-        enableDrag: true,
-        height: 215,
-        width: WindowSize.matchParent,
-        alignment: OverlayAlignment.topCenter,
-        positionGravity: PositionGravity.auto,
-        flag: OverlayFlag.defaultFlag,
+  /// تهيئة قناة الخدمة ثم استئنافها بلا إظهار ذكر مفاجئ.
+  void _initFloatingOverlay() {
+    final overlay = ZikrOverlayService.instance;
+    overlay.ensureHandler();
+    _overlaySub = overlay.events.listen(_onOverlayEvent);
+    _resumeFloatingOverlay();
+    loadCrashReport();
+  }
+
+  /// يقرأ مختصر آخر عطل أصلي لعرضه في الإعدادات.
+  Future<void> loadCrashReport() async {
+    final summary = await CrashReportService.instance.summary();
+    if (!mounted) return;
+    setState(() {
+      _crashSummary = summary;
+      _crashLoaded = true;
+    });
+  }
+
+  /// ينسخ **النص الكامل** (مع Caused by وكل الـ stack واسم الملف والسطر).
+  Future<void> copyCrashReport() async {
+    final text = await CrashReportService.instance.last();
+    if (!mounted) return;
+    if (text == null || text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(tr('لا يوجد تقرير عطل محفوظ.',
+              'No crash report is stored.', 'Kayıtlı çökme raporu yok.')),
+        ),
       );
-      await FlutterOverlayWindow.shareData(phrase);
-    } catch (_) {}
+      return;
+    }
+    await Clipboard.setData(ClipboardData(text: text));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(tr(
+            'نُسخ تقرير العطل كاملًا — ألصقه في المحادثة.',
+            'The full crash report was copied — paste it in the chat.',
+            'Tam çökme raporu kopyalandı — sohbete yapıştırın.')),
+      ),
+    );
+  }
+
+  Future<void> clearCrashReport() async {
+    await CrashReportService.instance.clear();
+    if (!mounted) return;
+    setState(() => _crashSummary = null);
+  }
+
+  /// مزامنة حالة الخدمة مع الواجهة — **قراءةً فقط، بلا تشغيل ولا إيقاف**.
+  ///
+  /// ★ قاعدة أمان (سبب انهيار الإقلاع على Android 16):
+  /// فتح التطبيق أو عودته للمقدمة لا يُشغّل الخدمة ولا يوقفها إطلاقًا. بدء خدمة
+  /// أمامية أثناء الإقلاع البارد — قبل أن يصبح النشاط ظاهرًا فعليًا — يرفضه
+  /// أندرويد 12+ (`ForegroundServiceStartNotAllowedException`)، والفشل في تلك
+  /// اللحظة قد ينتهي بإغلاق التطبيق كله بدل إظهار رسالة.
+  /// التشغيل الآن لا يكون إلا بضغط المستخدم على مفتاح الخيار أو زر
+  /// «تشغيل الخدمة»، والنشاط ظاهر ومستأنَف.
+  Future<void> _resumeFloatingOverlay() async {
+    final overlay = ZikrOverlayService.instance;
+    overlay.ensureHandler();
+    final granted = await overlay.isPermissionGranted();
+    final running = await overlay.isRunning();
+    final action = decideOverlayAction(
+      enabled: floatingEnabled,
+      permissionGranted: granted,
+      running: running,
+      // لا نفتح شاشة الصلاحية تلقائيًا عند فتح التطبيق؛ الطلب بضغط المستخدم.
+      permissionRequested: true,
+    );
+    // لا ننفّذ action.start هنا أبدًا؛ نكتفي بإظهار أن الخدمة تحتاج تشغيلًا.
+    if (mounted) {
+      setState(() => _overlayNeedsStart = action == ZikrOverlayAction.start);
+    }
+    await _refreshOverlayDiag();
+  }
+
+  /// يُكمل تشغيلًا بدأه المستخدم قبل فتح شاشة الصلاحية (بعد منحها والعودة).
+  Future<void> _resumeUserInitiatedStart() async {
+    if (!_startAfterPermission) return;
+    final granted = await ZikrOverlayService.instance.isPermissionGranted();
+    if (!granted) return;
+    _startAfterPermission = false;
+    await startFloatingService();
+  }
+
+  /// تشغيل الخدمة بطلب صريح من المستخدم (النشاط ظاهر الآن).
+  ///
+  /// هذا هو المسار المقصود والمختبر للتشغيل: لا يُستدعى تلقائيًا عند الإقلاع.
+  Future<void> startFloatingService() async {
+    final overlay = ZikrOverlayService.instance;
+    overlay.ensureHandler();
+    final granted = await overlay.isPermissionGranted();
+    if (!granted) {
+      // لا صلاحية: نفتح شاشة الصلاحية بدل تشغيل خدمة لن تظهر شيئًا.
+      await showFloatingZikrNow();
+      return;
+    }
+    final ok = await overlay.start(
+      items: _floatingZikrItems(),
+      intervalMinutes: clampOverlayIntervalMinutes(floatingIntervalMinutes),
+      texts: _floatingOverlayTexts(),
+      showNow: false,
+    );
+    if (!ok) {
+      _overlayError = overlay.lastError ??
+          tr('تعذّر تشغيل خدمة الذكر العائم.', 'The floating zikr service could not start.',
+              'Yüzen zikir servisi başlatılamadı.');
+    }
+    await _refreshOverlayDiag();
+    if (mounted) setState(() => _overlayNeedsStart = !ok);
+  }
+
+  /// أحداث الخدمة: الصوت محكوم ببوابة القرآن، والأعطال تُعرض لا تُبتلع.
+  void _onOverlayEvent(ZikrOverlayEvent event) {
+    if (!mounted) return;
+    switch (event.kind) {
+      case ZikrOverlayEventKind.shown:
+        final zikr = event.detail ?? '';
+        if (shouldPlaySalawatSound(
+          zikr: zikr,
+          soundAllowed: QuranPlaybackGate.reminderSoundAllowed,
+        )) {
+          _playSalawatSound();
+        }
+        _overlayError = null;
+        break;
+      case ZikrOverlayEventKind.started:
+        _overlayRunning = true;
+        _overlayError = null;
+        break;
+      case ZikrOverlayEventKind.stopped:
+        _overlayRunning = false;
+        if (event.detail == 'user' && floatingEnabled) {
+          // إيقاف صريح (من الإشعار أو من زر الإيقاف): نُطفئ الميزة حتى لا
+          // تعود عند فتح التطبيق التالي.
+          floatingEnabled = false;
+          saveAllState(resyncTimers: false);
+        } else if (event.detail == 'failed') {
+          _overlayError = tr(
+              'تعذّر تشغيل خدمة الذكر العائم. جرّب من جديد.',
+              'The floating zikr service could not start. Try again.',
+              'Yüzen zikir servisi başlatılamadı. Yeniden deneyin.');
+        } else if (event.detail == 'destroyed') {
+          _overlayError = tr(
+              'أوقفت خدمة الذكر العائم من النظام. أعد تشغيلها من هنا.',
+              'The floating zikr service was stopped by the system. Start it again here.',
+              'Yüzen zikir servisi sistem tarafından durduruldu. Buradan yeniden başlatın.');
+        }
+        break;
+      case ZikrOverlayEventKind.permissionMissing:
+        _overlayGranted = false;
+        _overlayError = tr(
+            'صلاحية «الظهور فوق التطبيقات» غير ممنوحة — امنحها ليظهر الذكر.',
+            'Overlay permission is missing — grant it for the zikr to appear.',
+            'Üzerinde gösterim izni yok — zikrin görünmesi için verin.');
+        break;
+      case ZikrOverlayEventKind.windowFailed:
+        _overlayError = tr(
+            'تعذّر إنشاء النافذة: ${event.detail ?? ''}',
+            'Could not create the window: ${event.detail ?? ''}',
+            'Pencere oluşturulamadı: ${event.detail ?? ''}');
+        break;
+      case ZikrOverlayEventKind.startFailed:
+        _overlayError = tr(
+            'رفض النظام تشغيل الخدمة: ${event.detail ?? ''}',
+            'The system refused to start the service: ${event.detail ?? ''}',
+            'Sistem servisi başlatmayı reddetti: ${event.detail ?? ''}');
+        break;
+      case ZikrOverlayEventKind.empty:
+        _overlayError = tr('لا توجد أذكار للعرض', 'No zikr to show',
+            'Gösterilecek zikir yok');
+        break;
+      case ZikrOverlayEventKind.hidden:
+        break;
+      case ZikrOverlayEventKind.unknown:
+        break;
+    }
+    if (mounted) setState(() {});
+  }
+
+  /// صوت الصلاة على النبي — لا يمسّ مشغّل القرآن إطلاقًا.
+  Future<void> _playSalawatSound() async {
+    try {
+      await _salawatPlayer.stop();
+      await _salawatPlayer.play(ap.AssetSource('audio/salawat.mp3'));
+    } catch (_) {
+      // صوت الذكر اختياري: فشله لا يمنع ظهور الذكر العائم.
+    }
+  }
+
+  Future<void> _refreshOverlayDiag() async {
+    final overlay = ZikrOverlayService.instance;
+    final diag = await overlay.diagnostics();
+    final granted = await overlay.isPermissionGranted();
+    final running = await overlay.isRunning();
+    if (!mounted) return;
+    final lastError = overlay.lastError;
+    setState(() {
+      _overlayDiag = diag;
+      _overlayGranted = granted;
+      _overlayRunning = running;
+      _overlayNeedsStart = floatingEnabled && granted && !running;
+      // لا نمسح رسالة عطل معروضة بسبب نجاح استدعاء آخر.
+      if (lastError != null) _overlayError = lastError;
+    });
+  }
+
+  /// يعرض ذكرًا الآن (تجربة فورية) — أو يطلب الصلاحية إن كانت ناقصة.
+  Future<void> showFloatingZikrNow() async {
+    final overlay = ZikrOverlayService.instance;
+    overlay.ensureHandler();
+    final granted = await overlay.isPermissionGranted();
+    if (!granted) {
+      final opened = await overlay.requestPermission();
+      // إن فُتحت شاشة الصلاحية فسنُكمل التشغيل عند العودة (بضغط المستخدم أيضًا).
+      _startAfterPermission = opened;
+      if (!opened) {
+        _overlayError = tr(
+            'تعذّر فتح شاشة الصلاحية. افتحها من إعدادات النظام: التطبيقات › أذكاري › الظهور فوق التطبيقات.',
+            'Could not open the permission screen. Open it from system settings: Apps › Azkari › Display over other apps.',
+            'İzin ekranı açılamadı. Sistem ayarlarından açın: Uygulamalar › Azkari › Diğer uygulamaların üzerinde göster.');
+      }
+      await _refreshOverlayDiag();
+      return;
+    }
+    final ok = await overlay.start(
+      items: _floatingZikrItems(),
+      intervalMinutes: clampOverlayIntervalMinutes(floatingIntervalMinutes),
+      texts: _floatingOverlayTexts(),
+      showNow: true,
+    );
+    if (!ok) _overlayError = overlay.lastError;
+    await _refreshOverlayDiag();
   }
 
   void _rebuildAzkarList() {
@@ -1071,7 +1521,24 @@ class _AzkariAppState extends State<AzkariApp> {
     _restoreAzkarState();
   }
 
+  /// يكتب الحالة الحرجة (عدّادات + علامات مائية + إجمالي + ذكر + مراجعة) في
+  /// **قيمة واحدة** عبر [WidgetSyncStore] الذي يثبّتها على القرص بـ fsync.
+  ///
+  /// يعيد `true` فقط عند تأكيد الإثبات؛ ولا يُعتبر `await setString` وحده نجاحًا.
+  Future<bool> persistWidgetSyncState() async {
+    tasbihCountsByPhrase[tasbihPhrase] = tasbihCount;
+    final payload = WidgetSyncState(
+      counts: tasbihCountsByPhrase,
+      watermarks: widgetTotalsSeen,
+      lifetime: tasbihLifetime,
+      zikr: tasbihPhrase,
+      revision: widgetRevisionSeen,
+    ).encode();
+    return widgetSyncStore.write(payload);
+  }
+
   void saveLightState() {
+    persistWidgetSyncState();
     _saveDebounce?.cancel();
     _saveDebounce = Timer(const Duration(milliseconds: 450), () {
       final p = widget.prefs;
@@ -1084,7 +1551,7 @@ class _AzkariAppState extends State<AzkariApp> {
       p.setInt('bestStreak', bestStreak);
       p.setString('lastActiveDate', lastActiveDate);
       p.setString(
-        'azkarState',
+'azkarState',
         jsonEncode(azkarList.map((e) => e.toJson()).toList()),
       );
     });
@@ -1098,12 +1565,156 @@ class _AzkariAppState extends State<AzkariApp> {
     });
     p.setString('editedAzkarOverrides', jsonEncode(mapEnc));
     p.setStringList(
-        'deletedAzkarIds', deletedAzkarIds.map((e) => e.toString()).toList());
+'deletedAzkarIds', deletedAzkarIds.map((e) => e.toString()).toList());
     p.setString('customAzkar', jsonEncode(customAzkar));
     p.setString(
-      'azkarState',
+'azkarState',
       jsonEncode(azkarList.map((e) => e.toJson()).toList()),
     );
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _pullTasbihFromWidget();
+      // العودة من شاشة الصلاحية: نتحقق من الحالة فقط (بلا تشغيل تلقائي)،
+      // ثم نُكمل المسار الذي بدأه المستخدم بنفسه إن كان معلّقًا.
+      _resumeFloatingOverlay();
+      _resumeUserInitiatedStart();
+    }
+  }
+
+  /// يدمج ما تم في ويدجت الشاشة الرئيسية (ذكر جديد أو ضغطات) مع حالة التطبيق.
+  ///
+  /// القاعدة: تُتبنّى حالة الويدجت فقط إذا زادت مراجعتها عن آخر مراجعة رآها
+  /// التطبيق، وتُضاف الضغطات الجديدة (فرق العدّاد) إلى عدّاد ذلك الذكر المحفوظ
+  /// — فلا تضيع ضغطة ولا تُضاعف عند تكرار المزامنة.
+  Future<void> _pullTasbihFromWidget({bool pushBack = true}) async {
+    final snapshot = await WidgetService.instance.readTasbihState();
+
+    // 1) المصدر الموثوق: الملف المتين (ثم نسخة التفضيلات كاحتياط).
+    final int legacyRevision = widget.prefs.getInt('widget_revision_seen') ?? 0;
+    final WidgetSyncState? stored =
+        WidgetSyncState.tryParse(await widgetSyncStore.read());
+    if (stored != null) {
+      if (stored.counts.isNotEmpty) {
+        tasbihCountsByPhrase = Map<String, int>.from(stored.counts);
+      }
+      if (stored.isModern || stored.watermarks.isNotEmpty) {
+        widgetTotalsSeen = Map<String, int>.from(stored.watermarks);
+      }
+      if (stored.lifetime > tasbihLifetime) {
+        tasbihLifetime = stored.lifetime;
+      }
+      if (stored.zikr.trim().isNotEmpty) {
+        tasbihPhrase = stored.zikr;
+      }
+      tasbihCount = tasbihCountsByPhrase[tasbihPhrase] ?? tasbihCount;
+    }
+    widgetRevisionSeen =
+        WidgetSyncState.resolveRevision(stored, legacyRevision);
+
+    // 2) الخطة (لا تعدّل شيئًا بعد؛ خطة غير قابلة للتعديل).
+    final plan = planTasbihSync(
+      widget: snapshot,
+      appZikr: tasbihPhrase,
+      appCount: tasbihCount,
+      appLifetime: tasbihLifetime,
+      seenRevision: widgetRevisionSeen,
+      appCountsByPhrase: tasbihCountsByPhrase,
+      watermarks: widgetTotalsSeen,
+      lastPushedCount: widget.prefs.getInt('widget_pushed_count') ?? 0,
+      lastPushedZikr: widget.prefs.getString('widget_pushed_zikr') ?? '',
+    );
+
+    final bool changed = plan.zikr != tasbihPhrase ||
+        plan.count != tasbihCount ||
+        plan.lifetime != tasbihLifetime ||
+        plan.seenRevision != widgetRevisionSeen ||
+        plan.addedFromWidget > 0;
+
+    if (!changed) {
+      if (pushBack) syncTasbihWidget();
+      return;
+    }
+
+    // 3) **نُثبّت على القرص أولًا**، ثم نطبّق في الذاكرة. إذا لم يتأكد الإثبات
+    //    (fsync أو احتياط التفضيلات) لا نطبّق شيئًا: المحاولة القادمة ستعيد نفس
+    //    الخطة من نفس نقطة البداية، فلا فقدان ولا مضاعفة.
+    final bool persisted = await widgetSyncStore.write(
+      WidgetSyncState(
+        counts: plan.countsByPhrase,
+        watermarks: plan.watermarks,
+        lifetime: plan.lifetime,
+        zikr: plan.zikr,
+        revision: plan.seenRevision,
+      ).encode(),
+    );
+    if (!persisted) {
+      if (pushBack) syncTasbihWidget();
+      return;
+    }
+
+    // 4) الآن فقط نطبّق في الذاكرة.
+    tasbihPhrase = plan.zikr;
+    tasbihCount = plan.count;
+    tasbihLifetime = plan.lifetime;
+    tasbihCountsByPhrase = Map<String, int>.from(plan.countsByPhrase);
+    widgetTotalsSeen = Map<String, int>.from(plan.watermarks);
+    widgetRevisionSeen = plan.seenRevision;
+
+    saveLightState();
+    if (mounted) setState(() {});
+    if (pushBack) syncTasbihWidget();
+  }
+
+  /// تاريخ اليوم بصيغة YYYY-MM-DD.
+  static String _dayKey(DateTime d) =>
+'${d.year.toString().padLeft(4, '0')}-'
+'${d.month.toString().padLeft(2, '0')}-'
+'${d.day.toString().padLeft(2, '0')}';
+
+  /// تصفير عدادات الأذكار اليومية عند بداية يوم جديد (12:00 ص).
+  ///
+  /// يحافظ على إجمالي التسبيحات (`tasbihLifetime`) وسلسلة الأيام
+  /// (`currentStreak` / `bestStreak`) كما هي؛ يُصفَّر فقط `count` لكل ذكر.
+  bool resetDailyAzkarIfNeeded({bool force = false}) {
+    final today = _dayKey(DateTime.now());
+    final saved = widget.prefs.getString('lastAzkarResetDate') ?? '';
+    if (!force && saved == today) return false;
+    for (final z in azkarList) {
+      z.count = 0;
+    }
+    widget.prefs.setString('lastAzkarResetDate', today);
+    widget.prefs.setString(
+'azkarState',
+      jsonEncode(azkarList.map((e) => e.toJson()).toList()),
+    );
+    lastAzkarResetDate = today;
+    // مهام اليوم (أذكار الصباح/المساء…) تُعاد أيضاً لليوم الجديد.
+    widget.prefs.setString('tasksDate', today);
+    tasksDate = today;
+    taskMorningDone = false;
+    taskEveningDone = false;
+    taskSleepDone = false;
+    taskMulkDone = false;
+    taskKahfDone = false;
+    widget.prefs.setBool('taskMorningDone', false);
+    widget.prefs.setBool('taskEveningDone', false);
+    widget.prefs.setBool('taskSleepDone', false);
+    widget.prefs.setBool('taskMulkDone', false);
+    widget.prefs.setBool('taskKahfDone', false);
+    if (mounted) setState(() {});
+    return true;
+  }
+
+  /// يراجع كل دقيقة: يغطّي عبور منتصف الليل والتطبيق مفتوح.
+  void _scheduleMidnightReset() {
+    _midnightTimer?.cancel();
+    _midnightTimer = Timer.periodic(const Duration(minutes: 1), (_) {
+      if (!mounted) return;
+      resetDailyAzkarIfNeeded();
+    });
   }
 
   void saveAllState({bool resyncTimers = true}) {
@@ -1131,6 +1742,7 @@ class _AzkariAppState extends State<AzkariApp> {
     p.setInt('tasbihLifetime', tasbihLifetime);
     p.setString('tasbihPhrase', tasbihPhrase);
     p.setString('tasbihCountsByPhrase', jsonEncode(tasbihCountsByPhrase));
+    persistWidgetSyncState();
     p.setInt('currentStreak', currentStreak);
     p.setInt('bestStreak', bestStreak);
     p.setInt('totalAzkarCompleted', totalAzkarCompleted);
@@ -1146,7 +1758,7 @@ class _AzkariAppState extends State<AzkariApp> {
     p.setString('fbUserPhoto', fbUserPhoto);
     p.setString('customAzkar', jsonEncode(customAzkar));
     p.setString(
-      'azkarState',
+'azkarState',
       jsonEncode(azkarList.map((e) => e.toJson()).toList()),
     );
     p.setBool('onboardingDone', onboardingDone);
@@ -1154,23 +1766,26 @@ class _AzkariAppState extends State<AzkariApp> {
     p.setBool('dailyAyahEnabled', dailyAyahEnabled);
     p.setInt('dailyAyahIndex', dailyAyahIndex);
     p.setStringList('customTasbihPhrases', customTasbihPhrases);
+    p.setString('lastAzkarResetDate', lastAzkarResetDate);
+    p.setInt('tasbihTarget', tasbihTarget);
     final mapEnc = <String, dynamic>{};
     editedAzkarOverrides.forEach((k, v) {
       mapEnc[k.toString()] = v;
     });
     p.setString('editedAzkarOverrides', jsonEncode(mapEnc));
     p.setStringList(
-        'deletedAzkarIds', deletedAzkarIds.map((e) => e.toString()).toList());
+'deletedAzkarIds', deletedAzkarIds.map((e) => e.toString()).toList());
     if (resyncTimers) {
       _syncReminders();
-      _syncFloatingTimer();
     }
     setState(() {});
   }
 
   @override
   void dispose() {
-    _floatingTimer?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    _overlaySub?.cancel();
+    _midnightTimer?.cancel();
     _splashAudioPlayer.dispose();
     _salawatPlayer.dispose();
     super.dispose();
@@ -1189,6 +1804,7 @@ class _AzkariAppState extends State<AzkariApp> {
       child: MaterialApp(
       title: tr('أذكاري', 'Azkari', 'Zikirlerim'),
       debugShowCheckedModeBanner: false,
+      navigatorObservers: [appRouteObserver],
       locale: Locale(appLang),
       supportedLocales: const [Locale('ar'), Locale('en'), Locale('tr')],
       localizationsDelegates: const [
@@ -1292,7 +1908,7 @@ class _SplashWrapperScreenState extends State<SplashWrapperScreen>
                               ClipRRect(
                                 borderRadius: BorderRadius.circular(28),
                                 child: Image.asset(
-                                  'assets/images/app_icon.png',
+'assets/images/app_icon.png',
                                   width: 108,
                                   height: 108,
                                   errorBuilder: (_, __, ___) => const Icon(
@@ -1339,6 +1955,10 @@ class _SplashWrapperScreenState extends State<SplashWrapperScreen>
   }
 }
 
+/// مراقب مسارات عام للتطبيق (يُمرَّر إلى `navigatorObservers`).
+final RouteObserver<ModalRoute<dynamic>> appRouteObserver =
+    RouteObserver<ModalRoute<dynamic>>();
+
 class MainShellScreen extends StatefulWidget {
   final _AzkariAppState appState;
   const MainShellScreen({super.key, required this.appState});
@@ -1347,7 +1967,8 @@ class MainShellScreen extends StatefulWidget {
   State<MainShellScreen> createState() => _MainShellScreenState();
 }
 
-class _MainShellScreenState extends State<MainShellScreen> {
+class _MainShellScreenState extends State<MainShellScreen>
+    with WidgetsBindingObserver {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   late final PageController _pageController = PageController(initialPage: 0);
   final GlobalKey _navHomeKey = GlobalKey();
@@ -1365,17 +1986,268 @@ class _MainShellScreenState extends State<MainShellScreen> {
   final GlobalKey _settingsFeedbackKey = GlobalKey();
   int _currentIndex = 0;
   String _searchQuery = '';
+  final TextEditingController _homeSearchCtrl = TextEditingController();
   bool _showSearch = false;
 
   @override
   void dispose() {
+    _homeSearchCtrl.dispose();
+    WidgetsBinding.instance.removeObserver(this);
+    KhushuService.active.removeListener(_onKhushuChanged);
+    KhushuService.disable();
     _pageController.dispose();
     super.dispose();
+  }
+
+  /// لمس ويدجت الشاشة الرئيسية يفتح التبويب المناسب (السبحة / الأذكار).
+  Future<void> _initWidgetLaunch() async {
+    try {
+      final initial = await HomeWidget.initiallyLaunchedFromHomeWidget();
+      if (initial != null) _handleWidgetUri(initial);
+      HomeWidget.widgetClicked.listen((uri) {
+        if (uri != null) _handleWidgetUri(uri);
+      });
+    } catch (_) {
+      // بعض المنصات لا تدعم ويدجت الشاشة الرئيسية — تجاهل بصمت.
+    }
+  }
+
+  void _handleWidgetUri(Uri uri) {
+    if (!mounted) return;
+    final host = uri.host.toLowerCase();
+    final idx = host.contains('tasbih') ? 3 : (host.contains('azkar') ? 2 : 0);
+    setState(() => _currentIndex = idx);
+    if (_pageController.hasClients) _pageController.jumpToPage(idx);
+  }
+
+  /// إغلاق البحث وتصفير حالته (يمنع بقاء طبقة النتائج بعد اختيار نتيجة).
+  void _closeHomeSearch() {
+    if (!mounted) return;
+    FocusScope.of(context).unfocus();
+    if (_homeSearchCtrl.text.isNotEmpty) _homeSearchCtrl.clear();
+    if (_searchQuery.isNotEmpty) setState(() => _searchQuery = '');
+  }
+
+  Widget _searchSectionLabel(String text) => Padding(
+        padding: const EdgeInsets.only(top: 8, bottom: 2),
+        child: Text(
+          text,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.bold,
+            letterSpacing: 0.2,
+            color: Theme.of(context).textTheme.bodySmall?.color,
+          ),
+        ),
+      );
+
+  /// بطاقة تشخيص الذكر العائم: الحالة الحقيقية + زر تجربة + فحص.
+  Widget _buildOverlayStatusCard(_AzkariAppState s) {
+    final granted = s._overlayGranted;
+    final running = s._overlayRunning;
+    final statusText = !granted
+        ? s.tr('صلاحية الظهور فوق التطبيقات غير ممنوحة',
+            'Overlay permission is not granted', 'Üzerinde gösterim izni yok')
+        : running
+            ? s.tr('الخدمة تعمل — سيظهر الذكر حسب المدة',
+                'Service running — the zikr will appear on schedule',
+                'Servis çalışıyor — zikir aralıkla görünecek')
+            : s._overlayNeedsStart
+                ? s.tr('الخدمة متوقفة — اضغط «تشغيل الخدمة» لتعود',
+                    'Service stopped — tap "Start service" to resume',
+                    'Servis durdu — sürdürmek için "Servisi başlat"a dokunun')
+                : s.tr('الخدمة متوقفة', 'Service is stopped', 'Servis durdu');
+    final diag = s._overlayDiag;
+    final lastCrash = diag['lastCrash'];
+    final notificationsText = diag['notificationsEnabled'] == false
+        ? s.tr('الإشعارات مطفأة', 'notifications off', 'bildirimler kapalı')
+        : s.tr('الإشعارات مفعّلة', 'notifications on', 'bildirimler açık');
+    final shows = diag['shows'];
+    final lastShowAt = diag['lastShowAt'];
+    String? lastShowText;
+    if (lastShowAt is int && lastShowAt > 0) {
+      final at = DateTime.fromMillisecondsSinceEpoch(lastShowAt);
+      final hh = at.hour.toString().padLeft(2, '0');
+      final mm = at.minute.toString().padLeft(2, '0');
+      final ss = at.second.toString().padLeft(2, '0');
+      lastShowText = '$hh:$mm:$ss';
+    }
+    final diagLine = diag.isEmpty
+        ? null
+        : 'SDK ${diag['sdk']} • ${diag['lastState'] ?? '-'} • '
+            '${s.tr('ظهور', 'shown', 'gösterim')}: ${shows ?? 0}'
+            '${lastShowText == null ? '' : ' • ${s.tr('آخر ظهور', 'last', 'son')}: $lastShowText'}'
+            ' • $notificationsText';
+    final error = s._overlayError;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: s.isDarkMode ? AppColors.surfaceDark : AppColors.surfaceLight,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: (granted && running
+                  ? const Color(0xFF34D399)
+                  : AppColors.skyBlue)
+              .withOpacity(0.4),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                granted && running
+                    ? Icons.check_circle_rounded
+                    : Icons.error_outline_rounded,
+                size: 17,
+                color: granted && running
+                    ? const Color(0xFF34D399)
+                    : AppColors.skyBlue,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  statusText,
+                  style: const TextStyle(
+                      fontSize: 12, fontWeight: FontWeight.bold),
+                ),
+              ),
+            ],
+          ),
+          if (error != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              error,
+              style: const TextStyle(fontSize: 11, color: Color(0xFFF87171)),
+            ),
+          ],
+          const SizedBox(height: 6),
+          Text(
+            s.tr(
+              'يعمل بعد الخروج من أذكاري حتى تُوقفه. إيقافه بالقوة من إعدادات النظام (Force stop) يُنهي الخدمة — هذا حدّ في أندرويد نفسه.',
+              'Keeps working after you leave Azkari until you stop it. A forced stop from system settings ends the service — that is an Android limit.',
+              'Azkari’den çıktıktan sonra siz durdurana kadar çalışır. Sistem ayarlarından zorla durdurmak servisi bitirir — bu Android’in sınırıdır.',
+            ),
+            style: TextStyle(
+              fontSize: 10,
+              color: Theme.of(context)
+                  .textTheme
+                  .bodySmall
+                  ?.color
+                  ?.withOpacity(0.8),
+            ),
+          ),
+          if (lastCrash is String && lastCrash.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(
+              s.tr('آخر انهيار مسجَّل: ', 'Last recorded crash: ',
+                      'Kaydedilen son çökme: ') +
+                  lastCrash,
+              style: const TextStyle(fontSize: 10, color: Color(0xFFF87171)),
+            ),
+          ],
+          if (diagLine != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              diagLine,
+              style: TextStyle(
+                fontSize: 10,
+                color: Theme.of(context)
+                    .textTheme
+                    .bodySmall
+                    ?.color
+                    ?.withOpacity(0.75),
+              ),
+            ),
+          ],
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              if (!granted)
+                OutlinedButton.icon(
+                  onPressed: () =>
+                      ZikrOverlayService.instance.requestPermission(),
+                  icon: const Icon(Icons.open_in_new_rounded, size: 15),
+                  label: Text(
+                    s.tr('فتح الصلاحية', 'Open permission', 'İzni aç'),
+                    style: const TextStyle(fontSize: 11),
+                  ),
+                ),
+              if (granted && !running)
+                FilledButton.icon(
+                  onPressed: () => s.startFloatingService(),
+                  icon: const Icon(Icons.play_circle_fill_rounded, size: 15),
+                  label: Text(
+                    s.tr('تشغيل الخدمة', 'Start service', 'Servisi başlat'),
+                    style: const TextStyle(fontSize: 11),
+                  ),
+                ),
+              OutlinedButton.icon(
+                onPressed: () => s.showFloatingZikrNow(),
+                icon: const Icon(Icons.play_arrow_rounded, size: 15),
+                label: Text(
+                  s.tr('تجربة الآن', 'Try now', 'Şimdi dene'),
+                  style: const TextStyle(fontSize: 11),
+                ),
+              ),
+              OutlinedButton.icon(
+                onPressed: () => s._refreshOverlayDiag(),
+                icon: const Icon(Icons.refresh_rounded, size: 15),
+                label: Text(
+                  s.tr('فحص', 'Check', 'Kontrol'),
+                  style: const TextStyle(fontSize: 11),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _zikrSearchTile(ZikrItem z) {
+    final s = widget.appState;
+    final isDua = searchSectionForCategory(z.category) == SearchSection.duas;
+    return ListTile(
+      dense: true,
+      leading: Icon(
+        isDua ? Icons.volunteer_activism_rounded : Icons.auto_awesome_rounded,
+        color: isDua ? const Color(0xFF10B981) : AppColors.skyBlue,
+        size: 19,
+      ),
+      title: buildHighlightedSearchText(
+        s.isTurkish ? z.turkishText : (s.isEnglish ? z.englishText : z.text),
+        _searchQuery,
+        textDirection: s.appLang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+        baseStyle: TextStyle(
+          color: Theme.of(context).textTheme.bodyLarge?.color,
+          fontSize: 14.5,
+        ),
+      ),
+      subtitle: Text(z.categoryForLang(s.appLang)),
+      onTap: () {
+        final category = z.category;
+        final id = z.id;
+        _closeHomeSearch();
+        _openCategoryReader(category, highlightZikrId: id);
+      },
+    );
+  }
+
+  void _onKhushuChanged() {
+    if (mounted) setState(() {});
   }
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    KhushuService.active.addListener(_onKhushuChanged);
+    _initWidgetLaunch();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       UpdateService.checkForUpdate(
         context,
@@ -1565,11 +2437,11 @@ class _MainShellScreenState extends State<MainShellScreen> {
             (a['text'] ?? '').toString(),
           );
           flatAyahs.add({
-            'surah': surah['name'] ?? '',
-            'surahEn': surah['englishName'] ?? '',
-            'num': a['numberInSurah'] ?? (aIdx + 1),
-            'text': cleanAyahText,
-            'tafsir': tText,
+'surah': surah['name'] ?? '',
+'surahEn': surah['englishName'] ?? '',
+'num': a['numberInSurah'] ?? (aIdx + 1),
+'text': cleanAyahText,
+'tafsir': tText,
           });
         }
       }
@@ -1592,7 +2464,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      '${item['surah']}',
+'${item['surah']}',
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -1601,7 +2473,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                     ),
                     if (s.appLang != 'ar')
                       Text(
-                        '${item['surahEn']}',
+'${item['surahEn']}',
                         style: const TextStyle(fontSize: 12, color: Colors.grey),
                       ),
                     const SizedBox(height: 14),
@@ -1609,7 +2481,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                       constraints: const BoxConstraints(maxHeight: 220),
                       child: SingleChildScrollView(
                         child: Text(
-                          '${item['text']} ﴿${item['num']}﴾',
+'${item['text']} ﴿${item['num']}﴾',
                           textAlign: TextAlign.center,
                           textDirection: TextDirection.rtl,
                           style: TextStyle(
@@ -1663,9 +2535,9 @@ class _MainShellScreenState extends State<MainShellScreen> {
                                 title: Text(s.tr('معلومات عن الميزة', 'About Feature', 'Özellik Hakkında')),
                                 content: Text(
                                   s.tr(
-                                    'هذه الميزة تساعدك على قراءة آية من القرآن بالتسلسل عند بدء تشغيل التطبيق.\n\nيمكنك إيقاف تفعيل الميزة من الإعدادات في وقت لاحق أو من الزر بالأسفل.\n\nملاحظة: الخط وحجم الخط المستخدمان هنا هما نفس إعدادات صفحة القرآن.',
-                                    'Shows a sequential Quran Ayah on startup using your Quran font settings. You can disable it anytime below or in Settings.',
-                                    'Uygulama açılışında sırayla bir Kur’an ayeti gösterir. İstediğiniz zaman aşağıdan veya Ayarlar’dan kapatabilirsiniz.',
+'هذه الميزة تساعدك على قراءة آية من القرآن بالتسلسل عند بدء تشغيل التطبيق.\n\nيمكنك إيقاف تفعيل الميزة من الإعدادات في وقت لاحق أو من الزر بالأسفل.\n\nملاحظة: الخط وحجم الخط المستخدمان هنا هما نفس إعدادات صفحة القرآن.',
+'Shows a sequential Quran Ayah on startup using your Quran font settings. You can disable it anytime below or in Settings.',
+'Uygulama açılışında sırayla bir Kur’an ayeti gösterir. İstediğiniz zaman aşağıdan veya Ayarlar’dan kapatabilirsiniz.',
                                   ),
                                 ),
                                 actions: [
@@ -1759,26 +2631,12 @@ class _MainShellScreenState extends State<MainShellScreen> {
     );
   }
 
-  void _openTools() {
-    final s = widget.appState;
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => ToolsHubScreen(
-          prefs: s.widget.prefs,
-          isEnglish: s.isEnglish,
-          isDarkMode: s.isDarkMode,
-          onStateChanged: () => s.refreshAfterRestore(),
-        ),
-      ),
-    );
-  }
-
   void _shareAppWithFriend() {
     final s = widget.appState;
     Share.share(
       s.tr(
-        'حمّل تطبيق «أذكاري» للأذكار اليومية والقرآن والسبحة بدون إنترنت:\n$kAppDownloadLink\nشارك تؤجر ',
-        'Download Azkari app for daily Azkar, Quran & offline Tasbih:\n$kAppDownloadLink',
+'حمّل تطبيق «أذكاري» للأذكار اليومية والقرآن والسبحة بدون إنترنت:\n$kAppDownloadLink\nشارك تؤجر ',
+'Download Azkari app for daily Azkar, Quran & offline Tasbih:\n$kAppDownloadLink',
       ),
     );
   }
@@ -1839,6 +2697,50 @@ class _MainShellScreenState extends State<MainShellScreen> {
     );
   }
 
+  void _openSettingsPage() {
+    final s = widget.appState;
+    final isDark = s.isDarkMode;
+    final cardColor = isDark ? AppColors.surfaceDark : AppColors.surfaceLight;
+    final borderColor = isDark ? AppColors.borderDark : AppColors.borderLight;
+    final primary = isDark ? AppColors.primaryDark : AppColors.primaryBlue;
+    final textSecondary =
+        isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight;
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (routeCtx) => Scaffold(
+          appBar: AppBar(
+            title: Text(s.tr('الإعدادات', 'Settings')),
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back_rounded),
+              onPressed: () => Navigator.pop(routeCtx),
+            ),
+          ),
+          body: _buildSettingsTab(routeCtx, cardColor, borderColor, primary, textSecondary),
+        ),
+      ),
+    );
+  }
+
+  MoreStats _moreStats() {
+    final s = widget.appState;
+    final now = DateTime.now();
+    final startOfWeek = DateTime(now.year, now.month, now.day)
+        .subtract(Duration(days: now.weekday - DateTime.monday));
+    final weekDays = s.activeDaysHistory
+        .where((d) => DateTime.tryParse(d) != null &&
+            !DateTime.parse(d).isBefore(startOfWeek))
+        .length;
+    final todayItems = s.azkarList.where((z) => z.category == 'morning' || z.category == 'evening');
+    final done = todayItems.where((z) => z.count >= z.target).length;
+    return MoreStats(
+      tasbihLifetime: s.tasbihLifetime,
+      streak: s.currentStreak,
+      azkarDoneToday: done,
+      azkarTotalToday: todayItems.length,
+      azkarDaysThisWeek: weekDays,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = widget.appState;
@@ -1860,7 +2762,23 @@ class _MainShellScreenState extends State<MainShellScreen> {
       ),
       _buildAllAzkarTab(context, cardColor, borderColor, primary, textSecondary),
       _buildTasbihTab(context, cardColor, borderColor, primary, textSecondary),
-      _buildSettingsTab(context, cardColor, borderColor, primary, textSecondary),
+      MoreHubScreen(
+        prefs: s.widget.prefs,
+        appLang: s.appLang,
+        isDarkMode: s.isDarkMode,
+        stats: _moreStats(),
+        onOpenSettings: _openSettingsPage,
+        // F11: شاشة المفضلة تقرأ نفس كائنات الحالة (بلا نسخ ولا إعادة تهيئة).
+        favoritesProvider: () =>
+            s.azkarList.where((ZikrItem z) => z.favorite).toList(),
+        fontScale: s.fontScale,
+        fontFamily: s.azkarFontFamily,
+        onRemoveFavorite: (ZikrItem item) async {
+          final bool ok = await s.setFavoriteAndSave(item, value: false);
+          s.saveLightState();
+          return ok;
+        },
+      ),
     ];
 
     final drawerContent = _buildLeftDrawer(context, cardColor, primary);
@@ -2000,7 +2918,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
         ),
       ),
       extendBody: true,
-      bottomNavigationBar: SafeArea(
+      bottomNavigationBar: KhushuService.active.value ? null : SafeArea(
         child: Container(
           margin: const EdgeInsets.fromLTRB(14, 0, 14, 10),
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
@@ -2057,8 +2975,8 @@ class _MainShellScreenState extends State<MainShellScreen> {
                   label: s.tr('السبحة', 'Tasbih'),
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.settings_rounded, key: _navSettingsKey),
-                  label: s.tr('الإعدادات', 'Settings'),
+                  icon: Icon(Icons.apps_rounded, key: _navSettingsKey),
+                  label: s.tr('المزيد', 'More', 'Daha fazla'),
                 ),
               ],
             ),
@@ -2180,8 +3098,8 @@ class _MainShellScreenState extends State<MainShellScreen> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        s.tr('التلاوة بالإخفاء، وضع الحفظ، وتوقيت الكلمات.',
-                            'Smart Recitation, Hifz Mode & QUL Timings.'),
+                        s.tr('تلاوة وتصحيح، ردد واحفظ، وتوقيت الكلمات.',
+'Tilawa, Repeat & Memorize & QUL Timings.'),
                         style: const TextStyle(fontSize: 11.5, color: Colors.grey),
                       ),
                       const SizedBox(height: 10),
@@ -2288,13 +3206,13 @@ class _MainShellScreenState extends State<MainShellScreen> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      '${s.tr('ينتهي في:', 'Expires:')} $expText',
+'${s.tr('ينتهي في:', 'Expires:')} $expText',
                       style: const TextStyle(
                           fontSize: 12.5, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      '${s.tr('الأجهزة المرتبطة:', 'Devices:')} $devCount / 2  •  ${s.tr('يعمل بدون إنترنت', 'Offline Ready')}',
+'${s.tr('الأجهزة المرتبطة:', 'Devices:')} $devCount / 2  •  ${s.tr('يعمل بدون إنترنت', 'Offline Ready')}',
                       style: const TextStyle(fontSize: 11, color: Colors.grey),
                     ),
                     if (lastRef.isNotEmpty) ...[
@@ -2305,7 +3223,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(s.tr('تم نسخ الرقم المرجعي: $lastRef',
-                                  'Copied reference: $lastRef')),
+'Copied reference: $lastRef')),
                             ),
                           );
                         },
@@ -2313,7 +3231,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                           children: [
                             Expanded(
                               child: Text(
-                                '${s.tr('آخر مرجع:', 'Ref:')} $lastRef',
+'${s.tr('آخر مرجع:', 'Ref:')} $lastRef',
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
@@ -2338,16 +3256,21 @@ class _MainShellScreenState extends State<MainShellScreen> {
                 Navigator.pop(context);
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (_) => Scaffold(
-                      appBar: AppBar(title: Text(s.tr('المفضلة', 'Favorites'))),
-                      body: _buildFavoritesTab(
-                        context,
-                        cardColor,
-                        Colors.grey.withOpacity(0.2),
-                        primary,
-                        Colors.grey,
-                      ),
+                  MaterialPageRoute<void>(
+                    builder: (_) => FavoritesScreen(
+                      itemsProvider: () => s.azkarList
+                          .where((ZikrItem z) => z.favorite)
+                          .toList(),
+                      onRemoveFavorite: (ZikrItem item) async {
+                        final bool ok =
+                            await s.setFavoriteAndSave(item, value: false);
+                        s.saveLightState();
+                        return ok;
+                      },
+                      lang: s.appLang,
+                      isDarkMode: s.isDarkMode,
+                      fontScale: s.fontScale,
+                      fontFamily: s.azkarFontFamily,
                     ),
                   ),
                 );
@@ -2361,7 +3284,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                   s.tr('الإنجازات والمهام اليومية', 'Achievements & Tasks')),
               subtitle: Text(
                 s.tr('المواظبة الحالية: ${s.currentStreak} يوم',
-                    'Current streak: ${s.currentStreak} days'),
+'Current streak: ${s.currentStreak} days'),
               ),
               onTap: () {
                 Navigator.pop(context);
@@ -2578,6 +3501,58 @@ class _MainShellScreenState extends State<MainShellScreen> {
     final isFriday = now.weekday == DateTime.friday;
     final normQuery = normalizeArabicForSearch(_searchQuery);
 
+    // نتائج البحث تُحسب مرة واحدة ومرتبة: أذكار ← أدعية ← قرآن (سور ثم آيات).
+    final azkarHits = <ZikrItem>[];
+    final duaHits = <ZikrItem>[];
+    final surahHits = <Map<String, dynamic>>[];
+    final ayahHits = <Map<String, dynamic>>[];
+    if (normQuery.isNotEmpty) {
+      final lowerQuery = _searchQuery.trim().toLowerCase();
+      for (final z in s.azkarList) {
+        final hit = normalizeArabicForSearch(z.text).contains(normQuery) ||
+            z.englishText.toLowerCase().contains(lowerQuery) ||
+            z.turkishText.toLowerCase().contains(lowerQuery);
+        if (!hit) continue;
+        if (searchSectionForCategory(z.category) == SearchSection.duas) {
+          duaHits.add(z);
+        } else {
+          azkarHits.add(z);
+        }
+      }
+      final normLat = normalizeLatinForSearch(_searchQuery);
+      for (final sr in QuranDataRepository.surahs) {
+        if (surahHits.length >= 4) break;
+        final nameHit =
+            normalizeArabicForSearch((sr['name'] ?? '').toString()).contains(normQuery);
+        final latinHit = normLat.isNotEmpty &&
+            (normalizeLatinForSearch((sr['englishName'] ?? '').toString())
+                    .contains(normLat) ||
+                normalizeLatinForSearch(
+                        (sr['englishNameTranslation'] ?? '').toString())
+                    .contains(normLat));
+        if (nameHit || latinHit || sr['number'].toString() == _searchQuery.trim()) {
+          surahHits.add(sr);
+        }
+      }
+      if (normQuery.length >= 2) {
+        for (final sr in QuranDataRepository.surahs) {
+          if (ayahHits.length >= 4) break;
+          for (final ay in (sr['ayahs'] as List<dynamic>)) {
+            final aTxt = (ay['text'] ?? '').toString();
+            if (normalizeArabicForSearch(aTxt).contains(normQuery)) {
+              ayahHits.add({
+                'sNum': sr['number'],
+                'sName': s.appLang == 'ar' ? sr['name'] : sr['englishName'],
+                'aNum': ay['numberInSurah'],
+                'text': aTxt,
+              });
+              if (ayahHits.length >= 4) break;
+            }
+          }
+        }
+      }
+    }
+
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -2600,7 +3575,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 8),
                   Text(
                     formatHijriAndGregorian(now, s.appLang),
                     maxLines: 1,
@@ -2660,10 +3635,18 @@ class _MainShellScreenState extends State<MainShellScreen> {
         if (_showSearch) ...[
           const SizedBox(height: 12),
           TextField(
+            controller: _homeSearchCtrl,
             onChanged: (v) => setState(() => _searchQuery = v),
             decoration: InputDecoration(
-              hintText: s.tr('ابحث في الأذكار، السور، أو الآيات...', 'Search Azkar, Surahs, or Ayahs...', 'Zikir, Sure veya Ayet ara...'),
+              hintText: s.tr('ابحث في الأذكار، الأدعية، السور، أو الآيات...', 'Search Azkar, Duas, Surahs, or Ayahs...', 'Zikir, Dua, Sure veya Ayet ara...'),
               prefixIcon: const Icon(Icons.search),
+              suffixIcon: _searchQuery.isEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: s.tr('إغلاق البحث', 'Close search', 'Aramayı kapat'),
+                      icon: const Icon(Icons.close_rounded),
+                      onPressed: _closeHomeSearch,
+                    ),
               filled: true,
               fillColor: cardColor,
               border: OutlineInputBorder(
@@ -2674,100 +3657,84 @@ class _MainShellScreenState extends State<MainShellScreen> {
           ),
           if (normQuery.isNotEmpty) ...[
             const SizedBox(height: 10),
-            ...QuranDataRepository.surahs
-                .where((sr) =>
-                    normalizeArabicForSearch((sr['name'] ?? '').toString()).contains(normQuery) ||
-                    normalizeLatinForSearch((sr['englishName'] ?? '').toString()).contains(normalizeLatinForSearch(_searchQuery)))
-                .take(4)
-                .map((sr) => ListTile(
-                      dense: true,
-                      leading: const Icon(Icons.menu_book_rounded, color: AppColors.skyBlue, size: 20),
-                      title: buildHighlightedSearchText(
-                        s.appLang == 'ar' ? (sr['name'] ?? '').toString() : (sr['englishName'] ?? '').toString(),
-                        _searchQuery,
-                        baseStyle: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Theme.of(context).textTheme.bodyLarge?.color,
-                        ),
+            // 1) الأذكار
+            if (azkarHits.isNotEmpty) ...[
+              _searchSectionLabel(s.tr('الأذكار', 'Azkar', 'Zikirler')),
+              ...azkarHits.take(5).map(_zikrSearchTile),
+            ],
+            // 2) الأدعية
+            if (duaHits.isNotEmpty) ...[
+              _searchSectionLabel(s.tr('الأدعية', 'Duas', 'Dualar')),
+              ...duaHits.take(3).map(_zikrSearchTile),
+            ],
+            // 3) القرآن الكريم: السور ثم الآيات
+            if (surahHits.isNotEmpty || ayahHits.isNotEmpty)
+              _searchSectionLabel(
+                  s.tr('القرآن الكريم', 'The Quran', 'Kur’an-ı Kerim')),
+            ...surahHits.map((sr) => ListTile(
+                  dense: true,
+                  leading: const Icon(Icons.menu_book_rounded,
+                      color: AppColors.skyBlue, size: 20),
+                  title: buildHighlightedSearchText(
+                    s.appLang == 'ar'
+                        ? (sr['name'] ?? '').toString()
+                        : (sr['englishName'] ?? '').toString(),
+                    _searchQuery,
+                    baseStyle: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Theme.of(context).textTheme.bodyLarge?.color,
+                    ),
+                  ),
+                  subtitle: Text(s.tr('سورة من القرآن الكريم', 'Quran Surah',
+                      'Kur’an Suresi')),
+                  onTap: () {
+                    final surahNumber = sr['number'] as int;
+                    _closeHomeSearch();
+                    Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => SurahReaderScreen(
+                        prefs: s.widget.prefs,
+                        initialSurahNumber: surahNumber,
+                        flashSurahHeader: true,
+                        isEnglish: s.isEnglish,
+                        appLang: s.appLang,
+                        isDarkMode: s.isDarkMode,
+                        initialFontScale: s.fontScale,
                       ),
-                      subtitle: Text(s.tr('سورة من القرآن الكريم', 'Quran Surah', 'Kur’an Suresi')),
-                      onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                        builder: (_) => SurahReaderScreen(
-                          prefs: s.widget.prefs,
-                          initialSurahNumber: sr['number'] as int,
-                          flashSurahHeader: true,
-                          isEnglish: s.isEnglish,
-                          appLang: s.appLang,
-                          isDarkMode: s.isDarkMode,
-                          initialFontScale: s.fontScale,
-                        ),
-                      )),
-                    )),
-            if (normQuery.length >= 2)
-              ...(() {
-                final ayahHits = <Map<String, dynamic>>[];
-                for (final sr in QuranDataRepository.surahs) {
-                  for (final ay in (sr['ayahs'] as List<dynamic>)) {
-                    final aTxt = (ay['text'] ?? '').toString();
-                    if (normalizeArabicForSearch(aTxt).contains(normQuery)) {
-                      ayahHits.add({
-                        'sNum': sr['number'],
-                        'sName': s.appLang == 'ar' ? sr['name'] : sr['englishName'],
-                        'aNum': ay['numberInSurah'],
-                        'text': aTxt,
-                      });
-                      if (ayahHits.length >= 4) break;
-                    }
-                  }
-                  if (ayahHits.length >= 4) break;
-                }
-                return ayahHits.map((ah) => ListTile(
-                      dense: true,
-                      leading: const Icon(Icons.auto_stories_rounded, color: Colors.amber, size: 20),
-                      title: buildHighlightedSearchText(
-                        (ah['text'] ?? '').toString(),
-                        _searchQuery,
-                        textDirection: TextDirection.rtl,
-                        baseStyle: TextStyle(
-                          color: Theme.of(context).textTheme.bodyLarge?.color,
-                          fontSize: 15,
-                        ),
-                      ),
-                      subtitle: Text('${ah['sName']} • ${s.tr('الآية', 'Ayah', 'Ayet')} ${ah['aNum']}'),
-                      onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                        builder: (_) => SurahReaderScreen(
-                          prefs: s.widget.prefs,
-                          initialSurahNumber: ah['sNum'] as int,
-                          jumpToAyah: ah['aNum'] as int,
-                          isEnglish: s.isEnglish,
-                          appLang: s.appLang,
-                          isDarkMode: s.isDarkMode,
-                          initialFontScale: s.fontScale,
-                        ),
-                      )),
                     ));
-              })(),
-            ...s.azkarList
-                .where((z) =>
-                    normalizeArabicForSearch(z.text).contains(normQuery) ||
-                    z.englishText.toLowerCase().contains(_searchQuery.trim().toLowerCase()) ||
-                    z.turkishText.toLowerCase().contains(_searchQuery.trim().toLowerCase()))
-                .take(5)
-                .map((z) => ListTile(
-                      dense: true,
-                      leading: const Icon(Icons.auto_awesome_rounded, color: AppColors.skyBlue, size: 19),
-                      title: buildHighlightedSearchText(
-                        s.isTurkish ? z.turkishText : (s.isEnglish ? z.englishText : z.text),
-                        _searchQuery,
-                        textDirection: s.appLang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
-                        baseStyle: TextStyle(
-                          color: Theme.of(context).textTheme.bodyLarge?.color,
-                          fontSize: 14.5,
-                        ),
+                  },
+                )),
+            ...ayahHits.map((ah) => ListTile(
+                  dense: true,
+                  leading: const Icon(Icons.auto_stories_rounded,
+                      color: Colors.amber, size: 20),
+                  title: buildHighlightedSearchText(
+                    (ah['text'] ?? '').toString(),
+                    _searchQuery,
+                    textDirection: TextDirection.rtl,
+                    baseStyle: TextStyle(
+                      color: Theme.of(context).textTheme.bodyLarge?.color,
+                      fontSize: 15,
+                    ),
+                  ),
+                  subtitle: Text(
+                      '${ah['sName']} • ${s.tr('الآية', 'Ayah', 'Ayet')} ${ah['aNum']}'),
+                  onTap: () {
+                    final sNum = ah['sNum'] as int;
+                    final aNum = ah['aNum'] as int;
+                    _closeHomeSearch();
+                    Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => SurahReaderScreen(
+                        prefs: s.widget.prefs,
+                        initialSurahNumber: sNum,
+                        jumpToAyah: aNum,
+                        isEnglish: s.isEnglish,
+                        appLang: s.appLang,
+                        isDarkMode: s.isDarkMode,
+                        initialFontScale: s.fontScale,
                       ),
-                      subtitle: Text(z.categoryForLang(s.appLang)),
-                      onTap: () => _openCategoryReader(z.category, highlightZikrId: z.id),
-                    )),
+                    ));
+                  },
+                )),
           ],
         ],
         const SizedBox(height: 16),
@@ -2804,7 +3771,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                   ),
                   Text(
                     s.tr('$activeDone من ${activeItems.length} مكتمل',
-                        '$activeDone / ${activeItems.length} done'),
+'$activeDone / ${activeItems.length} done'),
                     style: const TextStyle(color: Colors.white70, fontSize: 12),
                   ),
                 ],
@@ -2822,7 +3789,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
               const SizedBox(height: 6),
               Text(
                 s.tr('حصن يومك بالذكر؛ قراءة هادئة ومصادر صحيحة موثقة.',
-                    'Fortify your day with authentic daily remembrance.'),
+'Fortify your day with authentic daily remembrance.'),
                 style: const TextStyle(color: Colors.white70, fontSize: 13),
               ),
               const SizedBox(height: 16),
@@ -2905,7 +3872,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                   ),
                   TextButton(
                     onPressed: _openAchievementsScreen,
-                    child: Text(s.tr('الإنجازات 🏆', 'Achievements 🏆')),
+                    child: Text(s.tr('الإنجازات ', 'Achievements ')),
                   ),
                 ],
               ),
@@ -2932,7 +3899,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
               if (isFriday)
                 _autoTaskTile(
                   s.tr('قراءة سورة الكهف (يوم الجمعة)',
-                      'Surah Al-Kahf (Friday)'),
+'Surah Al-Kahf (Friday)'),
                   s.taskKahfDone,
                   () => _openSurahDirectly(18),
                 ),
@@ -3017,7 +3984,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                 title: Text(z['title'] ?? '',
                     style: const TextStyle(fontWeight: FontWeight.bold)),
                 subtitle: Text(
-                  '${z['before'] != '' ? '${z['before']}\n' : ''}${z['text']}\n(${z['target'] ?? 1}x) ${z['note'] ?? ''}',
+'${z['before'] != '' ? '${z['before']}\n' : ''}${z['text']}\n(${z['target'] ?? 1}x) ${z['note'] ?? ''}',
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -3109,81 +4076,81 @@ class _MainShellScreenState extends State<MainShellScreen> {
   void _openBuiltInExtraCategory(String catKey, String label) {
     final s = widget.appState;
     final Map<String, List<(String, String)>> extrasAr = {
-      'adhan': [
+'adhan': [
         (
-          'عند سماع المؤذن: يقول مثل ما يقول المؤذن إلا في الحيعلتين فيقول: لا حول ولا قوة إلا بالله.',
-          'متفق عليه',
+'عند سماع المؤذن: يقول مثل ما يقول المؤذن إلا في الحيعلتين فيقول: لا حول ولا قوة إلا بالله.',
+'متفق عليه',
         ),
         (
-          'اللهم رب هذه الدعوة التامة، والصلاة القائمة، آت محمداً الوسيلة والفضيلة، وابعثه مقاماً محموداً الذي وعدته.',
-          'رواه البخاري',
+'اللهم رب هذه الدعوة التامة، والصلاة القائمة، آت محمداً الوسيلة والفضيلة، وابعثه مقاماً محموداً الذي وعدته.',
+'رواه البخاري',
         ),
       ],
-      'mosque': [
+'mosque': [
         ('دخول المسجد: اللهم افتح لي أبواب رحمتك.', 'رواه مسلم'),
         ('الخروج من المسجد: اللهم إني أسألك من فضلك.', 'رواه مسلم'),
       ],
-      'wudu': [
+'wudu': [
         ('قبل الوضوء: بسم الله.', 'رواه أبو داود'),
         (
-          'بعد الوضوء: أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله.',
-          'رواه مسلم',
+'بعد الوضوء: أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله.',
+'رواه مسلم',
         ),
       ],
-      'food': [
+'food': [
         ('قبل الطعام: بسم الله (فإن نسي: بسم الله أوله وآخره).', 'رواه أبو داود'),
         (
-          'بعد الطعام: الحمد لله الذي أطعمني هذا ورزقنيه من غير حول مني ولا قوة.',
-          'رواه الترمذي',
+'بعد الطعام: الحمد لله الذي أطعمني هذا ورزقنيه من غير حول مني ولا قوة.',
+'رواه الترمذي',
         ),
       ],
-      'khala': [
+'khala': [
         ('عند الدخول: اللهم إني أعوذ بك من الخبث والخبائث.', 'متفق عليه'),
         ('عند الخروج: غفرانك.', 'رواه أبو داود والترمذي'),
       ],
     };
 
     final Map<String, List<(String, String)>> extrasEn = {
-      'adhan': [
+'adhan': [
         ('Repeat what the Mu’adhdhin says, except at Hayya alas-Salah/Falah say: La hawla wa la quwwata illa billah.', 'Agreed upon'),
         ('Allahumma Rabba hadhihid-da’watit-tammah, was-salatil-qa’imah, ati Muhammadanil-wasilata wal-fadilah.', 'Sahih Al-Bukhari'),
       ],
-      'mosque': [
+'mosque': [
         ('Entering the Mosque: Allahumma-ftah li abwaba rahmatik (O Allah, open the doors of Your mercy for me).', 'Sahih Muslim'),
         ('Leaving the Mosque: Allahumma inni as’aluka min fadlik (O Allah, I ask You from Your bounty).', 'Sahih Muslim'),
       ],
-      'wudu': [
+'wudu': [
         ('Before Wudu: Bismillah (In the name of Allah).', 'Abu Dawud'),
         ('After Wudu: Ash-hadu an la ilaha illAllahu wahdahu la sharika lah, wa ash-hadu anna Muhammadan abduhu wa rasuluh.', 'Sahih Muslim'),
       ],
-      'food': [
+'food': [
         ('Before Eating: Bismillah (If forgotten: Bismillahi awwalahu wa akhirah).', 'Abu Dawud'),
         ('After Eating: Alhamdulillahil-ladhi at’amani hadha wa razaqanihi min ghayri hawlin minni wa la quwwah.', 'At-Tirmidhi'),
       ],
-      'khala': [
+'khala': [
         ('Entering Restroom: Allahumma inni a’udhu bika minal-khubuthi wal-khaba’ith.', 'Agreed upon'),
         ('Leaving Restroom: Ghufranaka (I seek Your forgiveness).', 'Abu Dawud & At-Tirmidhi'),
       ],
     };
 
     final Map<String, List<(String, String)>> extrasTr = {
-      'adhan': [
+'adhan': [
         ('Ezanı işitince müezzinin söylediklerini tekrar et; Hayye ales-salah / felah kısmında "La havle ve la kuvvete illa billah" de.', 'Müttefekun Aleyh'),
         ('Allahümme Rabbe hazihid-da’vetit-tammeh ves-salatil-kaimeh, ati Muhammedenil-vesilete vel-fazileh.', 'Buhari'),
       ],
-      'mosque': [
+'mosque': [
         ('Camiye Girerken: Allahümmeftah li ebvabe rahmetik (Allah’ım, bana rahmet kapılarını aç).', 'Müslim'),
         ('Camiden Çıkarken: Allahümme inni es’elüke min fadlik (Allah’ım, Senin lütfundan dilerim).', 'Müslim'),
       ],
-      'wudu': [
+'wudu': [
         ('Abdestten Önce: Bismillah.', 'Ebu Davud'),
         ('Abdestten Sonra: Eşhedü en la ilahe illallahu vahdehu la şerike leh ve eşhedü enne Muhammeden abdühu ve resulüh.', 'Müslim'),
       ],
-      'food': [
+'food': [
         ('Yemekten Önce: Bismillah (Unutulursa: Bismillahi evvelehu ve ahireh).', 'Ebu Davud'),
         ('Yemekten Sonra: Elhamdülillahillezi et’ameni haza ve rezekanihi min gayri havlin minni ve la kuvveh.', 'Tirmizi'),
       ],
-      'khala': [
+'khala': [
         ('Tuvalete Girerken: Allahümme inni euzü bike minel-hubsi vel-habais.', 'Müttefekun Aleyh'),
         ('Tuvaletten Çıkarken: Gufraneke (Allah’ım bağışlamanı dilerim).', 'Ebu Davud & Tirmizi'),
       ],
@@ -3283,13 +4250,13 @@ class _MainShellScreenState extends State<MainShellScreen> {
               final txt = textCtrl.text.trim();
               if (txt.isEmpty) return;
               s.customAzkar.add({
-                'title': titleCtrl.text.trim().isEmpty
+'title': titleCtrl.text.trim().isEmpty
                     ? s.tr('ذكر مخصص', 'Custom Zikr', 'Özel Zikir')
                     : titleCtrl.text.trim(),
-                'before': '',
-                'text': txt,
-                'note': '',
-                'target': (int.tryParse(targetCtrl.text.trim()) ?? 1).clamp(1, 999),
+'before': '',
+'text': txt,
+'note': '',
+'target': (int.tryParse(targetCtrl.text.trim()) ?? 1).clamp(1, 999),
               });
               s.saveAllState(resyncTimers: false);
               Navigator.pop(ctx);
@@ -3335,11 +4302,134 @@ class _MainShellScreenState extends State<MainShellScreen> {
     );
   }
 
+  /// تنفيذ تسبيحة واحدة (من اللمس) مع مزامنة الويدجت.
+  void _tasbihTap(_AzkariAppState s, bool isOpenEnded, int target) {
+    s.tasbihCount += 1;
+    s.tasbihLifetime += 1;
+    s.playTapFeedback(
+      stronger: !isOpenEnded && target > 0 && s.tasbihCount % target == 0,
+    );
+    s.saveLightState();
+    s.syncTasbihWidget();
+    setState(() {});
+  }
+
+  /// إعدادات صفحة السبحة: الشكل فقط (أزرار الصوت أُزيلت من التطبيق).
+  Future<void> _openTasbihSettings(SharedPreferences prefs) async {
+    final lang = widget.appState.appLang;
+    final dark = widget.appState.isDarkMode;
+    await showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: dark ? const Color(0xFF0B1626) : Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (sheetCtx) => StatefulBuilder(
+        builder: (sheetCtx, setSheet) {
+          final skin = prefs.getInt('sabhaSkin') ?? 0;
+          const skinMeta = <List<String>>[
+            ['الزر الزجاجي', 'Glass button', 'Cam buton'],
+            ['شريط الخرز', 'Bead strip', 'Boncuk şerit'],
+            ['الحلقة الدائرية', 'Bead ring', 'Halka'],
+            ['خاتم التسبيح', 'Digital ring', 'Dijital yüzük'],
+            ['نبضة النور', 'Light pulse', 'Işık nabzı'],
+          ];
+          return SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 22),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    widget.appState.tr('إعدادات السبحة', 'Tasbih settings', 'Tesbih ayarları'),
+                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    widget.appState.tr('شكل السبحة', 'Tasbih shape', 'Tesbih şekli'),
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 8),
+                  ...List.generate(5, (i) {
+                    final label = lang == 'en'
+                        ? skinMeta[i][1]
+                        : (lang == 'tr' ? skinMeta[i][2] : skinMeta[i][0]);
+                    return RadioListTile<int>(
+                      value: i,
+                      groupValue: skin,
+                      dense: true,
+                      contentPadding: EdgeInsets.zero,
+                      activeColor: const Color(0xFF38BDF8),
+                      title: Text(label, style: const TextStyle(fontSize: 13.5)),
+                      onChanged: (v) {
+                        prefs.setInt('sabhaSkin', v ?? 0);
+                        setSheet(() {});
+                        setState(() {});
+                      },
+                    );
+                  }),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  /// يضبط عدد التسبيح المطلوب للدورة ويحفظه.
+  void _setTasbihTarget(_AzkariAppState s, int target) {
+    s.tasbihTarget = target;
+    s.saveAllState(resyncTimers: false);
+    setState(() {});
+  }
+
+  /// يطلب من المستخدم كتابة عدد مخصص للدورة.
+  Future<void> _pickCustomTasbihTarget(_AzkariAppState s) async {
+    final ctrl = TextEditingController(
+        text: s.tasbihTarget > 0 ? '${s.tasbihTarget}' : '');
+    final value = await showDialog<int>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+        title: Text(s.tr('عدد مخصص للدورة', 'Custom Cycle Count', 'Özel Tur Sayısı')),
+        content: TextField(
+          controller: ctrl,
+          keyboardType: TextInputType.number,
+          autofocus: true,
+          decoration: InputDecoration(
+            hintText: s.tr('مثال: 313', 'e.g. 313', 'Örn: 313'),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(s.tr('إلغاء', 'Cancel', 'İptal')),
+          ),
+          FilledButton(
+            onPressed: () {
+              final v = int.tryParse(ctrl.text.trim());
+              Navigator.pop(ctx, (v != null && v > 0) ? v : null);
+            },
+            child: Text(s.tr('حفظ', 'Save', 'Kaydet')),
+          ),
+        ],
+      ),
+    );
+    if (value != null && value > 0) _setTasbihTarget(s, value);
+  }
+
   Widget _buildTasbihTab(BuildContext context, Color cardColor,
       Color borderColor, Color primary, Color textSecondary) {
     final s = widget.appState;
-    final cycleVal = s.tasbihCount % 33;
-    final cycleProgress = (s.tasbihCount > 0 && cycleVal == 0) ? 1.0 : cycleVal / 33.0;
+    final int target = s.tasbihTarget;
+    final bool isOpenEnded = target <= 0;
+    const presetTargets = [33, 99, 100, 1000];
+    final bool isPresetTarget = presetTargets.contains(target);
+    final int cycleVal = isOpenEnded ? s.tasbihCount : s.tasbihCount % target;
     final allPhrases = [
       ...kRandomShortAzkar,
       ...s.customTasbihPhrases.where((c) => !kRandomShortAzkar.contains(c)),
@@ -3361,13 +4451,25 @@ class _MainShellScreenState extends State<MainShellScreen> {
                       style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
                 ],
               ),
-              TextButton.icon(
-                onPressed: () {
-                  s.tasbihCount = 0;
-                  s.saveAllState(resyncTimers: false);
-                },
-                icon: const Icon(Icons.refresh_rounded),
-                label: Text(s.tr('تصفير', 'Reset', 'Sıfırla')),
+              Row(
+                children: [
+                  TextButton.icon(
+                    onPressed: () {
+                      s.tasbihCount = 0;
+                      s.saveAllState(resyncTimers: false);
+                      s.syncTasbihWidget();
+                      setState(() {});
+                    },
+                    icon: const Icon(Icons.refresh_rounded),
+                    label: Text(s.tr('تصفير', 'Reset', 'Sıfırla')),
+                  ),
+                  // زر إعدادات الصفحة — أعلى يسار الصفحة في العربية (نهاية الصف).
+                  IconButton(
+                    tooltip: s.tr('إعدادات السبحة', 'Tasbih settings', 'Tesbih ayarları'),
+                    onPressed: () => _openTasbihSettings(s.widget.prefs),
+                    icon: const Icon(Icons.tune_rounded, size: 21),
+                  ),
+                ],
               ),
             ],
           ),
@@ -3446,6 +4548,44 @@ class _MainShellScreenState extends State<MainShellScreen> {
               ),
             ],
           ),
+          const SizedBox(height: 14),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              s.tr('عدد التسبيح في الدورة', 'Cycle Count', 'Tur Sayısı'),
+              style: TextStyle(
+                fontSize: 13.5,
+                fontWeight: FontWeight.bold,
+                color: textSecondary,
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final t in presetTargets)
+                ChoiceChip(
+                  label: Text('$t'),
+                  selected: target == t,
+                  onSelected: (_) => _setTasbihTarget(s, t),
+                ),
+              ChoiceChip(
+                label: Text(s.tr('مفتوح ∞', 'Open ∞', 'Sınırsız ∞')),
+                selected: isOpenEnded,
+                onSelected: (_) => _setTasbihTarget(s, 0),
+              ),
+              ActionChip(
+                avatar: const Icon(Icons.edit_rounded, size: 16),
+                label: Text(
+                  (!isOpenEnded && !isPresetTarget) ? '$target'
+                      : s.tr('مخصص', 'Custom', 'Özel'),
+                ),
+                onPressed: () => _pickCustomTasbihTarget(s),
+              ),
+            ],
+          ),
           const SizedBox(height: 16),
           Container(
             width: double.infinity,
@@ -3472,9 +4612,15 @@ class _MainShellScreenState extends State<MainShellScreen> {
                 const SizedBox(height: 8),
                 Text(
                   s.tr(
-                    'الدورة: $cycleVal / 33  •  الإجمالي: ${s.tasbihLifetime}',
-                    'Cycle: $cycleVal / 33  •  Total: ${s.tasbihLifetime}',
-                    'Tur: $cycleVal / 33  •  Toplam: ${s.tasbihLifetime}',
+                    isOpenEnded
+                        ? 'مفتوح بلا حد  •  الإجمالي: ${s.tasbihLifetime}'
+                        : 'الدورة: $cycleVal / $target  •  الإجمالي: ${s.tasbihLifetime}',
+                    isOpenEnded
+                        ? 'Open count  •  Total: ${s.tasbihLifetime}'
+                        : 'Cycle: $cycleVal / $target  •  Total: ${s.tasbihLifetime}',
+                    isOpenEnded
+                        ? 'Sınırsız  •  Toplam: ${s.tasbihLifetime}'
+                        : 'Tur: $cycleVal / $target  •  Toplam: ${s.tasbihLifetime}',
                   ),
                   style: TextStyle(fontSize: 13, color: textSecondary),
                 ),
@@ -3482,94 +4628,57 @@ class _MainShellScreenState extends State<MainShellScreen> {
             ),
           ),
           const SizedBox(height: 22),
-          RoundedSquareCounterButton(
+          KeyedSubtree(
             key: _tasbihBtnKey,
-            progress: cycleProgress,
-            title: '${s.tasbihCount}',
-            subtitle: s.tr('سبّح', 'Tap', 'Dokun'),
-            gradientColors: s.sabhaColors,
-            borderGlowColor: AppColors.skyBlue,
-            size: 190,
-            onTap: () {
-              s.tasbihCount += 1;
-              s.tasbihLifetime += 1;
-              s.playTapFeedback(stronger: s.tasbihCount % 33 == 0);
-              s.saveLightState();
-              setState(() {});
-            },
+            child: Builder(builder: (_) {
+              final onTap = () => _tasbihTap(s, isOpenEnded, target);
+              switch (s.sabhaSkinIndex) {
+                case 1:
+                  return BeadStripTasbih(
+                    count: s.tasbihCount,
+                    target: target,
+                    onCount: onTap,
+                  );
+                case 2:
+                  return RingTasbih(
+                    count: s.tasbihCount,
+                    target: target,
+                    onCount: onTap,
+                  );
+                case 3:
+                  return DigitalRingTasbih(
+                    count: s.tasbihCount,
+                    target: target,
+                    onCount: onTap,
+                    onReset: () {
+                      s.tasbihCount = 0;
+                      s.saveAllState(resyncTimers: false);
+                      s.syncTasbihWidget();
+                      setState(() {});
+                    },
+                  );
+                case 4:
+                  return LightPulseTasbih(
+                    count: s.tasbihCount,
+                    target: target,
+                    onCount: onTap,
+                  );
+                default:
+                  return GlassCounterTasbih(
+                    size: 190,
+                    count: s.tasbihCount,
+                    target: target,
+                    gradientColors: s.sabhaColors,
+                    onCount: onTap,
+                  );
+              }
+            }),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildFavoritesTab(BuildContext context, Color cardColor,
-      Color borderColor, Color primary, Color textSecondary) {
-    final s = widget.appState;
-    final favs = s.azkarList.where((z) => z.favorite).toList();
-    if (favs.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.star_rounded, size: 48, color: AppColors.skyBlue),
-              const SizedBox(height: 12),
-              Text(s.tr('لا توجد أذكار مفضلة بعد', 'No favorites yet', 'Henüz favori yok')),
-            ],
-          ),
-        ),
-      );
-    }
-    return ListView.builder(
-      padding: const EdgeInsets.all(16),
-      itemCount: favs.length,
-      itemBuilder: (ctx, i) {
-        final item = favs[i];
-        return Container(
-          margin: const EdgeInsets.only(bottom: 12),
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: cardColor,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: borderColor),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(item.categoryForLang(s.appLang),
-                      style: TextStyle(color: primary, fontWeight: FontWeight.bold, fontSize: 12.5)),
-                  IconButton(
-                    visualDensity: VisualDensity.compact,
-                    onPressed: () {
-                      item.favorite = false;
-                      s.saveLightState();
-                      setState(() {});
-                    },
-                    icon: const Icon(Icons.star_rounded, color: AppColors.skyBlue),
-                  ),
-                ],
-              ),
-              Text(
-                s.isTurkish
-                    ? item.turkishText
-                    : (s.isEnglish ? item.englishText : item.text),
-                style: TextStyle(
-                  fontFamily: s.appLang == 'ar' ? s.azkarFontFamily : null,
-                  fontSize: 17 * s.fontScale,
-                  height: 1.8,
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
 
   Widget _buildSettingsTab(BuildContext context, Color cardColor,
       Color borderColor, Color primary, Color textSecondary) {
@@ -3632,7 +4741,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
               Text(
                 AzkariProManager.isPro(s.widget.prefs)
                     ? s.tr('شكراً لمساهمتك! جميع مزايا الحفظ الذكي متاحة لك.', 'Thank you! All smart Hifz features are active.')
-                    : s.tr('التسميع الذكي، وضع الحفظ، وتوقيت الكلمات بالمللي ثانية.', 'Smart Recitation, Hifz Mode & QUL Word Timings.'),
+                    : s.tr('تلاوة، ردد واحفظ، وتوقيت الكلمات بالمللي ثانية.', 'Tilawa, Repeat & Memorize & QUL Word Timings.'),
                 style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600, height: 1.45),
               ),
               if (AzkariProManager.hasContributorBadge(s.widget.prefs)) ...[
@@ -3645,7 +4754,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                   ),
                   child: Text(
                     s.tr('من مساهمي تطوير أذكاري • بارك الله فيك',
-                        'Azkari Development Contributor • Thank you'),
+'Azkari Development Contributor • Thank you'),
                     style: const TextStyle(color: Color(0xFFFDE047), fontSize: 11, fontWeight: FontWeight.bold),
                   ),
                 ),
@@ -3654,7 +4763,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                 const SizedBox(height: 8),
                 Text(
                   s.tr('تنبيه هادئ: ينتهي اشتراك PRO خلال أقل من 3 أيام — يمكنك التجديد براحتك في أي وقت.',
-                      'Friendly reminder: PRO expires within 3 days.'),
+'Friendly reminder: PRO expires within 3 days.'),
                   style: const TextStyle(color: Color(0xFFFDE047), fontSize: 11.5),
                 ),
               ],
@@ -3757,16 +4866,28 @@ class _MainShellScreenState extends State<MainShellScreen> {
               SwitchListTile(
                 key: _settingsFloatingKey,
                 title: Text(s.tr('الذكر العائم فوق التطبيقات', 'Floating Zikr Overlay', 'Uygulamalar Üzerinde Zikir')),
+                subtitle: Text(
+                  s.tr(
+                    'يبدأ من هنا فقط، ويستمر بعد الخروج من التطبيق. الضغط على البطاقة يخفيها ويبقى الخدمة تعمل.',
+                    'Started here only, keeps working after you leave the app. Tapping the card hides it, the service stays on.',
+                    'Yalnızca buradan başlar, uygulamadan çıkınca sürer. Karta dokunmak onu gizler, servis açık kalır.',
+                  ),
+                  style: const TextStyle(fontSize: 11),
+                ),
                 value: s.floatingEnabled,
-                onChanged: (v) {
+                onChanged: (v) async {
                   s.floatingEnabled = v;
-                  s.saveAllState();
+                  s.saveAllState(resyncTimers: false);
                   if (v) {
-                    s.showFloatingZikrNow();
+                    await s.showFloatingZikrNow();
+                  } else {
+                    await ZikrOverlayService.instance.stop();
+                    await s._refreshOverlayDiag();
                   }
+                  if (mounted) setState(() {});
                 },
               ),
-              if (s.floatingEnabled)
+              if (s.floatingEnabled) ...[
                 ListTile(
                   title: Text(s.tr('مدة ظهور الذكر العائم', 'Floating Reminder Interval', 'Zikir Gösterim Aralığı')),
                   subtitle: Wrap(
@@ -3781,12 +4902,57 @@ class _MainShellScreenState extends State<MainShellScreen> {
                         selected: s.floatingIntervalMinutes == mins,
                         onSelected: (_) {
                           s.floatingIntervalMinutes = mins;
-                          s.saveAllState();
+                          s.saveAllState(resyncTimers: false);
+                          ZikrOverlayService.instance.configure(
+                            intervalMinutes: clampOverlayIntervalMinutes(mins),
+                            texts: s._floatingOverlayTexts(),
+                          );
+                          setState(() {});
                         },
                       );
                     }).toList(),
                   ),
                 ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  child: _buildOverlayStatusCard(s),
+                ),
+              ],
+              ListTile(
+                leading: const Icon(Icons.bug_report_outlined, size: 20),
+                title: Text(
+                  s.tr('تقرير آخر عطل', 'Last crash report',
+                      'Son çökme raporu'),
+                  style: const TextStyle(fontSize: 13),
+                ),
+                subtitle: Text(
+                  s._crashSummary ??
+                      (s._crashLoaded
+                          ? s.tr('لا يوجد عطل مسجَّل', 'No crash recorded',
+                              'Kayıtlı çökme yok')
+                          : s.tr('جارٍ القراءة…', 'Loading…', 'Yükleniyor…')),
+                  style: const TextStyle(fontSize: 10),
+                  maxLines: 4,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                trailing: Wrap(
+                  spacing: 0,
+                  children: [
+                    IconButton(
+                      tooltip: s.tr('نسخ التقرير كاملًا', 'Copy full report',
+                          'Tam raporu kopyala'),
+                      icon: const Icon(Icons.copy_all_rounded, size: 18),
+                      onPressed: () => s.copyCrashReport(),
+                    ),
+                    IconButton(
+                      tooltip: s.tr('مسح التقرير', 'Clear report',
+                          'Raporu temizle'),
+                      icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                      onPressed: () => s.clearCrashReport(),
+                    ),
+                  ],
+                ),
+              ),
               const Divider(height: 1),
               if (s.appLang == 'ar') ...[
                 SwitchListTile(
@@ -3850,9 +5016,6 @@ class _MainShellScreenState extends State<MainShellScreen> {
                 ),
                 trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 15),
                 onTap: () {
-                  final accountId = s.widget.prefs.getString('fbUserId') ??
-                      s.widget.prefs.getString('userName') ??
-                      'azkari_local_user';
                   showModalBottomSheet(
                     context: context,
                     shape: const RoundedRectangleBorder(
@@ -3869,33 +5032,12 @@ class _MainShellScreenState extends State<MainShellScreen> {
                               style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
                             ),
                             const SizedBox(height: 12),
-                            ListTile(
-                              leading: const Icon(Icons.cloud_upload_rounded, color: Color(0xFF0288D1)),
-                              title: Text(s.tr('رفع النسخة للسحابة', 'Push to Cloud', 'Buluta Yükle')),
-                              onTap: () async {
-                                Navigator.pop(cCtx);
-                                final res = await CloudSyncService.instance.pushToCloud(s.widget.prefs, accountId);
-                                if (mounted) {
-                                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res.$2)));
-                                }
-                              },
-                            ),
-                            ListTile(
-                              leading: const Icon(Icons.cloud_download_rounded, color: Color(0xFF0288D1)),
-                              title: Text(s.tr('استعادة من السحابة', 'Restore from Cloud', 'Buluttan Geri Yükle')),
-                              onTap: () async {
-                                Navigator.pop(cCtx);
-                                final res = await CloudSyncService.instance.pullFromCloud(s.widget.prefs, accountId);
-                                if (mounted) {
-                                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res.$2)));
-                                }
-                              },
-                            ),
+                            _SyncStatusTile(tr: s.tr),
                             ListTile(
                               leading: const Icon(Icons.copy_all_rounded, color: Colors.amber),
                               title: Text(s.tr('نسخ ملف النسخة الاحتياطية (JSON)', 'Copy Backup JSON', 'Yedek JSON Kopyala')),
                               onTap: () async {
-                                final jsonStr = CloudSyncService.instance.exportSnapshotJson(s.widget.prefs);
+                                final jsonStr = await CloudSyncService.instance.exportSnapshotJson(s.widget.prefs);
                                 await Clipboard.setData(ClipboardData(text: jsonStr));
                                 if (cCtx.mounted) Navigator.pop(cCtx);
                                 if (mounted) {
@@ -3927,11 +5069,17 @@ class _MainShellScreenState extends State<MainShellScreen> {
                                       TextButton(onPressed: () => Navigator.pop(pCtx), child: Text(s.tr('إلغاء', 'Cancel'))),
                                       FilledButton(
                                         onPressed: () async {
-                                          final ok = await CloudSyncService.instance.importSnapshotJson(s.widget.prefs, pasteCtrl.text);
+                                          final result = await CloudSyncService.instance.importSnapshotJson(s.widget.prefs, pasteCtrl.text);
                                           if (pCtx.mounted) Navigator.pop(pCtx);
                                           if (mounted) {
                                             ScaffoldMessenger.of(context).showSnackBar(
-                                              SnackBar(content: Text(ok ? s.tr('تمت الاستعادة بنجاح', 'Restored!') : s.tr('صيغة JSON غير صالحة', 'Invalid JSON'))),
+                                              SnackBar(content: Text(
+                                                result.ok
+                                                    ? s.tr('تمت الاستعادة بنجاح', 'Restored!')
+                                                    : (result.message.isEmpty
+                                                        ? s.tr('صيغة JSON غير صالحة', 'Invalid JSON')
+                                                        : result.message),
+                                              )),
                                             );
                                           }
                                         },
@@ -4038,7 +5186,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                 trailing: const Icon(Icons.open_in_new_rounded, size: 18),
                 onTap: () => launchUrl(
                   Uri.parse(
-                      'https://docs.google.com/document/d/1CRS1CVXWhUAgwBNWYXHooPk2JyUAiS6CSepioB6oZgA/edit?usp=drivesdk'),
+'https://docs.google.com/document/d/1CRS1CVXWhUAgwBNWYXHooPk2JyUAiS6CSepioB6oZgA/edit?usp=drivesdk'),
                   mode: LaunchMode.externalApplication,
                 ),
               ),
@@ -4081,9 +5229,9 @@ Future<void> showDoubleRewardShareDialog(
           ),
           title: Text(
             s.tr(
-              'هل تريد مضاعفة أجرك؟ 😍',
-              'Want to double your reward? 😍',
-              'Sevabını katlamak ister misin? 😍',
+'هل تريد مضاعفة أجرك؟ ',
+'Want to double your reward? ',
+'Sevabını katlamak ister misin? ',
             ),
             textAlign: TextAlign.center,
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 19),
@@ -4093,9 +5241,9 @@ Future<void> showDoubleRewardShareDialog(
             children: [
               Text(
                 s.tr(
-                  'شارك التطبيق لغيرك، وكل حسنة يكسبها غيرك لك مثلها 😁',
-                  'Share the app with others, and every good deed they earn brings you the same reward 😁',
-                  'Uygulamayı başkalarıyla paylaş, onların kazandığı her sevap sana da yazılsın 😁',
+'شارك التطبيق لغيرك، وكل حسنة يكسبها غيرك لك مثلها ',
+'Share the app with others, and every good deed they earn brings you the same reward ',
+'Uygulamayı başkalarıyla paylaş, onların kazandığı her sevap sana da yazılsın ',
                 ),
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 14.5, height: 1.6),
@@ -4103,7 +5251,7 @@ Future<void> showDoubleRewardShareDialog(
               if (!canTap) ...[
                 const SizedBox(height: 14),
                 Text(
-                  '$countdown',
+'$countdown',
                   style: const TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
@@ -4134,9 +5282,9 @@ Future<void> showDoubleRewardShareDialog(
                               borderRadius: BorderRadius.circular(24)),
                           title: Text(
                             s.tr(
-                              'لقد ضيعت أجراً عظيماً 😢',
-                              'You missed a great reward 😢',
-                              'Büyük bir sevabı kaçırdın 😢',
+'لقد ضيعت أجراً عظيماً ',
+'You missed a great reward ',
+'Büyük bir sevabı kaçırdın ',
                             ),
                             textAlign: TextAlign.center,
                           ),
@@ -4159,9 +5307,9 @@ Future<void> showDoubleRewardShareDialog(
                                 Navigator.pop(c2);
                                 Share.share(
                                   s.tr(
-                                    'تطبيق أذكاري: رفيقك اليومي للقرآن والأذكار والسبحة بدون إعلانات\n$kAppDownloadLink',
-                                    'Azkari App: Your ad-free daily Quran, Azkar & Tasbih companion\n$kAppDownloadLink',
-                                    'Zikirlerim: Reklamsız günlük Kur’an, Zikir ve Tesbih rehberin\n$kAppDownloadLink',
+'تطبيق أذكاري: رفيقك اليومي للقرآن والأذكار والسبحة بدون إعلانات\n$kAppDownloadLink',
+'Azkari App: Your ad-free daily Quran, Azkar & Tasbih companion\n$kAppDownloadLink',
+'Zikirlerim: Reklamsız günlük Kur’an, Zikir ve Tesbih rehberin\n$kAppDownloadLink',
                                   ),
                                 );
                               },
@@ -4190,9 +5338,9 @@ Future<void> showDoubleRewardShareDialog(
                       Navigator.pop(ctx);
                       Share.share(
                         s.tr(
-                          'تطبيق أذكاري: رفيقك اليومي للقرآن والأذكار والسبحة بدون إعلانات\n$kAppDownloadLink',
-                          'Azkari App: Your ad-free daily Quran, Azkar & Tasbih companion\n$kAppDownloadLink',
-                          'Zikirlerim: Reklamsız günlük Kur’an, Zikir ve Tesbih rehberin\n$kAppDownloadLink',
+'تطبيق أذكاري: رفيقك اليومي للقرآن والأذكار والسبحة بدون إعلانات\n$kAppDownloadLink',
+'Azkari App: Your ad-free daily Quran, Azkar & Tasbih companion\n$kAppDownloadLink',
+'Zikirlerim: Reklamsız günlük Kur’an, Zikir ve Tesbih rehberin\n$kAppDownloadLink',
                         ),
                       );
                     },
@@ -4337,7 +5485,7 @@ class AchievementsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '$score / $nextGoal',
+'$score / $nextGoal',
                   style: const TextStyle(fontSize: 11.5, color: Colors.grey),
                 ),
                 const Divider(height: 20),
@@ -4347,7 +5495,7 @@ class AchievementsScreen extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        '${s.tr('منذ متى تعرف أذكاري:', 'With Azkari for:', 'Zikirlerim ile geçen süre:')} ${_companionDurationText(s)}',
+'${s.tr('منذ متى تعرف أذكاري:', 'With Azkari for:', 'Zikirlerim ile geçen süre:')} ${_companionDurationText(s)}',
                         style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5),
                       ),
                     ),
@@ -4370,7 +5518,7 @@ class AchievementsScreen extends StatelessWidget {
                 Row(
                   children: [
                     Image.asset(
-                      'assets/images/flame_$tierLevel.gif',
+'assets/images/flame_$tierLevel.gif',
                       width: 52,
                       height: 52,
                       errorBuilder: (_, __, ___) => const Icon(
@@ -4386,14 +5534,14 @@ class AchievementsScreen extends StatelessWidget {
                         children: [
                           Text(
                             s.tr('المواظبة الحالية: ${s.currentStreak} يوم',
-                                'Current Streak: ${s.currentStreak} days',
-                                'Mevcut Seri: ${s.currentStreak} gün'),
+'Current Streak: ${s.currentStreak} days',
+'Mevcut Seri: ${s.currentStreak} gün'),
                             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
                           ),
                           Text(
                             s.tr('أفضل مواظبة: ${s.bestStreak} يوم • إجمالي الأذكار: ${s.totalAzkarCompleted}',
-                                'Best: ${s.bestStreak} days • Total Azkar: ${s.totalAzkarCompleted}',
-                                'En iyi: ${s.bestStreak} gün • Toplam: ${s.totalAzkarCompleted}'),
+'Best: ${s.bestStreak} days • Total Azkar: ${s.totalAzkarCompleted}',
+'En iyi: ${s.bestStreak} gün • Toplam: ${s.totalAzkarCompleted}'),
                             style: const TextStyle(fontSize: 12.5, color: Colors.grey),
                           ),
                         ],
@@ -4415,9 +5563,9 @@ class AchievementsScreen extends StatelessWidget {
                       Expanded(
                         child: Text(
                           s.tr(
-                            'يوم تجميد مجاني أسبوعياً يحفظ مواظبتك عند الانشغال',
-                            '1 weekly Streak Freeze protects your streak on busy days',
-                            'Haftalık 1 Seri Dondurma hakkı yoğun günlerde serini korur',
+'يوم تجميد مجاني أسبوعياً يحفظ مواظبتك عند الانشغال',
+'1 weekly Streak Freeze protects your streak on busy days',
+'Haftalık 1 Seri Dondurma hakkı yoğun günlerde serini korur',
                           ),
                           style: const TextStyle(fontSize: 12),
                         ),
@@ -4564,7 +5712,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   s.reminderMode = mode;
                   s.floatingEnabled = mode == 'overlay';
                   s.floatingIntervalMinutes = opt.$3;
-                  s.saveAllState();
+                  s.saveAllState(resyncTimers: false);
+                  if (mode == 'overlay') {
+                    s.showFloatingZikrNow();
+                  } else {
+                    ZikrOverlayService.instance.stop();
+                  }
                   Navigator.pop(ctx);
                   if (mounted) setState(() => _step = 3);
                 },
@@ -4595,7 +5748,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ClipRRect(
                       borderRadius: BorderRadius.circular(28),
                       child: Image.asset(
-                        'assets/images/app_icon.png',
+'assets/images/app_icon.png',
                         width: 112,
                         height: 112,
                         errorBuilder: (_, __, ___) => const Icon(
@@ -4617,8 +5770,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     const SizedBox(height: 14),
                     Text(
                       s.tr(
-                        'رفيقك اليومي لأذكار الصباح والمساء والقرآن الكريم والسبحة الإلكترونية بدون إعلانات وبأعلى سلاسة.',
-                        'Your daily companion for Azkar, Quran, and Tasbih.',
+'رفيقك اليومي لأذكار الصباح والمساء والقرآن الكريم والسبحة الإلكترونية بدون إعلانات وبأعلى سلاسة.',
+'Your daily companion for Azkar, Quran, and Tasbih.',
                       ),
                       textAlign: TextAlign.center,
                       style: TextStyle(
@@ -4709,7 +5862,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             size: 64, color: AppColors.skyBlue),
                         const SizedBox(height: 20),
                         const Text(
-                          'اختر اللغة / Choose Language',
+'اختر اللغة / Choose Language',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                               fontSize: 22, fontWeight: FontWeight.bold),
@@ -4763,7 +5916,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             const SizedBox(height: 18),
                             Text(
                               s.tr('اختر المظهر المريح لعينيك',
-                                  'Choose Your Theme', 'Temanızı Seçin'),
+'Choose Your Theme', 'Temanızı Seçin'),
                               textAlign: TextAlign.center,
                               style: const TextStyle(
                                   fontSize: 21, fontWeight: FontWeight.bold),
@@ -4864,7 +6017,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             ClipRRect(
                               borderRadius: BorderRadius.circular(24),
                               child: Image.asset(
-                                'assets/images/app_icon.png',
+'assets/images/app_icon.png',
                                 width: 88,
                                 height: 88,
                                 errorBuilder: (_, __, ___) => const Icon(
@@ -4877,9 +6030,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             const SizedBox(height: 24),
                             Text(
                               s.tr(
-                                'ربط الحساب أم الدخول كزائر؟',
-                                'Sign in or Continue as Guest?',
-                                'Giriş Yap veya Misafir Devam Et?',
+'ربط الحساب أم الدخول كزائر؟',
+'Sign in or Continue as Guest?',
+'Giriş Yap veya Misafir Devam Et?',
                               ),
                               textAlign: TextAlign.center,
                               style: const TextStyle(
@@ -4890,9 +6043,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             const SizedBox(height: 12),
                             Text(
                               s.tr(
-                                'اربط حسابك لحفظ ملفك أو تابع كزائر فوراً وابدأ جولتك في التطبيق.',
-                                'Link your account or jump right in as a guest.',
-                                'Hesabınızı bağlayın veya misafir olarak hemen başlayın.',
+'اربط حسابك لحفظ ملفك أو تابع كزائر فوراً وابدأ جولتك في التطبيق.',
+'Link your account or jump right in as a guest.',
+'Hesabınızı bağlayın veya misafir olarak hemen başlayın.',
                               ),
                               textAlign: TextAlign.center,
                               style: TextStyle(
@@ -4920,9 +6073,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 icon: const Icon(Icons.facebook_rounded),
                                 label: Text(
                                   s.tr(
-                                    'تسجيل الدخول بفيسبوك',
-                                    'Sign in with Facebook',
-                                    'Facebook ile Giriş Yap',
+'تسجيل الدخول بفيسبوك',
+'Sign in with Facebook',
+'Facebook ile Giriş Yap',
                                   ),
                                   style: const TextStyle(
                                       fontSize: 16, fontWeight: FontWeight.bold),
@@ -4945,9 +6098,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 icon: const Icon(Icons.person_outline_rounded),
                                 label: Text(
                                   s.tr(
-                                    'المتابعة كزائر',
-                                    'Continue as Guest',
-                                    'Misafir Olarak Devam Et',
+'المتابعة كزائر',
+'Continue as Guest',
+'Misafir Olarak Devam Et',
                                   ),
                                   style: const TextStyle(
                                       fontSize: 16, fontWeight: FontWeight.bold),
@@ -5010,7 +6163,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                     ClipRRect(
                                       borderRadius: BorderRadius.circular(8),
                                       child: Image.asset(
-                                        'assets/images/app_icon.png',
+'assets/images/app_icon.png',
                                         width: 30,
                                         height: 30,
                                         errorBuilder: (_, __, ___) => const Icon(
@@ -5027,7 +6180,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                         children: [
                                           Text(
                                             s.tr('أذكاري • الآن',
-                                                'Azkari • Now'),
+'Azkari • Now'),
                                             style: const TextStyle(
                                                 color: Colors.white70,
                                                 fontSize: 11),
@@ -5035,7 +6188,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                           const SizedBox(height: 2),
                                           Text(
                                             s.tr('سبحان الله وبحمده',
-                                                'SubhanAllah wa bihamdih'),
+'SubhanAllah wa bihamdih'),
                                             style: const TextStyle(
                                                 color: Colors.white,
                                                 fontWeight: FontWeight.bold,
@@ -5056,13 +6209,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       InkWell(
                         borderRadius: BorderRadius.circular(22),
                         onTap: () async {
-                          try {
-                            final granted = await FlutterOverlayWindow
-                                .isPermissionGranted();
-                            if (!granted) {
-                              await FlutterOverlayWindow.requestPermission();
-                            }
-                          } catch (_) {}
+                          final granted = await ZikrOverlayService.instance
+                              .isPermissionGranted();
+                          if (!granted) {
+                            await ZikrOverlayService.instance
+                                .requestPermission();
+                          }
                           if (mounted) {
                             _showFrequencyDialog('overlay');
                           }
@@ -5085,7 +6237,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   const SizedBox(width: 10),
                                   Text(
                                     s.tr('فوق التطبيقات الأخرى',
-                                        'Floating Over Apps'),
+'Floating Over Apps'),
                                     style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold),
@@ -5123,7 +6275,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                           ),
                                           child: Text(
                                             s.tr('اللهم ارحمني',
-                                                'O Allah, have mercy'),
+'O Allah, have mercy'),
                                             style: const TextStyle(
                                                 color: Colors.white,
                                                 fontWeight: FontWeight.bold,
@@ -5263,8 +6415,8 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
         duration: const Duration(seconds: 3),
         content: Text(
           s.tr(
-            'استغرقت ${_formatDuration(spent)} في $catLabel',
-            'Spent ${_formatDuration(spent)} in $catLabel',
+'استغرقت ${_formatDuration(spent)} في $catLabel',
+'Spent ${_formatDuration(spent)} in $catLabel',
           ),
         ),
       ),
@@ -5343,7 +6495,7 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(s.tr('طيّ الذكر المكتمل تلقائياً',
-                      'Auto-collapse Completed', 'Tamamlanan Zikri Küçült')),
+'Auto-collapse Completed', 'Tamamlanan Zikri Küçült')),
                   value: s.collapseCompletedAzkar,
                   onChanged: (v) {
                     s.collapseCompletedAzkar = v;
@@ -5440,7 +6592,7 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
                               ClipRRect(
                                 borderRadius: BorderRadius.circular(8),
                                 child: Image.asset(
-                                  'assets/images/app_icon.png',
+'assets/images/app_icon.png',
                                   width: 28,
                                   height: 28,
                                   errorBuilder: (_, __, ___) => Icon(
@@ -5459,7 +6611,7 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
                                       fit: BoxFit.scaleDown,
                                       alignment: AlignmentDirectional.centerStart,
                                       child: Text(
-                                        'أذكاري - واذكر ربك إذا نسيت (Azkari)',
+'أذكاري - واذكر ربك إذا نسيت (Azkari)',
                                         style: TextStyle(
                                           color: textColor,
                                           fontSize: 10.5,
@@ -5611,8 +6763,8 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
         title: Text(s.tr('تأكيد التصفير', 'Confirm Reset')),
         content: Text(s.tr(
-          'هل أنت متأكد من تصفير جميع العدادات في هذا القسم؟',
-          'Reset all counters in this category?',
+'هل أنت متأكد من تصفير جميع العدادات في هذا القسم؟',
+'Reset all counters in this category?',
         )),
         actions: [
           TextButton(
@@ -5735,9 +6887,9 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
 
               if (existing != null) {
                 s.editedAzkarOverrides[existing.id] = {
-                  'text': fullText,
-                  'source': source,
-                  'target': target,
+'text': fullText,
+'source': source,
+'target': target,
                 };
                 final idx = s.azkarList.indexWhere((z) => z.id == existing.id);
                 if (idx != -1) {
@@ -5806,8 +6958,8 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
                     ),
                     content: Text(
                       s.tr(
-                        'أتممت $categoryLabel بحمد الله. بارك الله في وقتك وزادك طمأنينة.',
-                        'You completed $categoryLabel.',
+'أتممت $categoryLabel بحمد الله. بارك الله في وقتك وزادك طمأنينة.',
+'You completed $categoryLabel.',
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -5891,6 +7043,21 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
               icon: const Icon(Icons.refresh_rounded),
             ),
             IconButton(
+              tooltip: s.tr('قفل الخشوع', 'Khushu lock', 'Huşu kilidi'),
+              onPressed: () async {
+                await KhushuService.toggle();
+                if (mounted) setState(() {});
+              },
+              icon: Icon(
+                KhushuService.active.value
+                    ? Icons.dark_mode_rounded
+                    : Icons.dark_mode_outlined,
+                color: KhushuService.active.value
+                    ? const Color(0xFF38BDF8)
+                    : null,
+              ),
+            ),
+            IconButton(
               tooltip: s.tr('إعدادات العرض', 'Display Settings'),
               onPressed: _openAzkarPageSettings,
               icon: const Icon(Icons.tune_rounded),
@@ -5916,9 +7083,9 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
                             children: [
                               Text(
                                 s.tr(
-                                  'تم $doneCount من ${items.length}',
-                                  'Done $doneCount of ${items.length}',
-                                  'Tamamlanan: $doneCount / ${items.length}',
+'تم $doneCount من ${items.length}',
+'Done $doneCount of ${items.length}',
+'Tamamlanan: $doneCount / ${items.length}',
                                 ),
                                 style: TextStyle(
                                   fontSize: 12.5,
@@ -5927,7 +7094,7 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
                                 ),
                               ),
                               Text(
-                                '${(pct * 100).round()}%',
+'${(pct * 100).round()}%',
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
@@ -6000,7 +7167,7 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
                       child: Row(
                         children: [
                           Text(
-                            '${index + 1}',
+'${index + 1}',
                             style: const TextStyle(
                                 fontWeight: FontWeight.bold, color: Colors.redAccent),
                           ),
@@ -6017,7 +7184,7 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
                           ),
                           const SizedBox(width: 8),
                           Text(
-                            '${item.target} / ${item.target}',
+'${item.target} / ${item.target}',
                             style: const TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
@@ -6049,7 +7216,7 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                '${index + 1} / ${items.length}',
+'${index + 1} / ${items.length}',
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
@@ -6089,7 +7256,7 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
                                                 leading: const Icon(Icons.text_fields_rounded,
                                                     color: AppColors.skyBlue),
                                                 title: Text(s.tr('مشاركة كنص',
-                                                    'Share as Text', 'Metin Olarak Paylaş')),
+'Share as Text', 'Metin Olarak Paylaş')),
                                                 onTap: () {
                                                   Navigator.pop(shCtx);
                                                   Share.share('$shareBody\n\n— ${s.tr("تطبيق أذكاري", "Azkari App", "Zikirlerim")}');
@@ -6099,7 +7266,7 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
                                                 leading: const Icon(Icons.image_rounded,
                                                     color: AppColors.skyBlue),
                                                 title: Text(s.tr('مشاركة كبطاقة',
-                                                    'Share as Image Card', 'Kart Olarak Paylaş')),
+'Share as Image Card', 'Kart Olarak Paylaş')),
                                                 onTap: () {
                                                   Navigator.pop(shCtx);
                                                   _shareZikrAsImage(shareBody, catLabel);
@@ -6113,20 +7280,41 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
                                     icon: const Icon(Icons.share_rounded,
                                         size: 20, color: AppColors.skyBlue),
                                   ),
-                                  IconButton(
-                                    visualDensity: VisualDensity.compact,
-                                    onPressed: () {
-                                      item.favorite = !item.favorite;
+                                  FavoriteStarButton(
+                                    isFavorite: item.favorite,
+                                    addLabel: s.tr('إضافة إلى المفضلة',
+                                        'Add to favorites'),
+                                    removeLabel: s.tr('إزالة من المفضلة',
+                                        'Remove from favorites'),
+                                    color: AppColors.skyBlue,
+                                    onPressed: () async {
+                                      // F11: حفظ فوري + تراجع كامل عند الفشل.
+                                      final bool ok = await s.setFavoriteAndSave(
+                                          item,
+                                          value: !item.favorite);
+                                      if (mounted) {
+                                        // إعادة بناء القارئ لإظهار الحالة النهائية
+                                        // (بعد التراجع أيضًا).
+                                        setState(() {});
+                                        if (!ok) {
+                                          // رسالة خفيفة فقط — بلا نافذة منبثقة.
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(
+                                            SnackBar(
+                                              duration:
+                                                  const Duration(seconds: 3),
+                                              content: Text(s.tr(
+                                                'تعذّر حفظ التغيير، حاول مرة أخرى',
+                                                'Could not save, please try again',
+                                                'Kaydedilemedi, tekrar deneyin',
+                                              )),
+                                            ),
+                                          );
+                                        }
+                                      }
+                                      // بقية العدادات تبقى على مسارها المؤجّل.
                                       s.saveLightState();
-                                      setState(() {});
                                     },
-                                    icon: Icon(
-                                      item.favorite
-                                          ? Icons.star_rounded
-                                          : Icons.star_border_rounded,
-                                      size: 22,
-                                      color: AppColors.skyBlue,
-                                    ),
                                   ),
                                 ],
                               ),
@@ -6214,9 +7402,14 @@ class _AzkarReaderScreenState extends State<AzkarReaderScreen> {
                                 s.playTapFeedback(stronger: justFinished, silentChime: true);
                                 if (justFinished) {
                                   s.totalAzkarCompleted += 1;
-                                  final allDone =
-                                      items.every((z) => z.count >= z.target);
+                                  final bool allDone =
+                                      DailyTaskCompletion.isCategoryComplete(
+                                          items);
                                   if (allDone) {
+                                    // F13: الإنجاز يُسجَّل هنا فقط (اكتمال الفئة)،
+                                    // مرة واحدة في اليوم، وليس عند فتح القارئ.
+                                    s.recordCategoryCompletion(
+                                        widget.category);
                                     _showCompletionCelebration(catLabel);
                                   }
                                 }
@@ -6686,125 +7879,138 @@ class _RoundedSquareProgressPainter extends CustomPainter {
   }
 }
 
-class _InstagramVectorIcon extends StatelessWidget {
-  const _InstagramVectorIcon();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 26,
-      height: 26,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(7),
-        gradient: const LinearGradient(
-          colors: [Color(0xFFF58529), Color(0xFFDD2A7B), Color(0xFF8134AF)],
-          begin: Alignment.bottomLeft,
-          end: Alignment.topRight,
-        ),
-      ),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Container(
-            width: 12,
-            height: 12,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(color: Colors.white, width: 1.8),
-            ),
-          ),
-          Positioned(
-            top: 4,
-            right: 4,
-            child: Container(
-              width: 3,
-              height: 3,
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                shape: BoxShape.circle,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TikTokVectorIcon extends StatelessWidget {
-  const _TikTokVectorIcon();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 26,
-      height: 26,
-      decoration: BoxDecoration(
-        color: Colors.black,
-        borderRadius: BorderRadius.circular(7),
-        border: Border.all(color: Colors.white24),
-      ),
-      child: const Center(
-        child: Icon(
-          Icons.audiotrack_rounded,
-          color: Color(0xFF25F4EE),
-          size: 18,
-        ),
-      ),
-    );
-  }
-}
-
 const Map<String, String> kEnToTrUi = {
-  'Home': 'Ana Sayfa',
-  'Quran': 'Kur’an',
-  'Azkar': 'Zikirler',
-  'All Azkar': 'Tüm Zikirler',
-  'Tasbih': 'Tesbih',
-  'Settings': 'Ayarlar',
-  'Welcome to Azkari': 'Zikirlerim’e Hoş Geldiniz',
-  'Your daily companion for Azkar, Quran, and Tasbih.': 'Zikirler, Kur’an ve Tesbih için günlük manevi rehberiniz.',
-  'Continue': 'Devam Et',
-  'Reminder Style': 'Hatırlatma Yöntemi',
-  'Notification Bar': 'Bildirim Çubuğu',
-  'Quiet notification in status bar': 'Bildirim çubuğunda sessiz hatırlatma',
-  'Floating Over Apps': 'Uygulamalar Üzerinde',
-  'Floating Zikr card over other apps': 'Diğer uygulamaların üzerinde şık zikir penceresi',
-  'Reminder Frequency': 'Hatırlatma Sıklığı',
-  'Qibla, Habits & Backup': 'Kıble, Alışkanlıklar ve Yedekleme',
-  'Achievements & Tasks': 'Başarılar ve Görevler',
-  'Button Sound': 'Tuş Sesi',
-  'Share with a Friend': 'Arkadaşınla Paylaş',
-  'Rate App': 'Uygulamayı Değerlendir',
-  'Check for Updates': 'Güncellemeleri Kontrol Et',
-  'Follow Us': 'Bizi Takip Edin',
-  'Tap & Tasbih Sounds': 'Dokunma ve Tesbih Sesleri',
-  'Haptic Feedback': 'Titreşim',
-  'Light Tashkeel in Azkar': 'Zikirlerde Sade Hareke',
-  'Azkar Font Family': 'Zikir Yazı Tipi',
-  'Azkar Font Size': 'Zikir Yazı Boyutu',
-  'App Version': 'Uygulama Sürümü',
-  'Contact Us': 'Bize Ulaşın',
-  'Privacy Policy': 'Gizlilik Politikası',
-  'Add': 'Ekle',
-  'Reset': 'Sıfırla',
-  'Tap': 'Dokun',
-  'Done': 'Tamam',
-  'Edit Azkar': 'Zikirleri Düzenle',
-  'Restore Deleted': 'Silinenleri Geri Yükle',
-  'Reset All': 'Tümünü Sıfırla',
-  'Display Settings': 'Görünüm Ayarları',
-  'Add Zikr': 'Zikir Ekle',
-  'Add New Zikr Card': 'Yeni Zikir Kartı Ekle',
-  'Edit Zikr': 'Zikri Düzenle',
-  'Confirm Reset': 'Sıfırlamayı Onayla',
-  'Reset all counters in this category?': 'Bu bölümdeki tüm sayaçlar sıfırlansın mı?',
-  'Cancel': 'İptal',
-  'Save': 'Kaydet',
-  'Delete': 'Sil',
-  'Next': 'Sonraki',
-  'Prev': 'Önceki',
-  'Tafsir': 'Tefsir',
-  'Info': 'Bilgi',
-  'Alhamdulillah': 'Elhamdülillah',
+'Home': 'Ana Sayfa',
+'Quran': 'Kur’an',
+'Azkar': 'Zikirler',
+'All Azkar': 'Tüm Zikirler',
+'Tasbih': 'Tesbih',
+'Settings': 'Ayarlar',
+'Welcome to Azkari': 'Zikirlerim’e Hoş Geldiniz',
+'Your daily companion for Azkar, Quran, and Tasbih.': 'Zikirler, Kur’an ve Tesbih için günlük manevi rehberiniz.',
+'Continue': 'Devam Et',
+'Reminder Style': 'Hatırlatma Yöntemi',
+'Notification Bar': 'Bildirim Çubuğu',
+'Quiet notification in status bar': 'Bildirim çubuğunda sessiz hatırlatma',
+'Floating Over Apps': 'Uygulamalar Üzerinde',
+'Floating Zikr card over other apps': 'Diğer uygulamaların üzerinde şık zikir penceresi',
+'Reminder Frequency': 'Hatırlatma Sıklığı',
+'Qibla, Habits & Backup': 'Kıble, Alışkanlıklar ve Yedekleme',
+'Achievements & Tasks': 'Başarılar ve Görevler',
+'Button Sound': 'Tuş Sesi',
+'Share with a Friend': 'Arkadaşınla Paylaş',
+'Rate App': 'Uygulamayı Değerlendir',
+'Check for Updates': 'Güncellemeleri Kontrol Et',
+'Follow Us': 'Bizi Takip Edin',
+'Tap & Tasbih Sounds': 'Dokunma ve Tesbih Sesleri',
+'Haptic Feedback': 'Titreşim',
+'Light Tashkeel in Azkar': 'Zikirlerde Sade Hareke',
+'Azkar Font Family': 'Zikir Yazı Tipi',
+'Azkar Font Size': 'Zikir Yazı Boyutu',
+'App Version': 'Uygulama Sürümü',
+'Contact Us': 'Bize Ulaşın',
+'Privacy Policy': 'Gizlilik Politikası',
+'Add': 'Ekle',
+'Reset': 'Sıfırla',
+'Tap': 'Dokun',
+'Done': 'Tamam',
+'Edit Azkar': 'Zikirleri Düzenle',
+'Restore Deleted': 'Silinenleri Geri Yükle',
+'Reset All': 'Tümünü Sıfırla',
+'Display Settings': 'Görünüm Ayarları',
+'Add Zikr': 'Zikir Ekle',
+'Add New Zikr Card': 'Yeni Zikir Kartı Ekle',
+'Edit Zikr': 'Zikri Düzenle',
+'Confirm Reset': 'Sıfırlamayı Onayla',
+'Reset all counters in this category?': 'Bu bölümdeki tüm sayaçlar sıfırlansın mı?',
+'Cancel': 'İptal',
+'Save': 'Kaydet',
+'Delete': 'Sil',
+'Next': 'Sonraki',
+'Prev': 'Önceki',
+'Tafsir': 'Tefsir',
+'Info': 'Bilgi',
+'Alhamdulillah': 'Elhamdülillah',
 };
+
+/// S4 — سطر حالة المزامنة وزر «مزامنة الآن» داخل لوحة المزامنة الحالية.
+///
+/// يعرض **حالة** فقط (بلا أي بيانات مستخدم)، ولا يعمل إطلاقًا ما دام
+/// [SyncFlags.enabled] مغلقًا.
+class _SyncStatusTile extends StatefulWidget {
+  const _SyncStatusTile({required this.tr});
+
+  final String Function(String, String, [String?]) tr;
+
+  @override
+  State<_SyncStatusTile> createState() => _SyncStatusTileState();
+}
+
+class _SyncStatusTileState extends State<_SyncStatusTile> {
+  bool _busy = false;
+
+  String _statusText() {
+    if (!SyncFlags.enabled) {
+      return widget.tr('المزامنة غير مفعّلة في هذه النسخة (قيد التحقق)',
+          'Sync is not enabled in this build (verification gate)');
+    }
+    final SyncOutcome? last = SyncTriggers.instance.last;
+    if (last == null) return widget.tr('لم تُجرَ مزامنة بعد', 'Not synced yet');
+    switch (last.kind) {
+      case SyncOutcomeKind.upToDate:
+        return widget.tr('كل شيء محدَّث', 'Everything is up to date');
+      case SyncOutcomeKind.pushed:
+        return widget.tr('تمت المزامنة بنجاح', 'Synced successfully');
+      case SyncOutcomeKind.offline:
+        return widget.tr('لا اتصال — ستُعاد المحاولة تلقائيًا',
+            'Offline — will retry automatically');
+      case SyncOutcomeKind.needsAuth:
+        return widget.tr('يلزم تسجيل الجلسة أولًا', 'Session required');
+      case SyncOutcomeKind.forbidden:
+        return widget.tr('رفض الخادم (403)', 'Server refused (403)');
+      case SyncOutcomeKind.tooLarge:
+        return widget.tr('البيانات أكبر من 256 KiB — لم تُرفع',
+            'Data exceeds 256 KiB — not uploaded');
+      case SyncOutcomeKind.conflict:
+        return widget.tr('تعارض متكرر — ستُعاد المحاولة',
+            'Persistent conflict — will retry');
+      case SyncOutcomeKind.error:
+        return widget.tr('خطأ غير متوقع', 'Unexpected error');
+    }
+  }
+
+  Future<void> _run() async {
+    if (_busy || !SyncFlags.enabled) return;
+    setState(() => _busy = true);
+    final SyncOutcome outcome = await SyncTriggers.instance.syncNow(manual: true);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(
+        content: Text(outcome.ok
+            ? widget.tr('تمت المزامنة', 'Synced')
+            : widget.tr('لم تكتمل المزامنة', 'Sync did not complete')),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading: Icon(_busy ? Icons.sync : Icons.cloud_sync_rounded,
+          color: const Color(0xFF0288D1)),
+      title: Text(widget.tr('مزامنة الحساب', 'Account sync')),
+      subtitle: Text(_statusText()),
+      trailing: _busy
+          ? const SizedBox(
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : TextButton(
+              onPressed: _run,
+              child: Text(widget.tr('مزامنة الآن', 'Sync now')),
+            ),
+    );
+  }
+}

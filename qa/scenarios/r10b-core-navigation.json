@@ -1,0 +1,514 @@
+{
+  "name": "r10b-core-navigation",
+  "package": "com.flc.azkari",
+  "continue_on_error": true,
+  "note": "الجولة الأولى (إصلاح قياس): mark قبل كل ضغطة؛ التحقق من علامة الشاشة بعد كل انتقال + رجوع + إعادة فتح + force-stop.",
+  "steps": [
+    {
+      "action": "launch"
+    },
+    {
+      "action": "sleep",
+      "ms": 9000
+    },
+    {
+      "action": "snapshot",
+      "name": "01_welcome"
+    },
+    {
+      "action": "assert_screen",
+      "any": [
+        "أهلاً بك"
+      ],
+      "gate": true
+    },
+    {
+      "action": "mark"
+    },
+    {
+      "action": "tap_text",
+      "text": "متابعة",
+      "gate": true
+    },
+    {
+      "action": "sleep",
+      "ms": 3000
+    },
+    {
+      "action": "assert_changed"
+    },
+    {
+      "action": "snapshot",
+      "name": "02_reminder_style"
+    },
+    {
+      "action": "assert_screen",
+      "any": [
+        "طريقة التذكير"
+      ],
+      "gate": true
+    },
+    {
+      "action": "mark"
+    },
+    {
+      "action": "tap_text",
+      "text": "مركز الإشعارات",
+      "gate": true
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "assert_changed"
+    },
+    {
+      "action": "snapshot",
+      "name": "03_frequency_dialog"
+    },
+    {
+      "action": "assert_screen",
+      "any": [
+        "معدل تكرار التذكير"
+      ],
+      "gate": true
+    },
+    {
+      "action": "mark"
+    },
+    {
+      "action": "tap_text",
+      "text": "متوازن",
+      "gate": true
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "assert_changed"
+    },
+    {
+      "action": "snapshot",
+      "name": "04_after_frequency"
+    },
+    {
+      "action": "tap_text",
+      "text": "متابعة",
+      "optional": true
+    },
+    {
+      "action": "tap_text",
+      "text": "تم",
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 4000
+    },
+    {
+      "action": "snapshot",
+      "name": "05_home_with_tour"
+    },
+    {
+      "action": "assert_screen",
+      "any": [
+        "المهام اليومية",
+        "الإنجازات",
+        "الشاشة الرئيسية"
+      ],
+      "gate": true
+    },
+    {
+      "action": "tap_text",
+      "text": "تخطي",
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 1500
+    },
+    {
+      "action": "snapshot",
+      "name": "06_home_after_tour"
+    },
+    {
+      "action": "assert_not_text",
+      "text": "تخطي",
+      "gate": true
+    },
+    {
+      "action": "logcat_mark",
+      "name": "tour_done"
+    },
+    {
+      "action": "mark"
+    },
+    {
+      "action": "tap_text",
+      "text": "القرآن"
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "assert_changed"
+    },
+    {
+      "action": "snapshot",
+      "name": "07_tab_quran"
+    },
+    {
+      "action": "assert_screen",
+      "any": [
+        "السور"
+      ]
+    },
+    {
+      "action": "probe",
+      "any": [
+        "تخطي",
+        "التالي",
+        "إغلاق",
+        "تم"
+      ]
+    },
+    {
+      "action": "tap_text",
+      "text": "تخطي",
+      "optional": true
+    },
+    {
+      "action": "tap_text",
+      "text": "إغلاق",
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 1200
+    },
+    {
+      "action": "logcat_mark",
+      "name": "tab_القرآن"
+    },
+    {
+      "action": "mark"
+    },
+    {
+      "action": "tap_text",
+      "text": "الأذكار"
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "assert_changed"
+    },
+    {
+      "action": "snapshot",
+      "name": "08_tab_azkar"
+    },
+    {
+      "action": "assert_screen",
+      "any": [
+        "كل الأذكار",
+        "أذكار الصباح"
+      ]
+    },
+    {
+      "action": "probe",
+      "any": [
+        "تخطي",
+        "التالي",
+        "إغلاق",
+        "تم"
+      ]
+    },
+    {
+      "action": "tap_text",
+      "text": "تخطي",
+      "optional": true
+    },
+    {
+      "action": "tap_text",
+      "text": "إغلاق",
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 1200
+    },
+    {
+      "action": "logcat_mark",
+      "name": "tab_الأذكار"
+    },
+    {
+      "action": "mark"
+    },
+    {
+      "action": "tap_text",
+      "text": "السبحة"
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "assert_changed"
+    },
+    {
+      "action": "snapshot",
+      "name": "09_tab_tasbih"
+    },
+    {
+      "action": "assert_screen",
+      "any": [
+        "تصفير",
+        "سبحان"
+      ]
+    },
+    {
+      "action": "probe",
+      "any": [
+        "تخطي",
+        "التالي",
+        "إغلاق",
+        "تم"
+      ]
+    },
+    {
+      "action": "tap_text",
+      "text": "تخطي",
+      "optional": true
+    },
+    {
+      "action": "tap_text",
+      "text": "إغلاق",
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 1200
+    },
+    {
+      "action": "logcat_mark",
+      "name": "tab_السبحة"
+    },
+    {
+      "action": "mark"
+    },
+    {
+      "action": "tap_text",
+      "text": "المزيد"
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "assert_changed"
+    },
+    {
+      "action": "snapshot",
+      "name": "10_tab_more"
+    },
+    {
+      "action": "assert_screen",
+      "any": [
+        "الإعدادات",
+        "المفضلة"
+      ]
+    },
+    {
+      "action": "probe",
+      "any": [
+        "تخطي",
+        "التالي",
+        "إغلاق",
+        "تم"
+      ]
+    },
+    {
+      "action": "tap_text",
+      "text": "تخطي",
+      "optional": true
+    },
+    {
+      "action": "tap_text",
+      "text": "إغلاق",
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 1200
+    },
+    {
+      "action": "logcat_mark",
+      "name": "tab_المزيد"
+    },
+    {
+      "action": "mark"
+    },
+    {
+      "action": "tap_text",
+      "text": "الرئيسية"
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "assert_changed"
+    },
+    {
+      "action": "snapshot",
+      "name": "11_tab_home"
+    },
+    {
+      "action": "assert_screen",
+      "any": [
+        "المهام اليومية",
+        "الإنجازات"
+      ]
+    },
+    {
+      "action": "probe",
+      "any": [
+        "تخطي",
+        "التالي",
+        "إغلاق",
+        "تم"
+      ]
+    },
+    {
+      "action": "tap_text",
+      "text": "تخطي",
+      "optional": true
+    },
+    {
+      "action": "tap_text",
+      "text": "إغلاق",
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 1200
+    },
+    {
+      "action": "logcat_mark",
+      "name": "tab_الرئيسية"
+    },
+    {
+      "action": "snapshot",
+      "name": "12_before_back"
+    },
+    {
+      "action": "mark"
+    },
+    {
+      "action": "back"
+    },
+    {
+      "action": "sleep",
+      "ms": 2000
+    },
+    {
+      "action": "assert_changed"
+    },
+    {
+      "action": "snapshot",
+      "name": "13_after_back"
+    },
+    {
+      "action": "assert_running",
+      "gate": true
+    },
+    {
+      "action": "mark"
+    },
+    {
+      "action": "tap_text",
+      "text": "القرآن"
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "assert_changed"
+    },
+    {
+      "action": "snapshot",
+      "name": "14_reopen_quran"
+    },
+    {
+      "action": "mark"
+    },
+    {
+      "action": "back"
+    },
+    {
+      "action": "sleep",
+      "ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "name": "15_back_again"
+    },
+    {
+      "action": "assert_running"
+    },
+    {
+      "action": "logcat_mark",
+      "name": "before_force_stop"
+    },
+    {
+      "action": "force_stop"
+    },
+    {
+      "action": "logcat_mark",
+      "name": "after_force_stop"
+    },
+    {
+      "action": "mark"
+    },
+    {
+      "action": "launch",
+      "gate": true
+    },
+    {
+      "action": "sleep",
+      "ms": 9000
+    },
+    {
+      "action": "assert_running",
+      "gate": true
+    },
+    {
+      "action": "snapshot",
+      "name": "16_after_relaunch"
+    },
+    {
+      "action": "assert_changed"
+    },
+    {
+      "action": "assert_screen",
+      "any": [
+        "المهام اليومية",
+        "الإنجازات",
+        "أهلاً بك"
+      ]
+    },
+    {
+      "action": "assert_no_crash",
+      "gate": true
+    },
+    {
+      "action": "logcat_mark",
+      "name": "final"
+    }
+  ]
+}

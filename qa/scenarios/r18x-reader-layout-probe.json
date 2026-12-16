@@ -1,0 +1,2046 @@
+{
+ "name": "r18x-reader-layout-probe",
+ "package": "com.flc.azkari",
+ "continue_on_error": true,
+ "note": "جولة5-استكشاف تخطيط: تفريغ شجرة الواجهة عند خطوات تمرير متساوية لأذكار النوم/الصباح/المساء لحساب مواضع أزرار العدّاد (لضغط دقيق في الجولة التالية). لا يضغط أي عدّاد.",
+ "steps": [
+  {
+   "action": "launch"
+  },
+  {
+   "action": "sleep",
+   "ms": 9000
+  },
+  {
+   "action": "tap_text",
+   "text": "متابعة",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 3000
+  },
+  {
+   "action": "tap_text",
+   "text": "مركز الإشعارات",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "tap_text",
+   "text": "متوازن",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "tap_text",
+   "text": "متابعة",
+   "optional": true
+  },
+  {
+   "action": "tap_text",
+   "text": "تم",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 4000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "assert_screen",
+   "any": [
+    "المهام اليومية"
+   ],
+   "gate": true
+  },
+  {
+   "action": "dump_prefs",
+   "name": "baseline"
+  },
+  {
+   "action": "tap_tab",
+   "text": "الأذكار",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "tap_text",
+   "text": "أذكار النوم",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "dump",
+   "name": "sleep_00"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "sleep_01"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "sleep_02"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "sleep_03"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "sleep_04"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "sleep_05"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "sleep_06"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "sleep_07"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "sleep_08"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "sleep_09"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "sleep_10"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "sleep_11"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "sleep_12"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "sleep_13"
+  },
+  {
+   "action": "tap_tab",
+   "text": "الأذكار",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "tap_text",
+   "text": "أذكار الصباح",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "dump",
+   "name": "morning_00"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_01"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_02"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_03"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_04"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_05"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_06"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_07"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_08"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_09"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_10"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_11"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_12"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_13"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_14"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_15"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_16"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_17"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_18"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_19"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_20"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_21"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_22"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_23"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_24"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_25"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_26"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_27"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_28"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_29"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_30"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_31"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_32"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_33"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_34"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_35"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_36"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_37"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_38"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_39"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_40"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_41"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_42"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_43"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_44"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_45"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_46"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_47"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_48"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "morning_49"
+  },
+  {
+   "action": "tap_tab",
+   "text": "الأذكار",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "tap_text",
+   "text": "أذكار المساء",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "dump",
+   "name": "evening_00"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_01"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_02"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_03"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_04"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_05"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_06"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_07"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_08"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_09"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_10"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_11"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_12"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_13"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_14"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_15"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_16"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_17"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_18"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_19"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_20"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_21"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_22"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_23"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_24"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_25"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_26"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_27"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_28"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_29"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_30"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_31"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_32"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_33"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_34"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_35"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_36"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_37"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_38"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_39"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_40"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_41"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_42"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_43"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_44"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_45"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_46"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_47"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_48"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_49"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_50"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_51"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_52"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_53"
+  },
+  {
+   "action": "swipe",
+   "x1": 360,
+   "y1": 1300,
+   "x2": 360,
+   "y2": 900,
+   "ms": 200
+  },
+  {
+   "action": "sleep",
+   "ms": 350
+  },
+  {
+   "action": "dump",
+   "name": "evening_54"
+  },
+  {
+   "action": "assert_no_crash",
+   "gate": true
+  },
+  {
+   "action": "logcat_mark",
+   "name": "final"
+  }
+ ]
+}

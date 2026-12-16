@@ -1,0 +1,222 @@
+{
+ "name": "r18t-tap-method-test",
+ "package": "com.flc.azkari",
+ "continue_on_error": true,
+ "note": "اختبار طريقة الضغط: إحداثيات العدّاد مقابل ضغط دلالي (مركز البطاقة) + قياس إزاحة التخطيط بعد إكمال بطاقة.",
+ "steps": [
+  {
+   "action": "launch"
+  },
+  {
+   "action": "sleep",
+   "ms": 9000
+  },
+  {
+   "action": "tap_text",
+   "text": "متابعة",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 3000
+  },
+  {
+   "action": "tap_text",
+   "text": "مركز الإشعارات",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "tap_text",
+   "text": "متوازن",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "tap_text",
+   "text": "متابعة",
+   "optional": true
+  },
+  {
+   "action": "tap_text",
+   "text": "تم",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 4000
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1500
+  },
+  {
+   "action": "assert_screen",
+   "any": [
+    "المهام اليومية"
+   ],
+   "gate": true
+  },
+  {
+   "action": "tap_tab",
+   "text": "الأذكار",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 800
+  },
+  {
+   "action": "scroll_up"
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "scroll_up"
+  },
+  {
+   "action": "sleep",
+   "ms": 400
+  },
+  {
+   "action": "tap_text",
+   "text": "أذكار النوم",
+   "gate": true
+  },
+  {
+   "action": "sleep",
+   "ms": 2500
+  },
+  {
+   "action": "dismiss_tips"
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "dump",
+   "name": "t_A_before"
+  },
+  {
+   "action": "shot",
+   "name": "t_A_before"
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 978
+  },
+  {
+   "action": "sleep",
+   "ms": 300
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 978
+  },
+  {
+   "action": "sleep",
+   "ms": 300
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 978
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "dump",
+   "name": "t_B_after_card1"
+  },
+  {
+   "action": "shot",
+   "name": "t_B_after_card1"
+  },
+  {
+   "action": "dump_prefs",
+   "name": "t_p1_card1"
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^2 / 7",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "dump_prefs",
+   "name": "t_p2_card2_semantics"
+  },
+  {
+   "action": "dump",
+   "name": "t_C_after_card2"
+  },
+  {
+   "action": "tap_regex",
+   "pattern": "^3 / 7",
+   "optional": true
+  },
+  {
+   "action": "sleep",
+   "ms": 1200
+  },
+  {
+   "action": "dump_prefs",
+   "name": "t_p3_card3_semantics"
+  },
+  {
+   "action": "dump",
+   "name": "t_D_after_card3"
+  },
+  {
+   "action": "tap_xy",
+   "x": 360,
+   "y": 1159
+  },
+  {
+   "action": "sleep",
+   "ms": 1000
+  },
+  {
+   "action": "dump_prefs",
+   "name": "t_p4_coord1159"
+  },
+  {
+   "action": "dump",
+   "name": "t_E_after_coord"
+  },
+  {
+   "action": "assert_no_crash",
+   "gate": true
+  },
+  {
+   "action": "logcat_mark",
+   "name": "final"
+  }
+ ]
+}

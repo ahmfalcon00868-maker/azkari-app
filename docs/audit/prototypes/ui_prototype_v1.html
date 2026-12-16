@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>أذكاري — نماذج واجهات المرحلة B</title>
+<style>
+  :root{
+    --w:360px;
+    --scale:1;
+    --navy:#0A192F;
+    --navy2:#0D47A1;
+    --sky:#0288D1;
+    --sky2:#38BDF8;
+    --gold:#F0C468;
+    --bg:#050b16;
+    --card:#0d1a2e;
+    --card2:#101f36;
+    --line:rgba(56,189,248,.18);
+    --txt:#EAF2FB;
+    --muted:#93A7BF;
+    --ok:#34D399;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 500px at 85% -10%, rgba(13,71,161,.45), transparent 60%),
+      radial-gradient(900px 420px at 5% 0%, rgba(2,136,209,.20), transparent 60%),
+      var(--bg);
+    color:var(--txt);
+    font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+    padding:0 0 60px;
+    min-height:100vh;
+  }
+  /* ---------- شريط الأدوات ---------- */
+  .topbar{
+    display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+    padding:18px 22px;border-bottom:1px solid rgba(255,255,255,.08);
+    background:rgba(6,13,26,.72);backdrop-filter:blur(10px);
+    position:sticky;top:0;z-index:20;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .logo{
+    width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(145deg,var(--navy2),var(--sky));
+    display:grid;place-items:center;box-shadow:0 6px 18px rgba(2,136,209,.35)
+  }
+  .brand h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.2px}
+  .brand p{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
+  .controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .ctl{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+  .seg{display:flex;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:12px;overflow:hidden}
+  .seg button{
+    background:none;border:0;color:var(--muted);padding:7px 11px;font:inherit;font-size:12px;cursor:pointer
+  }
+  .seg button.on{background:linear-gradient(145deg,var(--navy2),var(--sky));color:#fff;font-weight:700}
+  input[type=range]{accent-color:var(--sky2);width:110px}
+  .btn-ghost{
+    background:rgba(56,189,248,.10);border:1px solid var(--line);color:var(--sky2);
+    border-radius:11px;padding:7px 12px;font:inherit;font-size:12px;cursor:pointer
+  }
+  .btn-ghost:hover{background:rgba(56,189,248,.18)}
+  /* ---------- المسرح ---------- */
+  .intro{max-width:1240px;margin:22px auto 6px;padding:0 22px;color:var(--muted);font-size:13px;line-height:1.9}
+  .intro b{color:var(--txt)}
+  .stage{
+    display:flex;flex-wrap:wrap;gap:26px;justify-content:center;align-items:flex-start;
+    padding:18px 22px 0;max-width:1400px;margin:0 auto
+  }
+  .col{width:calc(var(--w) + 8px);max-width:100%}
+  .col > h2{
+    font-size:13.5px;margin:0 0 4px;display:flex;align-items:center;gap:8px
+  }
+  .col > h2 .n{
+    width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+    background:linear-gradient(145deg,var(--navy2),var(--sky));font-size:11.5px
+  }
+  .col > .sub{font-size:11.5px;color:var(--muted);margin:0 0 10px}
+  /* ---------- الهاتف ---------- */
+  .phone{
+    width:var(--w);height:calc(var(--w) * 2.05);max-height:820px;
+    background:#040a14;border:1px solid rgba(255,255,255,.12);
+    border-radius:30px;padding:7px;position:relative;
+    box-shadow:0 26px 60px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.04);
+    overflow:hidden
+  }
+  .notch{
+    position:absolute;top:9px;left:50%;transform:translateX(-50%);
+    width:64px;height:6px;border-radius:99px;background:rgba(255,255,255,.14);z-index:6
+  }
+  .screen{
+    height:100%;border-radius:24px;overflow-y:auto;overflow-x:hidden;
+    background:linear-gradient(180deg,#07101f 0%,#050b16 55%,#050b16 100%);
+    padding:20px 14px 96px;font-size:calc(13px * var(--scale));
+    scrollbar-width:thin;scrollbar-color:rgba(56,189,248,.35) transparent;
+    position:relative
+  }
+  .screen::-webkit-scrollbar{width:4px}
+  .screen::-webkit-scrollbar-thumb{background:rgba(56,189,248,.3);border-radius:9px}
+  /* ---------- عناصر مشتركة ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;
+  }
+  .row{display:flex;align-items:center;gap:8px}
+  .between{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .muted{color:var(--muted)}
+  .tiny{font-size:11px}
+  .icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .icon.lg{width:22px;height:22px}
+  .hdr-bism{
+    font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.24em;font-weight:700;line-height:1.6
+  }
+  .hdr-date{font-size:.78em;color:var(--muted);margin-top:4px}
+  .iconbtn{
+    width:33px;height:33px;border-radius:11px;display:grid;place-items:center;
+    background:rgba(56,189,248,.10);border:1px solid var(--line);color:var(--sky2);cursor:pointer
+  }
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+    font-size:.78em;color:var(--txt);cursor:pointer;white-space:nowrap
+  }
+  .chip.on{background:rgba(56,189,248,.18);border-color:rgba(56,189,248,.5);color:#fff;font-weight:700}
+  .sect{font-size:.84em;font-weight:700;margin:16px 2px 8px;display:flex;align-items:center;gap:7px}
+  .sect .bar{width:3px;height:14px;border-radius:9px;background:linear-gradient(180deg,var(--sky2),var(--navy2))}
+  /* ---------- الرئيسية ---------- */
+  .locbar{
+    display:flex;align-items:center;gap:6px;margin:12px 2px 8px;font-size:.85em;color:#CBDCEE
+  }
+  .locbar .ghost{
+    margin-inline-start:auto;background:none;border:1px dashed rgba(56,189,248,.4);
+    color:var(--sky2);border-radius:9px;padding:4px 9px;font:inherit;font-size:.78em;cursor:pointer
+  }
+  .prayer{
+    border-radius:22px;padding:15px;position:relative;overflow:hidden;
+    background:linear-gradient(140deg,#0B2A55 0%,#0D47A1 45%,#0288D1 100%);
+    border:1px solid rgba(56,189,248,.35);
+    box-shadow:0 16px 36px rgba(2,136,209,.28)
+  }
+  .prayer::after{
+    content:"";position:absolute;inset:auto -30% -60% -30%;height:150px;
+    background:radial-gradient(closest-side,rgba(255,255,255,.14),transparent);
+    pointer-events:none
+  }
+  .prayer .pc-label{font-size:.75em;opacity:.85}
+  .prayer .pc-main{display:flex;align-items:flex-end;justify-content:space-between;margin:6px 0 2px}
+  .prayer .pc-name{font-size:1.6em;font-weight:800;line-height:1}
+  .prayer .pc-time{font-size:1.5em;font-weight:800;letter-spacing:.5px;direction:ltr}
+  .prayer .pc-count{font-size:.78em;opacity:.9}
+  .pc-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px;direction:rtl
+  }
+  .pc-cell{
+    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);
+    border-radius:12px;padding:7px 4px;text-align:center
+  }
+  .pc-cell .nm{font-size:.72em;opacity:.9}
+  .pc-cell .tm{font-size:.86em;font-weight:800;direction:ltr;margin-top:2px}
+  .pc-cell.now{background:rgba(255,255,255,.94);color:#0B2A55;border-color:#fff}
+  .pc-cell.now .nm{opacity:.8;font-weight:700}
+  .pc-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin-top:11px;padding-top:9px;border-top:1px solid rgba(255,255,255,.18);
+    font-size:.68em;opacity:.9
+  }
+  .shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+  .sc{
+    background:var(--card2);border:1px solid var(--line);border-radius:15px;
+    padding:10px 6px;text-align:center;cursor:pointer
+  }
+  .sc .ic{
+    width:32px;height:32px;margin:0 auto 6px;border-radius:11px;display:grid;place-items:center;
+    background:rgba(56,189,248,.12);color:var(--sky2)
+  }
+  .sc .t{font-size:.75em;font-weight:700;line-height:1.4}
+  .sc .s{font-size:.64em;color:var(--muted);margin-top:2px}
+  .taskrow{
+    display:flex;align-items:center;gap:9px;padding:7px 2px;font-size:.82em;
+  }
+  .taskrow + .taskrow{border-top:1px dashed rgba(255,255,255,.07)}
+  .taskrow .dot{width:16px;height:16px;border-radius:50%;border:1.6px solid rgba(255,255,255,.28);flex:none}
+  .taskrow.done .dot{border-color:var(--ok);background:var(--ok)}
+  .taskrow.done .t{color:var(--muted);text-decoration:line-through}
+  .taskrow .arrow{margin-inline-start:auto;color:var(--muted);font-size:.9em}
+  .prog{height:6px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden;margin-top:9px}
+  .prog > i{display:block;height:100%;width:62%;border-radius:99px;background:linear-gradient(90deg,var(--sky2),var(--ok))}
+  /* ---------- حديث اليوم ---------- */
+  .hadith{
+    background:linear-gradient(180deg,#0E1F38,#0B1728);
+    border:1px solid rgba(240,196,104,.28);border-radius:18px;padding:13px;margin-top:12px
+  }
+  .hadith .hd{display:flex;align-items:center;gap:7px;font-size:.86em;font-weight:800}
+  .hadith .hd .ic{
+    width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
+    background:rgba(240,196,104,.14);color:var(--gold)
+  }
+  .hadith .hd .today{
+    margin-inline-start:auto;font-size:.62em;font-weight:700;color:var(--gold);
+    border:1px solid rgba(240,196,104,.35);border-radius:99px;padding:1px 8px
+  }
+  .hadith .body{
+    font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.0em;line-height:1.95;
+    margin:9px 0 0;color:#E8F1FA
+  }
+  .hadith .meta{
+    display:flex;flex-wrap:wrap;gap:5px;align-items:center;
+    margin-top:9px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.10);
+    font-size:.66em;color:var(--muted)
+  }
+  .hadith .grade{
+    font-size:1em;padding:1px 7px;border-radius:99px;font-weight:700;
+    background:rgba(52,211,153,.12);color:#7FE3B8;border:1px solid rgba(52,211,153,.3)
+  }
+  .hadith .acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+  .hadith .acts .a{
+    font-size:.66em;display:inline-flex;align-items:center;gap:4px;
+    padding:4px 8px;border-radius:9px;background:rgba(56,189,248,.08);
+    border:1px solid rgba(56,189,248,.2);color:var(--sky2);cursor:pointer
+  }
+  .hadith .acts .a:last-child{margin-inline-start:auto;background:none;border-color:transparent;color:var(--muted)}
+  /* ---------- المزيد ---------- */
+  .more-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .more-hd h3{margin:0;font-size:1.36em}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0 4px}
+  .stat{background:rgba(56,189,248,.07);border:1px solid var(--line);border-radius:13px;padding:8px 6px;text-align:center}
+  .stat .v{font-size:1.05em;font-weight:800;color:var(--sky2);direction:ltr}
+  .stat .k{font-size:.64em;color:var(--muted);margin-top:2px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .tile{
+    background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:16px;
+    padding:11px 10px;display:flex;flex-direction:column;gap:7px;cursor:pointer;min-height:74px
+  }
+  .tile:hover{border-color:rgba(56,189,248,.4);background:#12233c}
+  .tile .ic{
+    width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+    background:rgba(56,189,248,.12);color:var(--sky2)
+  }
+  .tile .t{font-size:.79em;font-weight:700;line-height:1.35}
+  .tile .s{font-size:.64em;color:var(--muted);line-height:1.5}
+  .tile.gold{border-color:rgba(240,196,104,.35)}
+  .tile.gold .ic{background:rgba(240,196,104,.14);color:var(--gold)}
+  .feel{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:4px}
+  .face{
+    background:var(--card2);border:1px solid rgba(255,255,255,.07);border-radius:13px;
+    padding:8px 2px;text-align:center;cursor:pointer
+  }
+  .face svg{width:26px;height:26px}
+  .face span{display:block;font-size:.6em;color:var(--muted);margin-top:3px}
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+  .flow .st{background:rgba(255,255,255,.04);border:1px dashed rgba(56,189,248,.25);border-radius:11px;padding:7px 5px;text-align:center;font-size:.62em;color:#C9DCEF;line-height:1.5}
+  .flow .st b{display:block;color:var(--sky2);font-size:1.25em}
+  /* ---------- السبحة ---------- */
+  .tas-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .tas-hd .ttl{display:flex;align-items:center;gap:8px;font-size:1.12em;font-weight:800}
+  .phrase{
+    background:var(--card);border:1px solid var(--line);border-radius:15px;padding:11px 12px;
+    display:flex;align-items:center;justify-content:space-between;gap:8px
+  }
+  .phrase .p{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.02em;font-weight:700;color:#DCEBFF}
+  .strip{
+    position:relative;height:88px;margin:16px 0 4px;overflow:hidden;border-radius:16px;
+    background:linear-gradient(180deg,rgba(56,189,248,.07),rgba(56,189,248,.01));
+    border:1px solid rgba(56,189,248,.12)
+  }
+  .strip .track{
+    position:absolute;top:50%;left:0;right:0;height:2px;background:rgba(56,189,248,.18)
+  }
+  .beads{
+    position:absolute;top:50%;left:0;display:flex;align-items:center;gap:14px;
+    padding-inline-start:26px;transform:translateY(-50%);transition:transform .18s cubic-bezier(.2,.8,.3,1);
+    direction:ltr;will-change:transform
+  }
+  .bead{
+    width:14px;height:14px;border-radius:50%;flex:none;
+    background:radial-gradient(circle at 35% 30%,#7FC4EA,#1668a8 70%);
+    box-shadow:0 0 0 1px rgba(255,255,255,.10), 0 3px 8px rgba(0,0,0,.45)
+  }
+  .bead.done{background:rgba(56,189,248,.22);box-shadow:none}
+  .bead.active{
+    width:20px;height:20px;background:radial-gradient(circle at 35% 30%,#fff,var(--sky2) 55%,#0D47A1 100%);
+    box-shadow:0 0 16px 3px rgba(56,189,248,.75)
+  }
+  .playarea{position:relative;margin-top:14px}
+  .hitzone{
+    position:absolute;inset:-10px -6px -12px -6px;border-radius:26px;
+    border:1px dashed rgba(56,189,248,.22);pointer-events:none
+  }
+  .tapBtn{
+    width:100%;aspect-ratio:1/1;max-width:214px;margin:0 auto;
+    border-radius:38px;position:relative;cursor:pointer;touch-action:manipulation;
+    background:linear-gradient(150deg,#1264A8 0%,#0D47A1 55%,#08306B 100%);
+    border:1px solid rgba(255,255,255,.20);
+    box-shadow:
+      0 10px 0 0 #08243f,
+      0 18px 34px rgba(2,136,209,.35),
+      0 0 0 1px rgba(56,189,248,.18);
+    display:grid;place-items:center;user-select:none;
+    transition:transform .13s cubic-bezier(.2,.9,.3,1), box-shadow .13s ease, filter .13s ease;
+    transform:translateY(0)
+  }
+  .tapBtn.dip{
+    transform:translateY(7px) scale(.975);
+    box-shadow:
+      0 3px 0 0 #08243f,
+      0 8px 16px rgba(2,136,209,.30),
+      0 0 0 6px rgba(56,189,248,.14);
+    filter:brightness(1.10)
+  }
+  .tapBtn .cnt{
+    font-size:2.9em;font-weight:900;line-height:1;color:#fff;
+    text-shadow:0 3px 12px rgba(0,0,0,.45);font-variant-numeric:tabular-nums
+  }
+  .tapBtn .tgt{font-size:.82em;color:rgba(255,255,255,.72);margin-top:4px;font-weight:700}
+  .tapBtn .cap{
+    position:absolute;inset:auto 0 14px;text-align:center;font-size:.66em;color:rgba(255,255,255,.6)
+  }
+  .ringwrap{position:relative;display:grid;place-items:center;margin-top:18px}
+  .ring{position:relative;width:212px;height:212px}
+  .ring .dot{
+    position:absolute;width:10px;height:10px;border-radius:50%;
+    background:rgba(255,255,255,.18);transform:translate(-50%,-50%);
+    transition:background .18s ease, box-shadow .18s ease, width .18s ease, height .18s ease
+  }
+  .ring .dot.on{background:var(--sky2);box-shadow:0 0 10px 2px rgba(56,189,248,.65)}
+  .ring .center{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:112px;height:112px;border-radius:50%;background:#071A2E;
+    border:1px solid rgba(56,189,248,.35);display:grid;place-items:center;text-align:center
+  }
+  .ring .center .n{font-size:1.75em;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+  .ring .center .l{font-size:.62em;color:var(--muted);margin-top:3px}
+  .hint{
+    margin-top:12px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.28);
+    border-radius:13px;padding:9px 11px;font-size:.7em;color:#A8E9CC;line-height:1.7
+  }
+  /* ---------- شريط التنقل ---------- */
+  .nav{
+    position:absolute;left:10px;right:10px;bottom:10px;height:54px;border-radius:99px;
+    background:rgba(8,18,32,.94);border:1px solid rgba(255,255,255,.10);
+    backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-around;z-index:5
+  }
+  .nav .it{display:flex;flex-direction:column;align-items:center;gap:2px;color:#6E85A0;font-size:.55em;cursor:pointer}
+  .nav .it.on{color:var(--sky2)}
+  .nav .it.on .ic{background:rgba(56,189,248,.16);border-radius:99px;padding:4px 12px}
+  /* ---------- ملاحظات ---------- */
+  .notes{margin:12px 0 0;padding:0 4px 0 0;list-style:none;font-size:11.6px;line-height:1.85;color:var(--muted)}
+  .notes li{position:relative;padding-inline-start:14px}
+  .notes li::before{content:"";position:absolute;inset-inline-start:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--sky2);opacity:.8}
+  .notes li b{color:#D8E8F7;font-weight:700}
+  .badge{
+    display:inline-block;font-size:.62em;padding:2px 7px;border-radius:99px;
+    background:rgba(240,196,104,.14);color:var(--gold);border:1px solid rgba(240,196,104,.3)
+  }
+  .badge.blue{background:rgba(56,189,248,.12);color:var(--sky2);border-color:var(--line)}
+  .foot{
+    max-width:1240px;margin:34px auto 0;padding:16px 22px;color:var(--muted);font-size:12px;
+    border-top:1px solid rgba(255,255,255,.08);line-height:1.9
+  }
+  .foot b{color:#D8E8F7}
+  /* وضع اللقطة: ?w=393&scale=1.3&only=home&clean=1 */
+  body.clean{padding:0;background:#050b16}
+  body.clean .topbar, body.clean .intro, body.clean .foot, body.clean .notes,
+  body.clean .col > h2, body.clean .col > .sub{display:none}
+  body.clean .stage{padding:0;gap:0;max-width:none}
+  body.clean .col{width:var(--w)}
+  body.clean .phone{border-radius:0;border:0;padding:0;box-shadow:none;height:calc(var(--w) * 2.05);max-height:none}
+  body.clean .screen{border-radius:0}
+  @media (max-width:760px){
+    .topbar{position:static}
+    .col{width:100%;display:flex;flex-direction:column;align-items:center}
+    .phone{max-width:100%}
+    .notes{max-width:var(--w)}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= أيقونات ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-mosque" viewBox="0 0 24 24"><path d="M4 20v-6a8 8 0 0 1 16 0v6"/><path d="M4 20h16"/><path d="M12 6c0-1.6 1.4-2.4 1.4-2.4S12 2.6 12 4.4"/><path d="M9 20v-4a3 3 0 0 1 6 0v4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2 2 0 0 1 6 3.5h13v17H6a2 2 0 0 0-2 2z"/><path d="M4 5.5v17"/></symbol>
+    <symbol id="i-beads" viewBox="0 0 24 24"><circle cx="6" cy="17" r="2"/><circle cx="10" cy="9.5" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="18.5" cy="14.5" r="2"/><path d="M7.6 15.6 8.6 11"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15 9-2 5-4 1 2-5z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+    <symbol id="i-widget" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4l10-10a2.8 2.8 0 0 0-4-4L4 16z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19 10.7c0 4.9-7 9.3-7 9.3z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="17.5" cy="6" r="2.6"/><circle cx="6.5" cy="12" r="2.6"/><circle cx="17.5" cy="18" r="2.6"/><path d="m8.8 10.8 6.4-3.5M8.8 13.2l6.4 3.5"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M4.9 7.9l1.9 1.1M17.2 15l1.9 1.1M4.9 16.1l1.9-1.1M17.2 9l1.9-1.1"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.5 9.8V20h11V9.8"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= الشريط العلوي ================= -->
+<div class="topbar">
+  <div class="brand">
+    <div class="logo"><svg class="icon lg" style="stroke:#fff"><use href="#i-mosque"/></svg></div>
+    <div>
+      <h1>أذكاري — نماذج المرحلة B</h1>
+      <p>مخططات واجهة قابلة للتفاعل · ليست كود التطبيق النهائي</p>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="ctl">
+      <span>عرض الجهاز</span>
+      <div class="seg" id="widthSeg">
+        <button data-w="320">320<span style="opacity:.6"> صغير</span></button>
+        <button data-w="360" class="on">360</button>
+        <button data-w="393">393</button>
+        <button data-w="430">430<span style="opacity:.6"> كبير</span></button>
+      </div>
+    </div>
+    <div class="ctl">
+      <span>تكبير الخط</span>
+      <input id="scale" type="range" min="0.9" max="1.3" step="0.05" value="1" />
+      <span id="scaleVal" style="width:34px;color:var(--sky2);direction:ltr">100%</span>
+    </div>
+    <button class="btn-ghost" id="resetTas">تصفير السبحة</button>
+  </div>
+</div>
+
+<div class="intro">
+  <b>كيف تستخدم النموذج:</b> بدّل عرض الجهاز لتتحقق من عدم القص أو التداخل، وارفع تكبير الخط إلى 130٪ لمحاكاة «حجم الخط الكبير» في إعدادات Android.
+  كل ما هو قابل للنقر حقيقي التفاعل: بطاقة المواقيت، شبكة المزيد، خرز السبحة، وزر التسبيح (جرّب لمسة سريعة جدًا).
+</div>
+
+<div class="stage">
+
+  <!-- ============ 1) الرئيسية ============ -->
+  <section class="col">
+    <h2><span class="n">1</span> الرئيسية بعد إضافة المواقيت</h2>
+    <p class="sub">المدينة ← بطاقة المواقيت ← الصلاة القادمة ← الاختصارات ← بقية العناصر</p>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="between" style="align-items:flex-start">
+          <div>
+            <div class="hdr-bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div class="hdr-date">الأربعاء ٦ ربيع الآخر ١٤٤٧ · ٢٦ نوفمبر ٢٠٢٦</div>
+          </div>
+          <div class="row" style="gap:5px">
+            <div class="iconbtn"><svg class="icon"><use href="#i-search"/></svg></div>
+            <div class="iconbtn"><svg class="icon"><use href="#i-menu"/></svg></div>
+          </div>
+        </div>
+
+        <div class="locbar">
+          <svg class="icon" style="color:var(--sky2)"><use href="#i-pin"/></svg>
+          <b style="font-weight:700">المنيا، مصر</b>
+          <span class="tiny muted">· تلقائي بواسطة الموقع</span>
+          <button class="ghost">تغيير</button>
+        </div>
+
+        <div class="prayer">
+          <div class="between">
+            <span class="pc-label">الصلاة القادمة</span>
+            <span class="pc-label" style="border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:1px 8px">متبقٍ ١ س ٢٤ د</span>
+          </div>
+          <div class="pc-main">
+            <div class="pc-name">العصر</div>
+            <div class="pc-time">3:22 PM</div>
+          </div>
+          <div class="pc-count">أذان العصر بعد ساعة و٢٤ دقيقة</div>
+          <div class="pc-grid">
+            <div class="pc-cell"><div class="nm">الفجر</div><div class="tm">5:12</div></div>
+            <div class="pc-cell"><div class="nm">الشروق</div><div class="tm">6:34</div></div>
+            <div class="pc-cell"><div class="nm">الظهر</div><div class="tm">11:58</div></div>
+            <div class="pc-cell now"><div class="nm">العصر</div><div class="tm">3:22</div></div>
+            <div class="pc-cell"><div class="nm">المغرب</div><div class="tm">5:42</div></div>
+            <div class="pc-cell"><div class="nm">العشاء</div><div class="tm">7:05</div></div>
+          </div>
+          <div class="pc-foot">
+            <span>الهيئة المصرية العامة للمساحة · محسوبة اليوم</span>
+            <span class="row" style="gap:6px"><svg class="icon" style="width:15px;height:15px"><use href="#i-gear"/></svg></span>
+          </div>
+        </div>
+
+        <div class="shortcuts">
+          <div class="sc">
+            <div class="ic"><svg class="icon"><use href="#i-book"/></svg></div>
+            <div class="t">ورد الأذكار</div>
+            <div class="s">٦ من ١٢</div>
+          </div>
+          <div class="sc">
+            <div class="ic"><svg class="icon"><use href="#i-beads"/></svg></div>
+            <div class="t">السبحة</div>
+            <div class="s">٣٣ / ٣٣</div>
+          </div>
+          <div class="sc">
+            <div class="ic"><svg class="icon"><use href="#i-sun"/></svg></div>
+            <div class="t">استكشف الإسلام</div>
+            <div class="s">بطاقات اليوم</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div class="between">
+            <b style="font-size:.86em">المهام اليومية (تلقائية)</b>
+            <span class="tiny" style="color:var(--sky2)">الإنجازات</span>
+          </div>
+          <div class="prog"><i></i></div>
+          <div class="taskrow done"><span class="dot"></span><span class="t">أذكار الصباح</span><svg class="icon arrow" style="width:13px;height:13px"><use href="#i-check"/></svg></div>
+          <div class="taskrow"><span class="dot"></span><span class="t">أذكار المساء</span><span class="arrow">›</span></div>
+          <div class="taskrow"><span class="dot"></span><span class="t">سورة الملك</span><span class="arrow">›</span></div>
+        </div>
+
+        <!-- حديث اليوم -->
+        <div class="hadith">
+          <div class="hd">
+            <span class="ic"><svg class="icon" style="width:15px;height:15px"><use href="#i-book"/></svg></span>
+            حديث اليوم
+            <span class="today">اليوم</span>
+          </div>
+          <p class="body">«إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوْ إِلَى امْرَأَةٍ يَنْكِحُهَا، فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ»</p>
+          <div class="meta">
+            <span>صحيح البخاري · 1</span>
+            <span>·</span>
+            <span>عمر بن الخطاب رضي الله عنه</span>
+            <span class="grade">صحيح · بحكم الكتاب</span>
+          </div>
+          <div class="acts">
+            <span class="a">نسخ</span>
+            <span class="a">مشاركة</span>
+            <span class="a">المصدر ↗</span>
+          </div>
+        </div>
+      </div>
+      <div class="nav">
+        <div class="it on"><svg class="icon" style="width:19px;height:19px"><use href="#i-home"/></svg>الرئيسية</div>
+        <div class="it"><svg class="icon" style="width:19px;height:19px"><use href="#i-book"/></svg>القرآن</div>
+        <div class="it"><svg class="icon" style="width:19px;height:19px"><use href="#i-grid"/></svg>الأذكار</div>
+        <div class="it"><svg class="icon" style="width:19px;height:19px"><use href="#i-beads"/></svg>السبحة</div>
+        <div class="it"><svg class="icon" style="width:19px;height:19px"><use href="#i-more"/></svg>المزيد</div>
+      </div>
+    </div>
+    <ul class="notes">
+      <li><b>حُذفت من الرئيسية:</b> بطاقتا «القرآن الكريم» و«دعاء وشعورك» المستقلتان — ووظائفهما باقية (تبويب القرآن، صفحة «كيف تشعر؟» داخل المزيد).</li>
+      <li><b>اسم المنطقة</b> فوق المواقيت مع زر «تغيير» يفتح بحث المدن + خيار الموقع التلقائي.</li>
+      <li><b>حالة البيانات واضحة:</b> «محسوبة اليوم» تتبدّل إلى «آخر مواقيت محفوظة — قد تكون غير محدّثة» عند غياب الشبكة.</li>
+      <li><b>الضغط على الصلاة</b> يفتح تفاصيلها وتشغيل/إيقاف أذانها منفردًا.</li>
+      <li>بطاقة «موصى به الآن» الحالية تُنقل أسفل الاختصارات ولا تُحذف.</li>
+      <li><b>حديث اليوم</b> أسفل «المهمات اليومية» مباشرة: نص + كتاب/رقم/راوٍ + درجة بمصحِّحها + نسخ/مشاركة/المصدر.
+        ثابت طوال اليوم، ويعمل بلا إنترنت (حزمة محلية موثّفة).</li>
+    </ul>
+  </section>
+
+  <!-- ============ 2) المزيد ============ -->
+  <section class="col">
+    <h2><span class="n">2</span> صفحة «المزيد» الجديدة</h2>
+    <p class="sub">شبكة بطاقات بأقسام واضحة بدل القائمة الطويلة</p>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="more-hd">
+          <h3>المزيد</h3>
+          <div class="row" style="gap:5px">
+            <div class="iconbtn"><svg class="icon"><use href="#i-search"/></svg></div>
+            <div class="iconbtn"><svg class="icon"><use href="#i-gear"/></svg></div>
+          </div>
+        </div>
+        <p class="tiny muted" style="margin:0 2px">كل ما تحتاجه، مرتبًا في أقسام — لا قوائم مزدحمة.</p>
+
+        <div class="stats">
+          <div class="stat"><div class="v">128</div><div class="k">تسبيحة اليوم</div></div>
+          <div class="stat"><div class="v">6/12</div><div class="k">ورد الأذكار</div></div>
+          <div class="stat"><div class="v">14</div><div class="k">يوم متتابع</div></div>
+        </div>
+
+        <div class="sect"><span class="bar"></span> العبادات اليومية</div>
+        <div class="grid2">
+          <div class="tile"><div class="ic"><svg class="icon"><use href="#i-book"/></svg></div><div class="t">ورد الأذكار</div><div class="s">صباح · مساء · نوم</div></div>
+          <div class="tile"><div class="ic"><svg class="icon"><use href="#i-beads"/></svg></div><div class="t">السبحة</div><div class="s">العدّاد والخرز</div></div>
+          <div class="tile"><div class="ic"><svg class="icon"><use href="#i-mosque"/></svg></div><div class="t">القرآن الكريم</div><div class="s">قراءة وتلاوة</div></div>
+          <div class="tile"><div class="ic"><svg class="icon"><use href="#i-clock"/></svg></div><div class="t">مواقيت الصلاة</div><div class="s">المنيا · العصر 3:22</div></div>
+          <div class="tile"><div class="ic"><svg class="icon"><use href="#i-star"/></svg></div><div class="t">المفضلة</div><div class="s">أذكارك المحفوظة</div></div>
+        </div>
+
+        <div class="sect"><span class="bar"></span> المعرفة الإسلامية</div>
+        <div class="grid2">
+          <div class="tile"><div class="ic"><svg class="icon"><use href="#i-heart"/></svg></div><div class="t">أدعية الأنبياء</div><div class="s">مع التوثيق</div></div>
+          <div class="tile"><div class="ic"><svg class="icon"><use href="#i-book"/></svg></div><div class="t">أحاديث نبوية</div><div class="s">كتاب · رقم · درجة</div></div>
+          <div class="tile"><div class="ic"><svg class="icon"><use href="#i-moon"/></svg></div><div class="t">السيرة النبوية</div><div class="s">محطات موثقة</div></div>
+          <div class="tile"><div class="ic"><svg class="icon"><use href="#i-star"/></svg></div><div class="t">أسماء الله الحسنى</div><div class="s">٩٩ اسمًا بمعانيها</div></div>
+          <div class="tile"><div class="ic"><svg class="icon"><use href="#i-book"/></svg></div><div class="t">قصص الأنبياء</div><div class="s">من المصادر</div></div>
+          <div class="tile"><div class="ic"><svg class="icon"><use href="#i-check"/></svg></div><div class="t">الأخلاق والآداب</div><div class="s">مواقف يومية</div></div>
+        </div>
+
+        <div class="sect"><span class="bar"></span> أدوات أذكاري</div>
+        <div class="grid2">
+          <div class="tile"><div class="ic"><svg class="icon"><use href="#i-widget"/></svg></div><div class="t">الويدجت</div><div class="s">وطريقة إضافته</div></div>
+          <div class="tile"><div class="ic"><svg class="icon"><use href="#i-compass"/></svg></div><div class="t">القبلة</div><div class="s">اتجاه القبلة</div></div>
+          <div class="tile"><div class="ic"><svg class="icon"><use href="#i-cal"/></svg></div><div class="t">التقويم الهجري</div><div class="s">اليوم والمناسبات</div></div>
+          <div class="tile"><div class="ic"><svg class="icon"><use href="#i-pen"/></svg></div><div class="t">التخصيص</div><div class="s">الخط والألوان</div></div>
+        </div>
+
+        <div class="sect"><span class="bar"></span> كيف تشعر؟</div>
+        <div class="feel">
+          <div class="face"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#1D4ED8" opacity=".35"/><circle cx="16" cy="16" r="10" fill="#38BDF8" opacity=".25"/><circle cx="12" cy="13" r="1.6" fill="#EAF2FB"/><circle cx="20" cy="13" r="1.6" fill="#EAF2FB"/><path d="M11.5 19c1.6 2 3.4 3 4.5 3s2.9-1 4.5-3" stroke="#EAF2FB" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg><span>سعيد</span></div>
+          <div class="face"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="#6366F1" opacity=".3"/><circle cx="12" cy="13" r="1.6" fill="#EAF2FB"/><circle cx="20" cy="13" r="1.6" fill="#EAF2FB"/><path d="M11.5 21c1.6-2 3.4-3 4.5-3s2.9 1 4.5 3" stroke="#EAF2FB" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg><span>حزين</span></div>
+          <div class="face"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="#7C3AED" opacity=".3"/><circle cx="12" cy="13" r="1.6" fill="#EAF2FB"/><circle cx="20" cy="13" r="1.6" fill="#EAF2FB"/><path d="M12 20h8" stroke="#EAF2FB" stroke-width="1.7" stroke-linecap="round"/><path d="M8 10l3 1M24 10l-3 1" stroke="#EAF2FB" stroke-width="1.4" stroke-linecap="round"/></svg><span>قلق</span></div>
+          <div class="face"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="#0EA5E9" opacity=".28"/><path d="M12 13h2M18 13h2" stroke="#EAF2FB" stroke-width="1.8" stroke-linecap="round"/><path d="M12.5 20c1.4 1.2 2.4 1.6 3.5 1.6s2.1-.4 3.5-1.6" stroke="#EAF2FB" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg><span>متعب</span></div>
+          <div class="face"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="#22D3EE" opacity=".28"/><circle cx="12" cy="13" r="1.6" fill="#EAF2FB"/><circle cx="20" cy="13" r="1.6" fill="#EAF2FB"/><path d="M12 19.5c1.4.8 2.6 1.2 4 1.2s2.6-.4 4-1.2" stroke="#EAF2FB" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg><span>هادئ</span></div>
+        </div>
+        <p class="tiny muted" style="margin:7px 2px 0">١٠ حالات برسومات SVG موحّدة — لا إيموجي من لوحة مفاتيح الجهاز.</p>
+
+        <div class="sect"><span class="bar"></span> الويدجت — طريقة الإضافة</div>
+        <div class="card">
+          <div class="flow">
+            <div class="st"><b>1</b>اضغط مطولًا على الشاشة الرئيسية</div>
+            <div class="st"><b>2</b>اختر «الويدجت» / «Widgets»</div>
+            <div class="st"><b>3</b>ابحث عن «أذكاري» وأضف</div>
+          </div>
+          <p class="tiny muted" style="margin:8px 0 0">إرشادات بديلة تلقائيًا: Xiaomi/POCO، Samsung، Oppo/Realme، Pixel.</p>
+        </div>
+
+        <div class="grid2" style="margin-top:10px">
+          <div class="tile gold"><div class="ic"><svg class="icon"><use href="#i-star"/></svg></div><div class="t">أذكاري PRO</div><div class="s">دعم ومزايا إضافية</div></div>
+          <div class="tile"><div class="ic"><svg class="icon"><use href="#i-share"/></svg></div><div class="t">شارك التطبيق</div><div class="s">الدال على الخير</div></div>
+        </div>
+      </div>
+      <div class="nav">
+        <div class="it"><svg class="icon" style="width:19px;height:19px"><use href="#i-home"/></svg>الرئيسية</div>
+        <div class="it"><svg class="icon" style="width:19px;height:19px"><use href="#i-book"/></svg>القرآن</div>
+        <div class="it"><svg class="icon" style="width:19px;height:19px"><use href="#i-grid"/></svg>الأذكار</div>
+        <div class="it"><svg class="icon" style="width:19px;height:19px"><use href="#i-beads"/></svg>السبحة</div>
+        <div class="it on"><svg class="icon" style="width:19px;height:19px"><use href="#i-more"/></svg>المزيد</div>
+      </div>
+    </div>
+    <ul class="notes">
+      <li><b>حُذف</b> متتبع قضاء الصيام من الصفحة (وسيُحذف من الكود كاملًا في مرحلته).</li>
+      <li>«كيف تشعر؟» صار قسمًا مستقلًا برسومات مصممة بدل الإيموجي.</li>
+      <li>الويدجت: شرح مرئي بثلاث خطوات + إرشادات حسب الـLauncher.</li>
+      <li>لا تكرار: كل خاصية في مكان واحد فقط.</li>
+      <li>الشبكة تصبح عمودًا واحدًا تلقائيًا على 320px/الخط الكبير.</li>
+    </ul>
+  </section>
+
+  <!-- ============ 3) السبحة ============ -->
+  <section class="col">
+    <h2><span class="n">3</span> السبحة الجديدة</h2>
+    <p class="sub">شريط خرز حقيقي + زر مربّع بغطسة فورية + حلقة ثابتة الرقم</p>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen" style="padding-top:16px">
+        <div class="tas-hd">
+          <div class="ttl">
+            <svg class="icon lg" style="color:var(--sky2)"><use href="#i-beads"/></svg>
+            السبحة
+          </div>
+          <div class="row" style="gap:6px">
+            <button class="chip" id="resetBtn">تصفير</button>
+            <div class="iconbtn"><svg class="icon"><use href="#i-gear"/></svg></div>
+          </div>
+        </div>
+
+        <div class="phrase">
+          <div class="p">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
+          <span class="chip">تغيير</span>
+        </div>
+
+        <!-- شريط الخرز -->
+        <div class="strip" aria-label="شريط الخرز">
+          <div class="track"></div>
+          <div class="beads" id="beadTrack"></div>
+        </div>
+
+        <!-- منطقة التسبيح -->
+        <div class="playarea" id="playarea">
+          <div class="hitzone"></div>
+          <div class="tapBtn" id="tapBtn" role="button" aria-label="تسبيح">
+            <div>
+              <div class="cnt" id="count">0</div>
+              <div class="tgt">/ 33</div>
+            </div>
+            <div class="cap">اضغط في أي مكان داخل الإطار</div>
+          </div>
+        </div>
+
+        <!-- الحلقة -->
+        <div class="ringwrap">
+          <div class="ring" id="ring">
+            <div class="center">
+              <div>
+                <div class="n" id="ringNum">0</div>
+                <div class="l">الدورة / 33</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" style="justify-content:center;gap:6px;margin-top:12px;flex-wrap:wrap">
+          <span class="chip on">33</span><span class="chip">99</span><span class="chip">1000</span><span class="chip">مفتوح ∞</span>
+        </div>
+
+        <div class="hint">
+          النموذج يعدّ بنفسه: جرّب <b>20 نقرة سريعة</b> فتزيد ٢٠ بالضبط، وتظهر الغطسة في كل لمسة حتى السريعة.
+          <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">
+            <button class="btn-ghost" id="fastTest">اختبار 20 نقرة سريعة</button>
+            <span class="tiny" id="testOut"></span>
+          </div>
+        </div>
+      </div>
+      <div class="nav">
+        <div class="it"><svg class="icon" style="width:19px;height:19px"><use href="#i-home"/></svg>الرئيسية</div>
+        <div class="it"><svg class="icon" style="width:19px;height:19px"><use href="#i-book"/></svg>القرآن</div>
+        <div class="it"><svg class="icon" style="width:19px;height:19px"><use href="#i-grid"/></svg>الأذكار</div>
+        <div class="it on"><svg class="icon" style="width:19px;height:19px"><use href="#i-beads"/></svg>السبحة</div>
+        <div class="it"><svg class="icon" style="width:19px;height:19px"><use href="#i-more"/></svg>المزيد</div>
+      </div>
+    </div>
+    <ul class="notes">
+      <li><b>الخرز:</b> يتقدّم خرز واحد لكل نقرة، وتدخل خرزة جديدة من الطرف — لا كور ثابتة.</li>
+      <li><b>الغطسة:</b> تبدأ على <b>pointerdown</b> مباشرة (خارج حلبة الإيماءات) وتبقى 120ms ⇒ تظهر حتى في اللمسة السريعة.</li>
+      <li><b>الرقم ثابت:</b> نقاط الحلقة وحدها تتحرك؛ لا دوران للنص أو العدّاد.</li>
+      <li><b>أي مكان داخل الإطار</b> يحتسب تسبيحة، عدا الأزرار والشرائح وشريط التنقل.</li>
+      <li><b>السحب والتمرير</b> لا يحتسبان: لا يحدث عدّ إلا على pointerdown بعد فحص أن المؤشر لم يتحرك.</li>
+      <li>«نبضة النور» تُلغى كطريقة أساسية ويبقى تصميم «خاتم التسبيح» كما هو.</li>
+    </ul>
+  </section>
+
+</div>
+
+<div class="foot">
+  <b>ملاحظة صريحة:</b> هذه الصفحة نموذج تصميم (HTML) لعرض الشكل والسلوك وليس كود التطبيق. لم يُعدَّل أي ملف Dart أو Kotlin في هذه المرحلة،
+  ولم يُبنَ APK جديد. الأرقام والمواقيت هنا بيانات عرض توضيحية، والمواقيت الحقيقية ستُبنى من مصدر موثّق ثم تُقارن بمواقيت محلية قبل العرض.
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- أدوات العرض ---------- */
+  var root = document.documentElement;
+  document.getElementById('widthSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    this.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    root.style.setProperty('--w', b.dataset.w + 'px');
+  });
+  var scale = document.getElementById('scale');
+  scale.addEventListener('input', function(){
+    root.style.setProperty('--scale', this.value);
+    document.getElementById('scaleVal').textContent = Math.round(this.value*100) + '%';
+  });
+
+  /* ---------- معاملات اللقطة: ?w= &scale= &only= &clean=1 ---------- */
+  (function(){
+    var q = new URLSearchParams(location.search);
+    if (q.get('w')){
+      var w = parseInt(q.get('w'),10);
+      if (w >= 300 && w <= 480) root.style.setProperty('--w', w + 'px');
+      document.querySelectorAll('#widthSeg button').forEach(function(b){
+        b.classList.toggle('on', parseInt(b.dataset.w,10) === w);
+      });
+    }
+    if (q.get('scale')){
+      var sc = Math.min(1.3, Math.max(0.9, parseFloat(q.get('scale')) || 1));
+      root.style.setProperty('--scale', sc);
+      if (!isNaN(sc)){ scale.value = sc; document.getElementById('scaleVal').textContent = Math.round(sc*100) + '%'; }
+    }
+    if (q.get('clean') === '1') document.body.classList.add('clean');
+    var only = q.get('only');
+    if (only && only !== 'all'){
+      var map = {home:0, more:1, tasbih:2};
+      document.querySelectorAll('.stage > .col').forEach(function(col, i){
+        if (i !== map[only]) col.style.display = 'none';
+      });
+    }
+  })();
+
+  /* ---------- خرز الشريط ---------- */
+  var track = document.getElementById('beadTrack');
+  var STEP = 28;           // 14px + 14px فجوة
+  var BEADS = 26;
+  var offered = 0;         // عدد الخرزات المضافة
+  var shift = 0;
+
+  function makeBead(cls){
+    var d = document.createElement('span');
+    d.className = 'bead' + (cls ? ' ' + cls : '');
+    return d;
+  }
+  for (var i=0;i<BEADS;i++){ track.appendChild(makeBead()); }
+  track.firstChild.classList.add('active');
+
+  function advanceBeads(){
+    shift += STEP;
+    track.style.transform = 'translateY(-50%) translateX(' + (-shift) + 'px)';
+    track.appendChild(makeBead());
+    offered++;
+    // تنظيف: نُبقي الشريط خفيفًا
+    if (offered > 120){
+      for (var k=0;k<20;k++){ track.removeChild(track.firstChild); }
+      shift -= STEP*20; offered -= 20;
+      track.style.transition = 'none';
+      track.style.transform = 'translateY(-50%) translateX(' + (-shift) + 'px)';
+      requestAnimationFrame(function(){ track.style.transition = ''; });
+    }
+    // تمييز الخرزة النشطة: الأقرب إلى الحافة اليمنى للشريط (التي دخلت للتو)
+    var beads = track.children;
+    for (var j=0;j<beads.length;j++) beads[j].classList.remove('active');
+    var wrapW = track.parentElement.clientWidth || 320;
+    var idx = Math.floor((wrapW*0.88 - 26 + shift) / STEP);
+    idx = Math.max(0, Math.min(beads.length - 1, idx));
+    beads[idx].classList.add('active');
+  }
+
+  /* ---------- الحلقة ---------- */
+  var ring = document.getElementById('ring');
+  var DOTS = 24;
+  var dots = [];
+  for (var d=0; d<DOTS; d++){
+    var ang = (2*Math.PI*d)/DOTS - Math.PI/2;
+    var el = document.createElement('span');
+    el.className = 'dot';
+    el.style.left = (50 + 46*Math.cos(ang)) + '%';
+    el.style.top  = (50 + 46*Math.sin(ang)) + '%';
+    ring.insertBefore(el, ring.firstChild);
+    dots.push(el);
+  }
+
+  /* ---------- العدّاد ---------- */
+  var count = 0, target = 33;
+  var elCount = document.getElementById('count');
+  var elRing  = document.getElementById('ringNum');
+  var btn     = document.getElementById('tapBtn');
+
+  function render(){
+    elCount.textContent = count;
+    elRing.textContent = count;
+    var cycle = target > 0 ? (count % target) : 0;
+    var filled = target > 0 ? Math.ceil((cycle / target) * DOTS) : (count % DOTS);
+    for (var i=0;i<DOTS;i++){ dots[i].classList.toggle('on', i < filled); }
+  }
+
+  var dipTimer = null;
+  function visualDip(){
+    btn.classList.add('dip');
+    if (dipTimer) clearTimeout(dipTimer);
+    // نُبقي الغطسة ظاهرة 120ms على الأقل — فتُرى في اللمسة السريعة جدًا
+    dipTimer = setTimeout(function(){ btn.classList.remove('dip'); }, 120);
+  }
+
+  function addCount(){
+    count++;
+    render();
+    advanceBeads();
+  }
+
+  /* pointerdown: الغطسة فورًا + العدّ فورًا (بلا انتظار حلبة الإيماءات) */
+  btn.addEventListener('pointerdown', function(e){
+    e.preventDefault();
+    visualDip();
+    addCount();
+  });
+  btn.addEventListener('click', function(e){ e.preventDefault(); }); // منع العدّ المزدوج
+
+  /* بقية إطار اللعب يحتسب أيضًا — إلا العناصر التفاعلية */
+  var play = document.getElementById('playarea');
+  play.addEventListener('pointerdown', function(e){
+    if (e.target.closest('.tapBtn')) return;      // سبق عدّها
+    if (e.target.closest('button,.chip,a')) return;
+    visualDip();
+    addCount();
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    count = 0; render();
+  });
+
+  /* اختبار النقرات السريعة */
+  document.getElementById('fastTest').addEventListener('click', function(){
+    var before = count, i = 0, n = 20;
+    var out = document.getElementById('testOut');
+    out.textContent = 'جارٍ…';
+    var t = setInterval(function(){
+      visualDip(); addCount();
+      if (++i >= n){
+        clearInterval(t);
+        var diff = count - before;
+        out.innerHTML = diff === n
+          ? '<span style="color:var(--ok)">✓ ' + n + ' نقرة ⇒ +' + diff + ' بالضبط</span>'
+          : '<span style="color:#F87171">✗ متوقع ' + n + ' والنتيجة +' + diff + '</span>';
+      }
+    }, 25);
+  });
+
+  render();
+  // املأ الخرز الأولية بحالة «مرّت» للتوضيح
+  var initBeads = track.children;
+  for (var q=0;q<6;q++) initBeads[q].classList.add('done');
+
+  /* تصفير السبحة من الشريط العلوي */
+  document.getElementById('resetTas').addEventListener('click', function(){
+    count = 0; render();
+  });
+})();
+</script>
+</body>
+</html>

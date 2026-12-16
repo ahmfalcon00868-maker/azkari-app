@@ -1,0 +1,190 @@
+{
+  "name": "r12b-favorites-add",
+  "package": "com.flc.azkari",
+  "continue_on_error": true,
+  "note": "جولة3-ب: ضغط نجمة غير موسومة في قارئ أذكار الصباح ثم التحقق من ظهور نفس الذكر في المفضلة.",
+  "steps": [
+    {
+      "action": "launch"
+    },
+    {
+      "action": "sleep",
+      "ms": 9000
+    },
+    {
+      "action": "tap_text",
+      "text": "متابعة",
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 3000
+    },
+    {
+      "action": "tap_text",
+      "text": "مركز الإشعارات",
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "tap_text",
+      "text": "متوازن",
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "tap_text",
+      "text": "متابعة",
+      "optional": true
+    },
+    {
+      "action": "tap_text",
+      "text": "تم",
+      "optional": true
+    },
+    {
+      "action": "sleep",
+      "ms": 4000
+    },
+    {
+      "action": "dismiss_tips"
+    },
+    {
+      "action": "sleep",
+      "ms": 1200
+    },
+    {
+      "action": "assert_screen",
+      "any": [
+        "المهام اليومية"
+      ],
+      "gate": true
+    },
+    {
+      "action": "tap_text",
+      "text": "الأذكار",
+      "gate": true
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "dismiss_tips"
+    },
+    {
+      "action": "sleep",
+      "ms": 1200
+    },
+    {
+      "action": "tap_text",
+      "text": "أذكار الصباح",
+      "gate": true
+    },
+    {
+      "action": "sleep",
+      "ms": 3000
+    },
+    {
+      "action": "dismiss_tips"
+    },
+    {
+      "action": "sleep",
+      "ms": 1200
+    },
+    {
+      "action": "snapshot",
+      "name": "01_reader"
+    },
+    {
+      "action": "probe_clickables"
+    },
+    {
+      "action": "capture_longest",
+      "var": "dhikr_text",
+      "min_len": 60
+    },
+    {
+      "action": "logcat_mark",
+      "name": "reader"
+    },
+    {
+      "action": "tap_unlabeled_clickable",
+      "index": 1,
+      "gate": true
+    },
+    {
+      "action": "sleep",
+      "ms": 1500
+    },
+    {
+      "action": "snapshot",
+      "name": "02_after_star"
+    },
+    {
+      "action": "back"
+    },
+    {
+      "action": "sleep",
+      "ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "name": "03_back_to_azkar_tab"
+    },
+    {
+      "action": "tap_text",
+      "text": "المزيد",
+      "gate": true
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "dismiss_tips"
+    },
+    {
+      "action": "sleep",
+      "ms": 1000
+    },
+    {
+      "action": "tap_text",
+      "text": "المفضلة",
+      "gate": true
+    },
+    {
+      "action": "sleep",
+      "ms": 2500
+    },
+    {
+      "action": "snapshot",
+      "name": "04_favorites"
+    },
+    {
+      "action": "probe",
+      "any": [
+        "اضغط القلب",
+        "لا توجد أذكار مفضلة"
+      ]
+    },
+    {
+      "action": "assert_var_text",
+      "var": "dhikr_text",
+      "gate": true
+    },
+    {
+      "action": "logcat_mark",
+      "name": "favorites_after_add"
+    },
+    {
+      "action": "assert_no_crash"
+    }
+  ]
+}
